@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:amber_glass",
+    "cityworld_cyberpunk:smoked_glass",
+    "minecraft:brown_stained_glass",
+    "minecraft:gray_stained_glass"
+  ]
+}

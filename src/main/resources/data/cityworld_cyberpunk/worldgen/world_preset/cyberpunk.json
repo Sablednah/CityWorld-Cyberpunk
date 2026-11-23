@@ -1,0 +1,42 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "cityworld:city",
+        "made_with": 73,
+        "settings": "cityworld_cyberpunk:cyberpunk",
+        "style": "modern",
+        "biome_source": {
+          "type": "cityworld:climate"
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "cityworld:ruined_nether",
+      "generator": {
+        "type": "cityworld:city",
+        "twin_of": "minecraft:overworld",
+        "style": "apocalypse",
+        "decayed": true,
+        "environment": "nether",
+        "biome_source": {
+          "type": "cityworld:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "cityworld:city",
+        "twin_of": "minecraft:overworld",
+        "style": "floating",
+        "decayed": false,
+        "environment": "the_end",
+        "biome_source": {
+          "type": "cityworld:end"
+        }
+      }
+    }
+  }
+}

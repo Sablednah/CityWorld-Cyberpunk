@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:dark_concrete",
+    "cityworld_cyberpunk:grimy_concrete",
+    "cityworld_cyberpunk:gunmetal_plating",
+    "cityworld_cyberpunk:dark_metal_panel",
+    "minecraft:deepslate_bricks",
+    "minecraft:polished_blackstone_bricks",
+    "minecraft:gray_concrete"
+  ]
+}

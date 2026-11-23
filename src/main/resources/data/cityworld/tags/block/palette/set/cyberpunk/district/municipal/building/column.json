@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:gunmetal_plating",
+    "cityworld_cyberpunk:carbon_panel",
+    "cityworld_cyberpunk:blue_neon",
+    "cityworld_cyberpunk:white_neon"
+  ]
+}

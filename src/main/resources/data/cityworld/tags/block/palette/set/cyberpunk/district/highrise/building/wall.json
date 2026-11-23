@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:carbon_panel",
+    "cityworld_cyberpunk:dark_metal_panel",
+    "cityworld_cyberpunk:gunmetal_plating",
+    "minecraft:polished_blackstone",
+    "minecraft:black_concrete"
+  ]
+}

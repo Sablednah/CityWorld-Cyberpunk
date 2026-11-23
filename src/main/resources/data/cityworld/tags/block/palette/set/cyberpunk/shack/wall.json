@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:patched_sheet_metal",
+    "cityworld_cyberpunk:rusted_panel",
+    "cityworld_cyberpunk:rusted_ribbed_steel"
+  ]
+}

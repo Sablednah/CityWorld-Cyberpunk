@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:stained_concrete",
+    "cityworld_cyberpunk:grimy_concrete",
+    "cityworld_cyberpunk:patched_sheet_metal",
+    "cityworld_cyberpunk:rusted_ribbed_steel",
+    "minecraft:mud_bricks",
+    "minecraft:brown_terracotta"
+  ]
+}

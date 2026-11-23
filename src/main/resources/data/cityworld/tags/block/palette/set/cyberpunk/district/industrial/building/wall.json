@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:rusted_panel",
+    "cityworld_cyberpunk:ribbed_steel",
+    "cityworld_cyberpunk:grimy_concrete",
+    "cityworld_cyberpunk:rusted_ribbed_steel",
+    "cityworld_cyberpunk:gunmetal_plating"
+  ]
+}

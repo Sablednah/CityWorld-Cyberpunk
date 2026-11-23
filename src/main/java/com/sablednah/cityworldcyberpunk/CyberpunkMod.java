@@ -1,0 +1,46 @@
+package com.sablednah.cityworldcyberpunk;
+
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * CityWorld: Cyberpunk (working title) — a gritty cyberpunk city for CityWorld.
+ *
+ * <p><b>The rule this mod is built by</b> (owner, 2026-11-23): the blocks are the mod's own flash, but how they
+ * are used in the city, and how the city is shaped, goes through CityWorld's PUBLIC hooks only — the datapack in
+ * this jar (a world preset, a settings entry, palette tags, schematics, spawns). Nothing here imports CityWorld's
+ * code or reaches into it. Where the city needs something CityWorld cannot be told with data, that becomes a new
+ * documented hook in CityWorld, for every modder, and then this mod uses it. The mod is the worked example.</p>
+ */
+@Mod(CyberpunkMod.MODID)
+public class CyberpunkMod {
+
+    public static final String MODID = "cityworld_cyberpunk";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("blocks",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup." + MODID))
+                    .icon(() -> new ItemStack(CyberBlocks.ALL.get(0).get()))
+                    .displayItems((parameters, output) -> CyberBlocks.ALL.forEach(block -> output.accept(block.get())))
+                    .build());
+
+    public CyberpunkMod(IEventBus modEventBus) {
+        LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
+        CyberBlocks.BLOCKS.register(modEventBus);
+        CyberBlocks.ITEMS.register(modEventBus);
+        TABS.register(modEventBus);
+    }
+}

@@ -1,0 +1,30 @@
+{
+  "features": {
+    "includeSchematics": true,
+    "includeAirborneStructures": true
+  },
+  "terrain": {
+    "windingCaves": true,
+    "largeCaverns": true
+  },
+  "world": {
+    "maxBuildingFloors": 60,
+    "wildDecoration": "VANILLA",
+    "ruralnessLevel": -0.2,
+    "paletteSet": "cyberpunk"
+  },
+  "overgrowth": {
+    "enabled": false,
+    "intensity": 2.0,
+    "capVines": false
+  },
+  "shops": {
+    "enabled": true
+  },
+  "cities": {
+    "rivers": true
+  },
+  "roads": {
+    "skybridges": true
+  }
+}

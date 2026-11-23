@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Generate the datapack CityWorld reads: the palette set by district, the settings entry and the world type.
+Run from the repo root:  python3 scripts/gen_data.py
+
+Everything here is a PUBLIC CityWorld hook (see its wiki, "Building Palettes" and "Configuring CityWorld"):
+  - a world type is a world preset whose overworld is CityWorld's generator with a settings entry of our own;
+  - that entry names a palette set (world.paletteSet, CityWorld 7.4), so our looks apply to this world type
+    only and a Modern world on the same install is untouched;
+  - a palette is a block tag per building part, optionally per district:
+      data/cityworld/tags/block/palette/set/<set>/<part>.json
+      data/cityworld/tags/block/palette/set/<set>/district/<district>/<part>.json
+No base stones in a palette (stone, andesite, diorite, tuff, deepslate): vanilla's ore pass replaces them.
+"""
+import json
+import os
+
+MODID = "cityworld_cyberpunk"
+SET = "cyberpunk"
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+DATA = os.path.join(ROOT, "src/main/resources/data")
+ASSETS = os.path.join(ROOT, "src/main/resources/assets", MODID)
+
+
+def m(*ids):
+    return [f"{MODID}:{i}" for i in ids]
+
+
+def v(*ids):
+    return [f"minecraft:{i}" for i in ids]
+
+
+# The look, by district. A part left out falls back to the set's general palette, then to CityWorld's own.
+GENERAL = {
+    "building/wall": m("dark_concrete", "grimy_concrete", "gunmetal_plating", "dark_metal_panel")
+                     + v("deepslate_bricks", "polished_blackstone_bricks", "gray_concrete"),
+    "building/foundation": m("dark_concrete") + v("polished_blackstone", "deepslate_tiles"),
+    "building/floor": m("dark_concrete", "grimy_tiles") + v("polished_deepslate"),
+    "building/roof": m("dark_metal_panel", "ribbed_steel", "dark_concrete"),
+    "building/column": m("gunmetal_plating", "ribbed_steel", "dark_metal_panel"),
+    "building/window": m("smoked_glass", "amber_glass") + v("gray_stained_glass", "tinted_glass"),
+    "government/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles"),
+    "government/foundation": m("dark_concrete") + v("polished_blackstone"),
+    "government/floor": m("grimy_tiles", "dark_concrete"),
+    "government/roof": m("dark_metal_panel", "ribbed_steel"),
+    "government/column": m("gunmetal_plating", "carbon_panel"),
+    "house/wall": m("stained_concrete", "grimy_concrete", "patched_sheet_metal", "rusted_ribbed_steel")
+                  + v("mud_bricks", "brown_terracotta"),
+    "house/floor": m("grimy_tiles", "stained_concrete"),
+    "house/ceiling": m("stained_concrete", "patched_sheet_metal"),
+    "house/roof": m("rusted_ribbed_steel", "ribbed_steel", "patched_sheet_metal"),
+    "house/window": m("amber_glass", "smoked_glass") + v("brown_stained_glass"),
+    "shack/wall": m("patched_sheet_metal", "rusted_panel", "rusted_ribbed_steel"),
+    "shack/floor": m("stained_concrete"),
+    "shack/roof": m("rusted_ribbed_steel"),
+    "shed/wall": m("rusted_ribbed_steel", "patched_sheet_metal"),
+    "shed/roof": m("rusted_ribbed_steel", "ribbed_steel"),
+    "factory/wall": m("rusted_panel", "ribbed_steel", "grimy_concrete", "rusted_ribbed_steel"),
+    "factory/office": m("grimy_concrete", "dark_concrete", "grimy_tiles"),
+    "factory/support": m("gunmetal_plating", "ribbed_steel"),
+    "factory/smokestack": m("dark_concrete", "rusted_panel", "gunmetal_plating"),
+}
+
+DISTRICTS = {
+    # the corporate core: dark, clean, glass; some towers carry a lit corner column
+    "highrise": {
+        "building/wall": m("carbon_panel", "dark_metal_panel", "gunmetal_plating")
+                         + v("polished_blackstone", "black_concrete"),
+        "building/window": m("corporate_glass", "smoked_glass"),
+        "building/column": m("gunmetal_plating", "carbon_panel", "cyan_neon", "pink_neon", "purple_neon",
+                             "white_neon"),
+        "building/roof": m("dark_metal_panel", "carbon_panel"),
+        "building/floor": m("dark_concrete") + v("polished_blackstone", "polished_deepslate"),
+    },
+    # the working city: concrete and plating, more colour in the lights
+    "midrise": {
+        "building/wall": m("dark_concrete", "grimy_concrete", "gunmetal_plating", "dark_metal_panel")
+                         + v("deepslate_bricks", "gray_concrete", "cyan_terracotta"),
+        "building/window": m("smoked_glass", "amber_glass") + v("gray_stained_glass"),
+        "building/column": m("ribbed_steel", "gunmetal_plating", "pink_neon", "green_neon", "amber_neon",
+                             "blue_neon"),
+    },
+    # the sprawl: run down, patched, rusted
+    "lowrise": {
+        "building/wall": m("grimy_concrete", "stained_concrete", "patched_sheet_metal", "rusted_panel",
+                           "rusted_ribbed_steel") + v("mud_bricks", "brown_terracotta", "gray_terracotta"),
+        "building/window": m("amber_glass", "smoked_glass") + v("brown_stained_glass", "gray_stained_glass"),
+        "building/column": m("rusted_ribbed_steel", "ribbed_steel", "red_neon", "amber_neon", "green_neon"),
+        "building/roof": m("rusted_ribbed_steel", "patched_sheet_metal", "ribbed_steel"),
+        "building/floor": m("stained_concrete", "grimy_tiles"),
+    },
+    "neighborhood": {
+        "building/wall": m("stained_concrete", "grimy_concrete", "patched_sheet_metal", "rusted_ribbed_steel")
+                         + v("mud_bricks", "brown_terracotta"),
+        "building/window": m("amber_glass", "smoked_glass") + v("brown_stained_glass"),
+        "building/roof": m("rusted_ribbed_steel", "patched_sheet_metal"),
+    },
+    "industrial": {
+        "building/wall": m("rusted_panel", "ribbed_steel", "grimy_concrete", "rusted_ribbed_steel",
+                           "gunmetal_plating"),
+        "building/window": m("smoked_glass") + v("gray_stained_glass"),
+        "building/column": m("gunmetal_plating", "ribbed_steel", "amber_neon"),
+        "building/roof": m("rusted_ribbed_steel", "ribbed_steel"),
+    },
+    "municipal": {
+        "building/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles") + v("polished_blackstone_bricks"),
+        "building/window": m("smoked_glass", "corporate_glass"),
+        "building/column": m("gunmetal_plating", "carbon_panel", "blue_neon", "white_neon"),
+    },
+}
+
+# The world: as urban as CityWorld's own land gets. ruralnessLevel is added to every platmap's share of wild
+# ground before the district ladder reads it, so a negative figure pushes districts toward the towers.
+SETTINGS = {
+    "features": {"includeSchematics": True, "includeAirborneStructures": True},
+    "terrain": {"windingCaves": True, "largeCaverns": True},
+    "world": {
+        "maxBuildingFloors": 60,
+        "wildDecoration": "VANILLA",
+        "ruralnessLevel": -0.2,
+        "paletteSet": SET,
+    },
+    "overgrowth": {"enabled": False, "intensity": 2.0, "capVines": False},
+    "shops": {"enabled": True},
+    "cities": {"rivers": True},
+    "roads": {"skybridges": True},
+}
+
+PRESET = {
+    "dimensions": {
+        "minecraft:overworld": {
+            "type": "minecraft:overworld",
+            "generator": {
+                "type": "cityworld:city",
+                "made_with": 73,
+                "settings": f"{MODID}:{SET}",
+                "style": "modern",
+                "biome_source": {"type": "cityworld:climate"},
+            },
+        },
+        "minecraft:the_nether": {
+            "type": "cityworld:ruined_nether",
+            "generator": {
+                "type": "cityworld:city", "twin_of": "minecraft:overworld", "style": "apocalypse",
+                "decayed": True, "environment": "nether", "biome_source": {"type": "cityworld:nether"},
+            },
+        },
+        "minecraft:the_end": {
+            "type": "minecraft:the_end",
+            "generator": {
+                "type": "cityworld:city", "twin_of": "minecraft:overworld", "style": "floating",
+                "decayed": False, "environment": "the_end", "biome_source": {"type": "cityworld:end"},
+            },
+        },
+    }
+}
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+
+
+def tag(path, values):
+    write(os.path.join(DATA, "cityworld/tags/block/palette/set", SET, path + ".json"),
+          {"replace": False, "values": values})
+
+
+def main():
+    n = 0
+    for part, values in GENERAL.items():
+        tag(part, values)
+        n += 1
+    for district, parts in DISTRICTS.items():
+        for part, values in parts.items():
+            tag(f"district/{district}/{part}", values)
+            n += 1
+    write(os.path.join(DATA, MODID, "cityworld/world_settings", SET + ".json"), SETTINGS)
+    write(os.path.join(DATA, MODID, "worldgen/world_preset", SET + ".json"), PRESET)
+    # listed among the create-world screen's world types
+    write(os.path.join(DATA, "minecraft/tags/worldgen/world_preset/normal.json"),
+          {"replace": False, "values": [f"{MODID}:{SET}"]})
+    lang_path = os.path.join(ASSETS, "lang/en_us.json")
+    lang = json.load(open(lang_path))
+    lang[f"generator.{MODID}.{SET}"] = "CityWorld: Cyberpunk"
+    write(lang_path, dict(sorted(lang.items())))
+    print(f"{n} palette tags, 1 settings entry, 1 world preset")
+
+
+if __name__ == "__main__":
+    main()
