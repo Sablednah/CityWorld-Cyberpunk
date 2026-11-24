@@ -181,11 +181,13 @@ SETTINGS = {
 
 # Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
 # of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
-def spawn(block, at, districts, odds, count, count_max=0, row=1):
+def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1):
     out = {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
            "count_max": count_max}
     if row > 1:
         out["row"] = row  # side by side along the wall (CityWorld 7.4); a dumpster pairs like a chest
+    if stack > 1:
+        out["stack"] = stack  # the row again, upward (CityWorld 7.4)
     return out
 
 
@@ -208,6 +210,14 @@ SPAWNS = {
     "sign_purple": spawn(sign("purple"), "facade:8", ["midrise", "highrise"], 0.45, 1, 3),
     "sign_blue": spawn(sign("blue"), "facade:12", ["highrise"], 0.4, 1, 3),
     "sign_white": spawn(sign("white"), "facade:16", ["highrise", "municipal"], 0.3, 1, 2),
+    # boards: several signs of one colour joined into one (CityWorld 7.4's row and stack), and blades, a column
+    # of them down a corner as on a Hong Kong street
+    "board_pink": spawn(sign("pink"), "facade:4", ["midrise", "lowrise"], 0.35, 1, 0, row=3, stack=2),
+    "board_cyan": spawn(sign("cyan"), "facade:8", ["midrise", "highrise"], 0.3, 1, 0, row=4),
+    "board_amber": spawn(sign("amber"), "facade:4", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 0, row=2, stack=2),
+    "board_blue": spawn(sign("blue"), "facade:12", ["highrise"], 0.3, 1, 0, row=3, stack=3),
+    "blade_red": spawn(sign("red"), "facade:5", ["midrise", "lowrise"], 0.3, 1, 0, row=1, stack=4),
+    "blade_purple": spawn(sign("purple"), "facade:9", ["midrise", "highrise"], 0.25, 1, 0, row=1, stack=5),
     # the retrofit: boxes and ducts bolted to the walls
     "wall_ac": spawn(f"{MODID}:air_conditioner", "facade:4-30", SPRAWL, 0.7, 1, 6),
     "wall_ac_high": spawn(f"{MODID}:air_conditioner", "facade:10-60", ["highrise", "midrise"], 0.3, 1, 3),

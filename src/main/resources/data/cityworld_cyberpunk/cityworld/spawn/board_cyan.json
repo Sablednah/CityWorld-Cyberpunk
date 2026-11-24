@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:cyan_neon_sign[design=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "highrise"
+  ],
+  "at": "facade:8",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 0,
+  "row": 4
+}

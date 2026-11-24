@@ -181,6 +181,7 @@ SIGN_COLOURS = [("pink", (255, 60, 170)), ("cyan", (40, 235, 255)), ("purple", (
                 ("green", (70, 255, 110)), ("amber", (255, 170, 40)), ("red", (255, 50, 50)),
                 ("blue", (60, 110, 255)), ("white", (235, 240, 255))]
 SIGN_DESIGNS = 8
+FACINGS = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
 
 
 def sign_texture(colour, design):
@@ -195,7 +196,7 @@ def sign_texture(colour, design):
                 if 0 <= x < 16 and 0 <= y < 16:
                     lit.add((x, y))
 
-    framed = design % 3 == 0
+    framed = False  # the frame is the board's now: drawn round its outside edges (sign_models)
     vertical = design % 2 == 1  # a column of characters, as on a blade sign
     lo, hi = (2, 13) if framed else (1, 14)
     if framed:
@@ -230,31 +231,60 @@ def sign_texture(colour, design):
 
 
 def signs(lang):
+    """One block per colour: eight designs, and the edges a board of several shares (NeonSignBlock)."""
     ids = []
+    back = os.path.join(ASSETS, "textures/block/sign/backing.png")
+    os.makedirs(os.path.dirname(back), exist_ok=True)
+    rnd = random.Random("sign-backing")
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), shade((20, 21, 26), rnd.randint(-3, 3)) + (255,))
+    img.save(back)
+    backing = f"{MODID}:block/sign/backing"
+    # the edges, facing north (front toward -z): left is the viewer's, clockwise of north = east = +x
+    edges = {"up": (0, 15, 14.8, 16, 16, 15), "down": (0, 0, 14.8, 16, 1, 15),
+             "left": (15, 0, 14.8, 16, 16, 15), "right": (0, 0, 14.8, 1, 16, 15)}
     for name, colour in SIGN_COLOURS:
         bid = f"{name}_neon_sign"
         ids.append(bid)
-        variants = {}
+        tube = os.path.join(ASSETS, "textures/block/sign", f"{name}_tube.png")
+        Image.new("RGBA", (16, 16), mix(colour, (255, 255, 255), 0.55) + (255,)).save(tube)
+        parts = []
         for d in range(SIGN_DESIGNS):
             tex = os.path.join(ASSETS, "textures/block/sign", f"{name}_{d}.png")
-            os.makedirs(os.path.dirname(tex), exist_ok=True)
             sign_texture(colour, d).save(tex)
-            # a plate two pixels thick against the wall behind (the model faces north; the blockstate turns it)
+            # a dark plate against the wall and the lit strokes a hair in front of it
             write(os.path.join(ASSETS, "models/block/sign", f"{name}_{d}.json"), {
                 "parent": "minecraft:block/block",
                 "render_type": "minecraft:cutout",
-                "textures": {"face": f"{MODID}:block/sign/{name}_{d}", "particle": f"{MODID}:block/sign/{name}_{d}"},
-                "elements": [{
-                    "from": [0, 0, 15], "to": [16, 16, 16], "light_emission": 15, "shade": False,
-                    "faces": {"north": {"texture": "#face"}, "south": {"texture": "#face"}},
-                }],
+                "textures": {"face": f"{MODID}:block/sign/{name}_{d}", "back": backing, "particle": backing},
+                "elements": [
+                    {"from": [0, 0, 15], "to": [16, 16, 16],
+                     "faces": {f: {"texture": "#back"} for f in ("north", "south", "up", "down", "west", "east")}},
+                    {"from": [0, 0, 14.9], "to": [16, 16, 14.9], "light_emission": 15, "shade": False,
+                     "faces": {"north": {"texture": "#face"}}},
+                ],
             })
-            for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-                v = {"model": f"{MODID}:block/sign/{name}_{d}"}
+            for facing, rot in FACINGS:
+                part = {"when": {"design": str(d), "facing": facing}, "apply": {"model": f"{MODID}:block/sign/{name}_{d}"}}
                 if rot:
-                    v["y"] = rot
-                variants[f"design={d},facing={facing}"] = v
-        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": variants})
+                    part["apply"]["y"] = rot
+                parts.append(part)
+        for edge, box in edges.items():
+            x0, y0, z0, x1, y1, z1 = box
+            write(os.path.join(ASSETS, "models/block/sign", f"{name}_edge_{edge}.json"), {
+                "parent": "minecraft:block/block",
+                "textures": {"tube": f"{MODID}:block/sign/{name}_tube", "particle": f"{MODID}:block/sign/{name}_tube"},
+                "elements": [{"from": [x0, y0, z0], "to": [x1, y1, z1], "light_emission": 15, "shade": False,
+                              "faces": {f: {"texture": "#tube"} for f in ("north", "up", "down", "west", "east")}}],
+            })
+            for facing, rot in FACINGS:
+                part = {"when": {edge: "false", "facing": facing}, "apply": {"model": f"{MODID}:block/sign/{name}_edge_{edge}"}}
+                if rot:
+                    part["apply"]["y"] = rot
+                parts.append(part)
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"multipart": parts})
         write(os.path.join(ASSETS, "models/item", bid + ".json"),
               {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:block/sign/{name}_0"}})
         write(os.path.join(ASSETS, "items", bid + ".json"),
@@ -652,9 +682,6 @@ def loot_and_lang(lang, bid, name, half=None):
                                    "properties": {"half": half}})
     write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {"type": "minecraft:block", "pools": [pool]})
     lang[f"block.{MODID}.{bid}"] = name
-
-
-FACINGS = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
 
 
 def shaped(lang):

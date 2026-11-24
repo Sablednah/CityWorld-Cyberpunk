@@ -1,0 +1,17 @@
+{
+  "block": "cityworld_cyberpunk:amber_neon_sign[design=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "neighborhood",
+    "industrial"
+  ],
+  "at": "facade:4",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 0,
+  "row": 2,
+  "stack": 2
+}
