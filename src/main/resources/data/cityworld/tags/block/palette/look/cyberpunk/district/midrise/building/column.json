@@ -3,9 +3,8 @@
   "values": [
     "cityworld_cyberpunk:ribbed_steel",
     "cityworld_cyberpunk:gunmetal_plating",
+    "cityworld_cyberpunk:dark_metal_panel",
     "cityworld_cyberpunk:pink_neon",
-    "cityworld_cyberpunk:green_neon",
-    "cityworld_cyberpunk:amber_neon",
-    "cityworld_cyberpunk:blue_neon"
+    "cityworld_cyberpunk:green_neon"
   ]
 }

@@ -40,6 +40,8 @@ GENERAL = {
     "building/roof": m("dark_metal_panel", "ribbed_steel", "dark_concrete"),
     "building/column": m("gunmetal_plating", "ribbed_steel", "dark_metal_panel"),
     "building/window": m("smoked_glass", "amber_glass") + v("gray_stained_glass", "tinted_glass"),
+    # the course at every floor line: one pick per building, so some are lit and most are not
+    "building/trim": m("ribbed_steel", "gunmetal_plating", "dark_metal_panel", "amber_neon"),
     "government/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles"),
     "government/foundation": m("dark_concrete") + v("polished_blackstone"),
     "government/floor": m("grimy_tiles", "dark_concrete"),
@@ -72,21 +74,26 @@ DISTRICTS = {
                              "white_neon"),
         "building/roof": m("dark_metal_panel", "carbon_panel"),
         "building/floor": m("dark_concrete") + v("polished_blackstone", "polished_deepslate"),
+        "building/trim": m("cyan_neon", "purple_neon", "blue_neon", "carbon_panel", "dark_metal_panel",
+                           "gunmetal_plating", "ribbed_steel"),
     },
     # the working city: concrete and plating, more colour in the lights
     "midrise": {
         "building/wall": m("dark_concrete", "grimy_concrete", "gunmetal_plating", "dark_metal_panel")
                          + v("deepslate_bricks", "gray_concrete", "cyan_terracotta"),
         "building/window": m("smoked_glass", "amber_glass") + v("gray_stained_glass"),
-        "building/column": m("ribbed_steel", "gunmetal_plating", "pink_neon", "green_neon", "amber_neon",
-                             "blue_neon"),
+        "building/column": m("ribbed_steel", "gunmetal_plating", "dark_metal_panel", "pink_neon", "green_neon"),
+        "building/trim": m("pink_neon", "green_neon", "amber_neon", "gunmetal_plating", "ribbed_steel",
+                           "dark_metal_panel", "grimy_tiles", "vent_grille"),
     },
     # the sprawl: run down, patched, rusted
     "lowrise": {
         "building/wall": m("grimy_concrete", "stained_concrete", "patched_sheet_metal", "rusted_panel",
                            "rusted_ribbed_steel") + v("mud_bricks", "brown_terracotta", "gray_terracotta"),
         "building/window": m("amber_glass", "smoked_glass") + v("brown_stained_glass", "gray_stained_glass"),
-        "building/column": m("rusted_ribbed_steel", "ribbed_steel", "red_neon", "amber_neon", "green_neon"),
+        "building/column": m("rusted_ribbed_steel", "ribbed_steel", "patched_sheet_metal", "amber_neon"),
+        "building/trim": m("rusted_ribbed_steel", "patched_sheet_metal", "rusted_panel", "ribbed_steel",
+                           "red_neon", "amber_neon"),
         "building/roof": m("rusted_ribbed_steel", "patched_sheet_metal", "ribbed_steel"),
         "building/floor": m("stained_concrete", "grimy_tiles"),
     },
@@ -102,6 +109,7 @@ DISTRICTS = {
         "building/window": m("smoked_glass") + v("gray_stained_glass"),
         "building/column": m("gunmetal_plating", "ribbed_steel", "amber_neon"),
         "building/roof": m("rusted_ribbed_steel", "ribbed_steel"),
+        "building/trim": m("rusted_ribbed_steel", "ribbed_steel", "gunmetal_plating", "vent_grille", "amber_neon"),
     },
     "municipal": {
         "building/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles") + v("polished_blackstone_bricks"),
