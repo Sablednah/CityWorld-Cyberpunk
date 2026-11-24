@@ -107,9 +107,10 @@ DISTRICTS = {
         "building/wall": m("rusted_panel", "ribbed_steel", "grimy_concrete", "rusted_ribbed_steel",
                            "gunmetal_plating"),
         "building/window": m("smoked_glass") + v("gray_stained_glass"),
-        "building/column": m("gunmetal_plating", "ribbed_steel", "amber_neon"),
+        "building/column": m("gunmetal_plating", "ribbed_steel", "rusted_ribbed_steel"),
         "building/roof": m("rusted_ribbed_steel", "ribbed_steel"),
-        "building/trim": m("rusted_ribbed_steel", "ribbed_steel", "gunmetal_plating", "vent_grille", "amber_neon"),
+        # no light on the works: plain bands only (owner, first look: "pull the neon out of the industrial builds")
+        "building/trim": m("rusted_ribbed_steel", "ribbed_steel", "gunmetal_plating", "vent_grille"),
     },
     "municipal": {
         "building/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles") + v("polished_blackstone_bricks"),
@@ -118,28 +119,32 @@ DISTRICTS = {
     },
 }
 
-# The world: as urban as CityWorld's own land gets. ruralnessLevel is added to every platmap's share of wild
-# ground before the district ladder reads it, so a negative figure pushes districts toward the towers.
+# The world: city to the water's edge, mostly sprawl.
 SETTINGS = {
     "features": {"includeSchematics": True, "includeAirborneStructures": True},
-    "terrain": {"windingCaves": True, "largeCaverns": True},
+    # No mountains: every piece of land is flat enough to build on, so the city runs unbroken to the water. The
+    # seas, lakes and rivers stay (docks, bridges, somewhere for the eye to rest).
+    "terrain": {"windingCaves": True, "largeCaverns": True, "includeMountains": False},
     "world": {
         "maxBuildingFloors": 60,
         "wildDecoration": "VANILLA",
-        "ruralnessLevel": -0.2,
         "look": SET,
     },
     "overgrowth": {"enabled": False, "intensity": 2.0, "capVines": False},
     "shops": {"enabled": True},
     "cities": {
         "rivers": True,
-        # No countryside: what CityWorld's own rule would make a farm district or outland is dealt again as
-        # industry and run-down lowrise (cities.districtMix, CityWorld 7.4). Wild land that cannot be built on
-        # stays wild; houses at the edge stay (the failed suburb).
+        # CityWorld's own rule reads flat land as downtown, and with no mountains nearly all of it is flat, so
+        # "highrise" is re-dealt: mostly sprawl, the odd corporate core. Farm and outland become industry and
+        # run-down lowrise; houses at the edge stay (the failed suburb). cities.districtMix, CityWorld 7.4.
         "districtMix": {
+            "highrise": {"highrise": 5, "midrise": 6, "lowrise": 6, "industrial": 2, "municipal": 1,
+                         "neighborhood": 2, "construction": 1},
             "farm": {"industrial": 2, "lowrise": 2, "midrise": 1},
             "outland": {"lowrise": 2, "industrial": 1},
         },
+        # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
+        "districtGrain": 2,
     },
     "roads": {"skybridges": True},
 }
@@ -159,15 +164,17 @@ def sign(colour):
 
 
 SPAWNS = {
-    # signs: lit, above the shopfronts, more of them the poorer the street
-    "sign_pink": spawn(sign("pink"), "facade", ["midrise", "lowrise"], 0.6, 1, 4),
-    "sign_cyan": spawn(sign("cyan"), "facade", ["midrise", "lowrise", "highrise"], 0.5, 1, 3),
-    "sign_amber": spawn(sign("amber"), "facade", ["lowrise", "neighborhood", "industrial"], 0.5, 1, 3),
-    "sign_green": spawn(sign("green"), "facade", ["midrise", "lowrise", "neighborhood"], 0.4, 1, 2),
-    "sign_red": spawn(sign("red"), "facade", ["lowrise", "industrial"], 0.3, 1, 2),
-    "sign_purple": spawn(sign("purple"), "facade:7-14", ["midrise", "highrise"], 0.45, 1, 3),
-    "sign_blue": spawn(sign("blue"), "facade:10-30", ["highrise"], 0.4, 1, 3),
-    "sign_white": spawn(sign("white"), "facade:8-40", ["highrise", "municipal"], 0.3, 1, 2),
+    # signs: lit, and in rows. A storey is four blocks (three of wall, one of floor), so 4, 8, 12 ... above the
+    # street are the floor lines: a sign there sits on the band between two rows of windows, like a shop's fascia,
+    # and a street of them lines up without being evenly spaced (owner, first look: "a bit haphazard").
+    "sign_pink": spawn(sign("pink"), "facade:4", ["midrise", "lowrise"], 0.6, 1, 4),
+    "sign_cyan": spawn(sign("cyan"), "facade:4", ["midrise", "lowrise", "highrise"], 0.5, 1, 3),
+    "sign_amber": spawn(sign("amber"), "facade:4", ["lowrise", "neighborhood", "industrial"], 0.5, 1, 3),
+    "sign_green": spawn(sign("green"), "facade:8", ["midrise", "lowrise", "neighborhood"], 0.4, 1, 2),
+    "sign_red": spawn(sign("red"), "facade:4", ["lowrise", "industrial"], 0.3, 1, 2),
+    "sign_purple": spawn(sign("purple"), "facade:8", ["midrise", "highrise"], 0.45, 1, 3),
+    "sign_blue": spawn(sign("blue"), "facade:12", ["highrise"], 0.4, 1, 3),
+    "sign_white": spawn(sign("white"), "facade:16", ["highrise", "municipal"], 0.3, 1, 2),
     # the retrofit: boxes and ducts bolted to the walls
     "wall_ac": spawn(f"{MODID}:air_conditioner", "facade:4-30", SPRAWL, 0.7, 1, 6),
     "wall_ac_high": spawn(f"{MODID}:air_conditioner", "facade:10-60", ["highrise", "midrise"], 0.3, 1, 3),

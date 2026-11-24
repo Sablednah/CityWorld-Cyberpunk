@@ -5,12 +5,12 @@
   },
   "terrain": {
     "windingCaves": true,
-    "largeCaverns": true
+    "largeCaverns": true,
+    "includeMountains": false
   },
   "world": {
     "maxBuildingFloors": 60,
     "wildDecoration": "VANILLA",
-    "ruralnessLevel": -0.2,
     "look": "cyberpunk"
   },
   "overgrowth": {
@@ -24,6 +24,15 @@
   "cities": {
     "rivers": true,
     "districtMix": {
+      "highrise": {
+        "highrise": 5,
+        "midrise": 6,
+        "lowrise": 6,
+        "industrial": 2,
+        "municipal": 1,
+        "neighborhood": 2,
+        "construction": 1
+      },
       "farm": {
         "industrial": 2,
         "lowrise": 2,
@@ -33,7 +42,8 @@
         "lowrise": 2,
         "industrial": 1
       }
-    }
+    },
+    "districtGrain": 2
   },
   "roads": {
     "skybridges": true

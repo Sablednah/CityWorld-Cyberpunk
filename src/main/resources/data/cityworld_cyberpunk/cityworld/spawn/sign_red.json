@@ -7,7 +7,7 @@
     "lowrise",
     "industrial"
   ],
-  "at": "facade",
+  "at": "facade:4",
   "odds": 0.3,
   "count": 1,
   "count_max": 2
