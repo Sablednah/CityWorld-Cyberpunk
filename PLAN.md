@@ -162,7 +162,32 @@ settings entry (60 floors, `ruralnessLevel` -0.2, skybridges on, palette set `cy
 carbon and dark metal with corporate glass in the highrise core, concrete and plating in the midrise, rusted
 and patched sheet in the lowrise and neighbourhoods, lit corner columns on some towers.
 
-Measured results from the first headless run go in section 8 as they arrive.
+**Measured, headless (seed 8675309, CityWorld branch `hooks-7.4`):**
+
+- A 17 by 17 chunk area at spawn generated with no failures and the mod's blocks in its buildings: about 301,000
+  dark concrete, 102,000 grimy tiles, 83,000 dark metal panel, 46,000 gunmetal plating, 45,000 corporate glass,
+  24,000 grimy concrete, 15,000 smoked glass, 14,000 carbon panel, 7,000 ribbed steel, 5,000 amber glass; neon
+  as corner columns is rare (234 cyan, 78 green).
+- District mix over 576 platmaps (each 160 blocks square), against plain Modern on the same seed:
+
+| District | Modern | Cyberpunk (`ruralnessLevel` -0.2) |
+|---|---|---|
+| Highrise | 27 (5%) | 95 (16%) |
+| Midrise | 32 | 59 |
+| Municipal | 15 | 27 |
+| Construction | 16 | 14 |
+| Industrial | 17 | 14 |
+| Lowrise | 56 | 38 |
+| Neighbourhood | 64 | 71 |
+| Farm | 78 | 94 (16%) |
+| Outland | 11 | 45 |
+| Nature | 258 (45%) | 119 (21%) |
+
+  So the one existing dial works as far as it goes: three and a half times the highrise, nearly twice the
+  midrise, half the wild land. But it only slides every platmap along the same fixed ladder, so farms and
+  outland grow too, and it cannot say "no farms, more industry". That needs the ladder as data (5.4).
+- Not seen: any of it in a client. The textures, the glass, the glow and the world type's entry in the list are
+  unverified until someone opens the game.
 
 ## 8. Obstacles and how each was resolved
 
@@ -171,8 +196,9 @@ Measured results from the first headless run go in section 8 as they arrive.
 | 1 | A mod's palettes apply to every Modern world: palettes are keyed by CityWorld's built-in styles, and a mod cannot add a style | CityWorld hook: `world.paletteSet` (built, branch `hooks-7.4`) |
 | 2 | One palette for every district: no way to make the core and the slums differ | CityWorld hook: palettes by district (built, same branch) |
 | 3 | Finding the district of a building from inside the palette pick would re-plan the district being planned | The lot passes its own district in; documented in the code so the next person does not try the other way |
-| 4 | "Less nature" has one dial, and its documentation only mentions making a world more rural | Used a negative value; to measure. If it works, the docs say so; if not, hook 5.4 |
+| 4 | "Less nature" has one dial, and its documentation only mentions making a world more rural | A negative value works (measured, section 7) but only slides the fixed ladder: farms grow with the towers. CityWorld's docs should say negative is allowed; real control is hook 5.4 |
 | 5 | Neon has nowhere to go: no palette part is a trim or a strip | Stop-gap: neon as some towers' corner columns. Hook 5.3 |
+| 7 | No way to ask "what mix of districts do my settings give?" without generating a world | `-Dcityworld.probe=survey:schematics:<n>` prints platmaps by district as a side effect; it deserves a name of its own and a line in the modder docs |
 | 6 | The model key for full-bright faces is different on almost every Minecraft version | The block generator will write per-version models; 1.21.11 only so far |
 
 ## 9. Yours to decide
