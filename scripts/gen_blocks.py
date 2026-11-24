@@ -447,6 +447,168 @@ def clutter(lang):
     return ids
 
 
+# Fences: thin panels that join up like iron bars (the block IS vanilla's bars block with our textures). Three
+# makes in three conditions, to use as an area degrades.
+FENCES = [(make, cond) for make in ("chainlink", "sheet", "corrugated") for cond in ("", "worn", "rusty")]
+
+
+def fence_id(make, cond):
+    return (cond + "_" if cond else "") + make + "_fence"
+
+
+def fence_texture(make, cond):
+    rnd = random.Random(f"fence-{make}-{cond}")
+    steel = {"": (150, 156, 162), "worn": (128, 130, 128), "rusty": (122, 84, 56)}[cond]
+    rust = (112, 62, 34)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            if make == "chainlink":
+                wire = (x + y) % 4 == 0 or (x - y) % 4 == 0
+                frame = y in (0, 15)
+                if not (wire or frame):
+                    continue
+                c = shade(steel, 18 if frame else rnd.randint(-8, 8))
+            elif make == "sheet":
+                c = shade(steel, rnd.randint(-5, 5) - (14 if x in (0, 15) or y in (0, 15) else 0))
+                if x in (5, 10) and y not in (0, 15):
+                    c = shade(c, -10)
+            else:  # corrugated
+                c = shade(steel, (12, 4, -12, -2)[x % 4] + rnd.randint(-3, 3))
+            if cond == "worn" and rnd.random() < 0.10:
+                c = mix(c, rust, 0.6)
+            if cond == "rusty" and rnd.random() < 0.35:
+                c = mix(c, rust, 0.7)
+            img.putpixel((x, y), c + (255,))
+    if cond in ("worn", "rusty") and make != "chainlink":  # streaks running down from the top edge
+        for _ in range(4 if cond == "worn" else 8):
+            x = rnd.randrange(16)
+            for y in range(rnd.randint(3, 11)):
+                img.putpixel((x, y), mix(img.getpixel((x, y))[:3], rust, 0.5) + (255,))
+    return img
+
+
+def fences(lang):
+    ids = []
+    for make, cond in FENCES:
+        bid = fence_id(make, cond)
+        ids.append(bid)
+        tex = os.path.join(ASSETS, "textures/block/fence", bid + ".png")
+        os.makedirs(os.path.dirname(tex), exist_ok=True)
+        fence_texture(make, cond).save(tex)
+        t = f"{MODID}:block/fence/{bid}"
+        for part in ("post", "side", "side_alt", "noside", "noside_alt"):
+            model = {"parent": f"minecraft:block/template_glass_pane_{part}", "textures": {"pane": t, "edge": t}}
+            if make == "chainlink":
+                model["render_type"] = "minecraft:cutout"
+            write(os.path.join(ASSETS, "models/block/fence", f"{bid}_{part}.json"), model)
+        m = lambda part: f"{MODID}:block/fence/{bid}_{part}"
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"multipart": [
+            {"apply": {"model": m("post")}},
+            {"when": {"north": "true"}, "apply": {"model": m("side")}},
+            {"when": {"east": "true"}, "apply": {"model": m("side"), "y": 90}},
+            {"when": {"south": "true"}, "apply": {"model": m("side_alt")}},
+            {"when": {"west": "true"}, "apply": {"model": m("side_alt"), "y": 90}},
+            {"when": {"north": "false"}, "apply": {"model": m("noside")}},
+            {"when": {"east": "false"}, "apply": {"model": m("noside_alt")}},
+            {"when": {"south": "false"}, "apply": {"model": m("noside_alt"), "y": 90}},
+            {"when": {"west": "false"}, "apply": {"model": m("noside"), "y": 270}},
+        ]})
+        write(os.path.join(ASSETS, "models/item", bid + ".json"),
+              {"parent": "minecraft:item/generated", "textures": {"layer0": t}})
+        write(os.path.join(ASSETS, "items", bid + ".json"),
+              {"model": {"type": "minecraft:model", "model": f"{MODID}:item/{bid}"}})
+        write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+            "type": "minecraft:block",
+            "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+        })
+        lang[f"block.{MODID}.{bid}"] = " ".join(w.capitalize() for w in bid.split("_"))
+    return ids
+
+
+def posts(lang):
+    ids = []
+    for bid, name, steel, rusty in (("steel_post", "Steel Post", (96, 102, 110), False),
+                                    ("rusty_post", "Rusty Post", (112, 80, 56), True)):
+        ids.append(bid)
+        rnd = random.Random(bid)
+        img = Image.new("RGBA", (16, 16))
+        for y in range(16):
+            for x in range(16):
+                c = shade(steel, (10, 2, -8, 0)[x % 4] + rnd.randint(-4, 4))
+                if rusty and rnd.random() < 0.3:
+                    c = mix(c, (96, 54, 30), 0.6)
+                img.putpixel((x, y), c + (255,))
+        tex = os.path.join(ASSETS, "textures/block", bid + ".png")
+        img.save(tex)
+        t = f"{MODID}:block/{bid}"
+        write(os.path.join(ASSETS, "models/block", bid + ".json"), {
+            "parent": "minecraft:block/block", "textures": {"all": t, "particle": t},
+            "elements": [{"from": [6, 0, 6], "to": [10, 16, 10],
+                          "faces": {f: {"texture": "#all"} for f in ("down", "up", "north", "south", "west", "east")}}]})
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": {"": {"model": f"{MODID}:block/{bid}"}}})
+        write(os.path.join(ASSETS, "items", bid + ".json"),
+              {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
+        write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+            "type": "minecraft:block",
+            "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+        })
+        lang[f"block.{MODID}.{bid}"] = name
+    return ids
+
+
+def lamp(lang):
+    """The street light: one block, three shapes by where it is in its stack (LampPostBlock)."""
+    bid = "street_light"
+    px = Image.new("RGBA", (16, 16))
+    rnd = random.Random("lamp")
+    for y in range(16):
+        for x in range(16):
+            px.putpixel((x, y), shade((52, 56, 64), (10, 2, -8, 0)[x % 4] + rnd.randint(-3, 3)) + (255,))
+    tex = os.path.join(ASSETS, "textures/block/lamp_pole.png")
+    px.save(tex)
+    glow = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            edge = x in (0, 15) or y in (0, 15)
+            glow.putpixel((x, y), ((90, 96, 110) if edge else (236, 244, 255)) + (255,))
+    glow.save(os.path.join(ASSETS, "textures/block/lamp_glow.png"))
+    pole = f"{MODID}:block/lamp_pole"
+    lit = f"{MODID}:block/lamp_glow"
+
+    def box(x0, y0, z0, x1, y1, z1, texture="#pole", emit=False, faces=("down", "up", "north", "south", "west", "east")):
+        e = {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": {f: {"texture": texture} for f in faces}}
+        if emit:
+            e["light_emission"] = 15
+            e["shade"] = False
+        return e
+
+    parts = {
+        "base": [box(4, 0, 4, 12, 3, 12), box(6, 3, 6, 10, 16, 10)],
+        "pole": [box(6, 0, 6, 10, 16, 10)],
+        # the head: the pole carries up into a flat cap whose underside is the light
+        "head": [box(6, 0, 6, 10, 10, 10), box(2, 10, 2, 14, 13, 14),
+                 box(3, 9.9, 3, 13, 10, 13, "#lit", True, ("down",))],
+    }
+    for part, elements in parts.items():
+        write(os.path.join(ASSETS, "models/block", f"{bid}_{part}.json"), {
+            "parent": "minecraft:block/block", "textures": {"pole": pole, "lit": lit, "particle": pole},
+            "elements": elements})
+    write(os.path.join(ASSETS, "blockstates", bid + ".json"),
+          {"variants": {f"part={part}": {"model": f"{MODID}:block/{bid}_{part}"} for part in parts}})
+    write(os.path.join(ASSETS, "items", bid + ".json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}_head"}})
+    write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+    })
+    lang[f"block.{MODID}.{bid}"] = "Street Light"
+    return [bid]
+
+
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -490,7 +652,7 @@ def main():
                        "conditions": [{"condition": "minecraft:survives_explosion"}]}],
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
-    sign_ids = signs(lang) + clutter(lang)
+    sign_ids = signs(lang) + clutter(lang) + fences(lang) + lamp(lang) + posts(lang)
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -571,7 +733,31 @@ public final class CyberBlocks {{
         ALL.add(block);
     }}
 
+    private static void fence(String id) {{
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, net.minecraft.world.level.block.IronBarsBlock::new,
+                p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                        .requiresCorrectToolForDrops());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }}
+
     static {{
+        {{
+            DeferredBlock<? extends Block> lamp = BLOCKS.registerBlock("street_light",
+                    com.sablednah.cityworldcyberpunk.block.LampPostBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                            .lightLevel(com.sablednah.cityworldcyberpunk.block.LampPostBlock::light));
+            ITEMS.registerSimpleBlockItem("street_light", lamp);
+            ALL.add(lamp);
+        }}
+{chr(10).join('        fence("%s");' % fence_id(make, cond) for make, cond in FENCES)}
+        for (String post : new String[] {{ "steel_post", "rusty_post" }}) {{
+            DeferredBlock<? extends Block> block = BLOCKS.registerBlock(post,
+                    com.sablednah.cityworldcyberpunk.block.PostBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem(post, block);
+            ALL.add(block);
+        }}
 {chr(10).join(lines)}
 {chr(10).join('        clutter("%s", %d, %s);' % (c["id"], c["light"], ", ".join(str(n) for n in c["box"])) for c in CLUTTER)}
 {chr(10).join(f'        sign("{name}_neon_sign");' for name, _ in SIGN_COLOURS)}

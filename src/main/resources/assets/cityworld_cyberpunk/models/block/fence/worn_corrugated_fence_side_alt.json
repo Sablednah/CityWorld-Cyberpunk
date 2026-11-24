@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side_alt",
+  "textures": {
+    "pane": "cityworld_cyberpunk:block/fence/worn_corrugated_fence",
+    "edge": "cityworld_cyberpunk:block/fence/worn_corrugated_fence"
+  }
+}

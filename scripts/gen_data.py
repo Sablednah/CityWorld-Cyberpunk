@@ -42,6 +42,8 @@ GENERAL = {
     "building/window": m("smoked_glass", "amber_glass") + v("gray_stained_glass", "tinted_glass"),
     # the course at every floor line: one pick per building, so some are lit and most are not
     "building/trim": m("ribbed_steel", "gunmetal_plating", "dark_metal_panel", "amber_neon"),
+    # corner posts and roof aerials: steel, not CityWorld's spruce fence
+    "building/post": m("steel_post", "rusty_post"),
     "government/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles"),
     "government/foundation": m("dark_concrete") + v("polished_blackstone"),
     "government/floor": m("grimy_tiles", "dark_concrete"),
@@ -76,6 +78,7 @@ DISTRICTS = {
         "building/floor": m("dark_concrete") + v("polished_blackstone", "polished_deepslate"),
         "building/trim": m("cyan_neon", "purple_neon", "blue_neon", "carbon_panel", "dark_metal_panel",
                            "gunmetal_plating", "ribbed_steel"),
+        "building/post": m("steel_post"),
     },
     # the working city: concrete and plating, more colour in the lights
     "midrise": {
@@ -117,6 +120,33 @@ DISTRICTS = {
         "building/window": m("smoked_glass", "corporate_glass"),
         "building/column": m("gunmetal_plating", "carbon_panel", "blue_neon", "white_neon"),
     },
+}
+
+# The look's own copy of CityWorld's other pools (CityWorld 7.4: #cityworld:look/<look>/<pool path>). Metal where
+# CityWorld's defaults are wood: "wood should be rare" (owner, first look).
+POOLS = {
+    "light/street_lamp": m("street_light"),
+    "fittings/railing": m("sheet_fence", "chainlink_fence"),
+    "fittings/fence": m("sheet_fence", "chainlink_fence", "corrugated_fence", "worn_sheet_fence",
+                        "worn_chainlink_fence"),
+    "fittings/farm_fence": m("worn_chainlink_fence", "rusty_chainlink_fence", "rusty_corrugated_fence"),
+    "fittings/site_fence": m("rusty_chainlink_fence", "worn_chainlink_fence", "rusty_corrugated_fence",
+                             "worn_corrugated_fence", "rusty_sheet_fence"),
+}
+
+# Block swaps for this look only (CityWorld 7.4, registry cityworld:look_swap): the catch-all. CityWorld stands a
+# wooden fence post in a great many places it names itself (a sign's post, an aerial, a pit prop); here each one
+# is steel, three times in four, or rusty.
+WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped"]
+SWAPS = {
+    "look": SET,
+    "swaps": {f"minecraft:{wood}_fence": [{"block": f"{MODID}:steel_post", "weight": 3},
+                                           {"block": f"{MODID}:rusty_post", "weight": 1}] for wood in WOODS},
+}
+
+# The street: one pick per world. Darker than CityWorld's own.
+STREET = {
+    "street/surface": v("black_concrete"),
 }
 
 # The world: city to the water's edge, mostly sprawl.
@@ -252,6 +282,12 @@ def main():
         for part, values in parts.items():
             tag(f"district/{district}/{part}", values)
             n += 1
+    for part, values in STREET.items():
+        tag(part, values)
+        n += 1
+    for pool, values in POOLS.items():
+        write(os.path.join(DATA, "cityworld/tags/block/look", SET, pool + ".json"), {"replace": False, "values": values})
+    write(os.path.join(DATA, MODID, "cityworld/look_swap/no_wood.json"), SWAPS)
     for name, data in SPAWNS.items():
         write(os.path.join(DATA, MODID, "cityworld/spawn", name + ".json"), data)
     write(os.path.join(DATA, MODID, "cityworld/world_settings", SET + ".json"), SETTINGS)
@@ -263,7 +299,7 @@ def main():
     lang = json.load(open(lang_path))
     lang[f"generator.{MODID}.{SET}"] = "CityWorld: Cyberpunk"
     write(lang_path, dict(sorted(lang.items())))
-    print(f"{n} palette tags, {len(SPAWNS)} spawn files, 1 settings entry, 1 world preset")
+    print(f"{n} palette tags, {len(POOLS)} pools, {len(SPAWNS)} spawn files, 1 settings entry, 1 world preset")
 
 
 if __name__ == "__main__":

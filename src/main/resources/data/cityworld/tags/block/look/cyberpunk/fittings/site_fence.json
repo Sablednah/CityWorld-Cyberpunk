@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:rusty_chainlink_fence",
+    "cityworld_cyberpunk:worn_chainlink_fence",
+    "cityworld_cyberpunk:rusty_corrugated_fence",
+    "cityworld_cyberpunk:worn_corrugated_fence",
+    "cityworld_cyberpunk:rusty_sheet_fence"
+  ]
+}

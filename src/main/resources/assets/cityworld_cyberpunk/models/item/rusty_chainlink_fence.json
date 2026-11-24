@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cityworld_cyberpunk:block/fence/rusty_chainlink_fence"
+  }
+}

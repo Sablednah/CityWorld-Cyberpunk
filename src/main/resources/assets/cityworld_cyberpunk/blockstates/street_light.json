@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=base": {
+      "model": "cityworld_cyberpunk:block/street_light_base"
+    },
+    "part=pole": {
+      "model": "cityworld_cyberpunk:block/street_light_pole"
+    },
+    "part=head": {
+      "model": "cityworld_cyberpunk:block/street_light_head"
+    }
+  }
+}

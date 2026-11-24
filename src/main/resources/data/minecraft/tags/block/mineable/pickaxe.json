@@ -39,6 +39,18 @@
     "cityworld_cyberpunk:wall_duct",
     "cityworld_cyberpunk:satellite_dish",
     "cityworld_cyberpunk:market_stall",
-    "cityworld_cyberpunk:crate_stack"
+    "cityworld_cyberpunk:crate_stack",
+    "cityworld_cyberpunk:chainlink_fence",
+    "cityworld_cyberpunk:worn_chainlink_fence",
+    "cityworld_cyberpunk:rusty_chainlink_fence",
+    "cityworld_cyberpunk:sheet_fence",
+    "cityworld_cyberpunk:worn_sheet_fence",
+    "cityworld_cyberpunk:rusty_sheet_fence",
+    "cityworld_cyberpunk:corrugated_fence",
+    "cityworld_cyberpunk:worn_corrugated_fence",
+    "cityworld_cyberpunk:rusty_corrugated_fence",
+    "cityworld_cyberpunk:street_light",
+    "cityworld_cyberpunk:steel_post",
+    "cityworld_cyberpunk:rusty_post"
   ]
 }

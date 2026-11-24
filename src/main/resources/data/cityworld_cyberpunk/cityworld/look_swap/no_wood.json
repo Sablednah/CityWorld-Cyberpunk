@@ -1,0 +1,115 @@
+{
+  "look": "cyberpunk",
+  "swaps": {
+    "minecraft:oak_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:spruce_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:birch_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:jungle_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:acacia_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:dark_oak_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:mangrove_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:cherry_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:bamboo_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:crimson_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ],
+    "minecraft:warped_fence": [
+      {
+        "block": "cityworld_cyberpunk:steel_post",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_post",
+        "weight": 1
+      }
+    ]
+  }
+}

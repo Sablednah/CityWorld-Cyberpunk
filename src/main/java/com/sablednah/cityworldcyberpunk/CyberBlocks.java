@@ -52,7 +52,39 @@ public final class CyberBlocks {
         ALL.add(block);
     }
 
+    private static void fence(String id) {
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, net.minecraft.world.level.block.IronBarsBlock::new,
+                p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                        .requiresCorrectToolForDrops());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }
+
     static {
+        {
+            DeferredBlock<? extends Block> lamp = BLOCKS.registerBlock("street_light",
+                    com.sablednah.cityworldcyberpunk.block.LampPostBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                            .lightLevel(com.sablednah.cityworldcyberpunk.block.LampPostBlock::light));
+            ITEMS.registerSimpleBlockItem("street_light", lamp);
+            ALL.add(lamp);
+        }
+        fence("chainlink_fence");
+        fence("worn_chainlink_fence");
+        fence("rusty_chainlink_fence");
+        fence("sheet_fence");
+        fence("worn_sheet_fence");
+        fence("rusty_sheet_fence");
+        fence("corrugated_fence");
+        fence("worn_corrugated_fence");
+        fence("rusty_corrugated_fence");
+        for (String post : new String[] { "steel_post", "rusty_post" }) {
+            DeferredBlock<? extends Block> block = BLOCKS.registerBlock(post,
+                    com.sablednah.cityworldcyberpunk.block.PostBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem(post, block);
+            ALL.add(block);
+        }
         add("dark_metal_panel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("gunmetal_plating", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("ribbed_steel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
