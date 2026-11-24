@@ -103,17 +103,26 @@ naming; the structure switches; the find/lot API.
    air-conditioners, bins, stalls and aerials need nothing else from CityWorld.
 5. **A palette part for trim** (`building/trim`): a course round a building at every floor line; filled with a
    light it is a strip of neon up the tower.
+6. **A spawn file's block can leave a property open** (`[design=*]`): any of the property's values, afresh each
+   time. One file is every design of a sign.
+7. **Buildings in a mod or a datapack:** schematics as datapack files
+   (`data/<namespace>/cityworld/schematics/<family>/<name>.schem`, family in lower case), and a sidecar `Look:`
+   line that keeps a building to one world type. Tested with a throwaway jar: placed in the Cyberpunk world, not
+   in Modern. **The mod has no buildings of its own yet**: this is the door they come through.
+8. **Market streets** (`at: "market"`): the roadway of a street that is a market. Every market file agrees which
+   streets (the roll belongs to the street), so stalls, crates and cooking fires share them; stalls line both
+   sides facing a lane down the middle.
 
 **Still needed, in the order I would build them:**
 
-- **5.2 Schematics from a mod jar.** Today schematics come from CityWorld's own jar and the player's config
-  folder; a mod cannot ship buildings. Blocks every custom building (megabuilding, pyramid, market hall).
 - **5.6b Facade cells across a chunk edge.** A wall that stands flush with its chunk's edge has its outside in the
   next chunk, which `facade` and `alley` do not search yet, so such buildings get no signs.
 - **5.5 Condition by district:** decay and overgrowth are one setting for the whole world. "Run down, but the
-  corporate core is clean" needs them per district.
-- **5.12 A market street, and a market roundabout:** a road lot variant with stalls down the middle and no
-  traffic. Stalls on pavements work today (`sidewalk`); a street given over to them is a planning change.
+  corporate core is clean" needs them per district. Looked at, not built: a building's decay is already rolled
+  per building (`oddsOfPristineBuilding`), so the hook is that chance by district, but decay is tied to whether
+  the whole world counts as ruined (lights, mobs, the Nether twin), and that knot needs untying first.
+- **5.12 A market roundabout or square:** market streets are built; a market in a roundabout's middle or on a
+  square of its own is a lot of its own.
 - **5.7 Things that span lots:** a cable or banner from one building to the one across the street.
 - **5.9 Furniture by look and district:** the three tiers in the right districts.
 - **5.10 Shop kinds as data:** new trades with a name, a sign, stock and fittings.
@@ -124,7 +133,12 @@ naming; the structure switches; the find/lot API.
 
 ## 6. The mod
 
-**Done tonight:** the project (NeoForge 1.21.11 first, built like your Zoo mod), 23 placeholder blocks from one
+**Since then:** eight neon sign blocks (one per colour, eight code-drawn designs each as a block state, a thin
+lit plate against a wall; right-click steps through the designs) and eight clutter blocks (air conditioner,
+dumpster, rubbish bags, vending machine, wall duct, satellite dish, market stall, crate stack), all from the same
+generator, and 25 spawn files that place them (facades, alleys, pavements, market streets, roofs).
+
+**Done the first night:** the project (NeoForge 1.21.11 first, built like your Zoo mod), 23 placeholder blocks from one
 table (`scripts/gen_blocks.py`: dark metal panel, gunmetal plating, ribbed steel, carbon panel; smoked,
 corporate and amber glass; grimy, dark and stained concrete, grimy tiles; rusted panel, rusted ribbed steel,
 patched sheet metal, vent grille; neon in pink, cyan, purple, green, amber, red, blue, white), a creative tab,
@@ -193,6 +207,12 @@ settings entry (60 floors, `ruralnessLevel` -0.2, skybridges on, palette set `cy
 carbon and dark metal with corporate glass in the highrise core, concrete and plating in the midrise, rusted
 and patched sheet in the lowrise and neighbourhoods, lit corner columns on some towers.
 
+**By mid-morning** the test area also has the mod's real pieces, placed through spawn files: 381 neon signs in
+six colours with mixed designs, 500 air-conditioners, 110 wall ducts, 36 dumpsters, 34 heaps of rubbish bags,
+112 satellite dishes, vending machines, and market streets with stalls and crates. A dev client loads the mod and
+CityWorld together with no model, texture or blockstate errors (1.21.11). That checks the files parse; it is not
+a look at the city.
+
 **Later the same morning** (after the district mix, street dressing and trim): farm and outland districts are
 gone (94 and 45 of 576 became industry, lowrise and midrise; every district the mix does not name is unchanged);
 in the 17 by 17 chunk test area there are lit signs on facades, 215 wall grilles, bins in alleys, 214 roof
@@ -240,6 +260,11 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 9 | The spawn file format is at Minecraft's 16-field limit for this kind of file, so "where" could not get new fields | The new places are values of the existing `at` field, with the height band written inside it (`facade:8-20`) |
 | 10 | I first named the setting `paletteSet`; within hours it selected spawns too | Renamed `world.look` before anything shipped. Name a hook for what it is, not for its first use |
 | 11 | A first design for "city may stand past its edge" style limits is easy to get wrong by picking a number | (From the mall fix the day before.) Measure why things are refused before choosing a limit |
+| 13 | Minecraft refuses a datapack path with a capital letter, and CityWorld's own schematic folders are capitalised (`Midrise`) | Datapack schematics use lower-case family folders; the docs say so and quote the log line Minecraft prints |
+| 14 | A mod's buildings would have appeared in every Modern world, like its palettes and spawns before them | Sidecar `Look:` line (built). The same question will come up for every new hook: "how is this kept to one world type?" should be asked at design time |
+| 15 | A sign block with eight designs needed eight spawn files | `[design=*]` in a spawn file's block (built) |
+| 16 | A market needs several files (stalls, crates, fires) to choose the same streets, and each file rolls its own dice | The market roll belongs to the street, not the file (built) |
+| 17 | Nothing headless shows what the city looks like: the region renderer colours unknown blocks by a hash | A dev client confirms models and textures load without errors (done for this build), but the look itself needs eyes in game. A renderer that reads a mod's textures would close the gap |
 | 12 | A pick is one per building and tags cannot weight entries, so "40% of towers lit" has to be done by how many lit and unlit blocks are in the tag | Works, but it is clumsy. A weighted form for palettes (CityWorld's substitutes already have one) would be clearer |
 
 ## 9. Yours to decide
