@@ -181,9 +181,12 @@ SETTINGS = {
 
 # Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
 # of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
-def spawn(block, at, districts, odds, count, count_max=0):
-    return {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
-            "count_max": count_max}
+def spawn(block, at, districts, odds, count, count_max=0, row=1):
+    out = {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
+           "count_max": count_max}
+    if row > 1:
+        out["row"] = row  # side by side along the wall (CityWorld 7.4); a dumpster pairs like a chest
+    return out
 
 
 SPRAWL = ["midrise", "lowrise", "neighborhood", "industrial", "construction"]
@@ -210,13 +213,17 @@ SPAWNS = {
     "wall_ac_high": spawn(f"{MODID}:air_conditioner", "facade:10-60", ["highrise", "midrise"], 0.3, 1, 3),
     "wall_duct": spawn(f"{MODID}:wall_duct", "facade:1-12", SPRAWL, 0.35, 1, 3),
     # alleys: bins, bags, a machine in the gap
-    "alley_dumpster": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.5, 1, 2),
-    "alley_bags": spawn(f"{MODID}:rubbish_bags", "alley", SPRAWL, 0.6, 1, 4),
+    "alley_dumpster": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.35, 1),
+    "alley_dumpster_pair": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.3, 1, 0, row=2),
+    "alley_cans": spawn(f"{MODID}:garbage_can", "alley", SPRAWL, 0.4, 1, 0, row=3),
+    "street_can": spawn(f"{MODID}:garbage_can", "sidewalk", SPRAWL + ["highrise"], 0.25, 1),
+    "wall_vending": spawn(f"{MODID}:wall_vending_machine", "facade:3", ["midrise", "lowrise", "highrise"], 0.2, 1),
+    "alley_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "alley", SPRAWL, 0.6, 1, 4),
     "alley_barrel": spawn("minecraft:barrel[facing=up]", "alley", SPRAWL, 0.3, 1, 2),
     "alley_vending": spawn(f"{MODID}:vending_machine", "alley", ["midrise", "lowrise"], 0.25, 1),
     # pavements: machines and stalls
     "street_vending": spawn(f"{MODID}:vending_machine", "sidewalk", ["midrise", "lowrise", "highrise"], 0.2, 1, 2),
-    "street_bags": spawn(f"{MODID}:rubbish_bags", "sidewalk", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 2),
+    "street_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "sidewalk", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 2),
     "stall_smoker": spawn("minecraft:smoker", "sidewalk", ["midrise", "lowrise"], 0.2, 1, 2),
     # market streets: one street in five in the poorer districts is given over to stalls. "market" files agree on
     # which streets (the roll is the street's), so stalls, crates and cooking fires share them.
@@ -224,7 +231,7 @@ SPAWNS = {
     "market_crates": spawn(f"{MODID}:crate_stack", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 3),
     "market_smoker": spawn("minecraft:smoker", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
     "market_vending": spawn(f"{MODID}:vending_machine", "market", ["midrise", "lowrise"], 0.15, 1),
-    "market_bags": spawn(f"{MODID}:rubbish_bags", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
+    "market_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
     # roofs: dishes and aerials
     "roof_dish": spawn(f"{MODID}:satellite_dish", "roof", ["midrise", "lowrise", "neighborhood"], 0.5, 1, 3),
     "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["highrise", "midrise", "lowrise", "industrial"], 0.5, 1,

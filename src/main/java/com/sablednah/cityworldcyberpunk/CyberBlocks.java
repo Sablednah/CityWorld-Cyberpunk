@@ -78,6 +78,22 @@ public final class CyberBlocks {
         fence("corrugated_fence");
         fence("worn_corrugated_fence");
         fence("rusty_corrugated_fence");
+        {
+            var dumpster = BLOCKS.registerBlock("dumpster", com.sablednah.cityworldcyberpunk.block.DumpsterBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_GREEN).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("dumpster", dumpster);
+            ALL.add(dumpster);
+            var vending = BLOCKS.registerBlock("vending_machine",
+                    p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 1, 5, 15, 16),
+                    p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                            .lightLevel(s -> 9));
+            ITEMS.registerSimpleBlockItem("vending_machine", vending);
+            ALL.add(vending);
+            var bags = BLOCKS.registerBlock("rubbish_bags", com.sablednah.cityworldcyberpunk.block.BagsBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.WOOL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("rubbish_bags", bags);
+            ALL.add(bags);
+        }
         for (String post : new String[] { "steel_post", "rusty_post" }) {
             DeferredBlock<? extends Block> block = BLOCKS.registerBlock(post,
                     com.sablednah.cityworldcyberpunk.block.PostBlock::new,
@@ -109,9 +125,8 @@ public final class CyberBlocks {
         add("blue_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         add("white_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         clutter("air_conditioner", 0, 1, 3, 9, 15, 13, 16);
-        clutter("dumpster", 0, 1, 0, 3, 15, 13, 13);
-        clutter("rubbish_bags", 0, 2, 0, 2, 14, 8, 14);
-        clutter("vending_machine", 9, 1, 0, 5, 15, 16, 16);
+        clutter("wall_vending_machine", 8, 2, 1, 10, 14, 15, 16);
+        clutter("garbage_can", 0, 3, 0, 3, 13, 14, 13);
         clutter("wall_duct", 0, 5, 0, 10, 11, 16, 16);
         clutter("satellite_dish", 0, 3, 0, 3, 13, 10, 13);
         clutter("market_stall", 10, 0, 0, 3, 16, 16, 13);

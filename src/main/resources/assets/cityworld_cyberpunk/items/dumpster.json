@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_cyberpunk:block/dumpster"
+    "model": "cityworld_cyberpunk:block/dumpster_single"
   }
 }

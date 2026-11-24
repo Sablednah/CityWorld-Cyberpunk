@@ -1,5 +1,5 @@
 {
-  "block": "cityworld_cyberpunk:rubbish_bags",
+  "block": "cityworld_cyberpunk:rubbish_bags[bags=*]",
   "styles": [
     "cyberpunk"
   ],

@@ -1,0 +1,18 @@
+{
+  "block": "cityworld_cyberpunk:garbage_can",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise"
+  ],
+  "at": "sidewalk",
+  "odds": 0.25,
+  "count": 1,
+  "count_max": 0
+}

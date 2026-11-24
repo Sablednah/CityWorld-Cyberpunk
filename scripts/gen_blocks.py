@@ -273,12 +273,11 @@ def signs(lang):
 CLUTTER = [
     dict(id="air_conditioner", name="Air Conditioner", box=(1, 3, 9, 15, 13, 16), light=0,
          front="ac_front", side="ac_side", top="ac_side"),
-    dict(id="dumpster", name="Dumpster", box=(1, 0, 3, 15, 13, 13), light=0,
-         front="dumpster_side", side="dumpster_side", top="dumpster_lid"),
-    dict(id="rubbish_bags", name="Rubbish Bags", box=(2, 0, 2, 14, 8, 14), light=0,
-         front="bag", side="bag", top="bag"),
-    dict(id="vending_machine", name="Vending Machine", box=(1, 0, 5, 15, 16, 16), light=9,
+    # the small one: on a wall at head height (the tall one is VENDING below)
+    dict(id="wall_vending_machine", name="Wall Vending Machine", box=(2, 1, 10, 14, 15, 16), light=8,
          front="vending_front", side="vending_side", top="vending_side", glow_front=True),
+    dict(id="garbage_can", name="Garbage Can", box=(3, 0, 3, 13, 14, 13), light=0,
+         front="can_side", side="can_side", top="can_lid"),
     dict(id="wall_duct", name="Wall Duct", box=(5, 0, 10, 11, 16, 16), light=0,
          front="duct", side="duct", top="duct"),
     dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 3, 13, 10, 13), light=0,
@@ -387,6 +386,31 @@ def clutter_texture(kind):
                 for x in (3, 7, 11):  # what is on sale
                     px[9][x] = (230, 80, 60)
                     px[9][x + 1] = (90, 200, 120)
+    elif kind in ("can_side", "can_lid"):
+        base = (104, 110, 112)
+        fill(base, 6)
+        if kind == "can_side":
+            for y in range(16):
+                for x in range(16):
+                    px[y][x] = shade(base, (10, 2, -10, -2)[x % 4] + rnd.randint(-3, 3))
+            for x in range(16):
+                px[1][x] = px[14][x] = shade(base, -26)
+        else:
+            frame(shade(base, -22))
+            for x in range(5, 11):
+                px[7][x] = px[8][x] = shade(base, 24)  # the handle
+        for _ in range(8):
+            x, y = rnd.randrange(16), rnd.randrange(16)
+            px[y][x] = mix(px[y][x], (96, 70, 44), 0.5)
+    elif kind == "vending_upper":
+        fill((28, 30, 44), 3)
+        frame((90, 96, 120))
+        for y in range(3, 9):  # the lit name panel
+            for x in range(2, 14):
+                px[y][x] = (255, 70, 150) if (x + y) % 7 else (255, 180, 220)
+        for y in range(10, 14):
+            for x in range(3, 13):
+                px[y][x] = (40, 200, 255) if x % 3 else (16, 16, 22)
     elif kind == "crate":
         fill((120, 88, 52), 6)
         frame((74, 52, 30))
@@ -609,6 +633,100 @@ def lamp(lang):
     return [bid]
 
 
+def element(box, faces, glow=False, uv=True):
+    """A model element; each face's texture stretched over it (a face taller than a block needs uv given)."""
+    x0, y0, z0, x1, y1, z1 = box
+    e = {"from": [x0, y0, z0], "to": [x1, y1, z1],
+         "faces": {f: ({"texture": t, "uv": [0, 0, 16, 16]} if uv else {"texture": t}) for f, t in faces.items()}}
+    if glow:
+        e["light_emission"] = 15
+        e["shade"] = False
+    return e
+
+
+def loot_and_lang(lang, bid, name, half=None):
+    entry = {"type": "minecraft:item", "name": f"{MODID}:{bid}"}
+    pool = {"rolls": 1, "entries": [entry], "conditions": [{"condition": "minecraft:survives_explosion"}]}
+    if half:  # a two-high block drops from its lower half only, as a door does
+        pool["conditions"].append({"condition": "minecraft:block_state_property", "block": f"{MODID}:{bid}",
+                                   "properties": {"half": half}})
+    write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {"type": "minecraft:block", "pools": [pool]})
+    lang[f"block.{MODID}.{bid}"] = name
+
+
+FACINGS = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+
+
+def shaped(lang):
+    """The clutter with shapes of their own: the pairing dumpster, the tall vending machine, the heap of bags."""
+    for kind in ("dumpster_side", "dumpster_lid", "bag", "vending_upper"):
+        tex = os.path.join(ASSETS, "textures/block/clutter", kind + ".png")
+        os.makedirs(os.path.dirname(tex), exist_ok=True)
+        clutter_texture(kind).save(tex)
+    c = lambda k: f"{MODID}:block/clutter/{k}"
+    # the dumpster: a block and a half high; a half of a double leaves out the side it shares
+    side, lid = "#side", "#lid"
+    for typ, (x0, x1), drop in (("single", (1, 15), None), ("left", (1, 16), "east"), ("right", (0, 15), "west")):
+        body = {"north": side, "south": side, "west": side, "east": side, "down": lid}
+        top = {"north": lid, "south": lid, "west": lid, "east": lid, "up": lid, "down": lid}
+        if drop:
+            body.pop(drop)
+            top.pop(drop)
+        write(os.path.join(ASSETS, "models/block", f"dumpster_{typ}.json"), {
+            "parent": "minecraft:block/block",
+            "textures": {"side": c("dumpster_side"), "lid": c("dumpster_lid"), "particle": c("dumpster_side")},
+            "elements": [element((x0, 0, 2, x1, 20, 15), body), element((x0, 20, 1, x1, 22, 15), top)]})
+    variants = {}
+    for facing, rot in FACINGS:
+        for typ in ("single", "left", "right"):
+            v = {"model": f"{MODID}:block/dumpster_{typ}"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing},type={typ}"] = v
+    write(os.path.join(ASSETS, "blockstates", "dumpster.json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", "dumpster.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/dumpster_single"}})
+    loot_and_lang(lang, "dumpster", "Dumpster")
+    # the vending machine: two blocks high, its front lit on both halves
+    for half, top, front in (("lower", 16, "vending_front"), ("upper", 14, "vending_upper")):
+        faces = {"north": "#front", "south": "#side", "west": "#side", "east": "#side", "up": "#side", "down": "#side"}
+        write(os.path.join(ASSETS, "models/block", f"vending_machine_{half}.json"), {
+            "parent": "minecraft:block/block",
+            "textures": {"front": c(front), "side": c("vending_side"), "particle": c("vending_side")},
+            "elements": [element((1, 0, 5, 15, top, 16), faces),
+                         element((1, 0, 4.99, 15, top, 5), {"north": "#front"}, glow=True)]})
+    variants = {}
+    for facing, rot in FACINGS:
+        for half in ("lower", "upper"):
+            v = {"model": f"{MODID}:block/vending_machine_{half}"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing},half={half}"] = v
+    write(os.path.join(ASSETS, "blockstates", "vending_machine.json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", "vending_machine.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/vending_machine_lower"}})
+    loot_and_lang(lang, "vending_machine", "Vending Machine", half="lower")
+    # the bags: lumps of different sizes, each tied at the top, one to four in a heap
+    lumps = [(4, 0, 4, 12, 8, 12), (9, 0, 2, 15, 6, 8), (1, 0, 8, 7, 7, 15), (5, 6, 5, 11, 12, 11)]
+    variants = {}
+    for n in range(1, 5):
+        elements = []
+        for (x0, y0, z0, x1, y1, z1) in lumps[:n]:
+            all6 = {f: "#bag" for f in ("north", "south", "west", "east", "up", "down")}
+            elements.append(element((x0, y0, z0, x1, y1, z1), all6, uv=False))
+            mx, mz = (x0 + x1) / 2, (z0 + z1) / 2
+            elements.append(element((mx - 1, y1, mz - 1, mx + 1, y1 + 2, mz + 1), all6, uv=False))  # the tie
+        write(os.path.join(ASSETS, "models/block", f"rubbish_bags_{n}.json"), {
+            "parent": "minecraft:block/block", "textures": {"bag": c("bag"), "particle": c("bag")},
+            "elements": elements})
+        variants[f"bags={n}"] = {"model": f"{MODID}:block/rubbish_bags_{n}"}
+    write(os.path.join(ASSETS, "blockstates", "rubbish_bags.json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", "rubbish_bags.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/rubbish_bags_2"}})
+    loot_and_lang(lang, "rubbish_bags", "Rubbish Bags")
+    return ["dumpster", "vending_machine", "rubbish_bags"]
+
+
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -652,7 +770,7 @@ def main():
                        "conditions": [{"condition": "minecraft:survives_explosion"}]}],
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
-    sign_ids = signs(lang) + clutter(lang) + fences(lang) + lamp(lang) + posts(lang)
+    sign_ids = signs(lang) + clutter(lang) + shaped(lang) + fences(lang) + lamp(lang) + posts(lang)
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -751,6 +869,22 @@ public final class CyberBlocks {{
             ALL.add(lamp);
         }}
 {chr(10).join('        fence("%s");' % fence_id(make, cond) for make, cond in FENCES)}
+        {{
+            var dumpster = BLOCKS.registerBlock("dumpster", com.sablednah.cityworldcyberpunk.block.DumpsterBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_GREEN).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("dumpster", dumpster);
+            ALL.add(dumpster);
+            var vending = BLOCKS.registerBlock("vending_machine",
+                    p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 1, 5, 15, 16),
+                    p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                            .lightLevel(s -> 9));
+            ITEMS.registerSimpleBlockItem("vending_machine", vending);
+            ALL.add(vending);
+            var bags = BLOCKS.registerBlock("rubbish_bags", com.sablednah.cityworldcyberpunk.block.BagsBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.WOOL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("rubbish_bags", bags);
+            ALL.add(bags);
+        }}
         for (String post : new String[] {{ "steel_post", "rusty_post" }}) {{
             DeferredBlock<? extends Block> block = BLOCKS.registerBlock(post,
                     com.sablednah.cityworldcyberpunk.block.PostBlock::new,

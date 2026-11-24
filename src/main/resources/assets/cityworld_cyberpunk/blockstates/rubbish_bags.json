@@ -1,19 +1,16 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "cityworld_cyberpunk:block/rubbish_bags"
+    "bags=1": {
+      "model": "cityworld_cyberpunk:block/rubbish_bags_1"
     },
-    "facing=east": {
-      "model": "cityworld_cyberpunk:block/rubbish_bags",
-      "y": 90
+    "bags=2": {
+      "model": "cityworld_cyberpunk:block/rubbish_bags_2"
     },
-    "facing=south": {
-      "model": "cityworld_cyberpunk:block/rubbish_bags",
-      "y": 180
+    "bags=3": {
+      "model": "cityworld_cyberpunk:block/rubbish_bags_3"
     },
-    "facing=west": {
-      "model": "cityworld_cyberpunk:block/rubbish_bags",
-      "y": 270
+    "bags=4": {
+      "model": "cityworld_cyberpunk:block/rubbish_bags_4"
     }
   }
 }

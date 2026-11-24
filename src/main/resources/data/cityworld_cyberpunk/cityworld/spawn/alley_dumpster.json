@@ -11,7 +11,7 @@
     "construction"
   ],
   "at": "alley",
-  "odds": 0.5,
+  "odds": 0.35,
   "count": 1,
-  "count_max": 2
+  "count_max": 0
 }

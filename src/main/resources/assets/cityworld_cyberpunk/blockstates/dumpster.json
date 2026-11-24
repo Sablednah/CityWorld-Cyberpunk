@@ -1,18 +1,48 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "cityworld_cyberpunk:block/dumpster"
+    "facing=north,type=single": {
+      "model": "cityworld_cyberpunk:block/dumpster_single"
     },
-    "facing=east": {
-      "model": "cityworld_cyberpunk:block/dumpster",
+    "facing=north,type=left": {
+      "model": "cityworld_cyberpunk:block/dumpster_left"
+    },
+    "facing=north,type=right": {
+      "model": "cityworld_cyberpunk:block/dumpster_right"
+    },
+    "facing=east,type=single": {
+      "model": "cityworld_cyberpunk:block/dumpster_single",
       "y": 90
     },
-    "facing=south": {
-      "model": "cityworld_cyberpunk:block/dumpster",
+    "facing=east,type=left": {
+      "model": "cityworld_cyberpunk:block/dumpster_left",
+      "y": 90
+    },
+    "facing=east,type=right": {
+      "model": "cityworld_cyberpunk:block/dumpster_right",
+      "y": 90
+    },
+    "facing=south,type=single": {
+      "model": "cityworld_cyberpunk:block/dumpster_single",
       "y": 180
     },
-    "facing=west": {
-      "model": "cityworld_cyberpunk:block/dumpster",
+    "facing=south,type=left": {
+      "model": "cityworld_cyberpunk:block/dumpster_left",
+      "y": 180
+    },
+    "facing=south,type=right": {
+      "model": "cityworld_cyberpunk:block/dumpster_right",
+      "y": 180
+    },
+    "facing=west,type=single": {
+      "model": "cityworld_cyberpunk:block/dumpster_single",
+      "y": 270
+    },
+    "facing=west,type=left": {
+      "model": "cityworld_cyberpunk:block/dumpster_left",
+      "y": 270
+    },
+    "facing=west,type=right": {
+      "model": "cityworld_cyberpunk:block/dumpster_right",
       "y": 270
     }
   }
