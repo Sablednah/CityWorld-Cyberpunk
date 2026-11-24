@@ -283,6 +283,10 @@ CLUTTER = [
          front="duct", side="duct", top="duct"),
     dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 3, 13, 10, 13), light=0,
          front="dish", side="dish", top="dish_top"),
+    dict(id="market_stall", name="Market Stall", box=(0, 0, 3, 16, 16, 13), light=10,
+         front="stall_front", side="stall_side", top="stall_awning", glow_front=True),
+    dict(id="crate_stack", name="Crate Stack", box=(1, 0, 1, 15, 13, 15), light=0,
+         front="crate", side="crate", top="crate"),
 ]
 
 
@@ -363,6 +367,32 @@ def clutter_texture(kind):
                     d = abs(x - 7.5) + abs(y - 7.5)
                     px[y][x] = shade((170, 172, 176), int(-d * 6))
             px[7][7] = px[8][8] = (60, 62, 66)
+    elif kind in ("stall_front", "stall_side", "stall_awning"):
+        stripe_a, stripe_b = (190, 46, 60), (228, 222, 204)
+        if kind == "stall_awning":
+            for y in range(16):
+                for x in range(16):
+                    px[y][x] = shade(stripe_a if (x // 2) % 2 else stripe_b, rnd.randint(-6, 6))
+        else:
+            fill((70, 50, 36), 6)  # the counter's boards
+            for y in range(0, 4):  # the awning's edge across the top
+                for x in range(16):
+                    px[y][x] = shade(stripe_a if (x // 2) % 2 else stripe_b, rnd.randint(-6, 6))
+            for x in range(16):
+                px[10][x] = (44, 30, 22)
+            if kind == "stall_front":
+                for y in range(4, 10):  # the lit opening over the counter
+                    for x in range(1, 15):
+                        px[y][x] = (255, 214, 130) if (x + y) % 5 else (255, 240, 190)
+                for x in (3, 7, 11):  # what is on sale
+                    px[9][x] = (230, 80, 60)
+                    px[9][x + 1] = (90, 200, 120)
+    elif kind == "crate":
+        fill((120, 88, 52), 6)
+        frame((74, 52, 30))
+        for i in range(16):
+            px[i][7] = px[7][i] = (84, 60, 34)
+            px[i][i] = shade(px[i][i], -18)
     img = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):

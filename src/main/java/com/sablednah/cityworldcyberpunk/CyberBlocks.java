@@ -82,6 +82,8 @@ public final class CyberBlocks {
         clutter("vending_machine", 9, 1, 0, 5, 15, 16, 16);
         clutter("wall_duct", 0, 5, 0, 10, 11, 16, 16);
         clutter("satellite_dish", 0, 3, 0, 3, 13, 10, 13);
+        clutter("market_stall", 10, 0, 0, 3, 16, 16, 13);
+        clutter("crate_stack", 0, 1, 0, 1, 15, 13, 15);
         sign("pink_neon_sign");
         sign("cyan_neon_sign");
         sign("purple_neon_sign");

@@ -181,6 +181,13 @@ SPAWNS = {
     "street_vending": spawn(f"{MODID}:vending_machine", "sidewalk", ["midrise", "lowrise", "highrise"], 0.2, 1, 2),
     "street_bags": spawn(f"{MODID}:rubbish_bags", "sidewalk", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 2),
     "stall_smoker": spawn("minecraft:smoker", "sidewalk", ["midrise", "lowrise"], 0.2, 1, 2),
+    # market streets: one street in five in the poorer districts is given over to stalls. "market" files agree on
+    # which streets (the roll is the street's), so stalls, crates and cooking fires share them.
+    "market_stall": spawn(f"{MODID}:market_stall", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 3, 6),
+    "market_crates": spawn(f"{MODID}:crate_stack", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 3),
+    "market_smoker": spawn("minecraft:smoker", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
+    "market_vending": spawn(f"{MODID}:vending_machine", "market", ["midrise", "lowrise"], 0.15, 1),
+    "market_bags": spawn(f"{MODID}:rubbish_bags", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
     # roofs: dishes and aerials
     "roof_dish": spawn(f"{MODID}:satellite_dish", "roof", ["midrise", "lowrise", "neighborhood"], 0.5, 1, 3),
     "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["highrise", "midrise", "lowrise", "industrial"], 0.5, 1,

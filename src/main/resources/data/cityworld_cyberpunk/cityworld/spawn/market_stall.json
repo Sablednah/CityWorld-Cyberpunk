@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:market_stall",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood"
+  ],
+  "at": "market",
+  "odds": 0.2,
+  "count": 3,
+  "count_max": 6
+}

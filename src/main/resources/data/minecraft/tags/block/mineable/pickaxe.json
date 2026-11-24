@@ -37,6 +37,8 @@
     "cityworld_cyberpunk:rubbish_bags",
     "cityworld_cyberpunk:vending_machine",
     "cityworld_cyberpunk:wall_duct",
-    "cityworld_cyberpunk:satellite_dish"
+    "cityworld_cyberpunk:satellite_dish",
+    "cityworld_cyberpunk:market_stall",
+    "cityworld_cyberpunk:crate_stack"
   ]
 }

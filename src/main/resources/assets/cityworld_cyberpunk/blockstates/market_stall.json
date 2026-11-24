@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/market_stall"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/market_stall",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/market_stall",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/market_stall",
+      "y": 270
+    }
+  }
+}
