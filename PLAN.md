@@ -112,6 +112,14 @@ naming; the structure switches; the find/lot API.
    streets (the roll belongs to the street), so stalls, crates and cooking fires share them; stalls line both
    sides facing a lane down the middle.
 
+9. **Every pool, for a look** (`#cityworld:look/<look>/<pool path>`, read before the shared pool): our street
+   lights, metal fences and railings, without touching Modern.
+10. **Block swaps for a look** (registry `cityworld:look_swap`): the catch-all for blocks CityWorld names in code.
+   Ours turns every wooden fence post (sign posts, aerials, pit props) into steel or rusty posts.
+11. **Palette part `building/post`:** a building's corner posts and roof aerial.
+12. **Spawn `row` and `stack`, chest-like pairs and two-high blocks:** side by side along a wall, rows upward,
+   chest-type blocks paired, doors and tall blocks stood whole, and the placed blocks joined to each other through
+   vanilla's own neighbour shapes. Gives our paired dumpsters, tall vending machines, sign boards and blades.
 **Still needed, in the order I would build them:**
 
 - **5.6b Facade cells across a chunk edge.** A wall that stands flush with its chunk's edge has its outside in the
@@ -272,6 +280,10 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 17 | Nothing headless shows what the city looks like: the region renderer colours unknown blocks by a hash | A dev client confirms models and textures load without errors (done for this build), but the look itself needs eyes in game. A renderer that reads a mod's textures would close the gap |
 | 18 | Street dressing lands on every building of a district, the clean corporate pyramid included: a spawn file can name lots to include but not to leave out | Open. A `not` form for a spawn file's lists, or a sidecar line that says "no dressing here" |
 | 12 | A pick is one per building and tags cannot weight entries, so "40% of towers lit" has to be done by how many lit and unlit blocks are in the tag | Works, but it is clumsy. A weighted form for palettes (CityWorld's substitutes already have one) would be clearer |
+| 19 | CityWorld draws pools from all over its code with no generator in hand, so "this world's look" was not reachable there | The look rides on the thread, set round planning a platmap and drawing a chunk (`MaterialTags.enterLook`) |
+| 20 | Wood everywhere: CityWorld names spruce and oak fences directly in over a dozen places (sign posts, aerials, bridge rails, mine props), more than a pool each would be worth | A swap file per look, at the same seam as the substitute data map (`cityworld:look_swap`) |
+| 21 | A spawn file places one block per spot: no pairs, no two-high pieces, nothing that joins up | `row`, `stack` and the neighbour pass; the Spawn record was at the codec's sixteen-field limit, so the new fields ride beside it (`Codec.mapPair`) |
+| 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)
 
