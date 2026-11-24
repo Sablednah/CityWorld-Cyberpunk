@@ -87,37 +87,40 @@ the furniture pools, data map and vocabulary; `cityworld:spawn`; schematics from
 options (district family, odds, `Biome:`, driveways); schematic fit-outs; the vehicle registry; loot tables;
 naming; the structure switches; the find/lot API.
 
-**Built tonight** (CityWorld branch `hooks-7.4`, local, for 7.4):
+**Built so far** (CityWorld branch `hooks-7.4`, local, for 7.4; 1.21.11 only until it is ported):
 
-1. **A palette set per world type** (`world.paletteSet`): a world whose settings name a set reads
-   `#cityworld:palette/set/<set>/<part>` first. Without it, a mod's palettes would have changed every Modern
-   world on the install.
+1. **A look per world type** (`world.look`): a world whose settings name a look reads
+   `#cityworld:palette/look/<look>/<part>` first, and a spawn file that lists the look under `styles` applies to
+   that world type only. Without it, a mod's palettes and street dressing would have changed every Modern world.
 2. **Palettes by district:** `palette/district/<district>/<part>` and
-   `palette/set/<set>/district/<district>/<part>`. Without it, the corporate core and the slums are built from
-   the same pool.
+   `palette/look/<look>/district/<district>/<part>`.
+3. **Districts re-dealt** (`cities.districtMix`): `"farm": {"industrial": 2, "lowrise": 2, "midrise": 1}`.
+   CityWorld still decides where districts fall; the world type says what each becomes. This is "no farms, more
+   industry".
+4. **Four more places a spawn file can put things** (`at`): `facade` (against a building's outside wall above the
+   shopfronts, or `facade:8-20` for your own band), `alley` (the foot of a wall between buildings), `sidewalk`
+   (a road's pavement), `roof`. A block with a horizontal facing is turned to face away from its wall. Signs,
+   air-conditioners, bins, stalls and aerials need nothing else from CityWorld.
+5. **A palette part for trim** (`building/trim`): a course round a building at every floor line; filled with a
+   light it is a strip of neon up the tower.
 
-**Needed, in the order I would build them:**
+**Still needed, in the order I would build them:**
 
 - **5.2 Schematics from a mod jar.** Today schematics come from CityWorld's own jar and the player's config
-  folder; a mod cannot ship buildings. One loader change. Blocks every custom building, so it is first.
-- **5.3 More palette parts:** `building/trim` (a course of neon or panel at each floor line), `sign/board`,
-  `street/lamp`, `skybridge/deck`. Neon strips on towers need the first.
-- **5.4 District mix as data.** Which district a platmap becomes is a fixed ladder in code, read from how much
-  of it is wild. Tonight's world uses the one existing dial (`world.ruralnessLevel`, set negative) and I will
-  have the measured mix by morning. If it is not urban enough, the ladder's steps become settings.
+  folder; a mod cannot ship buildings. Blocks every custom building (megabuilding, pyramid, market hall).
+- **5.6b Facade cells across a chunk edge.** A wall that stands flush with its chunk's edge has its outside in the
+  next chunk, which `facade` and `alley` do not search yet, so such buildings get no signs.
 - **5.5 Condition by district:** decay and overgrowth are one setting for the whole world. "Run down, but the
   corporate core is clean" needs them per district.
-- **5.6 Facade dressing by rule:** a pool of things CityWorld hangs on a building's street face at a given
-  height band (blade signs above head height, lightboxes over shopfronts, AC units and ducts higher up). This
-  is the "retrofit" operation, and the biggest single contributor to the look after materials.
-- **5.7 Things that span lots:** a cable or banner from one building to the one across the street. CityWorld
-  draws skybridges between towers already, so the planning half exists; the hook is a data-driven version.
-- **5.8 Alley and kerb pools:** clutter pooled by where it goes (alley, kerb, rooftop), like the decor pools.
-- **5.9 Furniture by set and district:** the palette-set idea applied to the furniture pools, so the three
-  tiers land in the right districts.
+- **5.12 A market street, and a market roundabout:** a road lot variant with stalls down the middle and no
+  traffic. Stalls on pavements work today (`sidewalk`); a street given over to them is a planning change.
+- **5.7 Things that span lots:** a cable or banner from one building to the one across the street.
+- **5.9 Furniture by look and district:** the three tiers in the right districts.
 - **5.10 Shop kinds as data:** new trades with a name, a sign, stock and fittings.
-- **5.11 Building kinds as data** (megabuilding, corporate pyramid, market street): the existing
-  `BUILDING-DATAPACKS-PLAN.md` in CityWorld; the pyramid and megabuilding are its test cases now.
+- **5.11 Building kinds as data** (megabuilding, corporate pyramid): CityWorld's `BUILDING-DATAPACKS-PLAN.md`.
+- **5.13 A wrapper block for schematics** (for holograms, section 6b): paste a schematic with every block
+  replaced by a given block that remembers the original. CityWorld need not know what a hologram is.
+- **5.14 More palette parts:** `sign/board`, `street/lamp`, `skybridge/deck`.
 
 ## 6. The mod
 
@@ -147,6 +150,34 @@ The textures are drawn by code so the city can be judged before anyone paints; r
    after that. Video only as optional support for someone else's media mod.
 7. **Vehicles and rats:** after the city reads right.
 
+### 6b. Your two later ideas
+
+**Holographic blocks.** Your idea: any placeable block can have a holographic copy (non-solid, about half
+see-through, blue-tinted, a light glow and glitch), made by combining a holographic plate (quartz and redstone)
+with the block, using up the plate and not the block; holograms cannot be used in recipes; statues, monuments
+and the player schematics are sometimes holographic.
+
+How I would build it: **one hologram block that remembers which block it is showing**, drawn by its own renderer
+(translucent, tinted, full-bright, with the glitch as a texture animation on the shared safe beat). It has no
+collision, so "non-solid" is free, and it works for every block in the game, modded ones included, without
+touching them. WoodDye's fireproofing is a property of the position, which suits a flag but not this: making an
+arbitrary block non-solid at one position needs hooks the loader does not give. Because the hologram is an
+ordinary block with data, worldgen can place it, and a holographic statue is a schematic pasted through hook
+5.13. The crafting rule (plate consumed, block kept, result unusable in recipes) is a special recipe in the mod.
+Mod only, apart from 5.13.
+
+**Player statues made in game.** Your idea: build the statue from a player's skin in game (as the old web page
+did) and have statues of people who have played appear, the way ZombieMod's Ghost wears the face of a real
+player.
+
+How I would build it: ZombieMod already solved "who has played here" with its `KnownPlayers` record (and a seed
+list for a new server, since a profile cache cannot be listed). The same record, plus each player's skin image
+fetched once in the background when they join and kept with the world, gives the pixels. A statue is then the
+skin mapped block by block onto the player shape (32 blocks tall at one pixel per block), each pixel to the
+nearest-coloured block from a palette tag. Two things to decide: whether this lives in CityWorld (it already
+places monuments and your player schematics) or in this mod; and a config switch, since it shows real players'
+names and skins. A holographic one is the same statue through the hologram block.
+
 **Technical choices the research settled:**
 
 - Glow: give the block a real light level (it survives shader packs best) and make the faces full-bright with
@@ -161,6 +192,11 @@ The textures are drawn by code so the city can be judged before anyone paints; r
 settings entry (60 floors, `ruralnessLevel` -0.2, skybridges on, palette set `cyberpunk`) and its own palettes:
 carbon and dark metal with corporate glass in the highrise core, concrete and plating in the midrise, rusted
 and patched sheet in the lowrise and neighbourhoods, lit corner columns on some towers.
+
+**Later the same morning** (after the district mix, street dressing and trim): farm and outland districts are
+gone (94 and 45 of 576 became industry, lowrise and midrise; every district the mix does not name is unchanged);
+in the 17 by 17 chunk test area there are lit signs on facades, 215 wall grilles, bins in alleys, 214 roof
+aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks, up from about 300).
 
 **Measured, headless (seed 8675309, CityWorld branch `hooks-7.4`):**
 
@@ -193,13 +229,18 @@ and patched sheet in the lowrise and neighbourhoods, lit corner columns on some 
 
 | # | Obstacle | Resolution |
 |---|---|---|
-| 1 | A mod's palettes apply to every Modern world: palettes are keyed by CityWorld's built-in styles, and a mod cannot add a style | CityWorld hook: `world.paletteSet` (built, branch `hooks-7.4`) |
-| 2 | One palette for every district: no way to make the core and the slums differ | CityWorld hook: palettes by district (built, same branch) |
+| 1 | A mod's palettes apply to every Modern world: palettes are keyed by CityWorld's built-in styles, and a mod cannot add a style | CityWorld hook: `world.look` (built) |
+| 2 | One palette for every district: no way to make the core and the slums differ | CityWorld hook: palettes by district (built) |
 | 3 | Finding the district of a building from inside the palette pick would re-plan the district being planned | The lot passes its own district in; documented in the code so the next person does not try the other way |
-| 4 | "Less nature" has one dial, and its documentation only mentions making a world more rural | A negative value works (measured, section 7) but only slides the fixed ladder: farms grow with the towers. CityWorld's docs should say negative is allowed; real control is hook 5.4 |
-| 5 | Neon has nowhere to go: no palette part is a trim or a strip | Stop-gap: neon as some towers' corner columns. Hook 5.3 |
-| 7 | No way to ask "what mix of districts do my settings give?" without generating a world | `-Dcityworld.probe=survey:schematics:<n>` prints platmaps by district as a side effect; it deserves a name of its own and a line in the modder docs |
+| 4 | "Less nature" has one dial, and its documentation only mentioned making a world more rural | A negative value works (measured, section 7) but only slides the fixed ladder: farms grow with the towers. Docs now say so; real control is `cities.districtMix` (built) |
+| 5 | Neon had nowhere to go: no palette part was a trim or a strip | CityWorld hook: `building/trim` (built) |
 | 6 | The model key for full-bright faces is different on almost every Minecraft version | The block generator will write per-version models; 1.21.11 only so far |
+| 7 | No way to ask "what mix of districts do my settings give?" without generating a world | `-Dcityworld.probe=survey:schematics:<n>` prints platmaps by district as a side effect; now mentioned beside `districtMix` in the settings docs. It deserves a name of its own |
+| 8 | Spawn files could not be limited to a world type either (their `styles` only knew the built-in styles) | `styles` now also matches the world's look (built) |
+| 9 | The spawn file format is at Minecraft's 16-field limit for this kind of file, so "where" could not get new fields | The new places are values of the existing `at` field, with the height band written inside it (`facade:8-20`) |
+| 10 | I first named the setting `paletteSet`; within hours it selected spawns too | Renamed `world.look` before anything shipped. Name a hook for what it is, not for its first use |
+| 11 | A first design for "city may stand past its edge" style limits is easy to get wrong by picking a number | (From the mall fix the day before.) Measure why things are refused before choosing a limit |
+| 12 | A pick is one per building and tags cannot weight entries, so "40% of towers lit" has to be done by how many lit and unlit blocks are in the tag | Works, but it is clumsy. A weighted form for palettes (CityWorld's substitutes already have one) would be clearer |
 
 ## 9. Yours to decide
 
