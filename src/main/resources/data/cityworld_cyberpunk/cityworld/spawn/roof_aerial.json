@@ -1,0 +1,16 @@
+{
+  "block": "minecraft:lightning_rod",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "highrise",
+    "midrise",
+    "lowrise",
+    "industrial"
+  ],
+  "at": "roof",
+  "odds": 0.5,
+  "count": 1,
+  "count_max": 3
+}

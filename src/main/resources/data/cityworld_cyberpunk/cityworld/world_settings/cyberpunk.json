@@ -11,7 +11,7 @@
     "maxBuildingFloors": 60,
     "wildDecoration": "VANILLA",
     "ruralnessLevel": -0.2,
-    "paletteSet": "cyberpunk"
+    "look": "cyberpunk"
   },
   "overgrowth": {
     "enabled": false,
@@ -22,7 +22,18 @@
     "enabled": true
   },
   "cities": {
-    "rivers": true
+    "rivers": true,
+    "districtMix": {
+      "farm": {
+        "industrial": 2,
+        "lowrise": 2,
+        "midrise": 1
+      },
+      "outland": {
+        "lowrise": 2,
+        "industrial": 1
+      }
+    }
   },
   "roads": {
     "skybridges": true

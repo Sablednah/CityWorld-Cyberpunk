@@ -4,11 +4,13 @@ Run from the repo root:  python3 scripts/gen_data.py
 
 Everything here is a PUBLIC CityWorld hook (see its wiki, "Building Palettes" and "Configuring CityWorld"):
   - a world type is a world preset whose overworld is CityWorld's generator with a settings entry of our own;
-  - that entry names a palette set (world.paletteSet, CityWorld 7.4), so our looks apply to this world type
-    only and a Modern world on the same install is untouched;
+  - that entry names its look (world.look, CityWorld 7.4), so our palettes and spawn files apply to this world
+    type only and a Modern world on the same install is untouched;
   - a palette is a block tag per building part, optionally per district:
-      data/cityworld/tags/block/palette/set/<set>/<part>.json
-      data/cityworld/tags/block/palette/set/<set>/district/<district>/<part>.json
+      data/cityworld/tags/block/palette/look/<look>/<part>.json
+      data/cityworld/tags/block/palette/look/<look>/district/<district>/<part>.json
+  - street dressing is spawn files (data/<ns>/cityworld/spawn/<name>.json): a block or entity, the districts,
+    where ("at": facade, alley, sidewalk, roof ...), odds and counts; "styles": [<look>] keeps them to us.
 No base stones in a palette (stone, andesite, diorite, tuff, deepslate): vanilla's ore pass replaces them.
 """
 import json
@@ -117,12 +119,50 @@ SETTINGS = {
         "maxBuildingFloors": 60,
         "wildDecoration": "VANILLA",
         "ruralnessLevel": -0.2,
-        "paletteSet": SET,
+        "look": SET,
     },
     "overgrowth": {"enabled": False, "intensity": 2.0, "capVines": False},
     "shops": {"enabled": True},
-    "cities": {"rivers": True},
+    "cities": {
+        "rivers": True,
+        # No countryside: what CityWorld's own rule would make a farm district or outland is dealt again as
+        # industry and run-down lowrise (cities.districtMix, CityWorld 7.4). Wild land that cannot be built on
+        # stays wild; houses at the edge stay (the failed suburb).
+        "districtMix": {
+            "farm": {"industrial": 2, "lowrise": 2, "midrise": 1},
+            "outland": {"lowrise": 2, "industrial": 1},
+        },
+    },
     "roads": {"skybridges": True},
+}
+
+# Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
+# of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
+def spawn(block, at, districts, odds, count, count_max=0):
+    return {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
+            "count_max": count_max}
+
+
+SPRAWL = ["midrise", "lowrise", "neighborhood", "industrial", "construction"]
+SPAWNS = {
+    # signs: lit, above the shopfronts, more of them the poorer the street (red stays steady by design)
+    "sign_pink": spawn(f"{MODID}:pink_neon", "facade", ["midrise", "lowrise"], 0.5, 1, 3),
+    "sign_cyan": spawn(f"{MODID}:cyan_neon", "facade", ["midrise", "lowrise", "highrise"], 0.4, 1, 2),
+    "sign_amber": spawn(f"{MODID}:amber_neon", "facade", ["lowrise", "neighborhood", "industrial"], 0.4, 1, 2),
+    "sign_purple": spawn(f"{MODID}:purple_neon", "facade:7-14", ["midrise", "highrise"], 0.35, 1, 2),
+    "sign_blue": spawn(f"{MODID}:blue_neon", "facade:10-30", ["highrise"], 0.3, 1, 2),
+    # the retrofit: grilles bolted to the upper walls
+    "wall_vent": spawn(f"{MODID}:vent_grille", "facade:5-24", SPRAWL, 0.5, 1, 4),
+    # alleys: bins and boxes at the foot of the walls
+    "alley_barrel": spawn("minecraft:barrel[facing=up]", "alley", SPRAWL, 0.6, 1, 3),
+    "alley_composter": spawn("minecraft:composter", "alley", SPRAWL, 0.4, 1, 2),
+    "alley_cauldron": spawn("minecraft:cauldron", "alley", ["lowrise", "neighborhood", "industrial"], 0.25, 1),
+    # pavements: stalls
+    "stall_smoker": spawn("minecraft:smoker", "sidewalk", ["midrise", "lowrise"], 0.25, 1, 2),
+    "stall_campfire": spawn("minecraft:campfire[lit=true]", "sidewalk", ["lowrise", "neighborhood"], 0.15, 1),
+    # roofs: aerials
+    "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["highrise", "midrise", "lowrise", "industrial"], 0.5, 1,
+                         3),
 }
 
 PRESET = {
@@ -163,7 +203,7 @@ def write(path, obj):
 
 
 def tag(path, values):
-    write(os.path.join(DATA, "cityworld/tags/block/palette/set", SET, path + ".json"),
+    write(os.path.join(DATA, "cityworld/tags/block/palette/look", SET, path + ".json"),
           {"replace": False, "values": values})
 
 
@@ -176,6 +216,8 @@ def main():
         for part, values in parts.items():
             tag(f"district/{district}/{part}", values)
             n += 1
+    for name, data in SPAWNS.items():
+        write(os.path.join(DATA, MODID, "cityworld/spawn", name + ".json"), data)
     write(os.path.join(DATA, MODID, "cityworld/world_settings", SET + ".json"), SETTINGS)
     write(os.path.join(DATA, MODID, "worldgen/world_preset", SET + ".json"), PRESET)
     # listed among the create-world screen's world types
@@ -185,7 +227,7 @@ def main():
     lang = json.load(open(lang_path))
     lang[f"generator.{MODID}.{SET}"] = "CityWorld: Cyberpunk"
     write(lang_path, dict(sorted(lang.items())))
-    print(f"{n} palette tags, 1 settings entry, 1 world preset")
+    print(f"{n} palette tags, {len(SPAWNS)} spawn files, 1 settings entry, 1 world preset")
 
 
 if __name__ == "__main__":

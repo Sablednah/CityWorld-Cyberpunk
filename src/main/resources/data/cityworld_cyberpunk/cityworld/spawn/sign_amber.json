@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:amber_neon",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "neighborhood",
+    "industrial"
+  ],
+  "at": "facade",
+  "odds": 0.4,
+  "count": 1,
+  "count_max": 2
+}

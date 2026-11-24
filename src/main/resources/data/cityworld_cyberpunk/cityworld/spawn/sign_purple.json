@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_cyberpunk:purple_neon",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "highrise"
+  ],
+  "at": "facade:7-14",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 2
+}

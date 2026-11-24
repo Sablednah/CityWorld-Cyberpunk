@@ -1,0 +1,14 @@
+{
+  "block": "minecraft:smoker",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise"
+  ],
+  "at": "sidewalk",
+  "odds": 0.25,
+  "count": 1,
+  "count_max": 2
+}

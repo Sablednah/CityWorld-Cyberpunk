@@ -1,0 +1,17 @@
+{
+  "block": "minecraft:composter",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "alley",
+  "odds": 0.4,
+  "count": 1,
+  "count_max": 2
+}
