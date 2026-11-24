@@ -133,6 +133,12 @@ naming; the structure switches; the find/lot API.
 
 ## 6. The mod
 
+**The first building:** a corporate stepped pyramid, drawn by `scripts/gen_pyramid.py` rather than built in game
+(ten tiers on a three-chunk plot, carbon panel and corporate glass, a lit slit up each face, a pad and a steady red
+beacon on top, a ladder core inside) and shipped as a datapack schematic with `Look: cyberpunk`. CityWorld plans
+it in highrise districts; one generated in the test world with no failures. Its inside is bare floors: furnishing
+a schematic is fit-out data, not done yet.
+
 **Since then:** eight neon sign blocks (one per colour, eight code-drawn designs each as a block state, a thin
 lit plate against a wall; right-click steps through the designs) and eight clutter blocks (air conditioner,
 dumpster, rubbish bags, vending machine, wall duct, satellite dish, market stall, crate stack), all from the same
@@ -265,6 +271,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 15 | A sign block with eight designs needed eight spawn files | `[design=*]` in a spawn file's block (built) |
 | 16 | A market needs several files (stalls, crates, fires) to choose the same streets, and each file rolls its own dice | The market roll belongs to the street, not the file (built) |
 | 17 | Nothing headless shows what the city looks like: the region renderer colours unknown blocks by a hash | A dev client confirms models and textures load without errors (done for this build), but the look itself needs eyes in game. A renderer that reads a mod's textures would close the gap |
+| 18 | Street dressing lands on every building of a district, the clean corporate pyramid included: a spawn file can name lots to include but not to leave out | Open. A `not` form for a spawn file's lists, or a sidecar line that says "no dressing here" |
 | 12 | A pick is one per building and tags cannot weight entries, so "40% of towers lit" has to be done by how many lit and unlit blocks are in the tag | Works, but it is clumsy. A weighted form for palettes (CityWorld's substitutes already have one) would be clearer |
 
 ## 9. Yours to decide
