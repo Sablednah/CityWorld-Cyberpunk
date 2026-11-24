@@ -1,5 +1,5 @@
 {
-  "block": "cityworld_cyberpunk:vent_grille",
+  "block": "cityworld_cyberpunk:wall_duct",
   "styles": [
     "cyberpunk"
   ],
@@ -10,8 +10,8 @@
     "industrial",
     "construction"
   ],
-  "at": "facade:5-24",
-  "odds": 0.5,
+  "at": "facade:1-12",
+  "odds": 0.35,
   "count": 1,
-  "count_max": 4
+  "count_max": 3
 }

@@ -1,0 +1,17 @@
+{
+  "block": "cityworld_cyberpunk:rubbish_bags",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "alley",
+  "odds": 0.6,
+  "count": 1,
+  "count_max": 4
+}

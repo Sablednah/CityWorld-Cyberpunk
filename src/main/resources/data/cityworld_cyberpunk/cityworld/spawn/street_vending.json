@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:vending_machine",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "highrise"
+  ],
+  "at": "sidewalk",
+  "odds": 0.2,
+  "count": 1,
+  "count_max": 2
+}

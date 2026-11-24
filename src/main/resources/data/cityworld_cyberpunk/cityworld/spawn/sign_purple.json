@@ -1,5 +1,5 @@
 {
-  "block": "cityworld_cyberpunk:purple_neon",
+  "block": "cityworld_cyberpunk:purple_neon_sign[design=*]",
   "styles": [
     "cyberpunk"
   ],
@@ -8,7 +8,7 @@
     "highrise"
   ],
   "at": "facade:7-14",
-  "odds": 0.35,
+  "odds": 0.45,
   "count": 1,
-  "count_max": 2
+  "count_max": 3
 }

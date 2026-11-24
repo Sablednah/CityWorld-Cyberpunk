@@ -35,6 +35,23 @@ public final class CyberBlocks {
         ALL.add(block);
     }
 
+    private static void sign(String id) {
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, com.sablednah.cityworldcyberpunk.block.NeonSignBlock::new,
+                p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).noCollision().noOcclusion()
+                        .lightLevel(s -> 12));
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }
+
+    private static void clutter(String id, int light, double x0, double y0, double z0, double x1, double y1, double z1) {
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.ClutterBlock(p, x0, y0, z0, x1, y1, z1),
+                p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion()
+                        .lightLevel(s -> light));
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }
+
     static {
         add("dark_metal_panel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("gunmetal_plating", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
@@ -59,5 +76,19 @@ public final class CyberBlocks {
         add("red_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         add("blue_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         add("white_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
+        clutter("air_conditioner", 0, 1, 3, 9, 15, 13, 16);
+        clutter("dumpster", 0, 1, 0, 3, 15, 13, 13);
+        clutter("rubbish_bags", 0, 2, 0, 2, 14, 8, 14);
+        clutter("vending_machine", 9, 1, 0, 5, 15, 16, 16);
+        clutter("wall_duct", 0, 5, 0, 10, 11, 16, 16);
+        clutter("satellite_dish", 0, 3, 0, 3, 13, 10, 13);
+        sign("pink_neon_sign");
+        sign("cyan_neon_sign");
+        sign("purple_neon_sign");
+        sign("green_neon_sign");
+        sign("amber_neon_sign");
+        sign("red_neon_sign");
+        sign("blue_neon_sign");
+        sign("white_neon_sign");
     }
 }

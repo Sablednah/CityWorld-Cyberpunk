@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:satellite_dish",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood"
+  ],
+  "at": "roof",
+  "odds": 0.5,
+  "count": 1,
+  "count_max": 3
+}

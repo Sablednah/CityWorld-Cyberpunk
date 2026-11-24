@@ -1,15 +1,17 @@
 {
-  "block": "minecraft:cauldron",
+  "block": "cityworld_cyberpunk:dumpster",
   "styles": [
     "cyberpunk"
   ],
   "districts": [
+    "midrise",
     "lowrise",
     "neighborhood",
-    "industrial"
+    "industrial",
+    "construction"
   ],
   "at": "alley",
-  "odds": 0.25,
+  "odds": 0.5,
   "count": 1,
-  "count_max": 0
+  "count_max": 2
 }

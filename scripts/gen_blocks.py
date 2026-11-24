@@ -176,6 +176,247 @@ def texture(block):
     return img
 
 
+# Neon signs: one block per colour, DESIGNS designs each (a block state). Strokes on a clear ground, drawn by code.
+SIGN_COLOURS = [("pink", (255, 60, 170)), ("cyan", (40, 235, 255)), ("purple", (170, 70, 255)),
+                ("green", (70, 255, 110)), ("amber", (255, 170, 40)), ("red", (255, 50, 50)),
+                ("blue", (60, 110, 255)), ("white", (235, 240, 255))]
+SIGN_DESIGNS = 8
+
+
+def sign_texture(colour, design):
+    """Strokes that read as writing without being any: two or three made-up characters, some designs framed."""
+    rnd = random.Random(f"sign-{design}")  # the same strokes in every colour
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    lit = set()
+
+    def stroke(x0, y0, x1, y1):
+        for x in range(min(x0, x1), max(x0, x1) + 1):
+            for y in range(min(y0, y1), max(y0, y1) + 1):
+                if 0 <= x < 16 and 0 <= y < 16:
+                    lit.add((x, y))
+
+    framed = design % 3 == 0
+    vertical = design % 2 == 1  # a column of characters, as on a blade sign
+    lo, hi = (2, 13) if framed else (1, 14)
+    if framed:
+        stroke(0, 0, 15, 0), stroke(0, 15, 15, 15), stroke(0, 0, 0, 15), stroke(15, 0, 15, 15)
+    count = 3 if not framed else 2
+    span = (hi - lo + 1) // count
+    for k in range(count):
+        a0 = lo + k * span
+        a1 = a0 + span - 2
+        b0, b1 = (lo + 2, hi - 2) if vertical else (lo, hi)
+        # a character: a few bars inside its cell
+        for _ in range(rnd.randint(3, 5)):
+            if rnd.random() < 0.5:  # a bar along the cell
+                t = rnd.randint(b0, b1)
+                c0, c1 = sorted((rnd.randint(a0, a1), rnd.randint(a0, a1)))
+                c1 = max(c1, c0 + 1)
+                stroke(*((t, c0, t, min(c1, a1)) if vertical else (c0, t, min(c1, a1), t)))
+            else:  # a bar across it
+                t = rnd.randint(a0, a1)
+                c0, c1 = sorted((rnd.randint(b0, b1), rnd.randint(b0, b1)))
+                c1 = max(c1, c0 + 2)
+                stroke(*((c0, t, min(c1, b1), t) if vertical else (t, c0, t, min(c1, b1))))
+    core = mix(colour, (255, 255, 255), 0.6)
+    for (x, y) in lit:
+        img.putpixel((x, y), core + (255,))
+    for (x, y) in lit:  # a dimmer halo beside each stroke, so a tube has a glow and thin strokes do not vanish
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < 16 and 0 <= ny < 16 and (nx, ny) not in lit:
+                img.putpixel((nx, ny), mix(colour, (0, 0, 0), 0.35) + (255,))
+    return img
+
+
+def signs(lang):
+    ids = []
+    for name, colour in SIGN_COLOURS:
+        bid = f"{name}_neon_sign"
+        ids.append(bid)
+        variants = {}
+        for d in range(SIGN_DESIGNS):
+            tex = os.path.join(ASSETS, "textures/block/sign", f"{name}_{d}.png")
+            os.makedirs(os.path.dirname(tex), exist_ok=True)
+            sign_texture(colour, d).save(tex)
+            # a plate two pixels thick against the wall behind (the model faces north; the blockstate turns it)
+            write(os.path.join(ASSETS, "models/block/sign", f"{name}_{d}.json"), {
+                "parent": "minecraft:block/block",
+                "render_type": "minecraft:cutout",
+                "textures": {"face": f"{MODID}:block/sign/{name}_{d}", "particle": f"{MODID}:block/sign/{name}_{d}"},
+                "elements": [{
+                    "from": [0, 0, 15], "to": [16, 16, 16], "light_emission": 15, "shade": False,
+                    "faces": {"north": {"texture": "#face"}, "south": {"texture": "#face"}},
+                }],
+            })
+            for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+                v = {"model": f"{MODID}:block/sign/{name}_{d}"}
+                if rot:
+                    v["y"] = rot
+                variants[f"design={d},facing={facing}"] = v
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": variants})
+        write(os.path.join(ASSETS, "models/item", bid + ".json"),
+              {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:block/sign/{name}_0"}})
+        write(os.path.join(ASSETS, "items", bid + ".json"),
+              {"model": {"type": "minecraft:model", "model": f"{MODID}:item/{bid}"}})
+        write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+            "type": "minecraft:block",
+            "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+        })
+        lang[f"block.{MODID}.{bid}"] = name.capitalize() + " Neon Sign"
+    return ids
+
+
+# Street clutter: a box with a front, given facing north (front toward -z; a wall piece's back against +z = 16).
+# faces: which drawn texture each face of the box takes.
+CLUTTER = [
+    dict(id="air_conditioner", name="Air Conditioner", box=(1, 3, 9, 15, 13, 16), light=0,
+         front="ac_front", side="ac_side", top="ac_side"),
+    dict(id="dumpster", name="Dumpster", box=(1, 0, 3, 15, 13, 13), light=0,
+         front="dumpster_side", side="dumpster_side", top="dumpster_lid"),
+    dict(id="rubbish_bags", name="Rubbish Bags", box=(2, 0, 2, 14, 8, 14), light=0,
+         front="bag", side="bag", top="bag"),
+    dict(id="vending_machine", name="Vending Machine", box=(1, 0, 5, 15, 16, 16), light=9,
+         front="vending_front", side="vending_side", top="vending_side", glow_front=True),
+    dict(id="wall_duct", name="Wall Duct", box=(5, 0, 10, 11, 16, 16), light=0,
+         front="duct", side="duct", top="duct"),
+    dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 3, 13, 10, 13), light=0,
+         front="dish", side="dish", top="dish_top"),
+]
+
+
+def clutter_texture(kind):
+    rnd = random.Random("clutter-" + kind)
+    px = [[(0, 0, 0)] * 16 for _ in range(16)]
+
+    def fill(c, jitter=5):
+        for y in range(16):
+            for x in range(16):
+                px[y][x] = shade(c, rnd.randint(-jitter, jitter))
+
+    def frame(c):
+        for i in range(16):
+            for (x, y) in ((i, 0), (i, 15), (0, i), (15, i)):
+                px[y][x] = c
+
+    if kind == "ac_front":
+        fill((176, 178, 172))
+        for y in range(3, 13):
+            for x in range(2, 14):
+                px[y][x] = (60, 62, 66) if y % 2 else (120, 122, 120)
+        frame((120, 122, 118))
+        px[13][12] = (60, 200, 90)
+    elif kind == "ac_side":
+        fill((168, 170, 164))
+        frame((118, 120, 116))
+        for _ in range(5):
+            x = rnd.randrange(2, 14)
+            for y in range(rnd.randint(4, 9), 15):
+                px[y][x] = mix(px[y][x], (110, 80, 50), 0.5)
+    elif kind in ("dumpster_side", "dumpster_lid"):
+        base = (38, 86, 62) if kind == "dumpster_side" else (30, 34, 38)
+        fill(base, 7)
+        frame(shade(base, -22))
+        if kind == "dumpster_side":
+            for x in range(16):
+                px[5][x] = shade(base, -18)
+                px[10][x] = shade(base, 14)
+            for _ in range(10):
+                x, y = rnd.randrange(16), rnd.randrange(16)
+                px[y][x] = (110, 68, 40)
+    elif kind == "bag":
+        fill((26, 27, 30), 4)
+        for _ in range(16):
+            x, y = rnd.randrange(16), rnd.randrange(16)
+            px[y][x] = (62, 64, 70)
+        for i in range(16):
+            px[i][(i * 3) % 16] = (48, 50, 56)
+    elif kind == "vending_front":
+        fill((28, 30, 44), 3)
+        frame((90, 96, 120))
+        cans = [(255, 70, 110), (60, 220, 255), (255, 200, 60), (120, 255, 140)]
+        for row in range(3):
+            for col in range(4):
+                c = cans[(row + col) % 4]
+                for dy in range(2):
+                    for dx in range(2):
+                        px[2 + row * 3 + dy][2 + col * 3 + dx] = c
+        for x in range(2, 14):
+            px[12][x] = (200, 230, 255)
+            px[13][x] = (16, 16, 22)
+    elif kind == "vending_side":
+        fill((34, 36, 52), 5)
+        frame((70, 74, 96))
+    elif kind == "duct":
+        for y in range(16):
+            for x in range(16):
+                px[y][x] = shade((122, 126, 130), (12, 4, -10, -2)[x % 4] + rnd.randint(-3, 3))
+        for x in range(16):
+            px[0][x] = px[8][x] = (84, 88, 92)
+    elif kind in ("dish", "dish_top"):
+        fill((196, 198, 200), 4)
+        frame((140, 142, 146))
+        if kind == "dish_top":
+            for y in range(4, 12):
+                for x in range(4, 12):
+                    d = abs(x - 7.5) + abs(y - 7.5)
+                    px[y][x] = shade((170, 172, 176), int(-d * 6))
+            px[7][7] = px[8][8] = (60, 62, 66)
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), px[y][x] + (255,))
+    return img
+
+
+def clutter(lang):
+    ids = []
+    drawn = set()
+    for c in CLUTTER:
+        bid = c["id"]
+        ids.append(bid)
+        for kind in (c["front"], c["side"], c["top"]):
+            if kind not in drawn:
+                drawn.add(kind)
+                tex = os.path.join(ASSETS, "textures/block/clutter", kind + ".png")
+                os.makedirs(os.path.dirname(tex), exist_ok=True)
+                clutter_texture(kind).save(tex)
+        x0, y0, z0, x1, y1, z1 = c["box"]
+        t = lambda k: f"{MODID}:block/clutter/{c[k]}"
+        front = {"texture": "#front"}
+        element = {
+            "from": [x0, y0, z0], "to": [x1, y1, z1],
+            "faces": {"north": front, "south": {"texture": "#side"}, "west": {"texture": "#side"},
+                      "east": {"texture": "#side"}, "up": {"texture": "#top"}, "down": {"texture": "#top"}},
+        }
+        elements = [element]
+        if c.get("glow_front"):  # the lit front as its own full-bright element, a hair proud of the box
+            elements.append({"from": [x0, y0, z0 - 0.01], "to": [x1, y1, z0], "light_emission": 15, "shade": False,
+                             "faces": {"north": front}})
+        write(os.path.join(ASSETS, "models/block", bid + ".json"), {
+            "parent": "minecraft:block/block",
+            "textures": {"front": t("front"), "side": t("side"), "top": t("top"), "particle": t("side")},
+            "elements": elements,
+        })
+        variants = {}
+        for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+            v = {"model": f"{MODID}:block/{bid}"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing}"] = v
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": variants})
+        write(os.path.join(ASSETS, "items", bid + ".json"),
+              {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
+        write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+            "type": "minecraft:block",
+            "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+        })
+        lang[f"block.{MODID}.{bid}"] = c["name"]
+    return ids
+
+
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -219,9 +460,18 @@ def main():
                        "conditions": [{"condition": "minecraft:survives_explosion"}]}],
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
+    sign_ids = signs(lang) + clutter(lang)
+    old_lang = {}
+    try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
+        old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
+    except (OSError, ValueError):
+        pass
+    for key, value in old_lang.items():
+        if key.startswith("generator."):
+            lang[key] = value
     write(os.path.join(ASSETS, "lang/en_us.json"), dict(sorted(lang.items())))
     write(os.path.join(DATA, "minecraft/tags/block/mineable/pickaxe.json"),
-          {"replace": False, "values": [f"{MODID}:{b['id']}" for b in BLOCKS]})
+          {"replace": False, "values": [f"{MODID}:{b['id']}" for b in BLOCKS] + [f"{MODID}:{i}" for i in sign_ids]})
 
     props = {
         "metal": "p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()",
@@ -274,13 +524,32 @@ public final class CyberBlocks {{
         ALL.add(block);
     }}
 
+    private static void sign(String id) {{
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, com.sablednah.cityworldcyberpunk.block.NeonSignBlock::new,
+                p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).noCollision().noOcclusion()
+                        .lightLevel(s -> 12));
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }}
+
+    private static void clutter(String id, int light, double x0, double y0, double z0, double x1, double y1, double z1) {{
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.ClutterBlock(p, x0, y0, z0, x1, y1, z1),
+                p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion()
+                        .lightLevel(s -> light));
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }}
+
     static {{
 {chr(10).join(lines)}
+{chr(10).join('        clutter("%s", %d, %s);' % (c["id"], c["light"], ", ".join(str(n) for n in c["box"])) for c in CLUTTER)}
+{chr(10).join(f'        sign("{name}_neon_sign");' for name, _ in SIGN_COLOURS)}
     }}
 }}
 '''
     write(os.path.join(ROOT, "src/main/java", PKG, "CyberBlocks.java"), java)
-    print(f"{len(BLOCKS)} blocks written")
+    print(f"{len(BLOCKS)} blocks, {len(SIGN_COLOURS)} signs and {len(CLUTTER)} clutter pieces written")
 
 
 if __name__ == "__main__":

@@ -1,17 +1,15 @@
 {
-  "block": "minecraft:composter",
+  "block": "cityworld_cyberpunk:rubbish_bags",
   "styles": [
     "cyberpunk"
   ],
   "districts": [
-    "midrise",
     "lowrise",
     "neighborhood",
-    "industrial",
-    "construction"
+    "industrial"
   ],
-  "at": "alley",
-  "odds": 0.4,
+  "at": "sidewalk",
+  "odds": 0.3,
   "count": 1,
   "count_max": 2
 }

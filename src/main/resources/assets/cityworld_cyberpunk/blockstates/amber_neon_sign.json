@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "design=0,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_0"
+    },
+    "design=0,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_0",
+      "y": 90
+    },
+    "design=0,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_0",
+      "y": 180
+    },
+    "design=0,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_0",
+      "y": 270
+    },
+    "design=1,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_1"
+    },
+    "design=1,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_1",
+      "y": 90
+    },
+    "design=1,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_1",
+      "y": 180
+    },
+    "design=1,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_1",
+      "y": 270
+    },
+    "design=2,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_2"
+    },
+    "design=2,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_2",
+      "y": 90
+    },
+    "design=2,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_2",
+      "y": 180
+    },
+    "design=2,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_2",
+      "y": 270
+    },
+    "design=3,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_3"
+    },
+    "design=3,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_3",
+      "y": 90
+    },
+    "design=3,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_3",
+      "y": 180
+    },
+    "design=3,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_3",
+      "y": 270
+    },
+    "design=4,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_4"
+    },
+    "design=4,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_4",
+      "y": 90
+    },
+    "design=4,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_4",
+      "y": 180
+    },
+    "design=4,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_4",
+      "y": 270
+    },
+    "design=5,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_5"
+    },
+    "design=5,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_5",
+      "y": 90
+    },
+    "design=5,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_5",
+      "y": 180
+    },
+    "design=5,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_5",
+      "y": 270
+    },
+    "design=6,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_6"
+    },
+    "design=6,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_6",
+      "y": 90
+    },
+    "design=6,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_6",
+      "y": 180
+    },
+    "design=6,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_6",
+      "y": 270
+    },
+    "design=7,facing=north": {
+      "model": "cityworld_cyberpunk:block/sign/amber_7"
+    },
+    "design=7,facing=east": {
+      "model": "cityworld_cyberpunk:block/sign/amber_7",
+      "y": 90
+    },
+    "design=7,facing=south": {
+      "model": "cityworld_cyberpunk:block/sign/amber_7",
+      "y": 180
+    },
+    "design=7,facing=west": {
+      "model": "cityworld_cyberpunk:block/sign/amber_7",
+      "y": 270
+    }
+  }
+}

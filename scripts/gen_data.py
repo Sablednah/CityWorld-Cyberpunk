@@ -152,23 +152,37 @@ def spawn(block, at, districts, odds, count, count_max=0):
 
 
 SPRAWL = ["midrise", "lowrise", "neighborhood", "industrial", "construction"]
+
+
+def sign(colour):
+    return f"{MODID}:{colour}_neon_sign[design=*]"  # any of its designs (CityWorld 7.4)
+
+
 SPAWNS = {
-    # signs: lit, above the shopfronts, more of them the poorer the street (red stays steady by design)
-    "sign_pink": spawn(f"{MODID}:pink_neon", "facade", ["midrise", "lowrise"], 0.5, 1, 3),
-    "sign_cyan": spawn(f"{MODID}:cyan_neon", "facade", ["midrise", "lowrise", "highrise"], 0.4, 1, 2),
-    "sign_amber": spawn(f"{MODID}:amber_neon", "facade", ["lowrise", "neighborhood", "industrial"], 0.4, 1, 2),
-    "sign_purple": spawn(f"{MODID}:purple_neon", "facade:7-14", ["midrise", "highrise"], 0.35, 1, 2),
-    "sign_blue": spawn(f"{MODID}:blue_neon", "facade:10-30", ["highrise"], 0.3, 1, 2),
-    # the retrofit: grilles bolted to the upper walls
-    "wall_vent": spawn(f"{MODID}:vent_grille", "facade:5-24", SPRAWL, 0.5, 1, 4),
-    # alleys: bins and boxes at the foot of the walls
-    "alley_barrel": spawn("minecraft:barrel[facing=up]", "alley", SPRAWL, 0.6, 1, 3),
-    "alley_composter": spawn("minecraft:composter", "alley", SPRAWL, 0.4, 1, 2),
-    "alley_cauldron": spawn("minecraft:cauldron", "alley", ["lowrise", "neighborhood", "industrial"], 0.25, 1),
-    # pavements: stalls
-    "stall_smoker": spawn("minecraft:smoker", "sidewalk", ["midrise", "lowrise"], 0.25, 1, 2),
-    "stall_campfire": spawn("minecraft:campfire[lit=true]", "sidewalk", ["lowrise", "neighborhood"], 0.15, 1),
-    # roofs: aerials
+    # signs: lit, above the shopfronts, more of them the poorer the street
+    "sign_pink": spawn(sign("pink"), "facade", ["midrise", "lowrise"], 0.6, 1, 4),
+    "sign_cyan": spawn(sign("cyan"), "facade", ["midrise", "lowrise", "highrise"], 0.5, 1, 3),
+    "sign_amber": spawn(sign("amber"), "facade", ["lowrise", "neighborhood", "industrial"], 0.5, 1, 3),
+    "sign_green": spawn(sign("green"), "facade", ["midrise", "lowrise", "neighborhood"], 0.4, 1, 2),
+    "sign_red": spawn(sign("red"), "facade", ["lowrise", "industrial"], 0.3, 1, 2),
+    "sign_purple": spawn(sign("purple"), "facade:7-14", ["midrise", "highrise"], 0.45, 1, 3),
+    "sign_blue": spawn(sign("blue"), "facade:10-30", ["highrise"], 0.4, 1, 3),
+    "sign_white": spawn(sign("white"), "facade:8-40", ["highrise", "municipal"], 0.3, 1, 2),
+    # the retrofit: boxes and ducts bolted to the walls
+    "wall_ac": spawn(f"{MODID}:air_conditioner", "facade:4-30", SPRAWL, 0.7, 1, 6),
+    "wall_ac_high": spawn(f"{MODID}:air_conditioner", "facade:10-60", ["highrise", "midrise"], 0.3, 1, 3),
+    "wall_duct": spawn(f"{MODID}:wall_duct", "facade:1-12", SPRAWL, 0.35, 1, 3),
+    # alleys: bins, bags, a machine in the gap
+    "alley_dumpster": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.5, 1, 2),
+    "alley_bags": spawn(f"{MODID}:rubbish_bags", "alley", SPRAWL, 0.6, 1, 4),
+    "alley_barrel": spawn("minecraft:barrel[facing=up]", "alley", SPRAWL, 0.3, 1, 2),
+    "alley_vending": spawn(f"{MODID}:vending_machine", "alley", ["midrise", "lowrise"], 0.25, 1),
+    # pavements: machines and stalls
+    "street_vending": spawn(f"{MODID}:vending_machine", "sidewalk", ["midrise", "lowrise", "highrise"], 0.2, 1, 2),
+    "street_bags": spawn(f"{MODID}:rubbish_bags", "sidewalk", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 2),
+    "stall_smoker": spawn("minecraft:smoker", "sidewalk", ["midrise", "lowrise"], 0.2, 1, 2),
+    # roofs: dishes and aerials
+    "roof_dish": spawn(f"{MODID}:satellite_dish", "roof", ["midrise", "lowrise", "neighborhood"], 0.5, 1, 3),
     "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["highrise", "midrise", "lowrise", "industrial"], 0.5, 1,
                          3),
 }

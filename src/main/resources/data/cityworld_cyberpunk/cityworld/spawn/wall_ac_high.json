@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_cyberpunk:air_conditioner",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "highrise",
+    "midrise"
+  ],
+  "at": "facade:10-60",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 3
+}

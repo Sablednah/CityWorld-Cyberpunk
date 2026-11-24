@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/wall_duct"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/wall_duct",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/wall_duct",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/wall_duct",
+      "y": 270
+    }
+  }
+}

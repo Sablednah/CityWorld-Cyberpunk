@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/satellite_dish"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/satellite_dish",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/satellite_dish",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/satellite_dish",
+      "y": 270
+    }
+  }
+}

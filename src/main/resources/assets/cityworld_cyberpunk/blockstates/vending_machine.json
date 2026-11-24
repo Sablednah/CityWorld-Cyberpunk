@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/vending_machine"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/vending_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/vending_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/vending_machine",
+      "y": 270
+    }
+  }
+}

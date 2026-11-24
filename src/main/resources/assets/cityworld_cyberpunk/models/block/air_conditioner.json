@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "cityworld_cyberpunk:block/clutter/ac_front",
+    "side": "cityworld_cyberpunk:block/clutter/ac_side",
+    "top": "cityworld_cyberpunk:block/clutter/ac_side",
+    "particle": "cityworld_cyberpunk:block/clutter/ac_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        3,
+        9
+      ],
+      "to": [
+        15,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}
