@@ -3,7 +3,9 @@
   "textures": {
     "side": "cityworld_cyberpunk:block/clutter/dumpster_side",
     "lid": "cityworld_cyberpunk:block/clutter/dumpster_lid",
-    "particle": "cityworld_cyberpunk:block/clutter/dumpster_side"
+    "particle": "cityworld_cyberpunk:block/clutter/dumpster_side",
+    "inside": "cityworld_cyberpunk:block/clutter/bin_rubbish",
+    "wall": "cityworld_cyberpunk:block/clutter/bin_wall"
   },
   "elements": [
     {
@@ -122,6 +124,125 @@
         ],
         "axis": "x",
         "angle": 45
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#inside",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        2
+      ],
+      "to": [
+        15,
+        20,
+        3
+      ],
+      "faces": {
+        "south": {
+          "texture": "#wall",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wall",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        14
+      ],
+      "to": [
+        15,
+        20,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wall",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wall",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        16,
+        2
+      ],
+      "to": [
+        15,
+        20,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#wall",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wall",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
       }
     }
   ]

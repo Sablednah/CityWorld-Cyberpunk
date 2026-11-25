@@ -468,6 +468,24 @@ def clutter_texture(kind):
     elif kind == "vending_side":
         fill((34, 36, 52), 5)
         frame((70, 74, 96))
+    elif kind == "bin_wall":  # the inside of a bin: dark, stained metal
+        fill((44, 46, 48), 6)
+        for _ in range(8):
+            x = rnd.randrange(16)
+            for y in range(rnd.randint(6, 12), 16):
+                px[y][x] = (58, 50, 38)
+    elif kind == "bin_rubbish":  # what fills it: black bags, paper, a can, a bottle
+        fill((26, 27, 29), 6)
+        for _ in range(7):
+            cx, cy, r = rnd.randrange(16), rnd.randrange(16), rnd.randint(2, 4)
+            for y in range(max(0, cy - r), min(16, cy + r)):
+                for x in range(max(0, cx - r), min(16, cx + r)):
+                    if (x - cx) ** 2 + (y - cy) ** 2 < r * r:
+                        px[y][x] = shade((40, 42, 46), (x - cx) * 3 - (y - cy) * 3)
+        for colour in ((214, 210, 196), (200, 190, 150), (120, 150, 90), (170, 60, 50), (90, 140, 170), (214, 210, 196)):
+            x, y = rnd.randrange(1, 14), rnd.randrange(1, 14)
+            for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1))[:rnd.randint(2, 4)]:
+                px[y + dy][x + dx] = shade(colour, rnd.randint(-10, 10))
     elif kind == "duct":
         for y in range(16):
             for x in range(16):
@@ -839,6 +857,21 @@ def element(box, faces, glow=False, uv=True):
     return e
 
 
+def bin_inside(x0, z0, x1, z1, top, fill_top, open_sides=()):
+    """The inside of an open-topped box (a bin): one-pixel walls lining it, facing in, and a fill of rubbish
+    below the rim. open_sides: walls left out (a dumpster half's shared side)."""
+    els = [element((x0 + 1 if "west" not in open_sides else x0, 0, z0 + 1, x1 - 1 if "east" not in open_sides else x1,
+                    fill_top, z1 - 1), {"up": "#inside"})]
+    walls = {"north": ((x0, fill_top, z0, x1, top, z0 + 1), "south"),
+             "south": ((x0, fill_top, z1 - 1, x1, top, z1), "north"),
+             "west": ((x0, fill_top, z0, x0 + 1, top, z1), "east"),
+             "east": ((x1 - 1, fill_top, z0, x1, top, z1), "west")}
+    for side, (box, inward) in walls.items():
+        if side not in open_sides:
+            els.append(element(box, {inward: "#wall", "up": "#wall"}))
+    return els
+
+
 def loot_and_lang(lang, bid, name, half=None):
     entry = {"type": "minecraft:item", "name": f"{MODID}:{bid}"}
     pool = {"rolls": 1, "entries": [entry], "conditions": [{"condition": "minecraft:survives_explosion"}]}
@@ -870,8 +903,10 @@ def shaped(lang):
                 lid_el["rotation"] = {"origin": [8, 22, 15], "axis": "x", "angle": 45}
             write(os.path.join(ASSETS, "models/block", f"dumpster_{typ}{'_open' if opened else ''}.json"), {
                 "parent": "minecraft:block/block",
-                "textures": {"side": c("dumpster_side"), "lid": c("dumpster_lid"), "particle": c("dumpster_side")},
-                "elements": [element((x0, 0, 2, x1, 20, 15), body), lid_el]})
+                "textures": {"side": c("dumpster_side"), "lid": c("dumpster_lid"), "particle": c("dumpster_side"),
+                             "inside": c("bin_rubbish"), "wall": c("bin_wall")},
+                "elements": [element((x0, 0, 2, x1, 20, 15), body), lid_el]
+                + bin_inside(x0, 2, x1, 15, 20, 16, (drop,) if drop else ())})
     variants = {}
     for facing, rot in FACINGS:
         for typ in ("single", "left", "right"):
@@ -957,7 +992,7 @@ def shaped(lang):
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/market_stall_lower"}})
     loot_and_lang(lang, "market_stall", "Market Stall", half="lower")
     # the garbage can, the right way up: a ribbed body with its band under the lid, a lid that overhangs it, a handle
-    for kind in ("can_rim", "can_side", "can_lid"):
+    for kind in ("can_rim", "can_side", "can_lid", "bin_wall", "bin_rubbish"):
         clutter_texture(kind).save(os.path.join(ASSETS, "textures/block/clutter", kind + ".png"))
     side4 = lambda t, v0, v1: {f: {"texture": t, "uv": [0, v0, 16, v1]} for f in ("north", "south", "west", "east")}
     body = {"from": [3.5, 0, 3.5], "to": [12.5, 12, 12.5],
@@ -972,8 +1007,9 @@ def shaped(lang):
             parts = [dict(p, rotation={"origin": [8, 14, 13], "axis": "x", "angle": 45}) for p in parts]
         write(os.path.join(ASSETS, "models/block", f"garbage_can{'_open' if opened else ''}.json"), {
             "parent": "minecraft:block/block",
-            "textures": {"side": c("can_side"), "lid": c("can_lid"), "rim": c("can_rim"), "particle": c("can_side")},
-            "elements": [body] + parts})
+            "textures": {"side": c("can_side"), "lid": c("can_lid"), "rim": c("can_rim"), "particle": c("can_side"),
+                         "inside": c("bin_rubbish"), "wall": c("bin_wall")},
+            "elements": [body] + parts + bin_inside(3.5, 3.5, 12.5, 12.5, 12, 9)})
     variants = {}
     for facing, rot in FACINGS:
         for opened in ("false", "true"):
