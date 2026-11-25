@@ -1,0 +1,19 @@
+{
+  "block": "cityworld_cyberpunk:vent_plate",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise",
+    "industrial"
+  ],
+  "at": "facade:3-24",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 3
+}

@@ -1,0 +1,18 @@
+{
+  "block": "cityworld_cyberpunk:exhaust_fan",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "industrial"
+  ],
+  "at": "facade:2-12",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 2
+}

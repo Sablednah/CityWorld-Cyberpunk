@@ -24,13 +24,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A wall duct: a square duct a little off its wall that joins the ducts above, below and beside it on the same wall
  * (same block, same facing), so a run branches into a T or a cross the way redstone does; a duct with one neighbour
  * or none turns back into the wall (the model's elbow). {@code left} is clockwise of {@code facing}, as on the
- * neon signs. CityWorld's spawn rows and stacks lay runs, and its neighbour pass joins them.
+ * neon signs. A duct also joins what it serves (tag {@code duct_joins}). CityWorld's spawn rows and stacks lay runs, and its neighbour pass joins them.
  */
 public class DuctBlock extends HorizontalDirectionalBlock {
 
     public static final MapCodec<DuctBlock> CODEC = simpleCodec(DuctBlock::new);
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN,
             LEFT = BooleanProperty.create("left"), RIGHT = BooleanProperty.create("right");
+    /** What a duct joins besides another duct on its wall (data: block tag cityworld_cyberpunk:duct_joins). */
+    public static final net.minecraft.tags.TagKey<Block> JOINS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.BLOCK,
+            net.minecraft.resources.Identifier.fromNamespaceAndPath("cityworld_cyberpunk", "duct_joins"));
 
     public DuctBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -61,7 +65,8 @@ public class DuctBlock extends HorizontalDirectionalBlock {
 
     private boolean joins(BlockState state, BlockGetter level, BlockPos pos) {
         BlockState there = level.getBlockState(pos);
-        return there.is(this) && there.getValue(FACING) == state.getValue(FACING);
+        // another duct on the same wall, or what a duct serves (an air-conditioner, a vent box, a fan, a grille)
+        return there.is(this) ? there.getValue(FACING) == state.getValue(FACING) : there.is(JOINS);
     }
 
     private BlockState joined(BlockState state, BlockGetter level, BlockPos pos) {

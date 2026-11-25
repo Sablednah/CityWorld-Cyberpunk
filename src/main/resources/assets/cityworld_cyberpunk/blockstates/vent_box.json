@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/vent_box"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/vent_box",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/vent_box",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/vent_box",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:yagi_aerial[facing=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood"
+  ],
+  "at": "roof",
+  "odds": 0.4,
+  "count": 1,
+  "count_max": 3
+}

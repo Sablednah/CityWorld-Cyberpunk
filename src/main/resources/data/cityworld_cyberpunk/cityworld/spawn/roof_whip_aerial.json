@@ -1,0 +1,19 @@
+{
+  "block": "cityworld_cyberpunk:whip_aerial[facing=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise",
+    "industrial"
+  ],
+  "at": "roof",
+  "odds": 0.45,
+  "count": 1,
+  "count_max": 3
+}

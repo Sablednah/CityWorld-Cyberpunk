@@ -36,6 +36,10 @@ public final class FireEscapeBlocks {
     public static final DeferredBlock<StairBlock> STAIRS = add("fire_escape_stairs",
             p -> new StairBlock(Blocks.IRON_BLOCK.defaultBlockState(), p), IRON);
     public static final DeferredBlock<IronBarsBlock> RAILING = add("fire_escape_railing", IronBarsBlock::new, IRON);
+    /** The wall kit's grille (the rest of the kit is clutter): here for want of a better home. */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.VentPlateBlock> VENT_PLATE = add("vent_plate",
+            com.sablednah.cityworldcyberpunk.block.VentPlateBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
 
     private static <B extends Block> DeferredBlock<B> add(String id, java.util.function.Function<BlockBehaviour.Properties, B> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {

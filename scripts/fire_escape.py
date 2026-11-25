@@ -268,6 +268,6 @@ def fire_escape(lang, write, assets, data):
     out = os.path.join(data, MODID, "structure/fire_escape")
     os.makedirs(out, exist_ok=True)
     for name, cells in pieces().items():
-        with gzip.open(os.path.join(out, name + ".nbt"), "wb") as f:
+        with gzip.GzipFile(os.path.join(out, name + ".nbt"), "wb", mtime=0) as f:
             f.write(template(cells, (6, 4, max(z for _, _, z in cells) + 1)))
     return ids

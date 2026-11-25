@@ -21,8 +21,10 @@ import net.minecraft.world.phys.AABB;
  */
 public class CableBlockEntity extends BlockEntity {
 
-    public static final String SPAN = "cityworld_span";
+    public static final String SPAN = "cityworld_span", SPANS = "cityworld_spans";
     private int[] span;
+    /** Every wire from this bracket, three ints (dx, dy, dz) each; CityWorld's {@code fan} writes several. */
+    private int[] spans;
 
     public CableBlockEntity(BlockPos pos, BlockState state) {
         super(CyberBlockEntities.CABLE.get(), pos, state);
@@ -33,8 +35,14 @@ public class CableBlockEntity extends BlockEntity {
         return span;
     }
 
+    /** Every wire's far end, three ints each, or null: {@code cityworld_spans}, else the one {@code cityworld_span}. */
+    public int[] spans() {
+        return spans != null ? spans : span;
+    }
+
     public void setSpan(int[] span) {
         this.span = span == null || span.length != 3 ? null : span.clone();
+        this.spans = null;
         setChanged();
     }
 
@@ -42,6 +50,7 @@ public class CableBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         span = input.getIntArray(SPAN).filter(a -> a.length == 3).orElse(null);
+        spans = input.getIntArray(SPANS).filter(a -> a.length >= 3 && a.length % 3 == 0).orElse(null);
     }
 
     @Override
@@ -49,6 +58,8 @@ public class CableBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         if (span != null)
             output.putIntArray(SPAN, span);
+        if (spans != null)
+            output.putIntArray(SPANS, spans);
     }
 
     @Override
@@ -64,8 +75,12 @@ public class CableBlockEntity extends BlockEntity {
     /** The box the cable can be seen in: both ends and the sag below them. */
     public AABB renderBox() {
         BlockPos pos = getBlockPos();
-        if (span == null)
-            return new AABB(pos);
-        return new AABB(pos).minmax(new AABB(pos.offset(span[0], span[1], span[2]))).inflate(1, 3, 1);
+        int[] all = spans();
+        AABB box = new AABB(pos);
+        if (all == null)
+            return box;
+        for (int i = 0; i + 2 < all.length; i += 3)
+            box = box.minmax(new AABB(pos.offset(all[i], all[i + 1], all[i + 2])));
+        return box.inflate(1, 3, 1);
     }
 }

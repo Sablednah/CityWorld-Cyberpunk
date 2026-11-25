@@ -42,3 +42,6 @@ art/*/sounds/*.mp3
 
 ### JDKs are shared with CityWorld-ReForged through a symlink ###
 /tools
+
+# python
+__pycache__/

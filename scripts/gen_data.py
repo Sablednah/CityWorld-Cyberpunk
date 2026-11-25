@@ -209,7 +209,8 @@ SETTINGS = {
 
 # Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
 # of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
-def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0, run=None, lots=None):
+def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0, run=None, lots=None, fan=1,
+          spread=0):
     out = {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
            "count_max": count_max}
     if lots:
@@ -222,7 +223,17 @@ def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0
         out["lift"] = lift  # that many blocks above its spot (CityWorld 7.4)
     if run:
         out["run"] = run  # "across": the row runs away from the wall to the next thing (CityWorld 7.4)
+    if fan > 1:
+        out["fan"] = fan  # a span's wires from the one bracket (CityWorld 7.4)
+    if spread:
+        out["spread"] = spread  # how far off square a span's far end may stand (CityWorld 7.4)
     return out
+
+
+def wall_piece(name, at, odds, districts=None):
+    """A box joined to its duct, as one structure piece (scripts/wall_kit.py writes them)."""
+    return {"structure": f"{MODID}:wall/{name}", "styles": [SET], "districts": districts or SPRAWL, "at": at,
+            "odds": odds, "count": 1, "count_max": 2}
 
 
 def bin_with(kind):
@@ -289,8 +300,20 @@ SPAWNS = {
     "blade_red": spawn(sign("red"), "facade:5", ["midrise", "lowrise"], 0.3, 1, 0, row=1, stack=4),
     "blade_purple": spawn(sign("purple"), "facade:9", ["midrise", "highrise"], 0.25, 1, 0, row=1, stack=5),
     # the retrofit: boxes and ducts bolted to the walls
-    "wall_ac": spawn(f"{MODID}:air_conditioner", "facade:4-30", SPRAWL, 0.7, 1, 6),
-    "wall_ac_high": spawn(f"{MODID}:air_conditioner", "facade:10-60", ["highrise", "midrise"], 0.3, 1, 3),
+    # (thinned: a wall of bare units read as "AC acne"; now fewer, many on their ducts, among other boxes)
+    "wall_ac": spawn(f"{MODID}:air_conditioner", "facade:4-30", SPRAWL, 0.4, 1, 3),
+    "wall_ac_high": spawn(f"{MODID}:air_conditioner", "facade:10-60", ["highrise", "midrise"], 0.2, 1, 2),
+    "wall_vent_box": spawn(f"{MODID}:vent_box", "facade:2-20", SPRAWL + ["industrial"], 0.4, 1, 3),
+    "wall_fan": spawn(f"{MODID}:exhaust_fan", "facade:2-12", SPRAWL + ["industrial"], 0.3, 1, 2),
+    "wall_junction_box": spawn(f"{MODID}:junction_box", "facade:1-3", SPRAWL + ["industrial"], 0.35, 1, 2),
+    # vent plates: one, or a grille of them three wide and two high, joined into one panel
+    "wall_vent_plate": spawn(f"{MODID}:vent_plate", "facade:3-24", SPRAWL + ["highrise", "industrial"], 0.35, 1, 3),
+    "wall_vent_grille": spawn(f"{MODID}:vent_plate", "facade:4-20", SPRAWL + ["highrise", "industrial"], 0.25, 1, 2,
+                              row=3, stack=2),
+    # boxes on their ducts (structure pieces, CityWorld 7.4): the duct joins the box it serves
+    **{f"wall_{name}": wall_piece(name, at, odds) for name, at, odds in (
+        ("ac_riser", "facade:4-24", 0.35), ("ac_riser_tall", "facade:4-30", 0.2), ("ac_run", "facade:4-24", 0.25),
+        ("ac_pair", "facade:4-24", 0.2), ("vent_riser", "facade:2-16", 0.25), ("fan_run", "facade:2-12", 0.2))},
     # ducts: runs along the wall and risers up it; where one meets another they join (a T, a cross)
     "wall_duct": spawn(f"{MODID}:wall_duct", "facade:1-12", SPRAWL, 0.35, 1, 3, row=5),
     "wall_duct_riser": spawn(f"{MODID}:wall_duct", "facade:2-8", SPRAWL, 0.35, 1, 2, stack=6),
@@ -322,6 +345,15 @@ SPAWNS = {
                                  run="span"),
     "street_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "facade:5-16", SPRAWL + ["highrise"], 0.95, 3, 9,
                                run="span", lots=["RoadLot"]),
+    # bundles: several wires from one bracket to brackets close together on the far side, at an angle as often
+    # as square
+    "street_cable_bundle": spawn(f"{MODID}:cable_bracket[size=*]", "facade:6-14", SPRAWL + ["highrise"], 0.7, 1, 4,
+                                 run="span", lots=["RoadLot"], fan=4, spread=3),
+    "gap_cable_bundle": spawn(f"{MODID}:cable_bracket[size=*]", "gap", SPRAWL + ["highrise"], 0.6, 1, 3, lift=7,
+                              run="span", fan=3, spread=2),
+    # slung on the one building: bracket to bracket along a wall, level, sloping or near straight down
+    "wall_cable_drape": spawn(f"{MODID}:cable_bracket[size=*]", "facade:3-20", SPRAWL + ["highrise"], 0.6, 1, 4,
+                              row=8, run="drape", fan=2, spread=6),
     "street_cable_span_low": spawn(f"{MODID}:cable_bracket[size=0]", "facade:4-8", ["lowrise", "neighborhood", "midrise"],
                                    0.6, 1, 4, run="span", lots=["RoadLot"]),
     "gap_cable_taut": spawn(f"{MODID}:power_cable", "gap", SPRAWL, 0.3, 1, 2, row=16, lift=8, run="across"),
@@ -332,7 +364,10 @@ SPAWNS = {
                             lift=12, run="across"),
     "street_beam": spawn(f"{MODID}:steel_truss", "facade:10-18", SPRAWL + ["highrise"], 0.06, 1, 1, row=16,
                          run="across", lots=["RoadLot"]),
-    "gap_ac": spawn(f"{MODID}:air_conditioner", "facade:2-14", SPRAWL, 0.4, 1, 4),
+    "gap_ac": spawn(f"{MODID}:air_conditioner", "facade:2-14", SPRAWL, 0.25, 1, 2),
+    "gap_ac_riser": wall_piece("ac_riser", "alley", 0.3),
+    "gap_fan_run": wall_piece("fan_run", "alley", 0.2),
+    "gap_vent_box": spawn(f"{MODID}:vent_box", "facade:2-10", SPRAWL, 0.3, 1, 2),
     # slums: pipes run along the walls, girders braced up the corners of the poorest blocks
     "slum_pipes": spawn(f"{MODID}:wall_pipe", "facade:2-10", ["lowrise", "industrial", "neighborhood"], 0.5, 1, 2,
                         row=6),
@@ -355,7 +390,11 @@ SPAWNS = {
     "market_vending": spawn(f"{MODID}:vending_machine", "market", ["midrise", "lowrise"], 0.15, 1),
     "market_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
     # roofs: dishes and aerials
-    "roof_dish": spawn(f"{MODID}:satellite_dish", "roof", ["midrise", "lowrise", "neighborhood"], 0.5, 1, 3),
+    "roof_dish": spawn(f"{MODID}:satellite_dish[facing=*]", "roof", ["midrise", "lowrise", "neighborhood", "highrise"],
+                       0.5, 1, 3),
+    "roof_whip_aerial": spawn(f"{MODID}:whip_aerial[facing=*]", "roof", SPRAWL + ["highrise", "industrial"], 0.45, 1, 3),
+    "roof_yagi_aerial": spawn(f"{MODID}:yagi_aerial[facing=*]", "roof", ["midrise", "lowrise", "neighborhood"], 0.4, 1, 3),
+    "roof_fan": spawn(f"{MODID}:vent_box[facing=*]", "roof", SPRAWL + ["highrise", "industrial"], 0.3, 1, 3),
     "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["highrise", "midrise", "lowrise", "industrial"], 0.5, 1,
                          3),
 }

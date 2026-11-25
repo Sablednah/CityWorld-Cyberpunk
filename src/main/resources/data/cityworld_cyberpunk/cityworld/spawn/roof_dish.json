@@ -1,12 +1,13 @@
 {
-  "block": "cityworld_cyberpunk:satellite_dish",
+  "block": "cityworld_cyberpunk:satellite_dish[facing=*]",
   "styles": [
     "cyberpunk"
   ],
   "districts": [
     "midrise",
     "lowrise",
-    "neighborhood"
+    "neighborhood",
+    "highrise"
   ],
   "at": "roof",
   "odds": 0.5,

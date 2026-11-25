@@ -46,6 +46,11 @@
     "cityworld_cyberpunk:air_conditioner",
     "cityworld_cyberpunk:wall_vending_machine",
     "cityworld_cyberpunk:satellite_dish",
+    "cityworld_cyberpunk:whip_aerial",
+    "cityworld_cyberpunk:yagi_aerial",
+    "cityworld_cyberpunk:vent_box",
+    "cityworld_cyberpunk:exhaust_fan",
+    "cityworld_cyberpunk:junction_box",
     "cityworld_cyberpunk:crate_stack",
     "cityworld_cyberpunk:sidewalk_step",
     "cityworld_cyberpunk:flattened_cardboard",
@@ -84,6 +89,7 @@
     "cityworld_cyberpunk:rusty_metal_ladder",
     "cityworld_cyberpunk:fire_escape_grate",
     "cityworld_cyberpunk:fire_escape_stairs",
-    "cityworld_cyberpunk:fire_escape_railing"
+    "cityworld_cyberpunk:fire_escape_railing",
+    "cityworld_cyberpunk:vent_plate"
   ]
 }

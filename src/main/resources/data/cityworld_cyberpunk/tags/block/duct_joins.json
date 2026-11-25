@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:air_conditioner",
+    "cityworld_cyberpunk:vent_box",
+    "cityworld_cyberpunk:exhaust_fan",
+    "cityworld_cyberpunk:vent_plate"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "block": "cityworld_cyberpunk:cable_bracket[size=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise"
+  ],
+  "at": "facade:3-20",
+  "odds": 0.6,
+  "count": 1,
+  "count_max": 4,
+  "row": 8,
+  "run": "drape",
+  "fan": 2,
+  "spread": 6
+}

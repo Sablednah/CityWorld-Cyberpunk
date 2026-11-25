@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/exhaust_fan"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/exhaust_fan",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/exhaust_fan",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/exhaust_fan",
+      "y": 270
+    }
+  }
+}

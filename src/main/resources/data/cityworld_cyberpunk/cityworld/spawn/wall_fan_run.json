@@ -1,0 +1,17 @@
+{
+  "structure": "cityworld_cyberpunk:wall/fan_run",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "facade:2-12",
+  "odds": 0.2,
+  "count": 1,
+  "count_max": 2
+}

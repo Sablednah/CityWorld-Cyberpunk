@@ -1,0 +1,17 @@
+{
+  "structure": "cityworld_cyberpunk:wall/ac_riser",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "facade:4-24",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 2
+}

@@ -178,7 +178,12 @@ public final class CyberBlocks {
         add("white_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         clutter("air_conditioner", 0, 1, 3, 9, 15, 13, 16);
         clutter("wall_vending_machine", 8, 2, 1, 10, 14, 15, 16);
-        clutter("satellite_dish", 0, 3, 0, 3, 13, 10, 13);
+        clutter("satellite_dish", 0, 3, 0, 5, 13, 14, 15);
+        clutter("whip_aerial", 0, 5, 0, 9, 11, 16, 15);
+        clutter("yagi_aerial", 0, 6, 0, 11, 10, 13, 15);
+        clutter("vent_box", 0, 3, 3, 10, 13, 12, 16);
+        clutter("exhaust_fan", 0, 1, 1, 9, 15, 15, 16);
+        clutter("junction_box", 0, 4, 0, 12, 12, 14, 16);
         clutter("crate_stack", 0, 1, 0, 1, 15, 13, 15);
         clutter("sidewalk_step", 0, 0, 0, 0, 16, 8, 5);
         clutter("flattened_cardboard", 0, 1, 0, 1, 15, 1, 15);

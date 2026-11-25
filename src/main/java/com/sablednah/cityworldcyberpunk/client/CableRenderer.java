@@ -29,9 +29,9 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
     private static final float[] WIDTH = { 0.045F, 0.075F, 0.12F };
 
     public static class State extends BlockEntityRenderState {
-        boolean has;
-        int dx, dy, dz, size, farLight;
-        boolean farBracket;
+        /** Each wire: dx, dy, dz, the far end's light, whether a bracket stands there (1/0), its facing (2D value). */
+        int[] wires = new int[0];
+        int size;
         Direction facing = Direction.NORTH;
     }
 
@@ -47,58 +47,95 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
     public void extractRenderState(CableBlockEntity cable, State state, float partialTick, Vec3 camera,
             ModelFeatureRenderer.CrumblingOverlay crumbling) {
         BlockEntityRenderState.extractBase(cable, state, crumbling);
-        int[] span = cable.span();
-        state.has = span != null;
-        if (!state.has)
+        int[] all = cable.spans();
+        if (all == null) {
+            state.wires = new int[0];
             return;
-        state.dx = span[0];
-        state.dy = span[1];
-        state.dz = span[2];
+        }
         state.size = state.blockState.hasProperty(CableBracketBlock.SIZE) ? state.blockState.getValue(CableBracketBlock.SIZE) : 0;
         state.facing = state.blockState.hasProperty(HorizontalDirectionalBlock.FACING)
                 ? state.blockState.getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
-        var farPos = cable.getBlockPos().offset(span[0], span[1], span[2]);
-        state.farLight = cable.getLevel() == null ? state.lightCoords : LevelRenderer.getLightColor(cable.getLevel(), farPos);
-        // CityWorld writes no far bracket where the far end is past the chunk it drew from: then the cable is fixed
-        // straight to the wall, and this draws the fixing
-        state.farBracket = cable.getLevel() != null && cable.getLevel().getBlockState(farPos).is(cable.getBlockState().getBlock());
+        int n = all.length / 3;
+        state.wires = new int[n * 6];
+        for (int i = 0; i < n; i++) {
+            int dx = all[i * 3], dy = all[i * 3 + 1], dz = all[i * 3 + 2];
+            var farPos = cable.getBlockPos().offset(dx, dy, dz);
+            var level = cable.getLevel();
+            var farState = level == null ? null : level.getBlockState(farPos);
+            boolean bracket = farState != null && farState.is(cable.getBlockState().getBlock());
+            // CityWorld writes no far bracket where the far end is past the chunk it drew from: then the cable is
+            // fixed straight to the wall, and this draws the fixing. Which wall: across the way (the far end lies out
+            // from this wall), or this same wall (a drape)
+            Direction farFacing = bracket && farState.hasProperty(HorizontalDirectionalBlock.FACING)
+                    ? farState.getValue(HorizontalDirectionalBlock.FACING)
+                    : (dx * state.facing.getStepX() + dz * state.facing.getStepZ() >= 2 ? state.facing.getOpposite() : state.facing);
+            state.wires[i * 6] = dx;
+            state.wires[i * 6 + 1] = dy;
+            state.wires[i * 6 + 2] = dz;
+            state.wires[i * 6 + 3] = level == null ? state.lightCoords : LevelRenderer.getLightColor(level, farPos);
+            state.wires[i * 6 + 4] = bracket ? 1 : 0;
+            state.wires[i * 6 + 5] = farFacing.get2DDataValue();
+        }
     }
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        if (!state.has)
+        int n = state.wires.length / 6;
+        if (n == 0)
             return;
         // from the tip of this bracket to the tip of the far one: each stands out 5/16 from its wall
         float out = 0.5F - 5F / 16F;
-        float sx = 0.5F - state.facing.getStepX() * out, sy = 8.5F / 16F, sz = 0.5F - state.facing.getStepZ() * out;
-        float farOut = state.farBracket ? out : 0.5F - 1F / 16F; // a bracket's tip, or the wall's face
-        float ex = state.dx + 0.5F + state.facing.getStepX() * farOut, ey = state.dy + sy,
-                ez = state.dz + 0.5F + state.facing.getStepZ() * farOut;
-        float run = Mth.sqrt((ex - sx) * (ex - sx) + (ez - sz) * (ez - sz));
-        float sag = 0.15F + run * 0.055F;
-        float w = WIDTH[Mth.clamp(state.size, 0, 2)] / 2;
-        // across the cable, level: a horizontal normal to its run
-        float nx = run == 0 ? w : -(ez - sz) / run * w, nz = run == 0 ? 0 : (ex - sx) / run * w;
-        int near = state.lightCoords, far = state.farLight;
-        boolean fixing = !state.farBracket;
+        // the wires of a bundle leave the bracket a little apart, so they read as several
+        Direction side = state.facing.getClockWise();
         collector.submitCustomGeometry(pose, RenderTypes.textBackground(), (p, vc) -> {
-            float[] px = new float[STEPS + 1], py = new float[STEPS + 1], pz = new float[STEPS + 1];
-            for (int i = 0; i <= STEPS; i++) {
-                float t = i / (float) STEPS;
-                px[i] = Mth.lerp(t, sx, ex);
-                py[i] = Mth.lerp(t, sy, ey) - sag * 4 * t * (1 - t);
-                pz[i] = Mth.lerp(t, sz, ez);
+            for (int i = 0; i < n; i++) {
+                int dx = state.wires[i * 6], dy = state.wires[i * 6 + 1], dz = state.wires[i * 6 + 2];
+                boolean farBracket = state.wires[i * 6 + 4] == 1;
+                Direction farFacing = Direction.from2DDataValue(state.wires[i * 6 + 5]);
+                float offset = n == 1 ? 0 : (i - (n - 1) / 2F) * 0.09F;
+                float sx = 0.5F - state.facing.getStepX() * out + side.getStepX() * offset,
+                        sy = 8.5F / 16F + (i % 2) * 0.05F,
+                        sz = 0.5F - state.facing.getStepZ() * out + side.getStepZ() * offset;
+                float farOut = farBracket ? out : 0.5F - 1F / 16F; // a bracket's tip, or the wall's face
+                float ex = dx + 0.5F - farFacing.getStepX() * farOut, ey = dy + 8.5F / 16F,
+                        ez = dz + 0.5F - farFacing.getStepZ() * farOut;
+                float run = Mth.sqrt((ex - sx) * (ex - sx) + (ez - sz) * (ez - sz));
+                float length = Mth.sqrt(run * run + (ey - sy) * (ey - sy));
+                // a wire sags with its length, less as it hangs steeper
+                float sag = (0.15F + length * 0.055F) * (length == 0 ? 1 : run / length);
+                // each wire its own thickness round the bracket's: a bundle of thick and thin
+                int size = Mth.clamp(state.size + (Math.floorMod(dx * 31 + dy * 17 + dz * 7 + i, 3) - 1), 0, 2);
+                float w = WIDTH[size] / 2;
+                // across the cable: a horizontal normal to its run, or along the wall where it hangs straight down
+                float nx, nz;
+                if (run < 0.25F) {
+                    nx = side.getStepX() * w;
+                    nz = side.getStepZ() * w;
+                } else {
+                    nx = -(ez - sz) / run * w;
+                    nz = (ex - sx) / run * w;
+                }
+                int near = state.lightCoords, far = state.wires[i * 6 + 3];
+                float[] px = new float[STEPS + 1], py = new float[STEPS + 1], pz = new float[STEPS + 1];
+                for (int k = 0; k <= STEPS; k++) {
+                    float t = k / (float) STEPS;
+                    px[k] = Mth.lerp(t, sx, ex);
+                    py[k] = Mth.lerp(t, sy, ey) - sag * 4 * t * (1 - t);
+                    pz[k] = Mth.lerp(t, sz, ez);
+                }
+                float fx = nx, fz = nz, up = run < 0.25F ? 0 : w;
+                // where the wire is near vertical, its "top and bottom" faces turn to face out from the wall
+                float ox = run < 0.25F ? state.facing.getStepX() * w : 0, oz = run < 0.25F ? state.facing.getStepZ() * w : 0;
+                for (int k = 0; k < STEPS; k++) {
+                    int light = k < STEPS / 2 ? near : far;
+                    quad(vc, p, px, py, pz, k, -fx + ox, up, -fz + oz, fx + ox, up, fz + oz, 0.13F, light);
+                    quad(vc, p, px, py, pz, k, -fx - ox, -up, -fz - oz, fx - ox, -up, fz - oz, 0.05F, light);
+                    quad(vc, p, px, py, pz, k, fx + ox, up, fz + oz, fx - ox, -up, fz - oz, 0.09F, light);
+                    quad(vc, p, px, py, pz, k, -fx + ox, up, -fz + oz, -fx - ox, -up, -fz - oz, 0.09F, light);
+                }
+                if (!farBracket)
+                    cube(vc, p, ex, ey, ez, 0.09F, far);
             }
-            for (int i = 0; i < STEPS; i++) {
-                int light = i < STEPS / 2 ? near : far;
-                // four faces of the tube between two points: top, bottom, and the two sides
-                quad(vc, p, px, py, pz, i, -nx, w, -nz, nx, w, nz, 0.13F, light);
-                quad(vc, p, px, py, pz, i, -nx, -w, -nz, nx, -w, nz, 0.05F, light);
-                quad(vc, p, px, py, pz, i, nx, w, nz, nx, -w, nz, 0.09F, light);
-                quad(vc, p, px, py, pz, i, -nx, w, -nz, -nx, -w, -nz, 0.09F, light);
-            }
-            if (fixing)
-                cube(vc, p, ex, ey, ez, 0.09F, far);
         });
     }
 

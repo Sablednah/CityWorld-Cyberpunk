@@ -13,6 +13,7 @@ import random
 from PIL import Image
 
 import fire_escape
+import wall_kit
 import text_signs
 
 MODID = "cityworld_cyberpunk"
@@ -382,8 +383,13 @@ CLUTTER = [
     # the small one: on a wall at head height (the tall one is VENDING below)
     dict(id="wall_vending_machine", name="Wall Vending Machine", box=(2, 1, 10, 14, 15, 16), light=8,
          front="vending_front", side="vending_side", top="vending_side", glow_front=True),
-    dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 3, 13, 10, 13), light=0,
-         front="dish", side="dish", top="dish_top"),
+    # own_model: textures and model by wall_kit.py (a dish on its mast, aerials, boxes with vents)
+    dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 5, 13, 14, 15), light=0, own_model=True),
+    dict(id="whip_aerial", name="Whip Aerial", box=(5, 0, 9, 11, 16, 15), light=0, own_model=True),
+    dict(id="yagi_aerial", name="Yagi Aerial", box=(6, 0, 11, 10, 13, 15), light=0, own_model=True),
+    dict(id="vent_box", name="Vent Box", box=(3, 3, 10, 13, 12, 16), light=0, own_model=True),
+    dict(id="exhaust_fan", name="Exhaust Fan", box=(1, 1, 9, 15, 15, 16), light=0, own_model=True),
+    dict(id="junction_box", name="Junction Box", box=(4, 0, 12, 12, 14, 16), light=0, own_model=True),
     dict(id="crate_stack", name="Crate Stack", box=(1, 0, 1, 15, 13, 15), light=0,
          front="crate", side="crate", top="crate"),
     # the road kit's kerb: a lip in the road cell against the sidewalk (facing = toward the sidewalk), named as
@@ -612,6 +618,9 @@ def clutter(lang):
     for c in CLUTTER:
         bid = c["id"]
         ids.append(bid)
+        if c.get("own_model"):
+            write_clutter_state(lang, bid, c["name"])
+            continue
         for kind in (c["front"], c["side"], c["top"]):
             if kind not in drawn:
                 drawn.add(kind)
@@ -635,22 +644,26 @@ def clutter(lang):
             "textures": {"front": t("front"), "side": t("side"), "top": t("top"), "particle": t("side")},
             "elements": elements,
         })
-        variants = {}
-        for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-            v = {"model": f"{MODID}:block/{bid}"}
-            if rot:
-                v["y"] = rot
-            variants[f"facing={facing}"] = v
-        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": variants})
-        write(os.path.join(ASSETS, "items", bid + ".json"),
-              {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
-        write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
-            "type": "minecraft:block",
-            "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
-                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
-        })
-        lang[f"block.{MODID}.{bid}"] = c["name"]
+        write_clutter_state(lang, bid, c["name"])
     return ids
+
+
+def write_clutter_state(lang, bid, name):
+    variants = {}
+    for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        v = {"model": f"{MODID}:block/{bid}"}
+        if rot:
+            v["y"] = rot
+        variants[f"facing={facing}"] = v
+    write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", bid + ".json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
+    write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+    })
+    lang[f"block.{MODID}.{bid}"] = name
 
 
 # Fences: thin panels that join up like iron bars (the block IS vanilla's bars block with our textures). Three
@@ -1179,7 +1192,8 @@ def main():
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
     sign_ids = (signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + ducts(lang) + fences(lang) + lamp(lang)
-                + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA) + fire_escape.fire_escape(lang, write, ASSETS, DATA))
+                + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA) + fire_escape.fire_escape(lang, write, ASSETS, DATA)
+                + wall_kit.wall_kit(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))

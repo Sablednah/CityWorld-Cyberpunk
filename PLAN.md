@@ -33,6 +33,14 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
 - **World:** less nature and countryside, more highrise and midrise.
 - **Reference mods** (1000 Cyberpunk City Signs, Neon Signs Unlimited, Neon Alley): inspiration only. All three
   are all-rights-reserved; nothing of theirs is copied or depended on. What they do, as ideas, is in section 6.
+- **2026-11-25, after the cables:** ducts and pipes that join AC units and other boxes with vents; fewer AC
+  units ("AC acne"); a flat vent plate that joins its neighbours; more cables in varying thicknesses, in clusters,
+  from point to point on one building, at angles (vertical especially), several from one point ("like Immersive
+  Engineering's wires and relays"); a real satellite dish (a square plate at an angle on a stick, a pokey bit in
+  the middle) and aerials (vertical and Yagi); market stalls had vanished (the slab paving gave them nothing to
+  stand on: raise the rows round the stalls). **Still to build:** food trucks and small static kiosks in the
+  markets (his references: a counter kiosk with neon, stools and a canopy; a battered blue truck with a serving
+  hatch, an awning and a neon name board).
 
 ## 3. What the research says (the short version)
 
@@ -150,6 +158,12 @@ naming; the structure switches; the find/lot API.
 - **5.17 Quay crane parts** (built 2026-11-25): palette parts `quay/crane_mast`, `quay/crane_arm` (girders here).
 - **5.18 Structure pieces from a spawn file** (built 2026-11-25): `structure`, `structure_bottom`, `structure_top`,
   `every` stack a template up a wall while it lasts (fire escapes, ladder and stair kinds).
+- **5.19 Wires, more of them** (built 2026-11-25): spawn `fan` (several spans from one bracket: a bundle to far
+  ends close together), `spread` (a far end off square: angled across, and up or down), `run: drape` (bracket to
+  bracket on the same wall, level, sloping or near vertical); the bracket's block entity also gets
+  `cityworld_spans` (every far end, three ints each).
+- **5.20 Things stand on slabs** (built 2026-11-25): a bottom slab is a floor for every spot and is made whole
+  under what stands on it; a slab market paving is laid whole in the two rows along each kerb.
 
 **Still needed, in the order I would build them:**
 
@@ -329,6 +343,9 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 36 | A fire escape is many blocks in a fixed shape, a floor apart, as high as the wall: no spawn layout could say that | Spawn files stack structure templates (5.18) |
 | 37 | The stair fire escape (two deep) was refused in most alleys: the gap inside one chunk is often one block wide, and a six-wide piece from a random spot ran off the chunk | The piece slides along the wall; a one-deep ladder kind for narrow gaps (0 → 50 fire escapes in 17×17 chunks, up to 60 blocks high) |
 | 38 | Bins needed loot without CityWorld knowing they are bins | The spawn file sets `{LootTable:...}` in the block's data; CityWorld leaves a tabled container alone |
+| 39 | Market stalls vanished once the market paving became slabs: a slab's top is not "sturdy", so no spot was found | Slabs count as floors and are made whole under what stands on them; the stall rows are laid whole (5.20) |
+| 40 | A cable bracket held one wire, straight across: no bundles, no angles, nothing slung along one building | `fan`, `spread`, `run: drape`, and `cityworld_spans` for every wire (5.19) |
+| 41 | A duct beside an AC unit did not join it: a duct joined only ducts | The mod's duct joins a block tag (`duct_joins`), and the AC-on-a-duct is a structure piece (5.18), so the two are placed together |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

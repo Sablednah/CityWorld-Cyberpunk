@@ -8,7 +8,7 @@
     "midrise"
   ],
   "at": "facade:10-60",
-  "odds": 0.3,
+  "odds": 0.2,
   "count": 1,
-  "count_max": 3
+  "count_max": 2
 }
