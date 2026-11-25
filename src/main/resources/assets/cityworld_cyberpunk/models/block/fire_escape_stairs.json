@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "cityworld_cyberpunk:block/fire_escape_grate",
+    "top": "cityworld_cyberpunk:block/fire_escape_grate",
+    "side": "cityworld_cyberpunk:block/fire_escape_grate"
+  }
+}

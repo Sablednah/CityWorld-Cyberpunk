@@ -43,6 +43,7 @@ public class CyberpunkMod {
     public CyberpunkMod(IEventBus modEventBus) {
         LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
+        FireEscapeBlocks.init();
         CyberBlocks.BLOCKS.register(modEventBus);
         CyberBlocks.ITEMS.register(modEventBus);
         CyberBlockEntities.TYPES.register(modEventBus);

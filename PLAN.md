@@ -148,6 +148,8 @@ naming; the structure switches; the find/lot API.
   with its neon signs, whose text starts lit in a neon colour, so CityWorld's text needs no help. Signs inside a
   schematic keep their own blocks.
 - **5.17 Quay crane parts** (built 2026-11-25): palette parts `quay/crane_mast`, `quay/crane_arm` (girders here).
+- **5.18 Structure pieces from a spawn file** (built 2026-11-25): `structure`, `structure_bottom`, `structure_top`,
+  `every` stack a template up a wall while it lasts (fire escapes, ladder and stair kinds).
 
 **Still needed, in the order I would build them:**
 
@@ -324,6 +326,9 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 33 | 101 of 151 street cables were refused while the far end had to fall in the same chunk | A span may end in the next chunk; only its record says where, and the renderer draws the fixing on that wall |
 | 34 | Every sign CityWorld writes was oak or birch, with no way to name another | Two sign pools (5.16) |
 | 35 | Neon text needs to be lit from the start, and CityWorld writes plain text | The sign's block entity starts with lit, coloured default text; CityWorld only sets the words, so both survive |
+| 36 | A fire escape is many blocks in a fixed shape, a floor apart, as high as the wall: no spawn layout could say that | Spawn files stack structure templates (5.18) |
+| 37 | The stair fire escape (two deep) was refused in most alleys: the gap inside one chunk is often one block wide, and a six-wide piece from a random spot ran off the chunk | The piece slides along the wall; a one-deep ladder kind for narrow gaps (0 → 50 fire escapes in 17×17 chunks, up to 60 blocks high) |
+| 38 | Bins needed loot without CityWorld knowing they are bins | The spawn file sets `{LootTable:...}` in the block's data; CityWorld leaves a tabled container alone |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

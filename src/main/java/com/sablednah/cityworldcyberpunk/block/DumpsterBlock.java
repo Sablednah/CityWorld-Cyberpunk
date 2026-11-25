@@ -23,16 +23,19 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A dumpster, a block and a half tall, that joins a second one beside it into a double the way a chest does: the
  * same {@code type} property (single, left, right) with vanilla's meaning, so CityWorld's spawn files pair it with
- * {@code "row": 2} as they would chests. LEFT is the half whose partner is clockwise of its facing.
+ * {@code "row": 2} as they would chests. LEFT is the half whose partner is clockwise of its facing. Each half is its
+ * own bin of three rows under its own lid (a real dumpster has two), which lifts while it is open.
  */
-public class DumpsterBlock extends HorizontalDirectionalBlock {
+public class DumpsterBlock extends HorizontalDirectionalBlock implements net.minecraft.world.level.block.EntityBlock {
 
     public static final MapCodec<DumpsterBlock> CODEC = simpleCodec(DumpsterBlock::new);
     public static final EnumProperty<ChestType> TYPE = BlockStateProperties.CHEST_TYPE;
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty OPEN = BlockStateProperties.OPEN;
 
     public DumpsterBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TYPE, ChestType.SINGLE));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TYPE, ChestType.SINGLE)
+                .setValue(OPEN, false));
     }
 
     @Override
@@ -42,7 +45,7 @@ public class DumpsterBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, TYPE);
+        builder.add(FACING, TYPE, OPEN);
     }
 
     public static Direction partnerSide(BlockState state) {
@@ -103,4 +106,37 @@ public class DumpsterBlock extends HorizontalDirectionalBlock {
         };
     }
 
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new BinBlockEntity(pos, state);
+    }
+
+    @Override
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, net.minecraft.world.level.Level level,
+            BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
+        return BinBlock.open(level, pos, player);
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+            boolean moved) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    }
+
+    @Override
+    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof BinBlockEntity bin)
+            bin.recheckOpen();
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+            Direction direction) {
+        return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+    }
 }

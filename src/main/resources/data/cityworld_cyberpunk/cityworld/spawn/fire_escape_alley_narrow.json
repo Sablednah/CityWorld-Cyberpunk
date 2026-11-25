@@ -1,0 +1,20 @@
+{
+  "structure": "cityworld_cyberpunk:fire_escape/narrow_middle",
+  "structure_bottom": "cityworld_cyberpunk:fire_escape/narrow_bottom",
+  "structure_top": "cityworld_cyberpunk:fire_escape/narrow_top",
+  "every": 4,
+  "stack": 16,
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial"
+  ],
+  "at": "alley",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 3
+}

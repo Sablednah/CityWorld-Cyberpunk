@@ -1,5 +1,5 @@
 {
-  "block": "cityworld_cyberpunk:dumpster",
+  "block": "cityworld_cyberpunk:dumpster{LootTable:\"cityworld_cyberpunk:chests/dumpster\"}",
   "styles": [
     "cyberpunk"
   ],

@@ -110,6 +110,16 @@
         "block": "cityworld_cyberpunk:rusty_post",
         "weight": 1
       }
+    ],
+    "minecraft:ladder": [
+      {
+        "block": "cityworld_cyberpunk:metal_ladder",
+        "weight": 3
+      },
+      {
+        "block": "cityworld_cyberpunk:rusty_metal_ladder",
+        "weight": 1
+      }
     ]
   }
 }

@@ -1,0 +1,23 @@
+{
+  "structure": "cityworld_cyberpunk:fire_escape/middle",
+  "structure_bottom": "cityworld_cyberpunk:fire_escape/bottom",
+  "structure_top": "cityworld_cyberpunk:fire_escape/top",
+  "every": 4,
+  "stack": 16,
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial"
+  ],
+  "at": "facade:2",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 3,
+  "lots": [
+    "RoadLot"
+  ]
+}

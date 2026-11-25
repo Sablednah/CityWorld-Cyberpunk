@@ -45,7 +45,6 @@
     "cityworld_cyberpunk:white_neon_sign",
     "cityworld_cyberpunk:air_conditioner",
     "cityworld_cyberpunk:wall_vending_machine",
-    "cityworld_cyberpunk:garbage_can",
     "cityworld_cyberpunk:satellite_dish",
     "cityworld_cyberpunk:crate_stack",
     "cityworld_cyberpunk:sidewalk_step",
@@ -53,6 +52,7 @@
     "cityworld_cyberpunk:wall_pipe",
     "cityworld_cyberpunk:power_cable",
     "cityworld_cyberpunk:dumpster",
+    "cityworld_cyberpunk:garbage_can",
     "cityworld_cyberpunk:vending_machine",
     "cityworld_cyberpunk:rubbish_bags",
     "cityworld_cyberpunk:market_stall",
@@ -79,6 +79,11 @@
     "cityworld_cyberpunk:neon_sign",
     "cityworld_cyberpunk:neon_wall_sign",
     "cityworld_cyberpunk:neon_hanging_sign",
-    "cityworld_cyberpunk:neon_wall_hanging_sign"
+    "cityworld_cyberpunk:neon_wall_hanging_sign",
+    "cityworld_cyberpunk:metal_ladder",
+    "cityworld_cyberpunk:rusty_metal_ladder",
+    "cityworld_cyberpunk:fire_escape_grate",
+    "cityworld_cyberpunk:fire_escape_stairs",
+    "cityworld_cyberpunk:fire_escape_railing"
   ]
 }

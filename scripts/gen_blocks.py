@@ -12,6 +12,7 @@ import random
 
 from PIL import Image
 
+import fire_escape
 import text_signs
 
 MODID = "cityworld_cyberpunk"
@@ -381,8 +382,6 @@ CLUTTER = [
     # the small one: on a wall at head height (the tall one is VENDING below)
     dict(id="wall_vending_machine", name="Wall Vending Machine", box=(2, 1, 10, 14, 15, 16), light=8,
          front="vending_front", side="vending_side", top="vending_side", glow_front=True),
-    dict(id="garbage_can", name="Garbage Can", box=(3, 0, 3, 13, 14, 13), light=0,
-         front="can_side", side="can_side", top="can_lid"),
     dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 3, 13, 10, 13), light=0,
          front="dish", side="dish", top="dish_top"),
     dict(id="crate_stack", name="Crate Stack", box=(1, 0, 1, 15, 13, 15), light=0,
@@ -852,17 +851,22 @@ def shaped(lang):
         if drop:
             body.pop(drop)
             top.pop(drop)
-        write(os.path.join(ASSETS, "models/block", f"dumpster_{typ}.json"), {
-            "parent": "minecraft:block/block",
-            "textures": {"side": c("dumpster_side"), "lid": c("dumpster_lid"), "particle": c("dumpster_side")},
-            "elements": [element((x0, 0, 2, x1, 20, 15), body), element((x0, 20, 1, x1, 22, 15), top)]})
+        for opened in (False, True):
+            lid_el = element((x0, 20, 1, x1, 22, 15), top)
+            if opened:  # the lid swung up on its hinge along the back edge
+                lid_el["rotation"] = {"origin": [8, 22, 15], "axis": "x", "angle": 45}
+            write(os.path.join(ASSETS, "models/block", f"dumpster_{typ}{'_open' if opened else ''}.json"), {
+                "parent": "minecraft:block/block",
+                "textures": {"side": c("dumpster_side"), "lid": c("dumpster_lid"), "particle": c("dumpster_side")},
+                "elements": [element((x0, 0, 2, x1, 20, 15), body), lid_el]})
     variants = {}
     for facing, rot in FACINGS:
         for typ in ("single", "left", "right"):
-            v = {"model": f"{MODID}:block/dumpster_{typ}"}
-            if rot:
-                v["y"] = rot
-            variants[f"facing={facing},type={typ}"] = v
+            for opened in ("false", "true"):
+                v = {"model": f"{MODID}:block/dumpster_{typ}{'_open' if opened == 'true' else ''}"}
+                if rot:
+                    v["y"] = rot
+                variants[f"facing={facing},open={opened},type={typ}"] = v
     write(os.path.join(ASSETS, "blockstates", "dumpster.json"), {"variants": variants})
     write(os.path.join(ASSETS, "items", "dumpster.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/dumpster_single"}})
@@ -940,7 +944,8 @@ def shaped(lang):
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/market_stall_lower"}})
     loot_and_lang(lang, "market_stall", "Market Stall", half="lower")
     # the garbage can, the right way up: a ribbed body with its band under the lid, a lid that overhangs it, a handle
-    clutter_texture("can_rim").save(os.path.join(ASSETS, "textures/block/clutter", "can_rim.png"))
+    for kind in ("can_rim", "can_side", "can_lid"):
+        clutter_texture(kind).save(os.path.join(ASSETS, "textures/block/clutter", kind + ".png"))
     side4 = lambda t, v0, v1: {f: {"texture": t, "uv": [0, v0, 16, v1]} for f in ("north", "south", "west", "east")}
     body = {"from": [3.5, 0, 3.5], "to": [12.5, 12, 12.5],
             "faces": dict(side4("#side", 4, 16), down={"texture": "#lid"})}
@@ -948,10 +953,25 @@ def shaped(lang):
            "faces": dict(side4("#rim", 0, 2), up={"texture": "#lid"}, down={"texture": "#rim"})}
     handle = {"from": [6, 14, 7.5], "to": [10, 15, 8.5],
               "faces": dict(side4("#rim", 4, 5), up={"texture": "#rim"})}
-    write(os.path.join(ASSETS, "models/block", "garbage_can.json"), {
-        "parent": "minecraft:block/block",
-        "textures": {"side": c("can_side"), "lid": c("can_lid"), "rim": c("can_rim"), "particle": c("can_side")},
-        "elements": [body, lid, handle]})
+    for opened in (False, True):
+        parts = [lid, handle]
+        if opened:  # lid and handle swung back on a hinge at the back of the rim
+            parts = [dict(p, rotation={"origin": [8, 14, 13], "axis": "x", "angle": 45}) for p in parts]
+        write(os.path.join(ASSETS, "models/block", f"garbage_can{'_open' if opened else ''}.json"), {
+            "parent": "minecraft:block/block",
+            "textures": {"side": c("can_side"), "lid": c("can_lid"), "rim": c("can_rim"), "particle": c("can_side")},
+            "elements": [body] + parts})
+    variants = {}
+    for facing, rot in FACINGS:
+        for opened in ("false", "true"):
+            v = {"model": f"{MODID}:block/garbage_can{'_open' if opened == 'true' else ''}"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing},open={opened}"] = v
+    write(os.path.join(ASSETS, "blockstates", "garbage_can.json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", "garbage_can.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/garbage_can"}})
+    loot_and_lang(lang, "garbage_can", "Garbage Can")
     # cardboard: boxes of three sizes, neat or crumpled (squashed lower, the wet texture), turned to any of sixteen
     # angles as a skull is: the blockstate turns by quarters, the model by the eighth-turns between (-22.5, -45,
     # +22.5 with the next quarter: an element may turn at most 45 degrees)
@@ -989,7 +1009,7 @@ def shaped(lang):
     write(os.path.join(ASSETS, "items", "cardboard_boxes.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/cardboard_boxes_2_0"}})
     loot_and_lang(lang, "cardboard_boxes", "Cardboard Boxes")
-    return ["dumpster", "vending_machine", "rubbish_bags", "market_stall", "cardboard_boxes"]
+    return ["dumpster", "garbage_can", "vending_machine", "rubbish_bags", "market_stall", "cardboard_boxes"]
 
 
 def ducts(lang):
@@ -1159,7 +1179,7 @@ def main():
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
     sign_ids = (signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + ducts(lang) + fences(lang) + lamp(lang)
-                + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA))
+                + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA) + fire_escape.fire_escape(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -1219,6 +1239,9 @@ public final class CyberBlocks {{
     public static final List<DeferredBlock<? extends Block>> ALL = new ArrayList<>();
     /** The bracket a slung cable hangs from (its block entity type names it). */
     public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.CableBracketBlock> CABLE_BRACKET;
+    /** The bins: their block entity type names them. */
+    public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.DumpsterBlock> DUMPSTER;
+    public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.BinBlock> GARBAGE_CAN;
 
     private static void add(String id, Function<BlockBehaviour.Properties, ? extends Block> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {{
@@ -1263,10 +1286,14 @@ public final class CyberBlocks {{
         }}
 {chr(10).join('        fence("%s");' % fence_id(make, cond) for make, cond in FENCES)}
         {{
-            var dumpster = BLOCKS.registerBlock("dumpster", com.sablednah.cityworldcyberpunk.block.DumpsterBlock::new,
+            DUMPSTER = BLOCKS.registerBlock("dumpster", com.sablednah.cityworldcyberpunk.block.DumpsterBlock::new,
                     p -> p.mapColor(MapColor.COLOR_GREEN).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
-            ITEMS.registerSimpleBlockItem("dumpster", dumpster);
-            ALL.add(dumpster);
+            ITEMS.registerSimpleBlockItem("dumpster", DUMPSTER);
+            ALL.add(DUMPSTER);
+            GARBAGE_CAN = BLOCKS.registerBlock("garbage_can", com.sablednah.cityworldcyberpunk.block.BinBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("garbage_can", GARBAGE_CAN);
+            ALL.add(GARBAGE_CAN);
             var vending = BLOCKS.registerBlock("vending_machine",
                     p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 1, 5, 15, 16),
                     p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()

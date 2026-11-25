@@ -150,8 +150,11 @@ POOLS = {
 WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped"]
 SWAPS = {
     "look": SET,
-    "swaps": {f"minecraft:{wood}_fence": [{"block": f"{MODID}:steel_post", "weight": 3},
-                                           {"block": f"{MODID}:rusty_post", "weight": 1}] for wood in WOODS},
+    "swaps": dict({f"minecraft:{wood}_fence": [{"block": f"{MODID}:steel_post", "weight": 3},
+                                                {"block": f"{MODID}:rusty_post", "weight": 1}] for wood in WOODS},
+                  # every ladder CityWorld draws (mine shafts, towers, roofs, the vault) is metal
+                  **{"minecraft:ladder": [{"block": f"{MODID}:metal_ladder", "weight": 3},
+                                          {"block": f"{MODID}:rusty_metal_ladder", "weight": 1}]}),
 }
 
 # The street: one pick per world. The roadway is the mod's asphalt, through CityWorld's road kit (the look's
@@ -222,6 +225,42 @@ def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0
     return out
 
 
+def bin_with(kind):
+    """A bin that holds rubbish: its loot table in the block's data (CityWorld leaves a tabled container alone)."""
+    return f'{MODID}:{kind}{{LootTable:"{MODID}:chests/{kind}"}}'
+
+
+def fire_escape(at, odds, lots=None, narrow=False):
+    """A fire escape up a wall: CityWorld 7.4's spawn "structure", a piece every four blocks while the wall lasts.
+    The narrow one (a ladder and landings, one block deep) is for where the stairs have no room."""
+    k = "narrow_" if narrow else ""
+    out = {"structure": f"{MODID}:fire_escape/{k}middle", "structure_bottom": f"{MODID}:fire_escape/{k}bottom",
+           "structure_top": f"{MODID}:fire_escape/{k}top", "every": 4, "stack": 16, "styles": [SET],
+           "districts": ["midrise", "lowrise", "neighborhood", "industrial"], "at": at, "odds": odds, "count": 1,
+           "count_max": 3}
+    if lots:
+        out["lots"] = lots
+    return out
+
+
+def junk(entries, rolls):
+    """A rubbish loot table: (item, weight, min, max)."""
+    return {"type": "minecraft:chest", "pools": [{
+        "rolls": {"type": "minecraft:uniform", "min": rolls[0], "max": rolls[1]},
+        "entries": [dict({"type": "minecraft:item", "name": f"minecraft:{item}", "weight": w},
+                         **({"functions": [{"function": "minecraft:set_count",
+                                            "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
+                            if hi > 1 else {}))
+                    for item, w, lo, hi in entries]}]}
+
+
+RUBBISH = [("rotten_flesh", 20, 1, 3), ("paper", 16, 1, 5), ("glass_bottle", 12, 1, 3), ("bone", 8, 1, 2),
+           ("string", 8, 1, 3), ("stick", 8, 1, 4), ("bowl", 6, 1, 2), ("poisonous_potato", 5, 1, 2),
+           ("spider_eye", 3, 1, 1), ("leather", 4, 1, 2), ("iron_nugget", 6, 1, 4), ("redstone", 3, 1, 3),
+           ("book", 2, 1, 1), ("gold_nugget", 2, 1, 3), ("leather_boots", 1, 1, 1), ("clock", 1, 1, 1),
+           ("compass", 1, 1, 1), ("emerald", 1, 1, 1)]
+LOOT = {"dumpster": junk(RUBBISH, (3, 8)), "garbage_can": junk(RUBBISH, (1, 4))}
+
 SPRAWL = ["midrise", "lowrise", "neighborhood", "industrial", "construction"]
 
 
@@ -256,10 +295,14 @@ SPAWNS = {
     "wall_duct": spawn(f"{MODID}:wall_duct", "facade:1-12", SPRAWL, 0.35, 1, 3, row=5),
     "wall_duct_riser": spawn(f"{MODID}:wall_duct", "facade:2-8", SPRAWL, 0.35, 1, 2, stack=6),
     # alleys: bins, bags, a machine in the gap
-    "alley_dumpster": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.35, 1),
-    "alley_dumpster_pair": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.3, 1, 0, row=2),
-    "alley_cans": spawn(f"{MODID}:garbage_can", "alley", SPRAWL, 0.4, 1, 0, row=3),
-    "street_can": spawn(f"{MODID}:garbage_can", "sidewalk", SPRAWL + ["highrise"], 0.25, 1),
+    # fire escapes: from the ground of an alley, and up a building's street front from the pavement
+    "fire_escape_alley": fire_escape("alley", 0.45),
+    "fire_escape_street": fire_escape("facade:2", 0.3, lots=["RoadLot"]),
+    "fire_escape_alley_narrow": fire_escape("alley", 0.35, narrow=True),
+    "alley_dumpster": spawn(bin_with("dumpster"), "alley", SPRAWL, 0.35, 1),
+    "alley_dumpster_pair": spawn(bin_with("dumpster"), "alley", SPRAWL, 0.3, 1, 0, row=2),
+    "alley_cans": spawn(bin_with("garbage_can"), "alley", SPRAWL, 0.4, 1, 0, row=3),
+    "street_can": spawn(bin_with("garbage_can"), "sidewalk", SPRAWL + ["highrise"], 0.25, 1),
     "wall_vending": spawn(f"{MODID}:wall_vending_machine", "facade:3", ["midrise", "lowrise", "highrise"], 0.2, 1),
     "alley_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "alley", SPRAWL, 0.6, 1, 4),
     "alley_barrel": spawn("minecraft:barrel[facing=up]", "alley", SPRAWL, 0.3, 1, 2),
@@ -269,8 +312,8 @@ SPAWNS = {
     "gap_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "gap", SPRAWL + ["highrise"], 0.7, 1, 5),
     "gap_flat_cardboard": spawn(f"{MODID}:flattened_cardboard", "gap", SPRAWL, 0.4, 1, 3),
     "gap_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "gap", SPRAWL, 0.6, 1, 4),
-    "gap_cans": spawn(f"{MODID}:garbage_can", "gap", SPRAWL, 0.4, 1, 0, row=2),
-    "gap_dumpster": spawn(f"{MODID}:dumpster", "gap", SPRAWL, 0.3, 1, 0, row=2),
+    "gap_cans": spawn(bin_with("garbage_can"), "gap", SPRAWL, 0.4, 1, 0, row=2),
+    "gap_dumpster": spawn(bin_with("dumpster"), "gap", SPRAWL, 0.3, 1, 0, row=2),
     # cables slung from wall to wall with a sag (CityWorld 7.4's "run": "span": a bracket at each end, the cable
     # drawn by the bracket's renderer); a few still run straight and taut
     "gap_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "gap", SPRAWL + ["highrise"], 0.9, 2, 6, lift=5,
@@ -374,6 +417,8 @@ def main():
     for pool, values in POOLS.items():
         write(os.path.join(DATA, "cityworld/tags/block/look", SET, pool + ".json"), {"replace": False, "values": values})
     write(os.path.join(DATA, MODID, "cityworld/look_swap/no_wood.json"), SWAPS)
+    for name, table in LOOT.items():
+        write(os.path.join(DATA, MODID, "loot_table/chests", name + ".json"), table)
     for name, data in SPAWNS.items():
         write(os.path.join(DATA, MODID, "cityworld/spawn", name + ".json"), data)
     write(os.path.join(DATA, MODID, "cityworld/world_settings", SET + ".json"), SETTINGS)

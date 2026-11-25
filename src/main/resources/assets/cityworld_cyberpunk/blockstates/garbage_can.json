@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,open=false": {
       "model": "cityworld_cyberpunk:block/garbage_can"
     },
-    "facing=east": {
+    "facing=north,open=true": {
+      "model": "cityworld_cyberpunk:block/garbage_can_open"
+    },
+    "facing=east,open=false": {
       "model": "cityworld_cyberpunk:block/garbage_can",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,open=true": {
+      "model": "cityworld_cyberpunk:block/garbage_can_open",
+      "y": 90
+    },
+    "facing=south,open=false": {
       "model": "cityworld_cyberpunk:block/garbage_can",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,open=true": {
+      "model": "cityworld_cyberpunk:block/garbage_can_open",
+      "y": 180
+    },
+    "facing=west,open=false": {
       "model": "cityworld_cyberpunk:block/garbage_can",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "cityworld_cyberpunk:block/garbage_can_open",
       "y": 270
     }
   }

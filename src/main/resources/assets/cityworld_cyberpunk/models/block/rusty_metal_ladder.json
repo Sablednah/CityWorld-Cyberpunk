@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/ladder",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "cityworld_cyberpunk:block/rusty_metal_ladder",
+    "texture": "cityworld_cyberpunk:block/rusty_metal_ladder"
+  }
+}

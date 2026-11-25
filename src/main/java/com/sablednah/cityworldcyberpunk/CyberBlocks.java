@@ -29,6 +29,9 @@ public final class CyberBlocks {
     public static final List<DeferredBlock<? extends Block>> ALL = new ArrayList<>();
     /** The bracket a slung cable hangs from (its block entity type names it). */
     public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.CableBracketBlock> CABLE_BRACKET;
+    /** The bins: their block entity type names them. */
+    public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.DumpsterBlock> DUMPSTER;
+    public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.BinBlock> GARBAGE_CAN;
 
     private static void add(String id, Function<BlockBehaviour.Properties, ? extends Block> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {
@@ -81,10 +84,14 @@ public final class CyberBlocks {
         fence("worn_corrugated_fence");
         fence("rusty_corrugated_fence");
         {
-            var dumpster = BLOCKS.registerBlock("dumpster", com.sablednah.cityworldcyberpunk.block.DumpsterBlock::new,
+            DUMPSTER = BLOCKS.registerBlock("dumpster", com.sablednah.cityworldcyberpunk.block.DumpsterBlock::new,
                     p -> p.mapColor(MapColor.COLOR_GREEN).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
-            ITEMS.registerSimpleBlockItem("dumpster", dumpster);
-            ALL.add(dumpster);
+            ITEMS.registerSimpleBlockItem("dumpster", DUMPSTER);
+            ALL.add(DUMPSTER);
+            GARBAGE_CAN = BLOCKS.registerBlock("garbage_can", com.sablednah.cityworldcyberpunk.block.BinBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("garbage_can", GARBAGE_CAN);
+            ALL.add(GARBAGE_CAN);
             var vending = BLOCKS.registerBlock("vending_machine",
                     p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 1, 5, 15, 16),
                     p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
@@ -171,7 +178,6 @@ public final class CyberBlocks {
         add("white_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         clutter("air_conditioner", 0, 1, 3, 9, 15, 13, 16);
         clutter("wall_vending_machine", 8, 2, 1, 10, 14, 15, 16);
-        clutter("garbage_can", 0, 3, 0, 3, 13, 14, 13);
         clutter("satellite_dish", 0, 3, 0, 3, 13, 10, 13);
         clutter("crate_stack", 0, 1, 0, 1, 15, 13, 15);
         clutter("sidewalk_step", 0, 0, 0, 0, 16, 8, 5);
