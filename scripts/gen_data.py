@@ -140,6 +140,9 @@ POOLS = {
     "fittings/fence": m("sheet_fence", "chainlink_fence", "corrugated_fence", "worn_sheet_fence",
                         "worn_chainlink_fence"),
     "fittings/farm_fence": m("worn_chainlink_fence", "rusty_chainlink_fence", "rusty_corrugated_fence"),
+    # the gate in a paddock, a pen or a yard: a metal fence's own gate
+    "fittings/gate": m("chainlink_fence_gate", "worn_chainlink_fence_gate", "rusty_chainlink_fence_gate",
+                       "rusty_corrugated_fence_gate", "worn_sheet_fence_gate"),
     "fittings/site_fence": m("rusty_chainlink_fence", "worn_chainlink_fence", "rusty_corrugated_fence",
                              "worn_corrugated_fence", "rusty_sheet_fence"),
 }

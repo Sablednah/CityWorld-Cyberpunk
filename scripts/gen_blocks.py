@@ -761,7 +761,57 @@ def fences(lang):
                        "conditions": [{"condition": "minecraft:survives_explosion"}]}],
         })
         lang[f"block.{MODID}.{bid}"] = " ".join(w.capitalize() for w in bid.split("_"))
+        ids.append(fence_gate(lang, bid, make, t))
     return ids
+
+
+def fence_gate(lang, bid, make, t):
+    """The fence's gate, drawn facing south as vanilla's are: steel posts at each end and two leaves of the
+    fence's own panel, which swing back against the posts when open."""
+    gid = bid + "_gate"
+    post_tex = f"{MODID}:block/fence/gate_post"
+    if not os.path.exists(os.path.join(ASSETS, "textures/block/fence/gate_post.png")):
+        img = Image.new("RGBA", (16, 16))
+        rnd = random.Random("gate_post")
+        for y in range(16):
+            for x in range(16):
+                img.putpixel((x, y), shade((88, 92, 98), (8 if x < 8 else -8) + rnd.randint(-4, 4)) + (255,))
+        img.save(os.path.join(ASSETS, "textures/block/fence/gate_post.png"))
+    all6 = lambda tex, uv=None: {f: dict({"texture": tex}, **({"uv": uv} if uv else {}))
+                                 for f in ("north", "south", "east", "west", "up", "down")}
+    posts = [{"from": [0, 0, 7], "to": [2, 16, 9], "faces": all6("#post")},
+             {"from": [14, 0, 7], "to": [16, 16, 9], "faces": all6("#post")}]
+
+    def leaf(frm, to, u0, u1):
+        f = {"north": {"texture": "#pane", "uv": [u0, 1, u1, 15]}, "south": {"texture": "#pane", "uv": [u0, 1, u1, 15]},
+             "east": {"texture": "#pane", "uv": [u0, 1, u1, 15]}, "west": {"texture": "#pane", "uv": [u0, 1, u1, 15]},
+             "up": {"texture": "#post"}, "down": {"texture": "#post"}}
+        return {"from": frm, "to": to, "faces": f}
+    closed = [leaf([2, 1, 7.5], [8, 15, 8.5], 2, 8), leaf([8, 1, 7.5], [14, 15, 8.5], 8, 14)]
+    opened = [leaf([0.5, 1, 9], [1.5, 15, 15], 2, 8), leaf([14.5, 1, 9], [15.5, 15, 15], 8, 14)]
+    for name, leaves in ((gid, closed), (gid + "_open", opened)):
+        model = {"parent": "minecraft:block/block", "textures": {"pane": t, "post": post_tex, "particle": post_tex},
+                 "elements": posts + leaves}
+        if make == "chainlink":
+            model["render_type"] = "minecraft:cutout"
+        write(os.path.join(ASSETS, "models/block/fence", name + ".json"), model)
+    variants = {}
+    for facing, y in (("south", 0), ("west", 90), ("north", 180), ("east", 270)):
+        for opened_ in ("false", "true"):
+            v = {"model": f"{MODID}:block/fence/{gid}{'_open' if opened_ == 'true' else ''}", "uvlock": True}
+            if y:
+                v["y"] = y
+            variants[f"facing={facing},open={opened_}"] = v
+    write(os.path.join(ASSETS, "blockstates", gid + ".json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", gid + ".json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/fence/{gid}"}})
+    write(os.path.join(DATA, MODID, "loot_table/blocks", gid + ".json"), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{gid}"}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+    })
+    lang[f"block.{MODID}.{gid}"] = " ".join(w.capitalize() for w in gid.split("_"))
+    return gid
 
 
 def posts(lang):
@@ -1318,11 +1368,17 @@ public final class CyberBlocks {{
     }}
 
     private static void fence(String id) {{
-        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, net.minecraft.world.level.block.IronBarsBlock::new,
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, com.sablednah.cityworldcyberpunk.block.MetalFenceBlock::new,
                 p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
                         .requiresCorrectToolForDrops());
         ITEMS.registerSimpleBlockItem(id, block);
         ALL.add(block);
+        // its gate
+        DeferredBlock<? extends Block> gate = BLOCKS.registerBlock(id + "_gate", com.sablednah.cityworldcyberpunk.block.MetalGateBlock::new,
+                p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                        .requiresCorrectToolForDrops());
+        ITEMS.registerSimpleBlockItem(id + "_gate", gate);
+        ALL.add(gate);
     }}
 
     static {{

@@ -41,6 +41,8 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   stand on: raise the rows round the stalls). **Still to build:** food trucks and small static kiosks in the
   markets (his references: a counter kiosk with neon, stools and a canopy; a battered blue truck with a serving
   hatch, an awning and a neon name board).
+- **Same day:** the bins showed no inside when the lid lifted (now lined, with rubbish below the rim); "need fence
+  gates to match the metal fences" (nine gates, one per fence; the fences join them; in the look's gate pool).
 
 ## 3. What the research says (the short version)
 
@@ -346,6 +348,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 39 | Market stalls vanished once the market paving became slabs: a slab's top is not "sturdy", so no spot was found | Slabs count as floors and are made whole under what stands on them; the stall rows are laid whole (5.20) |
 | 40 | A cable bracket held one wire, straight across: no bundles, no angles, nothing slung along one building | `fan`, `spread`, `run: drape`, and `cityworld_spans` for every wire (5.19) |
 | 41 | A duct beside an AC unit did not join it: a duct joined only ducts | The mod's duct joins a block tag (`duct_joins`), and the AC-on-a-duct is a structure piece (5.18), so the two are placed together |
+| 42 | Vanilla's bars (the metal fences) join only bars, walls and solid faces: never a gate | The mod's fence is a bars subclass that also joins its gates; CityWorld's gate pool (`fittings/gate`, look-wide) puts them in its paddocks and yards |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

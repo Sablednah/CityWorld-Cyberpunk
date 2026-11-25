@@ -58,11 +58,17 @@ public final class CyberBlocks {
     }
 
     private static void fence(String id) {
-        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, net.minecraft.world.level.block.IronBarsBlock::new,
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, com.sablednah.cityworldcyberpunk.block.MetalFenceBlock::new,
                 p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
                         .requiresCorrectToolForDrops());
         ITEMS.registerSimpleBlockItem(id, block);
         ALL.add(block);
+        // its gate
+        DeferredBlock<? extends Block> gate = BLOCKS.registerBlock(id + "_gate", com.sablednah.cityworldcyberpunk.block.MetalGateBlock::new,
+                p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                        .requiresCorrectToolForDrops());
+        ITEMS.registerSimpleBlockItem(id + "_gate", gate);
+        ALL.add(gate);
     }
 
     static {
