@@ -139,6 +139,16 @@ naming; the structure switches; the find/lot API.
    Known limit: a full block the neighbour's own decoration stood at its edge can count as a wall or not by
    timing.
 
+- **5.15 Spans** (built 2026-11-25, `ea3d15b4`): `run: "span"` places a block on one wall and its partner on the
+  wall facing it, up to 24 cells away and across a street into the next chunk, and writes the far end's offset into
+  the first block's entity (`cityworld_span`). This mod's cable bracket draws a slung cable from it (a renderer: the
+  cable is not blocks). This was 5.7 for cables.
+- **5.16 Signs from a pool** (built 2026-11-25): `fittings/sign` and `fittings/hanging_sign` replace every sign
+  CityWorld writes (street names, plaques, station boards, shop boards; the wall form by name). This mod fills both
+  with its neon signs, whose text starts lit in a neon colour, so CityWorld's text needs no help. Signs inside a
+  schematic keep their own blocks.
+- **5.17 Quay crane parts** (built 2026-11-25): palette parts `quay/crane_mast`, `quay/crane_arm` (girders here).
+
 **Still needed, in the order I would build them:**
 
 - **5.5 Condition by district:** decay and overgrowth are one setting for the whole world. "Run down, but the
@@ -147,8 +157,8 @@ naming; the structure switches; the find/lot API.
   the whole world counts as ruined (lights, mobs, the Nether twin), and that knot needs untying first.
 - **5.12 A market roundabout or square:** market streets are built; a market in a roundabout's middle or on a
   square of its own is a lot of its own.
-- **5.7 Things that span lots:** a cable or banner from one building to the one across the street. A
-  `run: across` row stops at its chunk's edge, so cables cross the gaps inside a chunk but never a street.
+- **5.7 Things that span lots, the rest:** cables cross streets now (5.15); a banner or a sign hung on a span, and
+  a girder beam that reaches past its chunk, still need the far chunk to draw its half.
 - **5.9 Furniture by look and district:** the three tiers in the right districts.
 - **5.10 Shop kinds as data:** new trades with a name, a sign, stock and fittings.
 - **5.11 Building kinds as data** (megabuilding, corporate pyramid): CityWorld's `BUILDING-DATAPACKS-PLAN.md`.
@@ -307,6 +317,13 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 26 | A ruin in a standing world caught fire from end to end: decay embers are a world setting tuned for wrecked styles | The world's `decay.oddsOfDecayFire`, set low here. A per-district fire chance would be the finer tool if wanted |
 | 27 | "The alley" meant two things: the foot of any wall, and the narrow gap between two buildings that is not a road | A second spot kind, `gap`, that looks for the facing wall (built, item 15) |
 | 28 | A cable is a row of blocks that hangs in the air: the row rule ("on a floor or against a wall") stopped it at once | `run: across` drops that rule and requires the far end instead (built, item 16) |
+| 29 | A row of pipes along a wall ran on along a market stall's front (only the first cell needed a wall) | A wall row needs a wall behind every cell |
+| 30 | A roundabout's statue and a road's booth were dressed with ducts and posts: a road chunk's own walls counted as facades | On a road, facade spots are the buildings beyond the chunk; a roundabout's middle and a road's roof get nothing |
+| 31 | Pavement blocks were full blocks, so a market street stepped up a whole block from the road | Slab pavings: CityWorld's sidewalk is half a block, and a slab palette fits it |
+| 32 | A slung cable cannot be blocks, and a cable record kept as level data (the reference mods' way) cannot be placed by worldgen | The cable lives on its bracket's block entity; `run: span` writes the far end there (5.15) |
+| 33 | 101 of 151 street cables were refused while the far end had to fall in the same chunk | A span may end in the next chunk; only its record says where, and the renderer draws the fixing on that wall |
+| 34 | Every sign CityWorld writes was oak or birch, with no way to name another | Two sign pools (5.16) |
+| 35 | Neon text needs to be lit from the start, and CityWorld writes plain text | The sign's block entity starts with lit, coloured default text; CityWorld only sets the words, so both survive |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

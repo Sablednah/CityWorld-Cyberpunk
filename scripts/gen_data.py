@@ -133,6 +133,9 @@ POOLS = {
     # sidewalk_step (the kerb) from this one block by name
     "fittings/road": m("asphalt"),
     "light/street_lamp": m("street_light"),
+    # every sign CityWorld writes (street names, plaques, station boards, shop boards) as a neon sign (CityWorld 7.4)
+    "fittings/sign": m("neon_sign"),
+    "fittings/hanging_sign": m("neon_hanging_sign"),
     "fittings/railing": m("sheet_fence", "chainlink_fence"),
     "fittings/fence": m("sheet_fence", "chainlink_fence", "corrugated_fence", "worn_sheet_fence",
                         "worn_chainlink_fence"),

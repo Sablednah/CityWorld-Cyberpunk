@@ -12,6 +12,8 @@ import random
 
 from PIL import Image
 
+import text_signs
+
 MODID = "cityworld_cyberpunk"
 PKG = "com/sablednah/cityworldcyberpunk"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -1157,7 +1159,7 @@ def main():
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
     sign_ids = (signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + ducts(lang) + fences(lang) + lamp(lang)
-                + posts(lang))
+                + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))

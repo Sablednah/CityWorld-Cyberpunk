@@ -75,6 +75,10 @@
     "cityworld_cyberpunk:rusty_corrugated_fence",
     "cityworld_cyberpunk:street_light",
     "cityworld_cyberpunk:steel_post",
-    "cityworld_cyberpunk:rusty_post"
+    "cityworld_cyberpunk:rusty_post",
+    "cityworld_cyberpunk:neon_sign",
+    "cityworld_cyberpunk:neon_wall_sign",
+    "cityworld_cyberpunk:neon_hanging_sign",
+    "cityworld_cyberpunk:neon_wall_hanging_sign"
   ]
 }

@@ -34,14 +34,19 @@ public class CyberpunkMod {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + MODID))
                     .icon(() -> new ItemStack(CyberBlocks.ALL.get(0).get()))
-                    .displayItems((parameters, output) -> CyberBlocks.ALL.forEach(block -> output.accept(block.get())))
+                    .displayItems((parameters, output) -> {
+                        CyberBlocks.ALL.forEach(block -> output.accept(block.get()));
+                        com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> output.accept(item.get()));
+                    })
                     .build());
 
     public CyberpunkMod(IEventBus modEventBus) {
         LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
+        com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         CyberBlocks.BLOCKS.register(modEventBus);
         CyberBlocks.ITEMS.register(modEventBus);
         CyberBlockEntities.TYPES.register(modEventBus);
+        com.sablednah.cityworldcyberpunk.sign.NeonSigns.TYPES.register(modEventBus);
         TABS.register(modEventBus);
     }
 }
