@@ -1,5 +1,5 @@
 {
-  "block": "cityworld_cyberpunk:cardboard_boxes[boxes=*]",
+  "block": "cityworld_cyberpunk:cardboard_boxes[boxes=*,rotation=*]",
   "styles": [
     "cyberpunk"
   ],

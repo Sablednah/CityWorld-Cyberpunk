@@ -251,7 +251,7 @@ SPAWNS = {
     "alley_vending": spawn(f"{MODID}:vending_machine", "alley", ["midrise", "lowrise"], 0.25, 1),
     # the gaps between buildings (CityWorld 7.4's "gap": a wall facing the alley a few blocks across): boxes,
     # flattened cardboard, a bin or two, and overhead the power cables strung from wall to wall and pipes along it
-    "gap_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*]", "gap", SPRAWL + ["highrise"], 0.7, 1, 5),
+    "gap_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "gap", SPRAWL + ["highrise"], 0.7, 1, 5),
     "gap_flat_cardboard": spawn(f"{MODID}:flattened_cardboard", "gap", SPRAWL, 0.4, 1, 3),
     "gap_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "gap", SPRAWL, 0.6, 1, 4),
     "gap_cans": spawn(f"{MODID}:garbage_can", "gap", SPRAWL, 0.4, 1, 0, row=2),
@@ -269,7 +269,7 @@ SPAWNS = {
     "slum_pipes_high": spawn(f"{MODID}:wall_pipe", "facade:6-20", ["lowrise", "industrial"], 0.3, 1, 2, row=8),
     "slum_girders": spawn(f"{MODID}:rusty_truss", "facade:1", ["lowrise", "industrial", "construction"], 0.35, 1, 2,
                           stack=6),
-    "alley_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*]", "alley", SPRAWL, 0.5, 1, 3),
+    "alley_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "alley", SPRAWL, 0.5, 1, 3),
     # pavements: machines and stalls
     "street_vending": spawn(f"{MODID}:vending_machine", "sidewalk", ["midrise", "lowrise", "highrise"], 0.2, 1, 2),
     "street_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "sidewalk", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 2),
@@ -279,7 +279,7 @@ SPAWNS = {
     "market_stall": spawn(f"{MODID}:market_stall", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 2, 4,
                           row=3),
     "market_crates": spawn(f"{MODID}:crate_stack", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 3),
-    "market_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*]", "market", ["midrise", "lowrise", "neighborhood"],
+    "market_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,rotation=*]", "market", ["midrise", "lowrise", "neighborhood"],
                           0.2, 1, 3),
     "market_smoker": spawn("minecraft:smoker", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
     "market_vending": spawn(f"{MODID}:vending_machine", "market", ["midrise", "lowrise"], 0.15, 1),

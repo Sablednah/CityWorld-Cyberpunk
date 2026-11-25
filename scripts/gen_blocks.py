@@ -473,6 +473,11 @@ def clutter_texture(kind):
                 for x in (3, 7, 11):  # what is on sale
                     px[9][x] = (230, 80, 60)
                     px[9][x + 1] = (90, 200, 120)
+    elif kind == "can_rim":
+        fill((132, 138, 140), 4)
+        for x in range(16):
+            px[0][x] = (168, 172, 174)
+            px[15][x] = (70, 74, 76)
     elif kind in ("can_side", "can_lid"):
         base = (104, 110, 112)
         fill(base, 6)
@@ -481,7 +486,9 @@ def clutter_texture(kind):
                 for x in range(16):
                     px[y][x] = shade(base, (10, 2, -10, -2)[x % 4] + rnd.randint(-3, 3))
             for x in range(16):
-                px[1][x] = px[14][x] = shade(base, -26)
+                px[5][x] = shade(base, -30)  # the band under the lid (the body shows rows 4-16)
+                px[6][x] = shade(base, 14)
+                px[15][x] = shade(base, -34)  # the foot
         else:
             frame(shade(base, -22))
             for x in range(5, 11):
@@ -907,9 +914,25 @@ def shaped(lang):
     write(os.path.join(ASSETS, "items", "market_stall.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/market_stall_lower"}})
     loot_and_lang(lang, "market_stall", "Market Stall", half="lower")
-    # cardboard: boxes of three sizes, neat or crumpled (squashed lower, the wet texture)
+    # the garbage can, the right way up: a ribbed body with its band under the lid, a lid that overhangs it, a handle
+    clutter_texture("can_rim").save(os.path.join(ASSETS, "textures/block/clutter", "can_rim.png"))
+    side4 = lambda t, v0, v1: {f: {"texture": t, "uv": [0, v0, 16, v1]} for f in ("north", "south", "west", "east")}
+    body = {"from": [3.5, 0, 3.5], "to": [12.5, 12, 12.5],
+            "faces": dict(side4("#side", 4, 16), down={"texture": "#lid"})}
+    lid = {"from": [3, 12, 3], "to": [13, 14, 13],
+           "faces": dict(side4("#rim", 0, 2), up={"texture": "#lid"}, down={"texture": "#rim"})}
+    handle = {"from": [6, 14, 7.5], "to": [10, 15, 8.5],
+              "faces": dict(side4("#rim", 4, 5), up={"texture": "#rim"})}
+    write(os.path.join(ASSETS, "models/block", "garbage_can.json"), {
+        "parent": "minecraft:block/block",
+        "textures": {"side": c("can_side"), "lid": c("can_lid"), "rim": c("can_rim"), "particle": c("can_side")},
+        "elements": [body, lid, handle]})
+    # cardboard: boxes of three sizes, neat or crumpled (squashed lower, the wet texture), turned to any of sixteen
+    # angles as a skull is: the blockstate turns by quarters, the model by the eighth-turns between (-22.5, -45,
+    # +22.5 with the next quarter: an element may turn at most 45 degrees)
     piles = [(4, 4, 12, 12, 8), (9, 1, 15, 7, 6), (1, 8, 8, 15, 7)]
     variants = {}
+    turns = {0: 0, 1: -22.5, 2: -45, 3: 22.5}
     for n in range(1, 4):
         for crumpled in (False, True):
             tex = "#wet" if crumpled else "#box"
@@ -922,14 +945,24 @@ def shaped(lang):
                 elements[2] = element((5, 8 - (2 if crumpled else 0), 5, 11, 8 + h - (2 if crumpled else 0), 11),
                                       {f: tex for f in s6}, uv=False)
             name = f"cardboard_boxes_{n}{'_crumpled' if crumpled else ''}"
-            write(os.path.join(ASSETS, "models/block", name + ".json"), {
-                "parent": "minecraft:block/block",
-                "textures": {"box": c("cardboard"), "wet": c("cardboard_crumpled"), "particle": c("cardboard")},
-                "elements": elements})
-            variants[f"boxes={n},crumpled={'true' if crumpled else 'false'}"] = {"model": f"{MODID}:block/{name}"}
+            for step, angle in turns.items():
+                turned = [dict(e, rotation={"origin": [8, 8, 8], "axis": "y", "angle": angle}) if angle else e
+                          for e in elements]
+                write(os.path.join(ASSETS, "models/block", f"{name}_{step}.json"), {
+                    "parent": "minecraft:block/block",
+                    "textures": {"box": c("cardboard"), "wet": c("cardboard_crumpled"), "particle": c("cardboard")},
+                    "elements": turned})
+            for r in range(16):
+                quarter, step = r // 4, r % 4
+                if step == 3:
+                    quarter += 1  # +22.5 past the next quarter
+                v = {"model": f"{MODID}:block/{name}_{step}"}
+                if quarter % 4:
+                    v["y"] = 90 * (quarter % 4)
+                variants[f"boxes={n},crumpled={'true' if crumpled else 'false'},rotation={r}"] = v
     write(os.path.join(ASSETS, "blockstates", "cardboard_boxes.json"), {"variants": variants})
     write(os.path.join(ASSETS, "items", "cardboard_boxes.json"),
-          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/cardboard_boxes_2"}})
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/cardboard_boxes_2_0"}})
     loot_and_lang(lang, "cardboard_boxes", "Cardboard Boxes")
     return ["dumpster", "vending_machine", "rubbish_bags", "market_stall", "cardboard_boxes"]
 
