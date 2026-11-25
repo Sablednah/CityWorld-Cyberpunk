@@ -43,9 +43,19 @@
         "industrial": 1
       }
     },
-    "districtGrain": 2
+    "districtGrain": 2,
+    "districtRuin": {
+      "lowrise": 0.06,
+      "industrial": 0.05,
+      "neighborhood": 0.04,
+      "construction": 0.08
+    },
+    "marketStreets": 0.2
   },
   "roads": {
     "skybridges": true
+  },
+  "decay": {
+    "oddsOfDecayFire": 0.03
   }
 }

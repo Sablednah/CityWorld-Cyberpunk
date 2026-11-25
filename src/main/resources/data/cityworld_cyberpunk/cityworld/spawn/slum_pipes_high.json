@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:wall_pipe",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "industrial"
+  ],
+  "at": "facade:6-20",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 2,
+  "row": 8
+}

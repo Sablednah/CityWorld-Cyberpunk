@@ -1,0 +1,17 @@
+{
+  "block": "cityworld_cyberpunk:flattened_cardboard",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "gap",
+  "odds": 0.4,
+  "count": 1,
+  "count_max": 3
+}

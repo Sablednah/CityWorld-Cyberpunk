@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "cityworld_cyberpunk:block/asphalt_crosswalk",
+    "bottom": "cityworld_cyberpunk:block/asphalt",
+    "side": "cityworld_cyberpunk:block/asphalt"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "block": "cityworld_cyberpunk:dumpster",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "gap",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 0,
+  "row": 2
+}

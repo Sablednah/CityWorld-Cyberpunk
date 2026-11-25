@@ -120,6 +120,20 @@ naming; the structure switches; the find/lot API.
 12. **Spawn `row` and `stack`, chest-like pairs and two-high blocks:** side by side along a wall, rows upward,
    chest-type blocks paired, doors and tall blocks stood whole, and the placed blocks joined to each other through
    vanilla's own neighbour shapes. Gives our paired dumpsters, tall vending machines, sign boards and blades.
+13. **Pedestrian market streets** (`cities.marketStreets`, palette part `street/pedestrian`): that share of streets
+   is paved over at the pavement's level, no traffic; a market file whose odds are no more than the setting
+   dresses only those, its stalls in a row along each kerb facing the middle. Ours: one street in five, red setts.
+14. **Ruins by district** (`cities.districtRuin`): in a world whose buildings stand, a district's chance of a ruin
+   anyway. Ours: 4 to 8% in the poorer districts ("the odd decayed building in the worst slums"), with the
+   world's decay embers turned down (`decay.oddsOfDecayFire` 0.03) so a ruin smoulders rather than burns.
+15. **The gap between buildings** (spawn `at: "gap"`): an alley cell with another wall facing it a few blocks
+   across. Boxes, flattened cardboard, bins, dumpsters there.
+16. **Spawn `lift` and `run: "across"`:** a placement raised above its spot, and a row laid away from the wall
+   until it meets something (not placed if it meets nothing). Power cables from wall to wall across a gap.
+17. **A road mod's centre line in two halves** (`<surface>_half_broken_line` / `_half_line` beside the surface the
+   road kit already finds by name): our asphalt kit draws the centre line from two blocks whose stripes meet,
+   half a block wide.
+
 **Still needed, in the order I would build them:**
 
 - **5.6b Facade cells across a chunk edge.** A wall that stands flush with its chunk's edge has its outside in the
@@ -130,7 +144,8 @@ naming; the structure switches; the find/lot API.
   the whole world counts as ruined (lights, mobs, the Nether twin), and that knot needs untying first.
 - **5.12 A market roundabout or square:** market streets are built; a market in a roundabout's middle or on a
   square of its own is a lot of its own.
-- **5.7 Things that span lots:** a cable or banner from one building to the one across the street.
+- **5.7 Things that span lots:** a cable or banner from one building to the one across the street. A
+  `run: across` row stops at its chunk's edge, so cables cross the gaps inside a chunk but never a street.
 - **5.9 Furniture by look and district:** the three tiers in the right districts.
 - **5.10 Shop kinds as data:** new trades with a name, a sign, stock and fittings.
 - **5.11 Building kinds as data** (megabuilding, corporate pyramid): CityWorld's `BUILDING-DATAPACKS-PLAN.md`.
@@ -283,6 +298,12 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 19 | CityWorld draws pools from all over its code with no generator in hand, so "this world's look" was not reachable there | The look rides on the thread, set round planning a platmap and drawing a chunk (`MaterialTags.enterLook`) |
 | 20 | Wood everywhere: CityWorld names spruce and oak fences directly in over a dozen places (sign posts, aerials, bridge rails, mine props), more than a pool each would be worth | A swap file per look, at the same seam as the substitute data map (`cityworld:look_swap`) |
 | 21 | A spawn file places one block per spot: no pairs, no two-high pieces, nothing that joins up | `row`, `stack` and the neighbour pass; the Spawn record was at the codec's sixteen-field limit, so the new fields ride beside it (`Codec.mapPair`) |
+| 23 | A road mod's kit was set aside by our own `street/surface` palette (a pack's road over a mod's), so our first dark road had no markings, kerbs or manholes, and CityWorld fell back to white blocks for its centre dashes | Give the road as the look's `fittings/road` pool instead; the kit finds `asphalt_half_broken_line`, `asphalt_crosswalk`, `asphalt_manhole` and the namespace's `sidewalk_step` by name. Documented why a palette and a kit do not mix |
+| 24 | A centre line one block wide is too wide; Macaw's own line block never centred on CityWorld's road either | Two half-line blocks, stripes on the touching edges (built, item 17) |
+| 25 | Stalls stood on a live road among the traffic, scattered by spot | Pedestrian streets, and stall rows along the kerbs (built, item 13) |
+| 26 | A ruin in a standing world caught fire from end to end: decay embers are a world setting tuned for wrecked styles | The world's `decay.oddsOfDecayFire`, set low here. A per-district fire chance would be the finer tool if wanted |
+| 27 | "The alley" meant two things: the foot of any wall, and the narrow gap between two buildings that is not a road | A second spot kind, `gap`, that looks for the facing wall (built, item 15) |
+| 28 | A cable is a row of blocks that hangs in the air: the row rule ("on a floor or against a wall") stopped it at once | `run: across` drops that rule and requires the far end instead (built, item 16) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

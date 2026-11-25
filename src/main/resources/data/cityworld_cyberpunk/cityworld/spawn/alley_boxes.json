@@ -1,0 +1,17 @@
+{
+  "block": "cityworld_cyberpunk:cardboard_boxes[boxes=*,crumpled=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "alley",
+  "odds": 0.5,
+  "count": 1,
+  "count_max": 3
+}

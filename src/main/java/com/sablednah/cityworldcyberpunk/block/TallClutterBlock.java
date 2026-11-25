@@ -32,10 +32,19 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class TallClutterBlock extends HorizontalDirectionalBlock {
 
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
+    private static final VoxelShape CANOPY = Block.box(0, 9, 0, 16, 11, 16);
     private final double x0, z0, x1, z1;
+    /** The upper half is a canopy over the lower (a market stall's roof), not more of the box. */
+    private final boolean canopy;
 
     public TallClutterBlock(BlockBehaviour.Properties properties, double x0, double z0, double x1, double z1) {
+        this(properties, x0, z0, x1, z1, false);
+    }
+
+    public TallClutterBlock(BlockBehaviour.Properties properties, double x0, double z0, double x1, double z1,
+            boolean canopy) {
         super(properties);
+        this.canopy = canopy;
         this.x0 = x0;
         this.z0 = z0;
         this.x1 = x1;
@@ -45,7 +54,7 @@ public class TallClutterBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new TallClutterBlock(p, x0, z0, x1, z1));
+        return simpleCodec(p -> new TallClutterBlock(p, x0, z0, x1, z1, canopy));
     }
 
     @Override
@@ -80,6 +89,8 @@ public class TallClutterBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (canopy && state.getValue(HALF) == DoubleBlockHalf.UPPER)
+            return CANOPY;
         double top = state.getValue(HALF) == DoubleBlockHalf.LOWER ? 16 : 14;
         return switch (state.getValue(FACING)) {
         case EAST -> Block.box(16 - z1, 0, x0, 16 - z0, top, x1);

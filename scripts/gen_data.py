@@ -125,6 +125,9 @@ DISTRICTS = {
 # The look's own copy of CityWorld's other pools (CityWorld 7.4: #cityworld:look/<look>/<pool path>). Metal where
 # CityWorld's defaults are wood: "wood should be rare" (owner, first look).
 POOLS = {
+    # the road kit: CityWorld finds asphalt_half_broken_line, asphalt_crosswalk, asphalt_manhole and the namespace's
+    # sidewalk_step (the kerb) from this one block by name
+    "fittings/road": m("asphalt"),
     "light/street_lamp": m("street_light"),
     "fittings/railing": m("sheet_fence", "chainlink_fence"),
     "fittings/fence": m("sheet_fence", "chainlink_fence", "corrugated_fence", "worn_sheet_fence",
@@ -144,9 +147,12 @@ SWAPS = {
                                            {"block": f"{MODID}:rusty_post", "weight": 1}] for wood in WOODS},
 }
 
-# The street: one pick per world. Darker than CityWorld's own.
+# The street: one pick per world. The roadway is the mod's asphalt, through CityWorld's road kit (the look's
+# fittings/road pool below), so its markings, manholes and kerb come with it; a street/surface palette here would
+# set the kit aside. The pavement is paving slabs, and a pedestrian market street is laid in red setts.
 STREET = {
-    "street/surface": v("black_concrete"),
+    "street/sidewalk": m("paving_slabs"),
+    "street/pedestrian": m("market_paving"),
 }
 
 # The world: city to the water's edge, mostly sprawl.
@@ -175,19 +181,31 @@ SETTINGS = {
         },
         # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
         "districtGrain": 2,
+        # neglected, not ruined: in the worst of the sprawl the odd building has fallen in (cities.districtRuin)
+        "districtRuin": {"lowrise": 0.06, "industrial": 0.05, "neighborhood": 0.04, "construction": 0.08},
+        # a street in five is a pedestrian market: paved over, stalls along both kerbs (cities.marketStreets); the
+        # market files' odds are no more than this, so their stalls stand only there
+        "marketStreets": 0.2,
     },
     "roads": {"skybridges": True},
+    # a ruin smoulders in a spot or two rather than burning from end to end (decay.oddsOfDecayFire; CityWorld's
+    # default is about one rubble pile in four)
+    "decay": {"oddsOfDecayFire": 0.03},
 }
 
 # Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
 # of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
-def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1):
+def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0, run=None):
     out = {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
            "count_max": count_max}
     if row > 1:
         out["row"] = row  # side by side along the wall (CityWorld 7.4); a dumpster pairs like a chest
     if stack > 1:
         out["stack"] = stack  # the row again, upward (CityWorld 7.4)
+    if lift:
+        out["lift"] = lift  # that many blocks above its spot (CityWorld 7.4)
+    if run:
+        out["run"] = run  # "across": the row runs away from the wall to the next thing (CityWorld 7.4)
     return out
 
 
@@ -231,14 +249,38 @@ SPAWNS = {
     "alley_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "alley", SPRAWL, 0.6, 1, 4),
     "alley_barrel": spawn("minecraft:barrel[facing=up]", "alley", SPRAWL, 0.3, 1, 2),
     "alley_vending": spawn(f"{MODID}:vending_machine", "alley", ["midrise", "lowrise"], 0.25, 1),
+    # the gaps between buildings (CityWorld 7.4's "gap": a wall facing the alley a few blocks across): boxes,
+    # flattened cardboard, a bin or two, and overhead the power cables strung from wall to wall and pipes along it
+    "gap_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*]", "gap", SPRAWL + ["highrise"], 0.7, 1, 5),
+    "gap_flat_cardboard": spawn(f"{MODID}:flattened_cardboard", "gap", SPRAWL, 0.4, 1, 3),
+    "gap_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "gap", SPRAWL, 0.6, 1, 4),
+    "gap_cans": spawn(f"{MODID}:garbage_can", "gap", SPRAWL, 0.4, 1, 0, row=2),
+    "gap_dumpster": spawn(f"{MODID}:dumpster", "gap", SPRAWL, 0.3, 1, 0, row=2),
+    "gap_cable_low": spawn(f"{MODID}:power_cable", "gap", SPRAWL + ["highrise"], 0.9, 2, 5, row=16, lift=5,
+                           run="across"),
+    "gap_cable_mid": spawn(f"{MODID}:power_cable", "gap", SPRAWL + ["highrise"], 0.7, 1, 4, row=16, lift=8,
+                           run="across"),
+    "gap_cable_high": spawn(f"{MODID}:power_cable", "gap", SPRAWL + ["highrise"], 0.6, 1, 3, row=16, lift=12,
+                            run="across"),
+    "gap_ac": spawn(f"{MODID}:air_conditioner", "facade:2-14", SPRAWL, 0.4, 1, 4),
+    # slums: pipes run along the walls, girders braced up the corners of the poorest blocks
+    "slum_pipes": spawn(f"{MODID}:wall_pipe", "facade:2-10", ["lowrise", "industrial", "neighborhood"], 0.5, 1, 2,
+                        row=6),
+    "slum_pipes_high": spawn(f"{MODID}:wall_pipe", "facade:6-20", ["lowrise", "industrial"], 0.3, 1, 2, row=8),
+    "slum_girders": spawn(f"{MODID}:rusty_truss", "facade:1", ["lowrise", "industrial", "construction"], 0.35, 1, 2,
+                          stack=6),
+    "alley_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*]", "alley", SPRAWL, 0.5, 1, 3),
     # pavements: machines and stalls
     "street_vending": spawn(f"{MODID}:vending_machine", "sidewalk", ["midrise", "lowrise", "highrise"], 0.2, 1, 2),
     "street_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "sidewalk", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 2),
     "stall_smoker": spawn("minecraft:smoker", "sidewalk", ["midrise", "lowrise"], 0.2, 1, 2),
     # market streets: one street in five in the poorer districts is given over to stalls. "market" files agree on
     # which streets (the roll is the street's), so stalls, crates and cooking fires share them.
-    "market_stall": spawn(f"{MODID}:market_stall", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 3, 6),
+    "market_stall": spawn(f"{MODID}:market_stall", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 2, 4,
+                          row=3),
     "market_crates": spawn(f"{MODID}:crate_stack", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 3),
+    "market_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*]", "market", ["midrise", "lowrise", "neighborhood"],
+                          0.2, 1, 3),
     "market_smoker": spawn("minecraft:smoker", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
     "market_vending": spawn(f"{MODID}:vending_machine", "market", ["midrise", "lowrise"], 0.15, 1),
     "market_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),

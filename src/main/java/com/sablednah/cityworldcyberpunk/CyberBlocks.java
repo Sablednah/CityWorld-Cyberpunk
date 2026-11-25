@@ -93,6 +93,23 @@ public final class CyberBlocks {
                     p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.WOOL).noOcclusion());
             ITEMS.registerSimpleBlockItem("rubbish_bags", bags);
             ALL.add(bags);
+            var stall = BLOCKS.registerBlock("market_stall",
+                    p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 0, 4, 16, 13, true),
+                    p -> p.mapColor(MapColor.COLOR_RED).strength(2.0F, 4.0F).sound(SoundType.WOOD).noOcclusion()
+                            .lightLevel(s -> 11));
+            ITEMS.registerSimpleBlockItem("market_stall", stall);
+            ALL.add(stall);
+            var boxes = BLOCKS.registerBlock("cardboard_boxes", com.sablednah.cityworldcyberpunk.block.CardboardBlock::new,
+                    p -> p.mapColor(MapColor.WOOD).strength(0.4F).sound(SoundType.WOOL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("cardboard_boxes", boxes);
+            ALL.add(boxes);
+            for (String mark : new String[] { "asphalt_half_line", "asphalt_half_broken_line", "asphalt_crosswalk" }) {
+                var block = BLOCKS.registerBlock(mark, com.sablednah.cityworldcyberpunk.block.RoadMarkBlock::new,
+                        p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.8F, 6.0F).sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops());
+                ITEMS.registerSimpleBlockItem(mark, block);
+                ALL.add(block);
+            }
         }
         for (String post : new String[] { "steel_post", "rusty_post" }) {
             DeferredBlock<? extends Block> block = BLOCKS.registerBlock(post,
@@ -116,6 +133,12 @@ public final class CyberBlocks {
         add("rusted_ribbed_steel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("patched_sheet_metal", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("vent_grille", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+        add("asphalt", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("asphalt_manhole", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+        add("paving_slabs", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("market_paving", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("steel_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops());
+        add("rusty_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops());
         add("pink_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         add("cyan_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
         add("purple_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
@@ -129,8 +152,11 @@ public final class CyberBlocks {
         clutter("garbage_can", 0, 3, 0, 3, 13, 14, 13);
         clutter("wall_duct", 0, 5, 0, 10, 11, 16, 16);
         clutter("satellite_dish", 0, 3, 0, 3, 13, 10, 13);
-        clutter("market_stall", 10, 0, 0, 3, 16, 16, 13);
         clutter("crate_stack", 0, 1, 0, 1, 15, 13, 15);
+        clutter("sidewalk_step", 0, 0, 0, 0, 16, 8, 5);
+        clutter("flattened_cardboard", 0, 1, 0, 1, 15, 1, 15);
+        clutter("wall_pipe", 0, 0, 10, 12, 16, 14, 16);
+        clutter("power_cable", 0, 7.5, 7, 0, 8.5, 8, 16);
         sign("pink_neon_sign");
         sign("cyan_neon_sign");
         sign("purple_neon_sign");

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "boxes=1,crumpled=false": {
+      "model": "cityworld_cyberpunk:block/cardboard_boxes_1"
+    },
+    "boxes=1,crumpled=true": {
+      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled"
+    },
+    "boxes=2,crumpled=false": {
+      "model": "cityworld_cyberpunk:block/cardboard_boxes_2"
+    },
+    "boxes=2,crumpled=true": {
+      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled"
+    },
+    "boxes=3,crumpled=false": {
+      "model": "cityworld_cyberpunk:block/cardboard_boxes_3"
+    },
+    "boxes=3,crumpled=true": {
+      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled"
+    }
+  }
+}

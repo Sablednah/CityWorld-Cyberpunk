@@ -1,0 +1,21 @@
+{
+  "block": "cityworld_cyberpunk:power_cable",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise"
+  ],
+  "at": "gap",
+  "odds": 0.6,
+  "count": 1,
+  "count_max": 3,
+  "row": 16,
+  "lift": 12,
+  "run": "across"
+}

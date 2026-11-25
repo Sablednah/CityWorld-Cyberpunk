@@ -38,6 +38,14 @@ BLOCKS = [
     dict(id="rusted_ribbed_steel", name="Rusted Ribbed Steel", kind="metal", draw="rustribbed", base=(96, 70, 52)),
     dict(id="patched_sheet_metal", name="Patched Sheet Metal", kind="metal", draw="patched", base=(86, 90, 92)),
     dict(id="vent_grille", name="Vent Grille", kind="metal", draw="grille", base=(46, 48, 54)),
+    # -- streets: the road is the kit CityWorld finds by name from its surface (asphalt -> asphalt_manhole ...)
+    dict(id="asphalt", name="Asphalt", kind="concrete", draw="asphalt", base=(30, 31, 34)),
+    dict(id="asphalt_manhole", name="Asphalt Manhole", kind="metal", draw="manhole", base=(30, 31, 34)),
+    dict(id="paving_slabs", name="Paving Slabs", kind="concrete", draw="paving", base=(92, 94, 98)),
+    dict(id="market_paving", name="Market Paving", kind="concrete", draw="setts", base=(84, 70, 66)),
+    # -- girder work
+    dict(id="steel_truss", name="Steel Truss", kind="truss", draw="truss", base=(84, 90, 98)),
+    dict(id="rusty_truss", name="Rusty Truss", kind="truss", draw="truss", base=(110, 72, 48)),
     # -- neon: full-bright colour blocks, the tube shows as a lighter core
     dict(id="pink_neon", name="Pink Neon", kind="neon", draw="neon", base=(255, 60, 170), light=15),
     dict(id="cyan_neon", name="Cyan Neon", kind="neon", draw="neon", base=(40, 235, 255), light=15),
@@ -152,6 +160,46 @@ def texture(block):
             for dy in range(3):
                 for dx in range(3):
                     px[y + dy][x + dx] = shade(px[y + dy][x + dx], -22)
+    elif draw == "asphalt":
+        noise(5)
+        for _ in range(30):  # stones in the tar
+            x, y = rnd.randrange(16), rnd.randrange(16)
+            px[y][x] = shade(base, rnd.choice((14, 20, -8)))
+    elif draw == "manhole":
+        for y in range(16):
+            for x in range(16):
+                px[y][x] = shade((30, 31, 34), rnd.randint(-4, 4))
+                d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+                if d < 6.5:
+                    px[y][x] = shade((52, 52, 54), 10 if (x + y) % 3 == 0 else -4)
+                if 6.5 <= d < 7.5:
+                    px[y][x] = (70, 70, 72)
+    elif draw == "paving":
+        noise(4)
+        for y in range(16):
+            for x in range(16):
+                if x % 8 == 0 or y % 8 == 0:
+                    px[y][x] = shade(base, -30)
+                elif x % 8 == 1 or y % 8 == 1:
+                    px[y][x] = shade(base, 8)
+        for _ in range(6):  # chewing gum and stains
+            x, y = rnd.randrange(16), rnd.randrange(16)
+            px[y][x] = shade(base, -22)
+    elif draw == "setts":
+        noise(6)
+        for y in range(16):
+            for x in range(16):
+                offset = 2 if (y // 4) % 2 else 0
+                if y % 4 == 0 or (x + offset) % 4 == 0:
+                    px[y][x] = shade(base, -34)
+    elif draw == "truss":
+        for y in range(16):
+            for x in range(16):
+                frame = x < 2 or x > 13 or y < 2 or y > 13
+                brace = abs(x - y) < 2 or abs(x - (15 - y)) < 2
+                px[y][x] = shade(base, rnd.randint(-5, 5) + (10 if frame else 0)) if (frame or brace) else None
+                if px[y][x] is not None and base[0] > base[2] and rnd.random() < 0.3:
+                    px[y][x] = mix(px[y][x], (96, 50, 26), 0.6)
     elif draw == "glass":
         for y in range(16):
             for x in range(16):
@@ -172,7 +220,7 @@ def texture(block):
     for y in range(16):
         for x in range(16):
             a = edge_alpha if (draw == "glass" and (x in (0, 15) or y in (0, 15))) else alpha
-            img.putpixel((x, y), px[y][x] + (a,))
+            img.putpixel((x, y), (0, 0, 0, 0) if px[y][x] is None else px[y][x] + (a,))
     return img
 
 
@@ -312,10 +360,19 @@ CLUTTER = [
          front="duct", side="duct", top="duct"),
     dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 3, 13, 10, 13), light=0,
          front="dish", side="dish", top="dish_top"),
-    dict(id="market_stall", name="Market Stall", box=(0, 0, 3, 16, 16, 13), light=10,
-         front="stall_front", side="stall_side", top="stall_awning", glow_front=True),
     dict(id="crate_stack", name="Crate Stack", box=(1, 0, 1, 15, 13, 15), light=0,
          front="crate", side="crate", top="crate"),
+    # the road kit's kerb: a lip in the road cell against the sidewalk (facing = toward the sidewalk), named as
+    # CityWorld looks for it: <namespace>:sidewalk_step
+    dict(id="sidewalk_step", name="Kerb", box=(0, 0, 0, 16, 8, 5), light=0,
+         front="kerb", side="kerb", top="kerb_top"),
+    dict(id="flattened_cardboard", name="Flattened Cardboard", box=(1, 0, 1, 15, 1, 15), light=0,
+         front="cardboard", side="cardboard", top="cardboard_flat"),
+    # pipes and cables: a pipe runs along its wall (a row), a cable away from it (a row run across, to the far wall)
+    dict(id="wall_pipe", name="Wall Pipe", box=(0, 10, 12, 16, 14, 16), light=0,
+         front="pipe", side="pipe_end", top="pipe"),
+    dict(id="power_cable", name="Power Cable", box=(7.5, 7, 0, 8.5, 8, 16), light=0,
+         front="cable", side="cable", top="cable"),
 ]
 
 
@@ -441,6 +498,70 @@ def clutter_texture(kind):
         for y in range(10, 14):
             for x in range(3, 13):
                 px[y][x] = (40, 200, 255) if x % 3 else (16, 16, 22)
+    elif kind in ("kerb", "kerb_top"):
+        fill((150, 150, 146), 7)
+        for x in range(16):
+            px[0][x] = shade((150, 150, 146), 22)
+        if kind == "kerb":
+            for x in range(0, 16, 8):
+                for y in range(16):
+                    px[y][x] = (96, 96, 94)
+    elif kind in ("cardboard", "cardboard_flat", "cardboard_crumpled"):
+        base = (164, 124, 78)
+        fill(base, 8)
+        for x in range(16):
+            px[7][x] = shade(base, -30)  # the tape / the fold
+        if kind == "cardboard_crumpled":
+            for _ in range(10):
+                x, y = rnd.randrange(16), rnd.randrange(16)
+                for d in range(rnd.randint(2, 5)):
+                    if x + d < 16:
+                        px[y][x + d] = shade(base, -36)
+            for _ in range(6):
+                x, y = rnd.randrange(16), rnd.randrange(16)
+                px[y][x] = (84, 70, 52)  # wet
+        if kind == "cardboard_flat":
+            for y in range(16):
+                px[y][7] = shade(base, -24)
+    elif kind in ("pipe", "pipe_end"):
+        base = (88, 92, 96)
+        fill(base, 4)
+        if kind == "pipe":
+            for x in range(16):
+                for y in range(16):
+                    px[y][x] = shade(base, (14, 8, 0, -8, -16, -10, 0, 6)[y % 8] + rnd.randint(-3, 3))
+            for y in range(16):
+                px[y][12] = shade(base, -30)  # a joint
+        else:
+            frame((60, 62, 66))
+    elif kind == "cable":
+        fill((16, 16, 18), 3)
+    elif kind in ("stall_canopy", "stall_banner", "stall_counter", "stall_goods", "stall_light"):
+        stripe_a, stripe_b = (170, 34, 46), (40, 40, 48)
+        if kind == "stall_canopy":
+            for y in range(16):
+                for x in range(16):
+                    px[y][x] = shade(stripe_a if (x // 4) % 2 else stripe_b, rnd.randint(-6, 6))
+        elif kind == "stall_banner":
+            fill((60, 24, 30), 4)
+            for y in range(4, 12):  # a character on the cloth
+                for x in range(5, 11):
+                    if x == 7 or y in (6, 9) or (x == 9 and y > 8):
+                        px[y][x] = (228, 210, 170)
+        elif kind == "stall_counter":
+            fill((62, 58, 56), 5)
+            for x in range(16):
+                px[0][x] = (150, 140, 120)
+                px[1][x] = (110, 100, 86)
+        elif kind == "stall_goods":
+            fill((40, 30, 24), 4)
+            cols = [(230, 80, 60), (90, 200, 120), (255, 200, 60), (240, 240, 230)]
+            for x in range(1, 15, 3):
+                for y in range(4, 12, 3):
+                    c = cols[(x + y) % 4]
+                    px[y][x] = px[y][x + 1] = px[y + 1][x] = px[y + 1][x + 1] = c
+        else:
+            fill((255, 226, 170), 3)
     elif kind == "crate":
         fill((120, 88, 52), 6)
         frame((74, 52, 30))
@@ -751,7 +872,106 @@ def shaped(lang):
     write(os.path.join(ASSETS, "items", "rubbish_bags.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/rubbish_bags_2"}})
     loot_and_lang(lang, "rubbish_bags", "Rubbish Bags")
-    return ["dumpster", "vending_machine", "rubbish_bags"]
+    # the market stall: a counter below, a canopy above with banners hanging off its front edge and lights under it
+    for kind in ("stall_canopy", "stall_banner", "stall_counter", "stall_goods", "stall_light", "cardboard",
+                 "cardboard_crumpled"):
+        clutter_texture(kind).save(os.path.join(ASSETS, "textures/block/clutter", kind + ".png"))
+    s6 = ("north", "south", "west", "east", "up", "down")
+    post = lambda x: element((x, 0, 12, x + 1.5, 16, 13.5), {f: "#counter" for f in s6}, uv=False)
+    write(os.path.join(ASSETS, "models/block", "market_stall_lower.json"), {
+        "parent": "minecraft:block/block",
+        "textures": {"counter": c("stall_counter"), "goods": c("stall_goods"), "particle": c("stall_counter")},
+        "elements": [element((0, 0, 4, 16, 10, 13), {f: "#counter" for f in s6}),
+                     element((1, 10, 5, 15, 11, 12), {"up": "#goods", "north": "#goods"}, glow=True),
+                     post(0), post(14.5)]})
+    write(os.path.join(ASSETS, "models/block", "market_stall_upper.json"), {
+        "parent": "minecraft:block/block",
+        "render_type": "minecraft:cutout",
+        "textures": {"canopy": c("stall_canopy"), "banner": c("stall_banner"), "light": c("stall_light"),
+                     "counter": c("stall_counter"), "particle": c("stall_canopy")},
+        "elements": [element((0, 0, 12, 1.5, 10, 13.5), {f: "#counter" for f in s6}, uv=False),
+                     element((14.5, 0, 12, 16, 10, 13.5), {f: "#counter" for f in s6}, uv=False),
+                     # the canopy runs out over the front, past the block, as a stall's roof does
+                     element((-1, 10, -5, 17, 11.5, 15), {f: "#canopy" for f in s6}),
+                     element((0, 9.9, -4, 16, 10, 14), {"down": "#light"}, glow=True)]
+                    + [element((x, 2, -4.6, x + 4, 10, -4.6), {"north": "#banner", "south": "#banner"})
+                       for x in (1, 6, 11)]})
+    variants = {}
+    for facing, rot in FACINGS:
+        for half in ("lower", "upper"):
+            v = {"model": f"{MODID}:block/market_stall_{half}"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing},half={half}"] = v
+    write(os.path.join(ASSETS, "blockstates", "market_stall.json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", "market_stall.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/market_stall_lower"}})
+    loot_and_lang(lang, "market_stall", "Market Stall", half="lower")
+    # cardboard: boxes of three sizes, neat or crumpled (squashed lower, the wet texture)
+    piles = [(4, 4, 12, 12, 8), (9, 1, 15, 7, 6), (1, 8, 8, 15, 7)]
+    variants = {}
+    for n in range(1, 4):
+        for crumpled in (False, True):
+            tex = "#wet" if crumpled else "#box"
+            elements = []
+            for k, (x0, z0, x1, z1, h) in enumerate(piles[:n]):
+                h = h - 2 if crumpled else h
+                elements.append(element((x0, 0, z0, x1, h, z1), {f: tex for f in s6}, uv=False))
+            if n == 3:  # the third box goes on top of the first
+                h = 6 if crumpled else 7
+                elements[2] = element((5, 8 - (2 if crumpled else 0), 5, 11, 8 + h - (2 if crumpled else 0), 11),
+                                      {f: tex for f in s6}, uv=False)
+            name = f"cardboard_boxes_{n}{'_crumpled' if crumpled else ''}"
+            write(os.path.join(ASSETS, "models/block", name + ".json"), {
+                "parent": "minecraft:block/block",
+                "textures": {"box": c("cardboard"), "wet": c("cardboard_crumpled"), "particle": c("cardboard")},
+                "elements": elements})
+            variants[f"boxes={n},crumpled={'true' if crumpled else 'false'}"] = {"model": f"{MODID}:block/{name}"}
+    write(os.path.join(ASSETS, "blockstates", "cardboard_boxes.json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", "cardboard_boxes.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/cardboard_boxes_2"}})
+    loot_and_lang(lang, "cardboard_boxes", "Cardboard Boxes")
+    return ["dumpster", "vending_machine", "rubbish_bags", "market_stall", "cardboard_boxes"]
+
+
+def road_marks(lang):
+    """Road pieces with a facing, named as CityWorld's road kit finds them from the surface: the two halves of a
+    centre line (a stripe a quarter of a block wide on the edge the facing names, solid or dashed) and a zebra
+    crossing cell (stripes along the facing's axis). Asphalt sides, the marking on top."""
+    ids = []
+    white = (226, 226, 218)
+    for bid, name in (("asphalt_half_line", "Asphalt Half Line"),
+                      ("asphalt_half_broken_line", "Asphalt Half Dashed Line"),
+                      ("asphalt_crosswalk", "Asphalt Crossing")):
+        ids.append(bid)
+        img = texture(dict(id="asphalt", base=(30, 31, 34), draw="asphalt"))
+        for y in range(16):
+            for x in range(16):
+                if bid == "asphalt_crosswalk":
+                    on = (x % 8) in (2, 3, 4, 5)  # stripes running north-south, along the facing
+                elif bid == "asphalt_half_line":
+                    on = y < 4  # a quarter of the block on the north edge
+                else:
+                    on = y < 4 and x < 8
+                if on:
+                    img.putpixel((x, y), shade(white, random.Random(bid + str(x * 16 + y)).randint(-10, 4)) + (255,))
+        tex = os.path.join(ASSETS, "textures/block", bid + ".png")
+        img.save(tex)
+        write(os.path.join(ASSETS, "models/block", bid + ".json"), {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {"top": f"{MODID}:block/{bid}", "bottom": f"{MODID}:block/asphalt",
+                         "side": f"{MODID}:block/asphalt"}})
+        variants = {}
+        for facing, rot in FACINGS:
+            v = {"model": f"{MODID}:block/{bid}"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing}"] = v
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": variants})
+        write(os.path.join(ASSETS, "items", bid + ".json"),
+              {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
+        loot_and_lang(lang, bid, name)
+    return ids
 
 
 def write(path, obj):
@@ -777,6 +997,8 @@ def main():
         model = {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MODID}:block/{bid}"}}
         if b["kind"] == "glass":
             model["render_type"] = "minecraft:translucent"
+        if b["kind"] == "truss":
+            model["render_type"] = "minecraft:cutout"
         if b["kind"] == "neon":
             # full-bright faces whatever the light around them (model "light_emission", Minecraft 1.21.2+)
             model = {
@@ -797,7 +1019,7 @@ def main():
                        "conditions": [{"condition": "minecraft:survives_explosion"}]}],
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
-    sign_ids = signs(lang) + clutter(lang) + shaped(lang) + fences(lang) + lamp(lang) + posts(lang)
+    sign_ids = signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + fences(lang) + lamp(lang) + posts(lang)
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -816,11 +1038,13 @@ def main():
         "glass": "p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion()"
                  ".isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false)",
         "neon": "p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> %d)",
+        "truss": "p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()"
+                 ".isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops()",
     }
     lines = []
     for b in BLOCKS:
         p = props[b["kind"]] % b["light"] if b["kind"] == "neon" else props[b["kind"]]
-        if b["kind"] == "glass":
+        if b["kind"] in ("glass", "truss"):
             lines.append(f'        add("{b["id"]}", TransparentBlock::new, {p});')
         else:
             lines.append(f'        add("{b["id"]}", Block::new, {p});')
@@ -911,6 +1135,23 @@ public final class CyberBlocks {{
                     p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.WOOL).noOcclusion());
             ITEMS.registerSimpleBlockItem("rubbish_bags", bags);
             ALL.add(bags);
+            var stall = BLOCKS.registerBlock("market_stall",
+                    p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 0, 4, 16, 13, true),
+                    p -> p.mapColor(MapColor.COLOR_RED).strength(2.0F, 4.0F).sound(SoundType.WOOD).noOcclusion()
+                            .lightLevel(s -> 11));
+            ITEMS.registerSimpleBlockItem("market_stall", stall);
+            ALL.add(stall);
+            var boxes = BLOCKS.registerBlock("cardboard_boxes", com.sablednah.cityworldcyberpunk.block.CardboardBlock::new,
+                    p -> p.mapColor(MapColor.WOOD).strength(0.4F).sound(SoundType.WOOL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("cardboard_boxes", boxes);
+            ALL.add(boxes);
+            for (String mark : new String[] {{ "asphalt_half_line", "asphalt_half_broken_line", "asphalt_crosswalk" }}) {{
+                var block = BLOCKS.registerBlock(mark, com.sablednah.cityworldcyberpunk.block.RoadMarkBlock::new,
+                        p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.8F, 6.0F).sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops());
+                ITEMS.registerSimpleBlockItem(mark, block);
+                ALL.add(block);
+            }}
         }}
         for (String post : new String[] {{ "steel_post", "rusty_post" }}) {{
             DeferredBlock<? extends Block> block = BLOCKS.registerBlock(post,

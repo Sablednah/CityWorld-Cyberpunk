@@ -10,6 +10,7 @@
   ],
   "at": "market",
   "odds": 0.2,
-  "count": 3,
-  "count_max": 6
+  "count": 2,
+  "count_max": 4,
+  "row": 3
 }

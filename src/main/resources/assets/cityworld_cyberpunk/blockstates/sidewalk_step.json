@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/sidewalk_step"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/sidewalk_step",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/sidewalk_step",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/sidewalk_step",
+      "y": 270
+    }
+  }
+}

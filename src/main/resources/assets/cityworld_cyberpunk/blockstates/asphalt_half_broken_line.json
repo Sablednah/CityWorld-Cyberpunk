@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/asphalt_half_broken_line"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/asphalt_half_broken_line",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/asphalt_half_broken_line",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/asphalt_half_broken_line",
+      "y": 270
+    }
+  }
+}
