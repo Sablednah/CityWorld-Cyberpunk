@@ -134,10 +134,13 @@ naming; the structure switches; the find/lot API.
    road kit already finds by name): our asphalt kit draws the centre line from two blocks whose stripes meet,
    half a block wide.
 
+18. **Facade cells across a chunk edge:** `facade`, `alley` and `gap` see a wall standing in the next chunk, so a
+   building flush with its chunk's edge is dressed on that side (air-conditioners 490 -> 697 in the probe area).
+   Known limit: a full block the neighbour's own decoration stood at its edge can count as a wall or not by
+   timing.
+
 **Still needed, in the order I would build them:**
 
-- **5.6b Facade cells across a chunk edge.** A wall that stands flush with its chunk's edge has its outside in the
-  next chunk, which `facade` and `alley` do not search yet, so such buildings get no signs.
 - **5.5 Condition by district:** decay and overgrowth are one setting for the whole world. "Run down, but the
   corporate core is clean" needs them per district. Looked at, not built: a building's decay is already rolled
   per building (`oddsOfPristineBuilding`), so the hook is that chance by district, but decay is tied to whether
