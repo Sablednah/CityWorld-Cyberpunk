@@ -30,11 +30,13 @@ public final class FireEscapeBlocks {
     private static final UnaryOperator<BlockBehaviour.Properties> LADDER = p -> p.mapColor(MapColor.METAL)
             .strength(1.5F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY);
 
-    public static final DeferredBlock<LadderBlock> METAL_LADDER = add("metal_ladder", LadderBlock::new, LADDER);
-    public static final DeferredBlock<LadderBlock> RUSTY_METAL_LADDER = add("rusty_metal_ladder", LadderBlock::new, LADDER);
+    public static final DeferredBlock<LadderBlock> METAL_LADDER = add("metal_ladder",
+            com.sablednah.cityworldcyberpunk.block.MetalLadderBlock::new, LADDER);
+    public static final DeferredBlock<LadderBlock> RUSTY_METAL_LADDER = add("rusty_metal_ladder",
+            com.sablednah.cityworldcyberpunk.block.MetalLadderBlock::new, LADDER);
     public static final DeferredBlock<GrateBlock> GRATE = add("fire_escape_grate", GrateBlock::new, IRON);
     public static final DeferredBlock<StairBlock> STAIRS = add("fire_escape_stairs",
-            p -> new StairBlock(Blocks.IRON_BLOCK.defaultBlockState(), p), IRON);
+            p -> new com.sablednah.cityworldcyberpunk.block.RailStairBlock(Blocks.IRON_BLOCK.defaultBlockState(), p), IRON);
     public static final DeferredBlock<IronBarsBlock> RAILING = add("fire_escape_railing", IronBarsBlock::new, IRON);
     /** The wall kit's grille (the rest of the kit is clutter): here for want of a better home. */
     public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.VentPlateBlock> VENT_PLATE = add("vent_plate",

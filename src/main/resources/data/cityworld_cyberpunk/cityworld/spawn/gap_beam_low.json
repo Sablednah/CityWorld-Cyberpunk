@@ -1,0 +1,20 @@
+{
+  "block": "cityworld_cyberpunk:rusty_truss",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "gap:6",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 1,
+  "row": 16,
+  "lift": 4,
+  "run": "across"
+}

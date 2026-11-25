@@ -8,10 +8,10 @@
     "neighborhood",
     "midrise"
   ],
-  "at": "facade:4-8",
-  "odds": 0.6,
+  "at": "facade:7-10",
+  "odds": 0.5,
   "count": 1,
-  "count_max": 4,
+  "count_max": 3,
   "lots": [
     "RoadLot"
   ],

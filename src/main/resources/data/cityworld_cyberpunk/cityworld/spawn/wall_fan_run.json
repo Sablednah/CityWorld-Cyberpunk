@@ -8,10 +8,12 @@
     "lowrise",
     "neighborhood",
     "industrial",
-    "construction"
+    "construction",
+    "highrise"
   ],
-  "at": "facade:2-12",
+  "at": "facade:2-250",
   "odds": 0.2,
   "count": 1,
-  "count_max": 2
+  "count_max": 2,
+  "per": 30
 }

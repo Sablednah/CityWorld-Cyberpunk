@@ -12,12 +12,12 @@
     "highrise"
   ],
   "at": "facade:10-18",
-  "odds": 0.06,
+  "odds": 0.45,
   "count": 1,
-  "count_max": 1,
+  "count_max": 2,
   "lots": [
     "RoadLot"
   ],
-  "row": 16,
+  "row": 20,
   "run": "across"
 }

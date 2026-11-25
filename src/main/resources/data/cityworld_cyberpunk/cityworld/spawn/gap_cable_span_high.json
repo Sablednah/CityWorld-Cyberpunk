@@ -11,7 +11,7 @@
     "construction",
     "highrise"
   ],
-  "at": "gap",
+  "at": "gap:6",
   "odds": 0.7,
   "count": 1,
   "count_max": 4,

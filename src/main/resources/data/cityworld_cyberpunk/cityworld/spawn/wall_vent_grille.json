@@ -9,13 +9,13 @@
     "neighborhood",
     "industrial",
     "construction",
-    "highrise",
-    "industrial"
+    "highrise"
   ],
-  "at": "facade:4-20",
+  "at": "facade:4-250",
   "odds": 0.25,
   "count": 1,
   "count_max": 2,
   "row": 3,
-  "stack": 2
+  "stack": 2,
+  "per": 30
 }

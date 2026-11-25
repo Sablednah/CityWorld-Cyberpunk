@@ -1,14 +1,15 @@
 """Fire escapes and metal ladders: textures, models, loot, tags, names, and the three structure templates CityWorld
 stacks up a wall (CityWorld 7.4's spawn "structure"). Called from gen_blocks.py; the Java is block/FireEscape.java.
 
-A fire escape is three pieces, each six wide, four high and two deep (the gaps between buildings are narrow), built
-as if against a wall on its south side:
-  bottom  a ladder up the wall from the ground, at the east end (x 5)
-  middle  a landing against the wall, the hatch ladder through it at x 5, and a flight of four grate stairs rising
-          east along the outer row to the next landing
+A fire escape is three pieces, six wide and two deep (the gaps between buildings are narrow), built as if against a
+wall on its south side:
+  bottom  the drop ladder, hung clear of the wall from the first landing down to the ground (five high)
+  middle  a landing along the wall and a flight of four railed grate stairs rising east along the outer row
   top     the last landing, no stairs
 The flight leaves the outer row open over x 2-4 of the landing above it (head room), so the pieces only fit one on
-another: CityWorld places them every four blocks for as long as the wall behind goes up.
+another: CityWorld places them every four blocks for as long as the wall behind goes up. A landing's rails are its
+grates' own state (block/GrateBlock.java), the stairs' handrails theirs (block/RailStairBlock.java). pieces() has
+the plan. A narrow kind, one deep, is a ladder up the wall with a railed landing beside it at each floor.
 """
 import gzip
 import os
@@ -18,6 +19,9 @@ import struct
 from PIL import Image
 
 MODID = "cityworld_cyberpunk"
+# each piece's depth: the wide kind is two deep even where a piece (the drop ladder) fills only its outer row,
+# because the anchor is the back row's corner
+DEPTH = {"bottom": 2, "middle": 2, "top": 2, "narrow_bottom": 1, "narrow_middle": 1, "narrow_top": 1}
 IRON = (54, 57, 62)
 RUST = (118, 64, 34)
 
@@ -152,32 +156,43 @@ def template(cells, size):
 
 def pieces():
     m = lambda b: f"{MODID}:{b}"
-    grate = m("fire_escape_grate")
     ladder = m("metal_ladder") + "[facing=north,waterlogged=false]"
-    rail = m("fire_escape_railing") + "[east=false,north=true,south=true,waterlogged=false,west=false]"
-    stair = m("fire_escape_stairs") + "[facing=east,half=bottom,shape=straight,waterlogged=false]"
-    # two deep: the outer row (z 0) carries the flight, the inner row (z 1) is the landing against the wall
-    bottom = {(5, y, 1): ladder for y in range(4)}
-    middle = {(x, 0, 1): grate for x in range(5)}
-    middle[(5, 0, 1)] = ladder  # the hatch: down to the landing below, or the ground
-    middle[(0, 0, 0)] = grate
-    middle[(5, 0, 0)] = grate
-    for k in range(4):  # the flight, rising east along the outer row
-        middle[(1 + k, k, 0)] = stair
-    middle[(0, 1, 0)] = rail  # the west end of the landing
-    top = {(x, 0, 1): grate for x in range(5)}
-    top[(5, 0, 1)] = ladder
-    for x in (0, 1, 5):
-        top[(x, 0, 0)] = grate  # 2-4 stay open over the last flight
-    top[(0, 1, 0)] = rail
-    top[(1, 1, 0)] = rail.replace("east=false", "east=true").replace("west=false", "west=true")
+
+    def grate(rails=""):
+        """A landing cell with a rail on each edge named: "nw" is its north and west."""
+        return m("fire_escape_grate") + "[" + ",".join(
+            f"{side}={'true' if side[0] in rails else 'false'}" for side in ("east", "north", "south", "west")) + "]"
+    stair = (m("fire_escape_stairs")
+             + "[facing=east,half=bottom,left=true,right=true,shape=straight,waterlogged=false]")
+    # Two deep, as if against a wall on the south (+z): the inner row (z 1) is the landing, whole from end to end;
+    # the outer row (z 0) carries the flight, rising east from x 1 to x 4, between a turning cell at x 0 and the
+    # cell at x 5 where the flight below arrives. So the way up is: off the flight at x 5, back along the landing,
+    # round at x 0 and up the next flight. The outer row is open over x 2-4 (head room for the flight below).
+    # Rails stand on every edge with a drop beyond it.
+    def landing(top):
+        cells = {(x, 0, 1): grate("n" if x in (2, 3, 4) else "") for x in range(6)}
+        cells[(0, 0, 1)] = grate("w")
+        cells[(5, 0, 1)] = grate("e")
+        cells[(0, 0, 0)] = grate("nw")
+        cells[(5, 0, 0)] = grate("ne")
+        if top:
+            cells[(1, 0, 0)] = grate("ne")  # the last landing: no flight, a rail round the stairwell
+        else:
+            for k in range(4):
+                cells[(1 + k, k, 0)] = stair
+        return cells
+    # the drop ladder: it hangs from the first landing clear of the wall, down to the ground, and comes up through
+    # the open cell at x 4 beside where a flight would arrive (five high: its top is in the landing's own level)
+    bottom = {(4, y, 0): ladder for y in range(5)}
     # one deep, for a gap a single block wide: a ladder all the way up, a landing at each floor beside it
     narrow_bottom = {(5, y, 0): ladder for y in range(4)}
-    narrow_middle = {(x, 0, 0): grate for x in range(5)}
+    narrow_middle = {(x, 0, 0): grate("nw" if x == 0 else "n") for x in range(5)}
     for y in range(4):
         narrow_middle[(5, y, 0)] = ladder
-    narrow_top = {(x, 0, 0): grate for x in range(6)}
-    return {"bottom": bottom, "middle": middle, "top": top, "narrow_bottom": narrow_bottom,
+    narrow_top = dict(narrow_middle)
+    for y in range(1, 4):
+        del narrow_top[(5, y, 0)]  # the ladder ends in the top landing's level, open above: nothing over it
+    return {"bottom": bottom, "middle": landing(False), "top": landing(True), "narrow_bottom": narrow_bottom,
             "narrow_middle": narrow_middle, "narrow_top": narrow_top}
 
 
@@ -222,8 +237,17 @@ def fire_escape(lang, write, assets, data):
             "up": {"texture": "#g"}, "down": {"texture": "#g", "cullface": "down"},
             "north": dict(side, cullface="north"), "south": dict(side, cullface="south"),
             "west": dict(side, cullface="west"), "east": dict(side, cullface="east")}}]})
-    write(os.path.join(assets, "blockstates", "fire_escape_grate.json"),
-          {"variants": {"": {"model": t("fire_escape_grate")}}})
+    r = t("fire_escape_railing")
+    panel = {"texture": "#r", "uv": [0, 1, 16, 15]}
+    write(os.path.join(assets, "models/block", "fire_escape_grate_rail.json"), {
+        "render_type": "minecraft:cutout", "textures": {"r": r, "particle": r},
+        "elements": [{"from": [0, 2, 0], "to": [16, 16, 0.75], "faces": {
+            "north": panel, "south": panel, "up": {"texture": "#r", "uv": [0, 1, 16, 2]},
+            "west": {"texture": "#r", "uv": [1, 1, 2, 15]}, "east": {"texture": "#r", "uv": [1, 1, 2, 15]}}}]})
+    write(os.path.join(assets, "blockstates", "fire_escape_grate.json"), {"multipart": [
+        {"apply": {"model": t("fire_escape_grate")}}] + [
+        {"when": {side: "true"}, "apply": dict({"model": t("fire_escape_grate_rail")}, **({"y": y} if y else {}))}
+        for side, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))]})
     write(os.path.join(assets, "items", "fire_escape_grate.json"),
           {"model": {"type": "minecraft:model", "model": t("fire_escape_grate")}})
     loot("fire_escape_grate", "Fire Escape Grate")
@@ -232,13 +256,35 @@ def fire_escape(lang, write, assets, data):
         write(os.path.join(assets, "models/block", f"fire_escape_stairs{kind}.json"), {
             "parent": f"minecraft:block/{'stairs' if not kind else kind[1:] + '_stairs'}",
             "render_type": "minecraft:cutout", "textures": {"bottom": g, "top": g, "side": g}})
-    write(os.path.join(assets, "blockstates", "fire_escape_stairs.json"),
-          {"variants": stairs_variants(t("fire_escape_stairs"))})
+    iron = Image.new("RGBA", (16, 16))
+    rnd = random.Random("rail-iron")
+    for y in range(16):
+        for x in range(16):
+            c = shade(IRON, (10 if y % 4 == 0 else 0) + rnd.randint(-4, 4))
+            iron.putpixel((x, y), (mix(c, RUST, 0.6) if rnd.random() < 0.08 else c) + (255,))
+    iron.save(os.path.join(tex, "fire_escape_iron.png"))
+    six = lambda: {f: {"texture": "#i", "uv": [0, 0, 2, 16]} for f in ("north", "south", "east", "west", "up", "down")}
+    for side, z in (("left", 0), ("right", 15.25)):
+        # for a stair climbing east: the treads are at 8 (west half) and 16; the handrail runs 12 above their
+        # noses (y = x + 20), a second bar half way, and a baluster stands on each tread
+        bar = lambda mid: {"from": [-3.3, mid - 0.75, z], "to": [19.3, mid + 0.75, z + 0.75],
+                           "rotation": {"origin": [8, mid, z + 0.375], "axis": "z", "angle": 45}, "faces": six()}
+        write(os.path.join(assets, "models/block", f"fire_escape_stairs_rail_{side}.json"), {
+            "textures": {"i": t("fire_escape_iron"), "particle": t("fire_escape_iron")},
+            "elements": [bar(28), bar(22),
+                         {"from": [3.5, 8, z], "to": [4.5, 24, z + 0.75], "faces": six()},
+                         {"from": [11.5, 16, z], "to": [12.5, 32, z + 0.75], "faces": six()}]})
+    parts = [{"when": dict(kv.split("=") for kv in key.split(",")), "apply": v}
+             for key, v in stairs_variants(t("fire_escape_stairs")).items()]
+    for facing, y in (("east", 0), ("south", 90), ("west", 180), ("north", 270)):
+        for side in ("left", "right"):
+            parts.append({"when": {"facing": facing, "half": "bottom", "shape": "straight", side: "true"},
+                          "apply": dict({"model": t(f"fire_escape_stairs_rail_{side}")}, **({"y": y} if y else {}))})
+    write(os.path.join(assets, "blockstates", "fire_escape_stairs.json"), {"multipart": parts})
     write(os.path.join(assets, "items", "fire_escape_stairs.json"),
           {"model": {"type": "minecraft:model", "model": t("fire_escape_stairs")}})
     loot("fire_escape_stairs", "Fire Escape Stairs")
 
-    r = t("fire_escape_railing")
     for part in ("post", "side", "side_alt", "noside", "noside_alt"):
         write(os.path.join(assets, "models/block", f"fire_escape_railing_{part}.json"), {
             "parent": f"minecraft:block/template_glass_pane_{part}", "render_type": "minecraft:cutout",
@@ -269,5 +315,5 @@ def fire_escape(lang, write, assets, data):
     os.makedirs(out, exist_ok=True)
     for name, cells in pieces().items():
         with gzip.GzipFile(os.path.join(out, name + ".nbt"), "wb", mtime=0) as f:
-            f.write(template(cells, (6, 4, max(z for _, _, z in cells) + 1)))
+            f.write(template(cells, (6, max(4, max(y for _, y, _ in cells) + 1), DEPTH[name])))
     return ids

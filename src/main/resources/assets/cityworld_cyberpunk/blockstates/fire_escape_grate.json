@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "cityworld_cyberpunk:block/fire_escape_grate"
+  "multipart": [
+    {
+      "apply": {
+        "model": "cityworld_cyberpunk:block/fire_escape_grate"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/fire_escape_grate_rail"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/fire_escape_grate_rail",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/fire_escape_grate_rail",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/fire_escape_grate_rail",
+        "y": 270
+      }
     }
-  }
+  ]
 }

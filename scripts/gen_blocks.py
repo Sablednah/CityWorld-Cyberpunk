@@ -1023,12 +1023,14 @@ def shaped(lang):
         "render_type": "minecraft:cutout",
         "textures": {"canopy": c("stall_canopy"), "banner": c("stall_banner"), "light": c("stall_light"),
                      "counter": c("stall_counter"), "particle": c("stall_canopy")},
-        "elements": [element((0, 0, 12, 1.5, 10, 13.5), {f: "#counter" for f in s6}, uv=False),
-                     element((14.5, 0, 12, 16, 10, 13.5), {f: "#counter" for f in s6}, uv=False),
+        # the canopy stands above the block (a model may reach a block past its cell): 2.6 blocks over the floor,
+        # its banners' feet at 2.1, so a customer walks under them (owner, 2026-11-25: "taller so people can fit")
+        "elements": [element((0, 0, 12, 1.5, 26, 13.5), {f: "#counter" for f in s6}, uv=False),
+                     element((14.5, 0, 12, 16, 26, 13.5), {f: "#counter" for f in s6}, uv=False),
                      # the canopy runs out over the front, past the block, as a stall's roof does
-                     element((-1, 10, -5, 17, 11.5, 15), {f: "#canopy" for f in s6}),
-                     element((0, 9.9, -4, 16, 10, 14), {"down": "#light"}, glow=True)]
-                    + [element((x, 2, -4.6, x + 4, 10, -4.6), {"north": "#banner", "south": "#banner"})
+                     element((-1, 26, -5, 17, 27.5, 15), {f: "#canopy" for f in s6}),
+                     element((0, 25.9, -4, 16, 26, 14), {"down": "#light"}, glow=True)]
+                    + [element((x, 18, -4.6, x + 4, 26, -4.6), {"north": "#banner", "south": "#banner"})
                        for x in (1, 6, 11)]})
     variants = {}
     for facing, rot in FACINGS:
@@ -1170,7 +1172,8 @@ def ducts(lang):
     loot_and_lang(lang, "cable_bracket", "Cable Bracket")
     # paving as slabs: a pavement half a block over the road, as CityWorld's own, so a market street is a half step up
     for bid, name, full in (("paving_slab", "Paving Slab", "paving_slabs"),
-                            ("market_paving_slab", "Market Paving Slab", "market_paving")):
+                            ("market_paving_slab", "Market Paving Slab", "market_paving"),
+                            ("asphalt_slab", "Asphalt Slab", "asphalt")):  # a bridge's deck and its ramps
         t = f"{MODID}:block/{full}"
         write(os.path.join(ASSETS, "models/block", bid + ".json"),
               {"parent": "minecraft:block/slab", "textures": {"bottom": t, "top": t, "side": t}})
@@ -1189,7 +1192,7 @@ def ducts(lang):
                     "properties": {"type": "double"}}]}]}],
                 "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
         lang[f"block.{MODID}.{bid}"] = name
-    return ["wall_duct", "cable_bracket", "paving_slab", "market_paving_slab"]
+    return ["wall_duct", "cable_bracket", "paving_slab", "market_paving_slab", "asphalt_slab"]
 
 
 def road_marks(lang):
@@ -1424,7 +1427,7 @@ public final class CyberBlocks {{
                     p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
             ITEMS.registerSimpleBlockItem("cable_bracket", CABLE_BRACKET);
             ALL.add(CABLE_BRACKET);
-            for (String slab : new String[] {{ "paving_slab", "market_paving_slab" }}) {{
+            for (String slab : new String[] {{ "paving_slab", "market_paving_slab", "asphalt_slab" }}) {{
                 var block = BLOCKS.registerBlock(slab, net.minecraft.world.level.block.SlabBlock::new,
                         p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE)
                                 .requiresCorrectToolForDrops());

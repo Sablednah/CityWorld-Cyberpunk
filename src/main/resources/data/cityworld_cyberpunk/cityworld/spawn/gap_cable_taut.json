@@ -10,7 +10,7 @@
     "industrial",
     "construction"
   ],
-  "at": "gap",
+  "at": "gap:6",
   "odds": 0.3,
   "count": 1,
   "count_max": 2,

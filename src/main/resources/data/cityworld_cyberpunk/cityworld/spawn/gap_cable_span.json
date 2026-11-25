@@ -11,10 +11,10 @@
     "construction",
     "highrise"
   ],
-  "at": "gap",
+  "at": "gap:6",
   "odds": 0.9,
   "count": 2,
-  "count_max": 6,
-  "lift": 5,
+  "count_max": 5,
+  "lift": 6,
   "run": "span"
 }

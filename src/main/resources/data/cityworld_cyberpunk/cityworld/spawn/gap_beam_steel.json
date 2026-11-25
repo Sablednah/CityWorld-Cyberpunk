@@ -8,10 +8,10 @@
     "highrise",
     "lowrise"
   ],
-  "at": "gap",
-  "odds": 0.3,
+  "at": "gap:6",
+  "odds": 0.5,
   "count": 1,
-  "count_max": 1,
+  "count_max": 2,
   "row": 16,
   "lift": 12,
   "run": "across"

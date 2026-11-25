@@ -11,10 +11,10 @@
     "construction",
     "highrise"
   ],
-  "at": "facade:5-16",
-  "odds": 0.95,
-  "count": 3,
-  "count_max": 9,
+  "at": "facade:8-20",
+  "odds": 0.9,
+  "count": 2,
+  "count_max": 6,
   "lots": [
     "RoadLot"
   ],

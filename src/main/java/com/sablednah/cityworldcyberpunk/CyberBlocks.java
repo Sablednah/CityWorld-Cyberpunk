@@ -122,7 +122,7 @@ public final class CyberBlocks {
                     p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
             ITEMS.registerSimpleBlockItem("cable_bracket", CABLE_BRACKET);
             ALL.add(CABLE_BRACKET);
-            for (String slab : new String[] { "paving_slab", "market_paving_slab" }) {
+            for (String slab : new String[] { "paving_slab", "market_paving_slab", "asphalt_slab" }) {
                 var block = BLOCKS.registerBlock(slab, net.minecraft.world.level.block.SlabBlock::new,
                         p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE)
                                 .requiresCorrectToolForDrops());

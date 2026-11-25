@@ -43,6 +43,14 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   hatch, an awning and a neon name board).
 - **Same day:** the bins showed no inside when the lid lifted (now lined, with rubbish below the rim); "need fence
   gates to match the metal fences" (nine gates, one per fence; the fences join them; in the look's gate pool).
+- **His second look, same afternoon (eleven screenshots):** fire escape railings were a dot in the middle of the
+  block ("better if railings were like Macaw's railings and balconies, on the edge of the block ... and the same
+  stair railings on the steps") and a ladder was blocked by a landing; the dish "is great, just a tiny gap
+  connecting stick to dish"; stalls "need to be taller so people can fit under the awning"; cables "went a bit
+  wrong here ... a lot connecting below head height ... would be ok if it was all overhead"; a junction box in the
+  middle of a roundabout; parks "attract a lot of girders" and "not seen much horizontal truss"; wall decor "seems
+  to stop part way up. It's ok for signs, but the other stuff should be all the way up"; a bin on a bridge, and
+  "wooden bridges need to be road not wood surface". All done the same day (obstacles 43-50).
 
 ## 3. What the research says (the short version)
 
@@ -349,6 +357,14 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 40 | A cable bracket held one wire, straight across: no bundles, no angles, nothing slung along one building | `fan`, `spread`, `run: drape`, and `cityworld_spans` for every wire (5.19) |
 | 41 | A duct beside an AC unit did not join it: a duct joined only ducts | The mod's duct joins a block tag (`duct_joins`), and the AC-on-a-duct is a structure piece (5.18), so the two are placed together |
 | 42 | Vanilla's bars (the metal fences) join only bars, walls and solid faces: never a gate | The mod's fence is a bars subclass that also joins its gates; CityWorld's gate pool (`fittings/gate`, look-wide) puts them in its paddocks and yards |
+| 43 | A railing that is its own block stands in the middle of a cell and must join its neighbours: on a fire escape it joined nothing and showed as a post | The rails are the landing's and the stairs' own state (an edge each: `GrateBlock`, `RailStairBlock`), so a structure piece carries them turned with it. No hook needed |
+| 44 | A structure piece had to fit inside its chunk, and most buildings stand a block in from the edge: the two-deep fire escape fitted in 5 places in 289 chunks | CityWorld: a piece may overhang the next chunk by four cells; a piece with nothing in its back row hangs from the one above (the drop ladder). 5 to 88 |
+| 45 | A count is per chunk, so a band up a tower thinned to nothing, and each band re-read the chunk's walls | CityWorld: `per` (odds and count for each so many blocks of the band), bands may run past the roof, walls read once per chunk |
+| 46 | A kerb, a planter or a park's low wall counted as a wall: a junction box in a roundabout, girders six high round a park | CityWorld: a wall is two cells of backing with the lower above the pavement; a `stack` needs the wall behind every row |
+| 47 | A span's far end could stand `spread` below the first, down to head height | CityWorld: a far end is never below the file's band (or two below the first, off a floor) |
+| 48 | A girder `across` a street was never placed: a row of 16 across a street of 16 did not look at the far wall, and a far wall set back from its chunk's edge was out of reach | CityWorld: the row looks past its last cell, may run four cells into the next chunk (`row` to 24), and a `gap`'s far wall may stand next door |
+| 49 | A bridge's ramp passes pavement level, so `sidewalk` spawns stood on it | CityWorld: a bridge takes no `sidewalk`, `market` or `facade` spawn (`RoadLot.isBridge`) |
+| 50 | A bridge's deck was birch slabs, with no palette part | CityWorld: palette part `street/bridge` (a slab, for the ramps); the mod adds an asphalt slab |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

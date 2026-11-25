@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cityworld_cyberpunk:block/asphalt_slab"
+    },
+    "type=top": {
+      "model": "cityworld_cyberpunk:block/asphalt_slab_top"
+    },
+    "type=double": {
+      "model": "cityworld_cyberpunk:block/asphalt"
+    }
+  }
+}

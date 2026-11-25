@@ -143,7 +143,8 @@ def boxes(write, assets):
     tilt = {"origin": [8, 9, 8], "axis": "x", "angle": 22.5}
     model(write, assets, "satellite_dish", {"face": "dish_face", "back": "dish_back", "metal": "aerial_metal"},
           [el((4, 0, 6), (12, 1, 14), "back"),  # the base plate
-           el((7, 1, 9), (9, 8, 11), "metal"),  # the mast
+           el((7, 1, 9), (9, 10, 11), "metal"),  # the mast, up into the back of the plate
+           el((6.5, 7.5, 9), (9.5, 10.5, 10.5), "back", rot=tilt),  # the mount that holds the plate to it
            el((2, 3, 8), (14, 15, 9), "face", "n", tilt),
            el((2, 3, 8), (14, 15, 9), "back", "sewud", tilt),
            el((7.5, 8.5, 2), (8.5, 9.5, 8), "metal", rot=tilt),  # the feed arm
