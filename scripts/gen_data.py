@@ -116,9 +116,13 @@ DISTRICTS = {
         "building/trim": m("rusted_ribbed_steel", "ribbed_steel", "gunmetal_plating", "vent_grille"),
     },
     "municipal": {
-        "building/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles") + v("polished_blackstone_bricks"),
+        # the civic buildings: the city's metals and concretes, and now and then marble (owner, 2026-11-25)
+        "building/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles", "white_marble", "polished_white_marble",
+                           "black_marble") + v("polished_blackstone_bricks"),
         "building/window": m("smoked_glass", "corporate_glass"),
-        "building/column": m("gunmetal_plating", "carbon_panel", "blue_neon", "white_neon"),
+        "building/column": m("gunmetal_plating", "carbon_panel", "polished_black_marble", "green_marble", "blue_neon",
+                             "white_neon"),
+        "building/trim": m("polished_white_marble", "polished_black_marble", "gunmetal_plating"),
     },
 }
 
@@ -151,8 +155,12 @@ SWAPS = {
 # fittings/road pool below), so its markings, manholes and kerb come with it; a street/surface palette here would
 # set the kit aside. The pavement is paving slabs, and a pedestrian market street is laid in red setts.
 STREET = {
-    "street/sidewalk": m("paving_slabs"),
-    "street/pedestrian": m("market_paving"),
+    # slabs, as CityWorld's own pavement is: half a block over the road, so the step up is a half step
+    "street/sidewalk": m("paving_slab"),
+    "street/pedestrian": m("market_paving_slab"),
+    # the quay's derrick, in girders (CityWorld 7.4 palette parts)
+    "quay/crane_mast": m("steel_truss", "rusty_truss"),
+    "quay/crane_arm": m("steel_truss"),
 }
 
 # The world: city to the water's edge, mostly sprawl.
@@ -195,9 +203,11 @@ SETTINGS = {
 
 # Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
 # of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
-def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0, run=None):
+def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0, run=None, lots=None):
     out = {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
            "count_max": count_max}
+    if lots:
+        out["lots"] = lots
     if row > 1:
         out["row"] = row  # side by side along the wall (CityWorld 7.4); a dumpster pairs like a chest
     if stack > 1:
@@ -239,7 +249,9 @@ SPAWNS = {
     # the retrofit: boxes and ducts bolted to the walls
     "wall_ac": spawn(f"{MODID}:air_conditioner", "facade:4-30", SPRAWL, 0.7, 1, 6),
     "wall_ac_high": spawn(f"{MODID}:air_conditioner", "facade:10-60", ["highrise", "midrise"], 0.3, 1, 3),
-    "wall_duct": spawn(f"{MODID}:wall_duct", "facade:1-12", SPRAWL, 0.35, 1, 3),
+    # ducts: runs along the wall and risers up it; where one meets another they join (a T, a cross)
+    "wall_duct": spawn(f"{MODID}:wall_duct", "facade:1-12", SPRAWL, 0.35, 1, 3, row=5),
+    "wall_duct_riser": spawn(f"{MODID}:wall_duct", "facade:2-8", SPRAWL, 0.35, 1, 2, stack=6),
     # alleys: bins, bags, a machine in the gap
     "alley_dumpster": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.35, 1),
     "alley_dumpster_pair": spawn(f"{MODID}:dumpster", "alley", SPRAWL, 0.3, 1, 0, row=2),
@@ -256,12 +268,24 @@ SPAWNS = {
     "gap_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "gap", SPRAWL, 0.6, 1, 4),
     "gap_cans": spawn(f"{MODID}:garbage_can", "gap", SPRAWL, 0.4, 1, 0, row=2),
     "gap_dumpster": spawn(f"{MODID}:dumpster", "gap", SPRAWL, 0.3, 1, 0, row=2),
-    "gap_cable_low": spawn(f"{MODID}:power_cable", "gap", SPRAWL + ["highrise"], 0.9, 2, 5, row=16, lift=5,
-                           run="across"),
-    "gap_cable_mid": spawn(f"{MODID}:power_cable", "gap", SPRAWL + ["highrise"], 0.7, 1, 4, row=16, lift=8,
-                           run="across"),
-    "gap_cable_high": spawn(f"{MODID}:power_cable", "gap", SPRAWL + ["highrise"], 0.6, 1, 3, row=16, lift=12,
-                            run="across"),
+    # cables slung from wall to wall with a sag (CityWorld 7.4's "run": "span": a bracket at each end, the cable
+    # drawn by the bracket's renderer); a few still run straight and taut
+    "gap_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "gap", SPRAWL + ["highrise"], 0.9, 2, 6, lift=5,
+                            run="span"),
+    "gap_cable_span_high": spawn(f"{MODID}:cable_bracket[size=*]", "gap", SPRAWL + ["highrise"], 0.7, 1, 4, lift=10,
+                                 run="span"),
+    "street_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "facade:5-16", SPRAWL + ["highrise"], 0.95, 3, 9,
+                               run="span", lots=["RoadLot"]),
+    "street_cable_span_low": spawn(f"{MODID}:cable_bracket[size=0]", "facade:4-8", ["lowrise", "neighborhood", "midrise"],
+                                   0.6, 1, 4, run="span", lots=["RoadLot"]),
+    "gap_cable_taut": spawn(f"{MODID}:power_cable", "gap", SPRAWL, 0.3, 1, 2, row=16, lift=8, run="across"),
+    # girders across the gaps, and now and then across a street: somewhere for a sign or a billboard
+    "gap_beam": spawn(f"{MODID}:rusty_truss", "gap", ["lowrise", "industrial", "neighborhood", "construction"], 0.4, 1, 2,
+                      row=16, lift=7, run="across"),
+    "gap_beam_steel": spawn(f"{MODID}:steel_truss", "gap", ["midrise", "highrise", "lowrise"], 0.3, 1, 1, row=16,
+                            lift=12, run="across"),
+    "street_beam": spawn(f"{MODID}:steel_truss", "facade:10-18", SPRAWL + ["highrise"], 0.06, 1, 1, row=16,
+                         run="across", lots=["RoadLot"]),
     "gap_ac": spawn(f"{MODID}:air_conditioner", "facade:2-14", SPRAWL, 0.4, 1, 4),
     # slums: pipes run along the walls, girders braced up the corners of the poorest blocks
     "slum_pipes": spawn(f"{MODID}:wall_pipe", "facade:2-10", ["lowrise", "industrial", "neighborhood"], 0.5, 1, 2,

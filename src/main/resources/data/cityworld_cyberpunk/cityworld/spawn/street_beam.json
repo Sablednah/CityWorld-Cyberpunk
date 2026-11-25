@@ -1,5 +1,5 @@
 {
-  "block": "cityworld_cyberpunk:power_cable",
+  "block": "cityworld_cyberpunk:steel_truss",
   "styles": [
     "cyberpunk"
   ],
@@ -11,11 +11,13 @@
     "construction",
     "highrise"
   ],
-  "at": "gap",
-  "odds": 0.6,
+  "at": "facade:10-18",
+  "odds": 0.06,
   "count": 1,
-  "count_max": 3,
+  "count_max": 1,
+  "lots": [
+    "RoadLot"
+  ],
   "row": 16,
-  "lift": 12,
   "run": "across"
 }

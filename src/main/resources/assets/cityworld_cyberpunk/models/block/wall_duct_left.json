@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "duct": "cityworld_cyberpunk:block/clutter/duct",
+    "particle": "cityworld_cyberpunk:block/clutter/duct"
+  },
+  "elements": [
+    {
+      "from": [
+        11,
+        5,
+        9
+      ],
+      "to": [
+        16,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#duct"
+        },
+        "south": {
+          "texture": "#duct"
+        },
+        "west": {
+          "texture": "#duct"
+        },
+        "east": {
+          "texture": "#duct"
+        },
+        "up": {
+          "texture": "#duct"
+        },
+        "down": {
+          "texture": "#duct"
+        }
+      }
+    }
+  ]
+}

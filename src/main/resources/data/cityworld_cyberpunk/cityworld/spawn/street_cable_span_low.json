@@ -1,0 +1,19 @@
+{
+  "block": "cityworld_cyberpunk:cable_bracket[size=0]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "neighborhood",
+    "midrise"
+  ],
+  "at": "facade:4-8",
+  "odds": 0.6,
+  "count": 1,
+  "count_max": 4,
+  "lots": [
+    "RoadLot"
+  ],
+  "run": "span"
+}

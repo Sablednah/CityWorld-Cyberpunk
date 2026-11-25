@@ -43,6 +43,14 @@ BLOCKS = [
     dict(id="asphalt_manhole", name="Asphalt Manhole", kind="metal", draw="manhole", base=(30, 31, 34)),
     dict(id="paving_slabs", name="Paving Slabs", kind="concrete", draw="paving", base=(92, 94, 98)),
     dict(id="market_paving", name="Market Paving", kind="concrete", draw="setts", base=(84, 70, 66)),
+    # -- municipal: marble for the civic buildings (owner: "sometimes a nice marble look")
+    dict(id="white_marble", name="White Marble", kind="concrete", draw="marble", base=(226, 224, 218)),
+    dict(id="polished_white_marble", name="Polished White Marble", kind="concrete", draw="marble_polished",
+         base=(232, 230, 226)),
+    dict(id="black_marble", name="Black Marble", kind="concrete", draw="marble", base=(30, 30, 34)),
+    dict(id="polished_black_marble", name="Polished Black Marble", kind="concrete", draw="marble_polished",
+         base=(24, 24, 28)),
+    dict(id="green_marble", name="Green Marble", kind="concrete", draw="marble", base=(46, 84, 68)),
     # -- girder work
     dict(id="steel_truss", name="Steel Truss", kind="truss", draw="truss", base=(84, 90, 98)),
     dict(id="rusty_truss", name="Rusty Truss", kind="truss", draw="truss", base=(110, 72, 48)),
@@ -160,6 +168,23 @@ def texture(block):
             for dy in range(3):
                 for dx in range(3):
                     px[y + dy][x + dx] = shade(px[y + dy][x + dx], -22)
+    elif draw in ("marble", "marble_polished"):
+        noise(3)
+        vein = shade(base, -60) if base[0] > 128 else shade(base, 70)
+        if base[1] > base[0] + 20:
+            vein = (200, 214, 200)
+        for _ in range(3):  # veins wandering across
+            x, y = rnd.randrange(16), 0
+            while y < 16:
+                px[y][x % 16] = mix(px[y][x % 16], vein, 0.55)
+                x += rnd.choice((-1, 0, 1, 1))
+                y += 1
+        if draw == "marble_polished":
+            for i in range(16):
+                for (x, y) in ((i, 0), (0, i)):
+                    px[y][x] = shade(px[y][x], 18)
+                for (x, y) in ((i, 15), (15, i)):
+                    px[y][x] = shade(px[y][x], -18)
     elif draw == "asphalt":
         noise(5)
         for _ in range(30):  # stones in the tar
@@ -356,8 +381,6 @@ CLUTTER = [
          front="vending_front", side="vending_side", top="vending_side", glow_front=True),
     dict(id="garbage_can", name="Garbage Can", box=(3, 0, 3, 13, 14, 13), light=0,
          front="can_side", side="can_side", top="can_lid"),
-    dict(id="wall_duct", name="Wall Duct", box=(5, 0, 10, 11, 16, 16), light=0,
-         front="duct", side="duct", top="duct"),
     dict(id="satellite_dish", name="Satellite Dish", box=(3, 0, 3, 13, 10, 13), light=0,
          front="dish", side="dish", top="dish_top"),
     dict(id="crate_stack", name="Crate Stack", box=(1, 0, 1, 15, 13, 15), light=0,
@@ -967,6 +990,87 @@ def shaped(lang):
     return ["dumpster", "vending_machine", "rubbish_bags", "market_stall", "cardboard_boxes"]
 
 
+def ducts(lang):
+    """The wall duct: a square duct standing a little off its wall, joined to the ducts above, below and beside it
+    on the same wall (DuctBlock), so runs branch into Ts and crosses; where a run ends it turns back into the wall.
+    Drawn for facing=north (the wall to the south) and turned by the blockstate."""
+    clutter_texture("duct").save(os.path.join(ASSETS, "textures/block/clutter", "duct.png"))
+    c = lambda k: f"{MODID}:block/clutter/{k}"
+    s6 = ("north", "south", "west", "east", "up", "down")
+    part = lambda name, box: write(os.path.join(ASSETS, "models/block", f"wall_duct_{name}.json"), {
+        "parent": "minecraft:block/block", "textures": {"duct": c("duct"), "particle": c("duct")},
+        "elements": [element(box, {f: "#duct" for f in s6}, uv=False)]})
+    part("core", (5, 5, 9, 11, 11, 15))
+    part("up", (5, 11, 9, 11, 16, 15))
+    part("down", (5, 0, 9, 11, 5, 15))
+    part("left", (11, 5, 9, 16, 11, 15))  # left = clockwise of facing: east, for facing north
+    part("right", (0, 5, 9, 5, 11, 15))
+    part("elbow", (5.5, 5.5, 15, 10.5, 10.5, 16))  # into the wall
+    multipart = []
+    for facing, rot in FACINGS:
+        def apply(name):
+            a = {"model": f"{MODID}:block/wall_duct_{name}"}
+            if rot:
+                a["y"] = rot
+            return a
+        multipart.append({"when": {"facing": facing}, "apply": apply("core")})
+        for side in ("up", "down", "left", "right"):
+            multipart.append({"when": {"facing": facing, side: "true"}, "apply": apply(side)})
+        # an end (one neighbour or none) turns into the wall
+        ends = [{"facing": facing, "up": "false", "down": "false", "left": "false", "right": "false"}]
+        for side in ("up", "down", "left", "right"):
+            w = {"facing": facing, "up": "false", "down": "false", "left": "false", "right": "false"}
+            w[side] = "true"
+            ends.append(w)
+        multipart.append({"when": {"OR": ends}, "apply": apply("elbow")})
+    write(os.path.join(ASSETS, "blockstates", "wall_duct.json"), {"multipart": multipart})
+    write(os.path.join(ASSETS, "models/item", "wall_duct.json"), {
+        "parent": "minecraft:block/block", "textures": {"duct": c("duct"), "particle": c("duct")},
+        "elements": [element((5, 0, 9, 11, 16, 15), {f: "#duct" for f in s6}, uv=False)]})
+    write(os.path.join(ASSETS, "items", "wall_duct.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:item/wall_duct"}})
+    loot_and_lang(lang, "wall_duct", "Wall Duct")
+    # the cable bracket: a small arm off the wall, the cable drawn by its block entity's renderer
+    clutter_texture("pipe_end").save(os.path.join(ASSETS, "textures/block/clutter", "pipe_end.png"))
+    write(os.path.join(ASSETS, "models/block", "cable_bracket.json"), {
+        "parent": "minecraft:block/block", "textures": {"m": c("pipe_end"), "particle": c("pipe_end")},
+        "elements": [element((6, 7, 12, 10, 10, 16), {f: "#m" for f in s6}, uv=False),
+                     element((7, 6, 15, 9, 11, 16), {f: "#m" for f in s6}, uv=False)]})
+    variants = {}
+    for facing, rot in FACINGS:
+        for size in range(3):
+            v = {"model": f"{MODID}:block/cable_bracket"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing},size={size}"] = v
+    write(os.path.join(ASSETS, "blockstates", "cable_bracket.json"), {"variants": variants})
+    write(os.path.join(ASSETS, "items", "cable_bracket.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/cable_bracket"}})
+    loot_and_lang(lang, "cable_bracket", "Cable Bracket")
+    # paving as slabs: a pavement half a block over the road, as CityWorld's own, so a market street is a half step up
+    for bid, name, full in (("paving_slab", "Paving Slab", "paving_slabs"),
+                            ("market_paving_slab", "Market Paving Slab", "market_paving")):
+        t = f"{MODID}:block/{full}"
+        write(os.path.join(ASSETS, "models/block", bid + ".json"),
+              {"parent": "minecraft:block/slab", "textures": {"bottom": t, "top": t, "side": t}})
+        write(os.path.join(ASSETS, "models/block", bid + "_top.json"),
+              {"parent": "minecraft:block/slab_top", "textures": {"bottom": t, "top": t, "side": t}})
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": {
+            "type=bottom": {"model": f"{MODID}:block/{bid}"}, "type=top": {"model": f"{MODID}:block/{bid}_top"},
+            "type=double": {"model": f"{MODID}:block/{full}"}}})
+        write(os.path.join(ASSETS, "items", bid + ".json"),
+              {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
+        write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+            "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{
+                "type": "minecraft:item", "name": f"{MODID}:{bid}",
+                "functions": [{"function": "minecraft:set_count", "add": False, "count": 2, "conditions": [{
+                    "condition": "minecraft:block_state_property", "block": f"{MODID}:{bid}",
+                    "properties": {"type": "double"}}]}]}],
+                "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        lang[f"block.{MODID}.{bid}"] = name
+    return ["wall_duct", "cable_bracket", "paving_slab", "market_paving_slab"]
+
+
 def road_marks(lang):
     """Road pieces with a facing, named as CityWorld's road kit finds them from the surface: the two halves of a
     centre line (a stripe a quarter of a block wide on the edge the facing names, solid or dashed) and a zebra
@@ -1052,7 +1156,8 @@ def main():
                        "conditions": [{"condition": "minecraft:survives_explosion"}]}],
         })
         lang[f"block.{MODID}.{bid}"] = b["name"]
-    sign_ids = signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + fences(lang) + lamp(lang) + posts(lang)
+    sign_ids = (signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + ducts(lang) + fences(lang) + lamp(lang)
+                + posts(lang))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -1110,6 +1215,8 @@ public final class CyberBlocks {{
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CyberpunkMod.MODID);
     /** In registration order, for the creative tab. */
     public static final List<DeferredBlock<? extends Block>> ALL = new ArrayList<>();
+    /** The bracket a slung cable hangs from (its block entity type names it). */
+    public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.CableBracketBlock> CABLE_BRACKET;
 
     private static void add(String id, Function<BlockBehaviour.Properties, ? extends Block> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {{
@@ -1174,6 +1281,21 @@ public final class CyberBlocks {{
                             .lightLevel(s -> 11));
             ITEMS.registerSimpleBlockItem("market_stall", stall);
             ALL.add(stall);
+            var duct = BLOCKS.registerBlock("wall_duct", com.sablednah.cityworldcyberpunk.block.DuctBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("wall_duct", duct);
+            ALL.add(duct);
+            CABLE_BRACKET = BLOCKS.registerBlock("cable_bracket", com.sablednah.cityworldcyberpunk.block.CableBracketBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("cable_bracket", CABLE_BRACKET);
+            ALL.add(CABLE_BRACKET);
+            for (String slab : new String[] {{ "paving_slab", "market_paving_slab" }}) {{
+                var block = BLOCKS.registerBlock(slab, net.minecraft.world.level.block.SlabBlock::new,
+                        p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops());
+                ITEMS.registerSimpleBlockItem(slab, block);
+                ALL.add(block);
+            }}
             var boxes = BLOCKS.registerBlock("cardboard_boxes", com.sablednah.cityworldcyberpunk.block.CardboardBlock::new,
                     p -> p.mapColor(MapColor.WOOD).strength(0.4F).sound(SoundType.WOOL).noOcclusion());
             ITEMS.registerSimpleBlockItem("cardboard_boxes", boxes);

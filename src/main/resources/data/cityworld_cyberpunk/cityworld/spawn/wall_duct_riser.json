@@ -1,0 +1,18 @@
+{
+  "block": "cityworld_cyberpunk:wall_duct",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "facade:2-8",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 2,
+  "stack": 6
+}

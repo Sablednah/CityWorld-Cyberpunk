@@ -41,6 +41,7 @@ public class CyberpunkMod {
         LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
         CyberBlocks.BLOCKS.register(modEventBus);
         CyberBlocks.ITEMS.register(modEventBus);
+        CyberBlockEntities.TYPES.register(modEventBus);
         TABS.register(modEventBus);
     }
 }

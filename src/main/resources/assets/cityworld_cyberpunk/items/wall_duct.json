@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_cyberpunk:block/wall_duct"
+    "model": "cityworld_cyberpunk:item/wall_duct"
   }
 }

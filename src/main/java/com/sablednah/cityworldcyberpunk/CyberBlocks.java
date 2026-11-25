@@ -27,6 +27,8 @@ public final class CyberBlocks {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CyberpunkMod.MODID);
     /** In registration order, for the creative tab. */
     public static final List<DeferredBlock<? extends Block>> ALL = new ArrayList<>();
+    /** The bracket a slung cable hangs from (its block entity type names it). */
+    public static DeferredBlock<com.sablednah.cityworldcyberpunk.block.CableBracketBlock> CABLE_BRACKET;
 
     private static void add(String id, Function<BlockBehaviour.Properties, ? extends Block> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {
@@ -99,6 +101,21 @@ public final class CyberBlocks {
                             .lightLevel(s -> 11));
             ITEMS.registerSimpleBlockItem("market_stall", stall);
             ALL.add(stall);
+            var duct = BLOCKS.registerBlock("wall_duct", com.sablednah.cityworldcyberpunk.block.DuctBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("wall_duct", duct);
+            ALL.add(duct);
+            CABLE_BRACKET = BLOCKS.registerBlock("cable_bracket", com.sablednah.cityworldcyberpunk.block.CableBracketBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
+            ITEMS.registerSimpleBlockItem("cable_bracket", CABLE_BRACKET);
+            ALL.add(CABLE_BRACKET);
+            for (String slab : new String[] { "paving_slab", "market_paving_slab" }) {
+                var block = BLOCKS.registerBlock(slab, net.minecraft.world.level.block.SlabBlock::new,
+                        p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops());
+                ITEMS.registerSimpleBlockItem(slab, block);
+                ALL.add(block);
+            }
             var boxes = BLOCKS.registerBlock("cardboard_boxes", com.sablednah.cityworldcyberpunk.block.CardboardBlock::new,
                     p -> p.mapColor(MapColor.WOOD).strength(0.4F).sound(SoundType.WOOL).noOcclusion());
             ITEMS.registerSimpleBlockItem("cardboard_boxes", boxes);
@@ -137,6 +154,11 @@ public final class CyberBlocks {
         add("asphalt_manhole", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("paving_slabs", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
         add("market_paving", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("white_marble", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("polished_white_marble", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("black_marble", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("polished_black_marble", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("green_marble", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
         add("steel_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops());
         add("rusty_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops());
         add("pink_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
@@ -150,7 +172,6 @@ public final class CyberBlocks {
         clutter("air_conditioner", 0, 1, 3, 9, 15, 13, 16);
         clutter("wall_vending_machine", 8, 2, 1, 10, 14, 15, 16);
         clutter("garbage_can", 0, 3, 0, 3, 13, 14, 13);
-        clutter("wall_duct", 0, 5, 0, 10, 11, 16, 16);
         clutter("satellite_dish", 0, 3, 0, 3, 13, 10, 13);
         clutter("crate_stack", 0, 1, 0, 1, 15, 13, 15);
         clutter("sidewalk_step", 0, 0, 0, 0, 16, 8, 5);

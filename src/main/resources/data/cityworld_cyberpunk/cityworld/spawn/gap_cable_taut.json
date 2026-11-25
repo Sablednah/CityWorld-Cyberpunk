@@ -8,14 +8,13 @@
     "lowrise",
     "neighborhood",
     "industrial",
-    "construction",
-    "highrise"
+    "construction"
   ],
   "at": "gap",
-  "odds": 0.9,
-  "count": 2,
-  "count_max": 5,
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 2,
   "row": 16,
-  "lift": 5,
+  "lift": 8,
   "run": "across"
 }

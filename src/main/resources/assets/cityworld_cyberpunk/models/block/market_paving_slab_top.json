@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "cityworld_cyberpunk:block/market_paving",
+    "top": "cityworld_cyberpunk:block/market_paving",
+    "side": "cityworld_cyberpunk:block/market_paving"
+  }
+}

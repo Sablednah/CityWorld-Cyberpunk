@@ -1,0 +1,22 @@
+package com.sablednah.cityworldcyberpunk;
+
+import java.util.function.Supplier;
+
+import com.sablednah.cityworldcyberpunk.block.CableBlockEntity;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** The mod's block entities. */
+public final class CyberBlockEntities {
+
+    private CyberBlockEntities() {
+    }
+
+    public static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,
+            CyberpunkMod.MODID);
+
+    public static final Supplier<BlockEntityType<CableBlockEntity>> CABLE = TYPES.register("cable",
+            () -> new BlockEntityType<>(CableBlockEntity::new, CyberBlocks.CABLE_BRACKET.get()));
+}

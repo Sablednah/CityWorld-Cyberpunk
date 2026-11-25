@@ -1,19 +1,374 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "cityworld_cyberpunk:block/wall_duct"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_core"
+      }
     },
-    "facing=east": {
-      "model": "cityworld_cyberpunk:block/wall_duct",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "up": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_up"
+      }
     },
-    "facing=south": {
-      "model": "cityworld_cyberpunk:block/wall_duct",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "down": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_down"
+      }
     },
-    "facing=west": {
-      "model": "cityworld_cyberpunk:block/wall_duct",
-      "y": 270
+    {
+      "when": {
+        "facing": "north",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_right"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "north",
+            "up": "true",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "north",
+            "up": "false",
+            "down": "true",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "north",
+            "up": "false",
+            "down": "false",
+            "left": "true",
+            "right": "false"
+          },
+          {
+            "facing": "north",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_elbow"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_core",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_up",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "down": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_down",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "east",
+            "up": "true",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "east",
+            "up": "false",
+            "down": "true",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "east",
+            "up": "false",
+            "down": "false",
+            "left": "true",
+            "right": "false"
+          },
+          {
+            "facing": "east",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_elbow",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_core",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_up",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "down": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_down",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "south",
+            "up": "true",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "south",
+            "up": "false",
+            "down": "true",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "south",
+            "up": "false",
+            "down": "false",
+            "left": "true",
+            "right": "false"
+          },
+          {
+            "facing": "south",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_elbow",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_core",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_up",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "down": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_down",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "west",
+            "up": "true",
+            "down": "false",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "west",
+            "up": "false",
+            "down": "true",
+            "left": "false",
+            "right": "false"
+          },
+          {
+            "facing": "west",
+            "up": "false",
+            "down": "false",
+            "left": "true",
+            "right": "false"
+          },
+          {
+            "facing": "west",
+            "up": "false",
+            "down": "false",
+            "left": "false",
+            "right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/wall_duct_elbow",
+        "y": 270
+      }
     }
-  }
+  ]
 }
