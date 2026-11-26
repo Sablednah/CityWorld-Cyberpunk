@@ -47,6 +47,8 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
     public static final IntegerProperty DESIGN = IntegerProperty.create("design", 0, DESIGNS - 1);
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN,
             LEFT = BooleanProperty.create("left"), RIGHT = BooleanProperty.create("right");
+    /** A sign whose tube is going: it stutters two or three times and holds (an animated texture; not the red one). */
+    public static final BooleanProperty FAILING = BooleanProperty.create("failing");
 
     private static final VoxelShape NORTH = Block.box(0, 0, 14, 16, 16, 16), SOUTH = Block.box(0, 0, 0, 16, 16, 2),
             WEST = Block.box(14, 0, 0, 16, 16, 16), EAST = Block.box(0, 0, 0, 2, 16, 16);
@@ -54,7 +56,7 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
     public NeonSignBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(DESIGN, 0)
-                .setValue(UP, false).setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false));
+                .setValue(UP, false).setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false).setValue(FAILING, false));
     }
 
     @Override
@@ -64,7 +66,7 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, DESIGN, UP, DOWN, LEFT, RIGHT);
+        builder.add(FACING, DESIGN, UP, DOWN, LEFT, RIGHT, FAILING);
     }
 
     @Override

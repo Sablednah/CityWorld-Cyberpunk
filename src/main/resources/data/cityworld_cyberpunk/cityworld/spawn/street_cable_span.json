@@ -8,8 +8,7 @@
     "lowrise",
     "neighborhood",
     "industrial",
-    "construction",
-    "highrise"
+    "construction"
   ],
   "at": "facade:8-20",
   "odds": 0.9,

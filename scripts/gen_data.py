@@ -69,15 +69,18 @@ GENERAL = {
 DISTRICTS = {
     # the corporate core: dark, clean, glass; some towers carry a lit corner column
     "highrise": {
-        "building/wall": m("carbon_panel", "dark_metal_panel", "gunmetal_plating")
-                         + v("polished_blackstone", "black_concrete"),
-        "building/window": m("corporate_glass", "smoked_glass"),
-        "building/column": m("gunmetal_plating", "carbon_panel", "cyan_neon", "pink_neon", "purple_neon",
-                             "white_neon"),
-        "building/roof": m("dark_metal_panel", "carbon_panel"),
-        "building/floor": m("dark_concrete") + v("polished_blackstone", "polished_deepslate"),
-        "building/trim": m("cyan_neon", "purple_neon", "blue_neon", "failing_cyan_neon", "carbon_panel",
-                           "dark_metal_panel", "gunmetal_plating", "ribbed_steel"),
+        # sleek (owner, 2026-11-26: "more sleek building designs for the wealthy apartments and offices, so the
+        # zoning is a bit clearer"): white composite, chrome and obsidian panels, mirror glass, thin white and
+        # cyan light, and none of the sprawl's boxes, ducts and cables on the walls (see the spawn files)
+        "building/wall": m("white_composite_panel", "chrome_plating", "obsidian_panel", "carbon_panel",
+                           "polished_white_marble", "polished_black_marble"),
+        "building/window": m("mirror_glass", "corporate_glass"),
+        "building/column": m("chrome_plating", "obsidian_panel", "white_composite_panel", "white_neon", "cyan_neon"),
+        "building/roof": m("chrome_plating", "obsidian_panel", "carbon_panel"),
+        "building/floor": m("polished_white_marble", "polished_black_marble") + v("polished_blackstone"),
+        "building/trim": m("white_neon", "cyan_neon", "blue_neon", "chrome_plating", "white_composite_panel",
+                           "obsidian_panel"),
+        "building/foundation": m("obsidian_panel", "polished_black_marble"),
         "building/post": m("steel_post"),
     },
     # the working city: concrete and plating, more colour in the lights
@@ -393,11 +396,31 @@ SPAWNS = {
     "square_kiosk_news": standing("kiosk/news_bare", "sidewalk", SHOPPING, 0.3, 1),
     "square_kiosk_tech": standing("kiosk/parts_single", "sidewalk", SHOPPING, 0.25, 1),
     "square_vending": spawn(f"{MODID}:vending_machine", "sidewalk", SHOPPING, 0.5, 1, 3),
+    # behind the shops (owner, 2026-11-26: "more dumpsters and other clutter in the alleyways ... commerce is
+    # wasteful"): dumpsters in pairs, bins, bags, boxes and flattened cardboard down every alley and gap
+    "square_alley_dumpsters": spawn(bin_with("dumpster"), "alley", SHOPPING, 0.9, 1, 3, row=2),
+    "square_gap_dumpsters": spawn(bin_with("dumpster"), "gap:6", SHOPPING, 0.9, 1, 3, row=2),
+    "square_alley_dumpster": spawn(bin_with("dumpster"), "alley", SHOPPING, 0.7, 1, 2),
+    "square_alley_cans": spawn(bin_with("garbage_can"), "alley", SHOPPING, 0.8, 1, 2, row=3),
+    "square_alley_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "alley", SHOPPING, 0.95, 2, 6),
+    "square_gap_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "gap:6", SHOPPING, 0.9, 2, 5),
+    "square_alley_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "alley", SHOPPING, 0.95, 2, 6),
+    "square_gap_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "gap:6", SHOPPING, 0.9, 2, 6),
+    "square_alley_flat": spawn(f"{MODID}:flattened_cardboard", "alley", SHOPPING, 0.8, 1, 4),
+    "square_alley_crates": spawn(f"{MODID}:crate_stack", "alley", SHOPPING, 0.6, 1, 3),
+    "square_alley_vending": spawn(f"{MODID}:vending_machine", "alley", SHOPPING, 0.3, 1),
     "square_ac": spawn(f"{MODID}:air_conditioner", f"facade:4-{TOP}", SHOPPING, 0.3, 1, 2, per=30),
     "square_cable": spawn(f"{MODID}:cable_bracket[size=*]", "facade:8-20", SHOPPING, 0.6, 1, 4, run="span",
                           lots=["RoadLot"]),
     # boards: several signs of one colour joined into one (CityWorld 7.4's row and stack), and blades, a column
     # of them down a corner as on a Hong Kong street
+    # signs whose tube is failing (they stutter two or three times and hold): about one sign in eight
+    **{f"sign_failing_{c}": spawn(f"{MODID}:{c}_neon_sign[design=*,failing=true]", f"facade:{h}", d, 0.15, 1, 1)
+       for c, h, d in (("pink", 4, ["midrise", "lowrise"]), ("cyan", 4, ["midrise", "lowrise"]),
+                       ("amber", 4, ["lowrise", "neighborhood", "industrial"]), ("green", 8, ["midrise", "lowrise", "neighborhood"]),
+                       ("purple", 8, ["midrise", "shopping"]), ("blue", 12, ["midrise", "shopping"]))},
+    "board_failing_pink": spawn(f"{MODID}:pink_neon_sign[design=*,failing=true]", "facade:4", ["midrise", "lowrise", "shopping"],
+                                0.12, 1, 0, row=3, stack=2),
     "board_pink": spawn(sign("pink"), "facade:4", ["midrise", "lowrise"], 0.35, 1, 0, row=3, stack=2),
     "board_cyan": spawn(sign("cyan"), "facade:8", ["midrise", "highrise"], 0.3, 1, 0, row=4),
     "board_amber": spawn(sign("amber"), "facade:4", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 0, row=2, stack=2),
@@ -409,21 +432,20 @@ SPAWNS = {
     # All the way up (owner, 2026-11-25: "building side decor seems to stop part way up. It's ok for signs"): the
     # band runs to the top of any tower, and "per" makes the count one for each 24 blocks or so of it.
     "wall_ac": spawn(f"{MODID}:air_conditioner", f"facade:4-{TOP}", SPRAWL, 0.4, 1, 2, per=24),
-    "wall_ac_high": spawn(f"{MODID}:air_conditioner", f"facade:10-{TOP}", ["highrise"], 0.25, 1, 2, per=30),
-    "wall_vent_box": spawn(f"{MODID}:vent_box", f"facade:2-{TOP}", SPRAWL + ["highrise"], 0.4, 1, 2, per=24),
-    "wall_fan": spawn(f"{MODID}:exhaust_fan", f"facade:2-{TOP}", SPRAWL + ["highrise"], 0.3, 1, 2, per=30),
+    "wall_vent_box": spawn(f"{MODID}:vent_box", f"facade:2-{TOP}", SPRAWL, 0.4, 1, 2, per=24),
+    "wall_fan": spawn(f"{MODID}:exhaust_fan", f"facade:2-{TOP}", SPRAWL, 0.3, 1, 2, per=30),
     "wall_junction_box": spawn(f"{MODID}:junction_box", "facade:2-4", SPRAWL, 0.35, 1, 2),
     # vent plates: one, or a grille of them three wide and two high, joined into one panel
-    "wall_vent_plate": spawn(f"{MODID}:vent_plate", f"facade:3-{TOP}", SPRAWL + ["highrise"], 0.35, 1, 2, per=24),
-    "wall_vent_grille": spawn(f"{MODID}:vent_plate", f"facade:4-{TOP}", SPRAWL + ["highrise"], 0.25, 1, 2,
+    "wall_vent_plate": spawn(f"{MODID}:vent_plate", f"facade:3-{TOP}", SPRAWL, 0.35, 1, 2, per=24),
+    "wall_vent_grille": spawn(f"{MODID}:vent_plate", f"facade:4-{TOP}", SPRAWL, 0.25, 1, 2,
                               row=3, stack=2, per=30),
     # boxes on their ducts (structure pieces, CityWorld 7.4): the duct joins the box it serves
-    **{f"wall_{name}": wall_piece(name, f"facade:{low}-{TOP}", odds, SPRAWL + ["highrise"], per=30)
+    **{f"wall_{name}": wall_piece(name, f"facade:{low}-{TOP}", odds, SPRAWL, per=30)
        for name, low, odds in (("ac_riser", 4, 0.35), ("ac_riser_tall", 4, 0.2), ("ac_run", 4, 0.25),
                                ("ac_pair", 4, 0.2), ("vent_riser", 2, 0.25), ("fan_run", 2, 0.2))},
     # ducts: runs along the wall and risers up it; where one meets another they join (a T, a cross)
-    "wall_duct": spawn(f"{MODID}:wall_duct", f"facade:2-{TOP}", SPRAWL + ["highrise"], 0.35, 1, 2, row=5, per=24),
-    "wall_duct_riser": spawn(f"{MODID}:wall_duct", f"facade:2-{TOP}", SPRAWL + ["highrise"], 0.35, 1, 2, stack=6,
+    "wall_duct": spawn(f"{MODID}:wall_duct", f"facade:2-{TOP}", SPRAWL, 0.35, 1, 2, row=5, per=24),
+    "wall_duct_riser": spawn(f"{MODID}:wall_duct", f"facade:2-{TOP}", SPRAWL, 0.35, 1, 2, stack=6,
                              per=24),
     # alleys: bins, bags, a machine in the gap
     # fire escapes: from the ground of an alley, and up a building's street front from the pavement
@@ -433,14 +455,14 @@ SPAWNS = {
     "alley_dumpster": spawn(bin_with("dumpster"), "alley", SPRAWL, 0.35, 1),
     "alley_dumpster_pair": spawn(bin_with("dumpster"), "alley", SPRAWL, 0.3, 1, 0, row=2),
     "alley_cans": spawn(bin_with("garbage_can"), "alley", SPRAWL, 0.4, 1, 0, row=3),
-    "street_can": spawn(bin_with("garbage_can"), "sidewalk", SPRAWL + ["highrise"], 0.25, 1),
-    "wall_vending": spawn(f"{MODID}:wall_vending_machine", "facade:3", ["midrise", "lowrise", "highrise"], 0.2, 1),
+    "street_can": spawn(bin_with("garbage_can"), "sidewalk", SPRAWL, 0.25, 1),
+    "wall_vending": spawn(f"{MODID}:wall_vending_machine", "facade:3", ["midrise", "lowrise"], 0.2, 1),
     "alley_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "alley", SPRAWL, 0.6, 1, 4),
     "alley_barrel": spawn("minecraft:barrel[facing=up]", "alley", SPRAWL, 0.3, 1, 2),
     "alley_vending": spawn(f"{MODID}:vending_machine", "alley", ["midrise", "lowrise"], 0.25, 1),
     # the gaps between buildings (CityWorld 7.4's "gap": a wall facing the alley a few blocks across): boxes,
     # flattened cardboard, a bin or two, and overhead the power cables strung from wall to wall and pipes along it
-    "gap_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "gap", SPRAWL + ["highrise"], 0.7, 1, 5),
+    "gap_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "gap", SPRAWL, 0.7, 1, 5),
     "gap_flat_cardboard": spawn(f"{MODID}:flattened_cardboard", "gap", SPRAWL, 0.4, 1, 3),
     "gap_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "gap", SPRAWL, 0.6, 1, 4),
     "gap_cans": spawn(bin_with("garbage_can"), "gap", SPRAWL, 0.4, 1, 0, row=2),
@@ -449,20 +471,20 @@ SPAWNS = {
     # drawn by the bracket's renderer); a few still run straight and taut
     # All overhead (owner, 2026-11-25: "a lot of cables are connecting below head height ... would be ok if it was
     # all overhead"): no bracket under 8 above the street on a street, 6 in an alley; a wire 16 long sags one block.
-    "gap_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "gap:6", SPRAWL + ["highrise"], 0.9, 2, 5, lift=6,
+    "gap_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "gap:6", SPRAWL, 0.9, 2, 5, lift=6,
                             run="span"),
-    "gap_cable_span_high": spawn(f"{MODID}:cable_bracket[size=*]", "gap:6", SPRAWL + ["highrise"], 0.7, 1, 4, lift=10,
+    "gap_cable_span_high": spawn(f"{MODID}:cable_bracket[size=*]", "gap:6", SPRAWL, 0.7, 1, 4, lift=10,
                                  run="span"),
-    "street_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "facade:8-20", SPRAWL + ["highrise"], 0.9, 2, 6,
+    "street_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "facade:8-20", SPRAWL, 0.9, 2, 6,
                                run="span", lots=["RoadLot"]),
     # bundles: several wires from one bracket to brackets close together on the far side, at an angle as often
     # as square
-    "street_cable_bundle": spawn(f"{MODID}:cable_bracket[size=*]", "facade:9-18", SPRAWL + ["highrise"], 0.6, 1, 3,
+    "street_cable_bundle": spawn(f"{MODID}:cable_bracket[size=*]", "facade:9-18", SPRAWL, 0.6, 1, 3,
                                  run="span", lots=["RoadLot"], fan=4, spread=3),
-    "gap_cable_bundle": spawn(f"{MODID}:cable_bracket[size=*]", "gap:6", SPRAWL + ["highrise"], 0.6, 1, 3, lift=7,
+    "gap_cable_bundle": spawn(f"{MODID}:cable_bracket[size=*]", "gap:6", SPRAWL, 0.6, 1, 3, lift=7,
                               run="span", fan=3, spread=2),
     # slung on the one building: bracket to bracket along a wall, level, sloping or near straight down
-    "wall_cable_drape": spawn(f"{MODID}:cable_bracket[size=*]", f"facade:7-{TOP}", SPRAWL + ["highrise"], 0.5, 1, 3,
+    "wall_cable_drape": spawn(f"{MODID}:cable_bracket[size=*]", f"facade:7-{TOP}", SPRAWL, 0.5, 1, 3,
                               row=8, run="drape", fan=2, spread=6, per=24),
     "street_cable_span_low": spawn(f"{MODID}:cable_bracket[size=0]", "facade:7-10", ["lowrise", "neighborhood", "midrise"],
                                    0.5, 1, 3, run="span", lots=["RoadLot"]),
@@ -484,7 +506,7 @@ SPAWNS = {
     "gap_beam_steel": spawn(f"{MODID}:steel_truss", "gap:6", ["midrise", "highrise", "lowrise"], 0.5, 1, 2, row=16,
                             lift=12, run="across"),
     "gap_beam_low": spawn(f"{MODID}:rusty_truss", "gap:6", SPRAWL, 0.35, 1, 1, row=16, lift=4, run="across"),
-    "street_beam": spawn(f"{MODID}:steel_truss", "facade:10-18", SPRAWL + ["highrise"], 0.45, 1, 2, row=20,
+    "street_beam": spawn(f"{MODID}:steel_truss", "facade:10-18", SPRAWL, 0.45, 1, 2, row=20,
                          run="across", lots=["RoadLot"]),
     "street_beam_rusty": spawn(f"{MODID}:rusty_truss", "facade:8-14", ["lowrise", "industrial", "neighborhood"], 0.45, 1,
                                2, row=20, run="across", lots=["RoadLot"]),
@@ -539,15 +561,15 @@ SPAWNS = {
     "market_vending": spawn(f"{MODID}:vending_machine", "market", ["midrise", "lowrise"], 0.15, 1),
     "market_bags": spawn(f"{MODID}:rubbish_bags[bags=*]", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 2),
     # roofs: dishes and aerials
-    "roof_dish": spawn(f"{MODID}:satellite_dish[facing=*]", "roof", ["midrise", "lowrise", "neighborhood", "highrise"],
+    "roof_dish": spawn(f"{MODID}:satellite_dish[facing=*]", "roof", ["midrise", "lowrise", "neighborhood"],
                        0.5, 1, 3),
-    "roof_whip_aerial": spawn(f"{MODID}:whip_aerial[facing=*]", "roof", SPRAWL + ["highrise", "industrial"], 0.45, 1, 3),
+    "roof_whip_aerial": spawn(f"{MODID}:whip_aerial[facing=*]", "roof", SPRAWL, 0.45, 1, 3),
     "roof_yagi_aerial": spawn(f"{MODID}:yagi_aerial[facing=*]", "roof", ["midrise", "lowrise", "neighborhood"], 0.4, 1, 3),
-    "roof_fan": spawn(f"{MODID}:vent_box[facing=*]", "roof", SPRAWL + ["highrise", "industrial"], 0.3, 1, 3),
-    "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["highrise", "midrise", "lowrise", "industrial"], 0.5, 1,
+    "roof_fan": spawn(f"{MODID}:vent_box[facing=*]", "roof", SPRAWL, 0.3, 1, 3),
+    "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["midrise", "lowrise", "industrial"], 0.5, 1,
                          3),
     # a slow red lamp on any roof forty blocks up (CityWorld 7.4's roof:n), as on a crane's head
-    "roof_warning_light": spawn(f"{MODID}:warning_light", "roof:40", SPRAWL + ["highrise", "municipal"], 0.7, 1, 2),
+    "roof_warning_light": spawn(f"{MODID}:warning_light", "roof:40", SPRAWL + ["highrise", "municipal", "shopping"], 0.7, 1, 2),
 }
 
 PRESET = {

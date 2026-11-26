@@ -1,13 +1,11 @@
 {
   "replace": false,
   "values": [
+    "cityworld_cyberpunk:white_neon",
     "cityworld_cyberpunk:cyan_neon",
-    "cityworld_cyberpunk:purple_neon",
     "cityworld_cyberpunk:blue_neon",
-    "cityworld_cyberpunk:failing_cyan_neon",
-    "cityworld_cyberpunk:carbon_panel",
-    "cityworld_cyberpunk:dark_metal_panel",
-    "cityworld_cyberpunk:gunmetal_plating",
-    "cityworld_cyberpunk:ribbed_steel"
+    "cityworld_cyberpunk:chrome_plating",
+    "cityworld_cyberpunk:white_composite_panel",
+    "cityworld_cyberpunk:obsidian_panel"
   ]
 }

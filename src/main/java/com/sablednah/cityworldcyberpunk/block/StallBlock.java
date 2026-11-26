@@ -67,6 +67,8 @@ public class StallBlock extends HorizontalDirectionalBlock {
      * stops flush with its face where nothing joins on that side. Left is the west side of a stall facing north.
      */
     public static final EnumProperty<Corner> CORNER = EnumProperty.create("corner", Corner.class);
+    /** The same for a stall standing in front of this one, facing sideways: the counter runs forward to meet it. */
+    public static final EnumProperty<Corner> FRONT = EnumProperty.create("front", Corner.class);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Colour> COLOUR = EnumProperty.create("color", Colour.class);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, EAST = BlockStateProperties.EAST,
@@ -87,7 +89,7 @@ public class StallBlock extends HorizontalDirectionalBlock {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER)
                 .setValue(COLOUR, Colour.RED).setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false)
-                .setValue(WEST, false).setValue(CORNER, Corner.NONE));
+                .setValue(WEST, false).setValue(CORNER, Corner.NONE).setValue(FRONT, Corner.NONE));
     }
 
     @Override
@@ -97,7 +99,7 @@ public class StallBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, HALF, COLOUR, NORTH, EAST, SOUTH, WEST, CORNER);
+        builder.add(FACING, HALF, COLOUR, NORTH, EAST, SOUTH, WEST, CORNER, FRONT);
     }
 
     public static BooleanProperty side(Direction direction) {
@@ -118,15 +120,17 @@ public class StallBlock extends HorizontalDirectionalBlock {
         for (Direction d : Direction.Plane.HORIZONTAL)
             state = state.setValue(side(d), joins(state, level.getBlockState(pos.relative(d))));
         Direction facing = state.getValue(FACING);
-        BlockState behind = level.getBlockState(pos.relative(facing.getOpposite()));
-        Corner corner = Corner.NONE;
-        if (joins(state, behind)) {
-            if (behind.getValue(FACING) == facing.getCounterClockWise())
-                corner = Corner.LEFT;
-            else if (behind.getValue(FACING) == facing.getClockWise())
-                corner = Corner.RIGHT;
-        }
-        return state.setValue(CORNER, corner);
+        return state.setValue(CORNER, sideways(state, level.getBlockState(pos.relative(facing.getOpposite()))))
+                .setValue(FRONT, sideways(state, level.getBlockState(pos.relative(facing))));
+    }
+
+    /** A stall beside this one (behind or in front) that faces to this one's left or right, or none. */
+    private static Corner sideways(BlockState state, BlockState other) {
+        if (!joins(state, other))
+            return Corner.NONE;
+        Direction facing = state.getValue(FACING);
+        return other.getValue(FACING) == facing.getCounterClockWise() ? Corner.LEFT
+                : other.getValue(FACING) == facing.getClockWise() ? Corner.RIGHT : Corner.NONE;
     }
 
     @Override

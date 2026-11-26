@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_cyberpunk:blue_neon_sign[design=*,failing=true]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "shopping"
+  ],
+  "at": "facade:12",
+  "odds": 0.15,
+  "count": 1,
+  "count_max": 1
+}

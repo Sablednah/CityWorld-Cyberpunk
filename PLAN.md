@@ -73,6 +73,17 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   open sea areas"; "in the shopping areas, can we go full Times Square sometimes. Do we have a shopping
   district?"
 
+- **Same day, afternoon:** trucks "much better", but "move the sign on top towards the side, maybe two, one each
+  side: can't read them from street level"; "what's the flicker ratio for neon signs?" (it was none: now about
+  one sign in eight has a failing tube); the shopping district "works and looks about right density", with "more
+  dumpsters and other clutter in the alleyways ... commerce is wasteful"; "how is the clean wealth/poor slum worked
+  out, and can we see it in debug info? I think we need more sleek building designs for the wealthy apartments and
+  offices, so the zoning is a bit clearer" (it is the district: F3's `context` line; highrise is now white
+  composite, chrome, obsidian and mirror glass with none of the sprawl's wall kit); light truss "to T/cross
+  connect"; kiosks and stalls "connect around a corner one way but not the other", kiosk roofs "not line up",
+  a "rogue post on the corner", the goods "one L shape, not two rectangles touching"; "decorations inside a
+  chimney".
+
 ## 3. What the research says (the short version)
 
 The full report is `docs/research/REPORT.md` (107 sources), with the five sets of notes beside it.
@@ -445,6 +456,8 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 59 | Spawn files stopped at y 254 (walls) and 160 above the street (roofs): the generator's old terrain ceiling | CityWorld: they reach the world's own top |
 | 60 | No shopping district, and nothing but on/off for the seas | CityWorld: district `shopping` (only through `cities.districtMix`), `cities.oceans.seas`, probe `survey:seas` and `find:district:<name>` |
 | 61 | A screen was refused wherever glass was behind any of its panels, and the towers are mostly glass | CityWorld: spawn `windows` (glass counts as wall for that file) |
+| 62 | Nothing let a world be built from the player's schematics alone (a CurseForge comment) | CityWorld: `world.schematics` all/own/only and the Customize button |
+| 63 | Wall files dressed the inside of a factory chimney: open to the sky and against a wall | CityWorld: a cell walled in on all four sides within four cells is a shaft, not a facade |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

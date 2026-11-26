@@ -35,6 +35,11 @@ BLOCKS = [
     dict(id="smoked_glass", name="Smoked Glass", kind="glass", draw="glass", base=(18, 20, 26), alpha=150),
     dict(id="corporate_glass", name="Corporate Glass", kind="glass", draw="glass", base=(14, 28, 46), alpha=165),
     dict(id="amber_glass", name="Amber Glass", kind="glass", draw="glass", base=(92, 54, 14), alpha=150),
+    # -- the wealthy districts: clean, bright, seamless (owner, 2026-11-26: "more sleek ... so the zoning is clearer")
+    dict(id="white_composite_panel", name="White Composite Panel", kind="metal", draw="sleek", base=(224, 228, 232)),
+    dict(id="chrome_plating", name="Chrome Plating", kind="metal", draw="sleek", base=(170, 180, 192)),
+    dict(id="obsidian_panel", name="Obsidian Panel", kind="metal", draw="sleek", base=(20, 22, 30)),
+    dict(id="mirror_glass", name="Mirror Glass", kind="glass", draw="glass", base=(120, 160, 190), alpha=185),
     # -- the sprawl
     dict(id="grimy_concrete", name="Grimy Concrete", kind="concrete", draw="grime", base=(96, 96, 92)),
     dict(id="dark_concrete", name="Dark Concrete", kind="concrete", draw="grime", base=(54, 55, 58)),
@@ -223,6 +228,14 @@ def texture(block):
                 offset = 2 if (y // 4) % 2 else 0
                 if y % 4 == 0 or (x + offset) % 4 == 0:
                     px[y][x] = shade(base, -34)
+    elif draw == "sleek":  # a clean panel: a soft sheen top to bottom, one hairline seam, nothing else
+        for y in range(16):
+            for x in range(16):
+                px[y][x] = shade(base, 8 - y + rnd.randint(-1, 1))
+        for i in range(16):
+            px[15][i] = shade(base, -22)
+            px[i][15] = shade(base, -14)
+            px[0][i] = shade(base, 16)
     elif draw == "truss":
         for y in range(16):
             for x in range(16):
@@ -345,11 +358,39 @@ def signs(lang):
                      "faces": {"north": {"texture": "#face"}}},
                 ],
             })
+            # a failing sign (its tube stutters two or three times and holds): the same design on a texture of
+            # two frames, lit and dim, on the slow beat the failing neon blocks keep. Not red; and with "steady
+            # lights" the resource pack inside the jar lays a still copy over it (see flicker()).
+            failing = name != "red"
+            if failing:
+                lit = sign_texture(colour, d)
+                strip = Image.new("RGBA", (16, 32))
+                strip.paste(lit, (0, 0))
+                dim = Image.new("RGBA", (16, 16))
+                for y in range(16):
+                    for x in range(16):
+                        r, g, b, a = lit.getpixel((x, y))
+                        dim.putpixel((x, y), (r * 22 // 100, g * 22 // 100, b * 22 // 100, a))
+                strip.paste(dim, (0, 16))
+                strip.save(os.path.join(ASSETS, "textures/block/sign", f"{name}_{d}_failing.png"))
+                frames = [(0, 70), (1, 4), (0, 4), (1, 4), (0, 78)] if d % 2 == 0 else [(0, 20), (1, 4), (0, 4), (1, 4),
+                                                                                    (0, 4), (1, 4), (0, 120)]
+                write(os.path.join(ASSETS, "textures/block/sign", f"{name}_{d}_failing.png.mcmeta"),
+                      {"animation": {"frames": [{"index": i, "time": t} for i, t in frames]}})
+                still = os.path.join(ROOT, "src/main/resources/resourcepacks/steady_lights/assets", MODID,
+                                     "textures/block/sign")
+                os.makedirs(still, exist_ok=True)
+                lit.save(os.path.join(still, f"{name}_{d}_failing.png"))
+                write(os.path.join(ASSETS, "models/block/sign", f"{name}_{d}_failing.json"), {
+                    "parent": f"{MODID}:block/sign/{name}_{d}",
+                    "textures": {"face": f"{MODID}:block/sign/{name}_{d}_failing"}})
             for facing, rot in FACINGS:
-                part = {"when": {"design": str(d), "facing": facing}, "apply": {"model": f"{MODID}:block/sign/{name}_{d}"}}
-                if rot:
-                    part["apply"]["y"] = rot
-                parts.append(part)
+                for fails in ("false", "true"):
+                    model = f"{MODID}:block/sign/{name}_{d}" + ("_failing" if fails == "true" and failing else "")
+                    part = {"when": {"design": str(d), "facing": facing, "failing": fails}, "apply": {"model": model}}
+                    if rot:
+                        part["apply"]["y"] = rot
+                    parts.append(part)
         for edge, box in edges.items():
             x0, y0, z0, x1, y1, z1 = box
             write(os.path.join(ASSETS, "models/block/sign", f"{name}_edge_{edge}.json"), {

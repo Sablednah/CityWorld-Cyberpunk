@@ -6,8 +6,7 @@
   "districts": [
     "midrise",
     "lowrise",
-    "neighborhood",
-    "highrise"
+    "neighborhood"
   ],
   "at": "roof",
   "odds": 0.5,

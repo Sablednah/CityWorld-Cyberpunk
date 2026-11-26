@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_cyberpunk:dumpster{LootTable:\"cityworld_cyberpunk:chests/dumpster\"}",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "alley",
+  "odds": 0.9,
+  "count": 1,
+  "count_max": 3,
+  "row": 2
+}

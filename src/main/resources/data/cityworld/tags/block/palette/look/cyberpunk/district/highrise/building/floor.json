@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "cityworld_cyberpunk:dark_concrete",
-    "minecraft:polished_blackstone",
-    "minecraft:polished_deepslate"
+    "cityworld_cyberpunk:polished_white_marble",
+    "cityworld_cyberpunk:polished_black_marble",
+    "minecraft:polished_blackstone"
   ]
 }

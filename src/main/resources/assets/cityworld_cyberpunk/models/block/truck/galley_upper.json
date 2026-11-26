@@ -211,12 +211,12 @@
       "from": [
         8,
         24,
-        15
+        1
       ],
       "to": [
         24,
         30,
-        16.5
+        2.5
       ],
       "faces": {
         "north": {
@@ -229,6 +229,34 @@
           ]
         },
         "south": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        8,
+        24,
+        29.5
+      ],
+      "to": [
+        24,
+        30,
+        31
+      ],
+      "faces": {
+        "south": {
           "texture": "#board",
           "uv": [
             0,
@@ -236,6 +264,9 @@
             16,
             10
           ]
+        },
+        "north": {
+          "texture": "#steel"
         },
         "up": {
           "texture": "#steel"

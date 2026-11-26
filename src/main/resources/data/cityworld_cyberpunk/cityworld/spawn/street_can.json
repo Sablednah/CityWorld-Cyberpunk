@@ -8,8 +8,7 @@
     "lowrise",
     "neighborhood",
     "industrial",
-    "construction",
-    "highrise"
+    "construction"
   ],
   "at": "sidewalk",
   "odds": 0.25,

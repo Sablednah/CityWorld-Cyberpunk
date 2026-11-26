@@ -131,8 +131,7 @@ def stalls(lang, write, assets, data):
     base = {"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}
     write(os.path.join(models, "frame.json"), dict(base, textures={"counter": c("stall_counter"),
                                                                    "light": c("stall_light"), "particle": "#canopy"},
-          elements=[all6((0, 0, 12, 1.5, 26, 13.5), "#counter"), all6((14.5, 0, 12, 16, 26, 13.5), "#counter"),
-                    el((0, y0, 0, 16, y1, 16), {"up": ("#canopy", (0, 0, 16, 16)), "down": ("#canopy", (0, 0, 16, 16))}),
+          elements=[el((0, y0, 0, 16, y1, 16), {"up": ("#canopy", (0, 0, 16, 16)), "down": ("#canopy", (0, 0, 16, 16))}),
                     el((1, y0 - 0.1, 1, 15, y0, 15), {"down": "#light"}, glow=True)]))
     # the overhang of an open side: front, right (east when facing north), back, left; the stripes carry on
     edge = lambda u0, u1: ("#canopy", (u0, 0, u1, 1.5))
@@ -162,21 +161,48 @@ def stalls(lang, write, assets, data):
             write(os.path.join(models, f"{colour}_{part}.json"), {
                 "parent": f"{MODID}:block/stall/{part}",
                 "textures": {"canopy": c(f"stall_canopy_{colour}"), "banner": c(f"stall_banner_{colour}")}})
-    # counters that turn a corner (owner, 2026-11-26): where a stall stands behind this one, facing sideways, this
-    # one's counter runs back to meet it (a connector the width of that stall's counter), and stops flush with its
-    # face where no stall joins on that side. The whole counter is market_stall_lower (gen_blocks.py).
+    # The counter, in pieces, so it can turn a corner either way (owner, 2026-11-26): a middle, an end each side, and
+    # a connector running back or forward to a stall that stands behind or in front facing sideways. An end is
+    # left off where the counter must stop flush with that stall's face (nothing joined on that side), and its post
+    # with it. The goods on top are one panel: every piece shows its own place in one tiling texture, with a cap
+    # over the join to the next stall, so a row or an L reads as one board and not as rectangles touching.
+    img = canvas()
+    fill(img, (40, 30, 24), 4, "goodstile")
+    cols = [(230, 80, 60), (90, 200, 120), (255, 200, 60), (240, 240, 230)]
+    for gy in range(4):
+        for gx in range(4):
+            col = cols[(gx + gy * 3) % 4]
+            for dx in (1, 2):
+                for dy in (1, 2):
+                    put(img, gx * 4 + dx, gy * 4 + dy, col)
+    img.save(os.path.join(tex, "stall_goods_tile.png"))
     lower = {"parent": "minecraft:block/block",
-             "textures": {"counter": c("stall_counter"), "goods": c("stall_goods"), "particle": c("stall_counter")}}
-    post = lambda x: all6((x, 0, 12, x + 1.5, 16, 13.5), "#counter")
-    for name, (x0, x1) in (("lower_trim_left", (4, 16)), ("lower_trim_right", (0, 12))):
-        write(os.path.join(models, name + ".json"), dict(lower, elements=[
-            el((x0, 0, 4, x1, 10, 13), {f: ("#counter", (0, 0, 16, 16)) for f in S6}),
-            el((x0 + 1, 10, 5, x1 - 1, 11, 12), {"up": ("#goods", (0, 0, 16, 16)), "north": ("#goods", (0, 0, 16, 16))}, glow=True),
-            post(0), post(14.5)]))
-    for name, (x0, x1) in (("conn_left", (4, 13)), ("conn_right", (3, 12))):
-        write(os.path.join(models, name + ".json"), dict(lower, elements=[
-            el((x0, 0, 13, x1, 10, 16), {f: ("#counter", (0, 0, 16, 16)) for f in ("west", "east", "up", "down")}),
-            el((x0 + 1, 10, 12, x1 - 1, 11, 16), {"up": ("#goods", (0, 0, 16, 16))}, glow=True)]))
+             "textures": {"counter": c("stall_counter"), "goods": c("stall_goods_tile"), "particle": c("stall_counter")}}
+
+    def counter(x0, z0, x1, z1):
+        side = lambda a, b: ("#counter", (a, 0, b, 10))
+        return el((x0, 0, z0, x1, 10, z1), {"north": side(16 - x1, 16 - x0), "south": side(x0, x1), "west": side(z0, z1),
+                                            "east": side(16 - z1, 16 - z0), "up": ("#counter", (x0, z0, x1, z1)),
+                                            "down": ("#counter", (x0, z0, x1, z1))})
+
+    def goods(x0, z0, x1, z1):
+        edge = lambda a, b: ("#goods", (a, 0, b, 1))
+        return el((x0, 10, z0, x1, 11, z1), {"up": ("#goods", (x0, z0, x1, z1)), "north": edge(x0, x1), "south": edge(x0, x1),
+                                             "west": edge(z0, z1), "east": edge(z0, z1)}, glow=True)
+
+    piece = lambda name, elements: write(os.path.join(models, name + ".json"), dict(lower, elements=elements))
+    piece("mid", [counter(4, 4, 12, 13), goods(4, 5, 12, 12)])
+    piece("end_left", [counter(0, 4, 4, 13), goods(1, 5, 4, 12)])
+    piece("end_right", [counter(12, 4, 16, 13), goods(12, 5, 15, 12)])
+    piece("cap_left", [goods(0, 5, 1, 12)])
+    piece("cap_right", [goods(15, 5, 16, 12)])
+    piece("conn_left", [counter(4, 13, 13, 16), goods(5, 12, 12, 16)])
+    piece("conn_right", [counter(3, 13, 12, 16), goods(4, 12, 11, 16)])
+    piece("conn_front_left", [counter(4, 0, 13, 4), goods(5, 0, 12, 5)])
+    piece("conn_front_right", [counter(3, 0, 12, 4), goods(4, 0, 11, 5)])
+    for half, top in (("lower", 16), ("upper", 26)):
+        piece(f"post_left_{half}", [all6((0, 0, 12, 1.5, top, 13.5), "#counter")])
+        piece(f"post_right_{half}", [all6((14.5, 0, 12, 16, top, 13.5), "#counter")])
     # the blockstate: a multipart, by half, colour, facing and which sides are open
     sides = ("front", "right", "back", "left")  # local, clockwise from the front
     multipart = []
@@ -186,12 +212,22 @@ def stalls(lang, write, assets, data):
             if rot:
                 a["y"] = rot
             return a
-        low = lambda model, **more: {"when": dict({"half": "lower", "facing": facing}, **more), "apply": apply(model)}
-        multipart.append(low("market_stall_lower", corner="none"))
+        def part(model, half, *cases):
+            """One multipart entry: the model, for this facing and half, in any of the cases (each a dict)."""
+            when = [dict({"half": half, "facing": facing}, **case) for case in (cases or ({},))]
+            return {"when": when[0] if len(when) == 1 else {"OR": when}, "apply": apply(model)}
+
+        multipart.append(part("stall/mid", "lower"))
         for side, world in (("left", DIRS[(i + 3) % 4]), ("right", DIRS[(i + 1) % 4])):
-            multipart.append(low("market_stall_lower", **{"corner": side, world: "true"}))
-            multipart.append(low(f"stall/lower_trim_{side}", **{"corner": side, world: "false"}))
-            multipart.append(low(f"stall/conn_{side}", corner=side))
+            other = "right" if side == "left" else "left"
+            # the end stays unless the counter turns that way with nothing joined there: joined, or no turn that way
+            kept = ({world: "true"}, {"corner": f"none|{other}", "front": f"none|{other}"})
+            multipart.append(part(f"stall/end_{side}", "lower", *kept))
+            multipart.append(part(f"stall/post_{side}_lower", "lower", *kept))
+            multipart.append(part(f"stall/post_{side}_upper", "upper", *kept))
+            multipart.append(part(f"stall/cap_{side}", "lower", {world: "true"}))
+            multipart.append(part(f"stall/conn_{side}", "lower", {"corner": side}))
+            multipart.append(part(f"stall/conn_front_{side}", "lower", {"front": side}))
         for colour in STALL_COLOURS:
             when = lambda **more: {"when": dict({"half": "upper", "facing": facing, "color": colour}, **more)}
             multipart.append(dict(when(), apply=apply(f"stall/{colour}_frame")))
@@ -499,20 +535,38 @@ def kiosks(lang, write, assets, data):
     part("lower_counter_right", [wall((10, 0, 6, 12, 12, 16)), top((9, 12, 7, 15, 13, 16))])
     # the upper half: the roof, the canopy out over the customers, the light and the board; its back with the shelves
     canopy = lambda box: el(box, {f: ("#canopy", (0, 0, 16, 9) if f in ("up", "down") else (0, 0, 16, 1)) for f in S6})
-    part("upper", [steel6((0, 12, 4, 16, 14, 16)), canopy((0, 12.5, -5, 16, 13.5, 4)),
-                   el((1, 11.9, 5, 15, 12, 14), {"down": "#light"}, glow=True),
-                   el((1, 14, 5, 15, 22, 6.5), {"north": ("#board", (0, 3, 16, 11)), "south": ("#board", (0, 3, 16, 11)),
-                                                "up": "#steel", "west": "#steel", "east": "#steel"}, glow=True)])
+    def upper(x0, x1):
+        """The roof from x0 to x1 (it stops four in from a side that has a counter, as it does from the front), the
+        front canopy, the light and the board."""
+        return [steel6((x0, 12, 4, x1, 14, 16)), canopy((0, 12.5, -5, 16, 13.5, 4)),
+                el((x0 + 1, 11.9, 5, x1 - 1, 12, 14), {"down": "#light"}, glow=True),
+                el((1, 14, 5, 15, 22, 6.5), {"north": ("#board", (0, 3, 16, 11)), "south": ("#board", (0, 3, 16, 11)),
+                                             "up": "#steel", "west": "#steel", "east": "#steel"}, glow=True)]
+
+    part("upper", upper(0, 16))
+    part("upper_cl", upper(4, 16))
+    part("upper_cr", upper(0, 12))
     part("upper_back", [el((0, 0, 15, 16, 12, 16), {"south": "#wall", "west": "#wall", "east": "#wall"}),
                         el((0, 0, 14.9, 16, 12, 15), {"north": "#inside"}, glow=True)])
     part("upper_left", [wall((0, 8, 6, 1, 12, 15)), wall((0, 0, 12, 1, 8, 15))])
     part("upper_right", [wall((15, 8, 6, 16, 12, 15)), wall((15, 0, 12, 16, 8, 15))])
-    # the canopy carried round the corner over a side counter
-    part("upper_canopy_left", [canopy((-5, 12.5, -5, 0, 13.5, 16))])
-    part("upper_canopy_right", [canopy((16, 12.5, -5, 21, 13.5, 16))])
+
+    def side_canopy(boxes):
+        """The canopy carried round the corner over a side counter: as deep as the front one (five out, four in),
+        its stripes turned to run out from that side, and none of it under the front canopy."""
+        out = []
+        for box in boxes:
+            e = canopy(box)
+            for f in ("up", "down"):
+                e["faces"][f] = {"texture": "#canopy", "uv": [0, 0, 16, 9], "rotation": 90}
+            out.append(e)
+        return out
+
+    part("upper_canopy_left", side_canopy([(-5, 12.5, -5, 0, 13.5, 16), (0, 12.5, 4, 4, 13.5, 16)]))
+    part("upper_canopy_right", side_canopy([(16, 12.5, -5, 21, 13.5, 16), (12, 12.5, 4, 16, 13.5, 16)]))
     parts = ("lower", "lower_cl", "lower_cr", "lower_back", "lower_left", "lower_right", "lower_counter_left",
-             "lower_counter_right", "upper", "upper_back", "upper_left", "upper_right", "upper_canopy_left",
-             "upper_canopy_right")
+             "lower_counter_right", "upper", "upper_cl", "upper_cr", "upper_back", "upper_left", "upper_right",
+             "upper_canopy_left", "upper_canopy_right")
     for kind in KIOSKS:
         colour = {"noodle": "red", "news": "blue", "parts": "green", "tea": "yellow"}[kind]
         for name in parts:
@@ -532,7 +586,9 @@ def kiosks(lang, write, assets, data):
                 one("lower_cl", half="lower", left="counter"),
                 one("lower_cr", half="lower", left="wall|open", right="counter"),
                 one("lower", half="lower", left="wall|open", right="wall|open"),
-                one("upper", half="upper")]
+                one("upper_cl", half="upper", left="counter"),
+                one("upper_cr", half="upper", left="wall|open", right="counter"),
+                one("upper", half="upper", left="wall|open", right="wall|open")]
             for half in ("lower", "upper"):
                 multipart += [one(half + "_back", half=half, back="false"),
                               one(half + "_left", half=half, left="wall"), one(half + "_right", half=half, right="wall")]
@@ -780,8 +836,12 @@ def trucks(lang, write, assets, data):
         "galley_lower": tiles((0, 5, z0, 16, 16, z1), side) + [all6((2, 14.5, z0 - 5, 16, 15.5, z0), "#steel")],
         "galley_upper": tiles((0, 0, z0, 16, top, z1), upper)
         + [el((3, 2, z0 - 0.05, 15, 15, z0), {"north": ("#hatch", (0, 2, 16, 14))}, glow=True), awning(1, 16),
-           el((8, top, 15, 24, top + 6, 16.5), {"north": ("#board", (0, 4, 16, 10)), "south": ("#board", (0, 4, 16, 10)),
-                                                "up": "#steel", "west": "#steel", "east": "#steel"}, glow=True)],
+           # its name on a board along each edge of the roof, facing out (owner, 2026-11-26: one in the middle
+           # could not be read from the street)
+           el((8, top, z0, 24, top + 6, z0 + 1.5), {"north": ("#board", (0, 4, 16, 10)), "south": "#steel",
+                                                   "up": "#steel", "west": "#steel", "east": "#steel"}, glow=True),
+           el((8, top, z1 - 1.5, 24, top + 6, z1), {"south": ("#board", (0, 4, 16, 10)), "north": "#steel",
+                                                   "up": "#steel", "west": "#steel", "east": "#steel"}, glow=True)],
         "body_lower": tiles((0, 5, z0, 16, 16, z1), side) + [all6((0, 14.5, z0 - 5, 14, 15.5, z0), "#steel")],
         "body_upper": tiles((0, 0, z0, 16, top, z1), upper)
         + [el((1, 2, z0 - 0.05, 13, 15, z0), {"north": ("#hatch", (0, 2, 16, 14))}, glow=True), awning(0, 15)],

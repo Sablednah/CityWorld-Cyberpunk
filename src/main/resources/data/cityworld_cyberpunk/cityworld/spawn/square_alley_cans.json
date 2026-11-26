@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_cyberpunk:garbage_can{LootTable:\"cityworld_cyberpunk:chests/garbage_can\"}",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "alley",
+  "odds": 0.8,
+  "count": 1,
+  "count_max": 2,
+  "row": 3
+}

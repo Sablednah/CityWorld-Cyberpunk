@@ -1,0 +1,13 @@
+{
+  "block": "cityworld_cyberpunk:cardboard_boxes[boxes=*,crumpled=*,rotation=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "alley",
+  "odds": 0.95,
+  "count": 2,
+  "count_max": 6
+}

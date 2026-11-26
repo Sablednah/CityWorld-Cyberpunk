@@ -1,0 +1,13 @@
+{
+  "block": "cityworld_cyberpunk:rubbish_bags[bags=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "gap:6",
+  "odds": 0.9,
+  "count": 2,
+  "count_max": 5
+}

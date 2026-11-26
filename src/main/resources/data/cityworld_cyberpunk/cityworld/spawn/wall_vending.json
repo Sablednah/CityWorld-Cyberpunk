@@ -5,8 +5,7 @@
   ],
   "districts": [
     "midrise",
-    "lowrise",
-    "highrise"
+    "lowrise"
   ],
   "at": "facade:3",
   "odds": 0.2,

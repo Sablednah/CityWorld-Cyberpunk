@@ -8,8 +8,7 @@
     "lowrise",
     "neighborhood",
     "industrial",
-    "construction",
-    "highrise"
+    "construction"
   ],
   "at": "gap:6",
   "odds": 0.9,

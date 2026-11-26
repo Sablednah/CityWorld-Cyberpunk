@@ -540,8 +540,22 @@ def billboards(lang, write, assets, data):
             "north": {"texture": "#side", "uv": [4, 0, 12, 16]}, "south": {"texture": "#side", "uv": [4, 0, 12, 16]},
             "west": {"texture": "#side", "uv": [4, 0, 12, 16]}, "east": {"texture": "#side", "uv": [4, 0, 12, 16]},
             "up": {"texture": "#end", "uv": [4, 4, 12, 12]}, "down": {"texture": "#end", "uv": [4, 4, 12, 12]}}}]})
-    write(os.path.join(assets, "blockstates", "light_truss.json"), {"variants": {
-        "axis=y": {"model": t}, "axis=z": {"model": t, "x": 90}, "axis=x": {"model": t, "x": 90, "y": 90}}})
+    # a stub to each side a member runs into (block/LatticeBlock): from the member's face to the cell's
+    stubs = {"north": (4, 4, 0, 12, 12, 4), "south": (4, 4, 12, 12, 12, 16), "west": (0, 4, 4, 4, 12, 12),
+             "east": (12, 4, 4, 16, 12, 12), "down": (4, 0, 4, 12, 4, 12), "up": (4, 12, 4, 12, 16, 12)}
+    multipart = [{"when": {"axis": "y"}, "apply": {"model": t}}, {"when": {"axis": "z"}, "apply": {"model": t, "x": 90}},
+                 {"when": {"axis": "x"}, "apply": {"model": t, "x": 90, "y": 90}}]
+    for way, (x0, y0, z0, x1, y1, z1) in stubs.items():
+        write(os.path.join(assets, "models/block", f"light_truss_stub_{way}.json"), {
+            "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+            "textures": {"side": t, "particle": t},
+            "elements": [{"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": {
+                f: {"texture": "#side", "uv": [4, 0, 12, 4] if way not in ("up", "down") or f in ("north", "south", "west", "east")
+                    else [4, 4, 12, 12]}
+                for f in ("north", "south", "west", "east", "up", "down") if f != way and f != {
+                    "north": "south", "south": "north", "west": "east", "east": "west", "up": "down", "down": "up"}[way]}}]})
+        multipart.append({"when": {way: "true"}, "apply": {"model": f"{t}_stub_{way}"}})
+    write(os.path.join(assets, "blockstates", "light_truss.json"), {"multipart": multipart})
     write(os.path.join(assets, "items", "light_truss.json"), {"model": {"type": "minecraft:model", "model": t}})
     write(os.path.join(data, MODID, "loot_table/blocks", "light_truss.json"), {
         "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:light_truss"}],

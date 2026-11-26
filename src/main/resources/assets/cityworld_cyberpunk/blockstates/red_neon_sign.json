@@ -3,7 +3,8 @@
     {
       "when": {
         "design": "0",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_0"
@@ -12,7 +13,18 @@
     {
       "when": {
         "design": "0",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_0"
+      }
+    },
+    {
+      "when": {
+        "design": "0",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_0",
@@ -22,7 +34,19 @@
     {
       "when": {
         "design": "0",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "0",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_0",
@@ -32,7 +56,30 @@
     {
       "when": {
         "design": "0",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "0",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "0",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_0",
@@ -42,7 +89,8 @@
     {
       "when": {
         "design": "1",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_1"
@@ -51,7 +99,18 @@
     {
       "when": {
         "design": "1",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_1"
+      }
+    },
+    {
+      "when": {
+        "design": "1",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_1",
@@ -61,7 +120,19 @@
     {
       "when": {
         "design": "1",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "1",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_1",
@@ -71,7 +142,30 @@
     {
       "when": {
         "design": "1",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "1",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "1",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_1",
@@ -81,7 +175,8 @@
     {
       "when": {
         "design": "2",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_2"
@@ -90,7 +185,18 @@
     {
       "when": {
         "design": "2",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_2"
+      }
+    },
+    {
+      "when": {
+        "design": "2",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_2",
@@ -100,7 +206,19 @@
     {
       "when": {
         "design": "2",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "2",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_2",
@@ -110,7 +228,30 @@
     {
       "when": {
         "design": "2",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "2",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "2",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_2",
@@ -120,7 +261,8 @@
     {
       "when": {
         "design": "3",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_3"
@@ -129,7 +271,18 @@
     {
       "when": {
         "design": "3",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_3"
+      }
+    },
+    {
+      "when": {
+        "design": "3",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_3",
@@ -139,7 +292,19 @@
     {
       "when": {
         "design": "3",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "3",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_3",
@@ -149,7 +314,30 @@
     {
       "when": {
         "design": "3",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "3",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "3",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_3",
@@ -159,7 +347,8 @@
     {
       "when": {
         "design": "4",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_4"
@@ -168,7 +357,18 @@
     {
       "when": {
         "design": "4",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_4"
+      }
+    },
+    {
+      "when": {
+        "design": "4",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_4",
@@ -178,7 +378,19 @@
     {
       "when": {
         "design": "4",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "4",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_4",
@@ -188,7 +400,30 @@
     {
       "when": {
         "design": "4",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "4",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "4",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_4",
@@ -198,7 +433,8 @@
     {
       "when": {
         "design": "5",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_5"
@@ -207,7 +443,18 @@
     {
       "when": {
         "design": "5",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_5"
+      }
+    },
+    {
+      "when": {
+        "design": "5",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_5",
@@ -217,7 +464,19 @@
     {
       "when": {
         "design": "5",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "5",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_5",
@@ -227,7 +486,30 @@
     {
       "when": {
         "design": "5",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "5",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "5",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_5",
@@ -237,7 +519,8 @@
     {
       "when": {
         "design": "6",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_6"
@@ -246,7 +529,18 @@
     {
       "when": {
         "design": "6",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_6"
+      }
+    },
+    {
+      "when": {
+        "design": "6",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_6",
@@ -256,7 +550,19 @@
     {
       "when": {
         "design": "6",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "6",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_6",
@@ -266,7 +572,30 @@
     {
       "when": {
         "design": "6",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "6",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "6",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_6",
@@ -276,7 +605,8 @@
     {
       "when": {
         "design": "7",
-        "facing": "north"
+        "facing": "north",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_7"
@@ -285,7 +615,18 @@
     {
       "when": {
         "design": "7",
-        "facing": "east"
+        "facing": "north",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_7"
+      }
+    },
+    {
+      "when": {
+        "design": "7",
+        "facing": "east",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_7",
@@ -295,7 +636,19 @@
     {
       "when": {
         "design": "7",
-        "facing": "south"
+        "facing": "east",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "design": "7",
+        "facing": "south",
+        "failing": "false"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_7",
@@ -305,7 +658,30 @@
     {
       "when": {
         "design": "7",
-        "facing": "west"
+        "facing": "south",
+        "failing": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "design": "7",
+        "facing": "west",
+        "failing": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/sign/red_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "design": "7",
+        "facing": "west",
+        "failing": "true"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/sign/red_7",

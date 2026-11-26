@@ -1,0 +1,139 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "counter": "cityworld_cyberpunk:block/clutter/stall_counter",
+    "goods": "cityworld_cyberpunk:block/clutter/stall_goods_tile",
+    "particle": "cityworld_cyberpunk:block/clutter/stall_counter"
+  },
+  "elements": [
+    {
+      "from": [
+        12,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        10,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#counter",
+          "uv": [
+            0,
+            0,
+            4,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#counter",
+          "uv": [
+            12,
+            0,
+            16,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#counter",
+          "uv": [
+            4,
+            0,
+            13,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#counter",
+          "uv": [
+            3,
+            0,
+            12,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#counter",
+          "uv": [
+            12,
+            4,
+            16,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#counter",
+          "uv": [
+            12,
+            4,
+            16,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        10,
+        5
+      ],
+      "to": [
+        15,
+        11,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#goods",
+          "uv": [
+            12,
+            5,
+            15,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#goods",
+          "uv": [
+            12,
+            0,
+            15,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#goods",
+          "uv": [
+            12,
+            0,
+            15,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#goods",
+          "uv": [
+            5,
+            0,
+            12,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#goods",
+          "uv": [
+            5,
+            0,
+            12,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

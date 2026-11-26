@@ -1,7 +1,8 @@
 {
   "replace": false,
   "values": [
-    "cityworld_cyberpunk:dark_metal_panel",
+    "cityworld_cyberpunk:chrome_plating",
+    "cityworld_cyberpunk:obsidian_panel",
     "cityworld_cyberpunk:carbon_panel"
   ]
 }

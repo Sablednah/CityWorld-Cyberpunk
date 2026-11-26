@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "counter": "cityworld_cyberpunk:block/clutter/stall_counter",
-    "goods": "cityworld_cyberpunk:block/clutter/stall_goods",
+    "goods": "cityworld_cyberpunk:block/clutter/stall_goods_tile",
     "particle": "cityworld_cyberpunk:block/clutter/stall_counter"
   },
   "elements": [
@@ -18,13 +18,31 @@
         16
       ],
       "faces": {
+        "north": {
+          "texture": "#counter",
+          "uv": [
+            3,
+            0,
+            12,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#counter",
+          "uv": [
+            4,
+            0,
+            13,
+            10
+          ]
+        },
         "west": {
           "texture": "#counter",
           "uv": [
-            0,
+            13,
             0,
             16,
-            16
+            10
           ]
         },
         "east": {
@@ -32,25 +50,25 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            3,
+            10
           ]
         },
         "up": {
           "texture": "#counter",
           "uv": [
-            0,
-            0,
-            16,
+            4,
+            13,
+            13,
             16
           ]
         },
         "down": {
           "texture": "#counter",
           "uv": [
-            0,
-            0,
-            16,
+            4,
+            13,
+            13,
             16
           ]
         }
@@ -71,10 +89,46 @@
         "up": {
           "texture": "#goods",
           "uv": [
+            5,
+            12,
+            12,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#goods",
+          "uv": [
+            5,
             0,
+            12,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#goods",
+          "uv": [
+            5,
+            0,
+            12,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#goods",
+          "uv": [
+            12,
             0,
             16,
-            16
+            1
+          ]
+        },
+        "east": {
+          "texture": "#goods",
+          "uv": [
+            12,
+            0,
+            16,
+            1
           ]
         }
       },

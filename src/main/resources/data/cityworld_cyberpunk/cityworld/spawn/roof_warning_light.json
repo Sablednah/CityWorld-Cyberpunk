@@ -10,7 +10,8 @@
     "industrial",
     "construction",
     "highrise",
-    "municipal"
+    "municipal",
+    "shopping"
   ],
   "at": "roof:40",
   "odds": 0.7,

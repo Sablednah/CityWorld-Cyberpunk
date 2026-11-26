@@ -3,33 +3,80 @@
     {
       "when": {
         "half": "lower",
-        "facing": "north",
-        "corner": "none"
+        "facing": "north"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower"
+        "model": "cityworld_cyberpunk:block/stall/mid"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "north",
+            "west": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "north",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_left"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "north",
+            "west": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "north",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_lower"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "north",
+            "west": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "north",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_upper"
       }
     },
     {
       "when": {
         "half": "lower",
         "facing": "north",
-        "corner": "left",
         "west": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower"
-      }
-    },
-    {
-      "when": {
-        "half": "lower",
-        "facing": "north",
-        "corner": "left",
-        "west": "false"
-      },
-      "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_left"
+        "model": "cityworld_cyberpunk:block/stall/cap_left"
       }
     },
     {
@@ -46,22 +93,80 @@
       "when": {
         "half": "lower",
         "facing": "north",
-        "corner": "right",
-        "east": "true"
+        "front": "left"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower"
+        "model": "cityworld_cyberpunk:block/stall/conn_front_left"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "north",
+            "east": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "north",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_right"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "north",
+            "east": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "north",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_lower"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "north",
+            "east": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "north",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_upper"
       }
     },
     {
       "when": {
         "half": "lower",
         "facing": "north",
-        "corner": "right",
-        "east": "false"
+        "east": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_right"
+        "model": "cityworld_cyberpunk:block/stall/cap_right"
       }
     },
     {
@@ -72,6 +177,16 @@
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/stall/conn_right"
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "facing": "north",
+        "front": "right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/conn_front_right"
       }
     },
     {
@@ -529,11 +644,73 @@
     {
       "when": {
         "half": "lower",
-        "facing": "east",
-        "corner": "none"
+        "facing": "east"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
+        "model": "cityworld_cyberpunk:block/stall/mid",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "east",
+            "north": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "east",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "east",
+            "north": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "east",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "east",
+            "north": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "east",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_upper",
         "y": 90
       }
     },
@@ -541,23 +718,10 @@
       "when": {
         "half": "lower",
         "facing": "east",
-        "corner": "left",
         "north": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "half": "lower",
-        "facing": "east",
-        "corner": "left",
-        "north": "false"
-      },
-      "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_left",
+        "model": "cityworld_cyberpunk:block/stall/cap_left",
         "y": 90
       }
     },
@@ -576,11 +740,73 @@
       "when": {
         "half": "lower",
         "facing": "east",
-        "corner": "right",
-        "south": "true"
+        "front": "left"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
+        "model": "cityworld_cyberpunk:block/stall/conn_front_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "east",
+            "south": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "east",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "east",
+            "south": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "east",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "east",
+            "south": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "east",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_upper",
         "y": 90
       }
     },
@@ -588,11 +814,10 @@
       "when": {
         "half": "lower",
         "facing": "east",
-        "corner": "right",
-        "south": "false"
+        "south": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_right",
+        "model": "cityworld_cyberpunk:block/stall/cap_right",
         "y": 90
       }
     },
@@ -604,6 +829,17 @@
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/stall/conn_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "facing": "east",
+        "front": "right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/conn_front_right",
         "y": 90
       }
     },
@@ -1102,11 +1338,73 @@
     {
       "when": {
         "half": "lower",
-        "facing": "south",
-        "corner": "none"
+        "facing": "south"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
+        "model": "cityworld_cyberpunk:block/stall/mid",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "south",
+            "east": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "south",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "south",
+            "east": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "south",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "south",
+            "east": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "south",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_upper",
         "y": 180
       }
     },
@@ -1114,23 +1412,10 @@
       "when": {
         "half": "lower",
         "facing": "south",
-        "corner": "left",
         "east": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "half": "lower",
-        "facing": "south",
-        "corner": "left",
-        "east": "false"
-      },
-      "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_left",
+        "model": "cityworld_cyberpunk:block/stall/cap_left",
         "y": 180
       }
     },
@@ -1149,11 +1434,73 @@
       "when": {
         "half": "lower",
         "facing": "south",
-        "corner": "right",
-        "west": "true"
+        "front": "left"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
+        "model": "cityworld_cyberpunk:block/stall/conn_front_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "south",
+            "west": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "south",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "south",
+            "west": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "south",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "south",
+            "west": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "south",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_upper",
         "y": 180
       }
     },
@@ -1161,11 +1508,10 @@
       "when": {
         "half": "lower",
         "facing": "south",
-        "corner": "right",
-        "west": "false"
+        "west": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_right",
+        "model": "cityworld_cyberpunk:block/stall/cap_right",
         "y": 180
       }
     },
@@ -1177,6 +1523,17 @@
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/stall/conn_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "facing": "south",
+        "front": "right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/conn_front_right",
         "y": 180
       }
     },
@@ -1675,11 +2032,73 @@
     {
       "when": {
         "half": "lower",
-        "facing": "west",
-        "corner": "none"
+        "facing": "west"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
+        "model": "cityworld_cyberpunk:block/stall/mid",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "west",
+            "south": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "west",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "west",
+            "south": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "west",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "west",
+            "south": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "west",
+            "corner": "none|right",
+            "front": "none|right"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_left_upper",
         "y": 270
       }
     },
@@ -1687,23 +2106,10 @@
       "when": {
         "half": "lower",
         "facing": "west",
-        "corner": "left",
         "south": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "half": "lower",
-        "facing": "west",
-        "corner": "left",
-        "south": "false"
-      },
-      "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_left",
+        "model": "cityworld_cyberpunk:block/stall/cap_left",
         "y": 270
       }
     },
@@ -1722,11 +2128,73 @@
       "when": {
         "half": "lower",
         "facing": "west",
-        "corner": "right",
-        "north": "true"
+        "front": "left"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/market_stall_lower",
+        "model": "cityworld_cyberpunk:block/stall/conn_front_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "west",
+            "north": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "west",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/end_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "lower",
+            "facing": "west",
+            "north": "true"
+          },
+          {
+            "half": "lower",
+            "facing": "west",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "half": "upper",
+            "facing": "west",
+            "north": "true"
+          },
+          {
+            "half": "upper",
+            "facing": "west",
+            "corner": "none|left",
+            "front": "none|left"
+          }
+        ]
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/post_right_upper",
         "y": 270
       }
     },
@@ -1734,11 +2202,10 @@
       "when": {
         "half": "lower",
         "facing": "west",
-        "corner": "right",
-        "north": "false"
+        "north": "true"
       },
       "apply": {
-        "model": "cityworld_cyberpunk:block/stall/lower_trim_right",
+        "model": "cityworld_cyberpunk:block/stall/cap_right",
         "y": 270
       }
     },
@@ -1750,6 +2217,17 @@
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/stall/conn_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "facing": "west",
+        "front": "right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/stall/conn_front_right",
         "y": 270
       }
     },
