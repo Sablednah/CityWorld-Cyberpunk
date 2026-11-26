@@ -33,6 +33,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         int[] wires = new int[0];
         int size;
         Direction facing = Direction.NORTH;
+        /** A string of lights: a thin wire with a bulb every block or so. */
+        boolean festoon;
     }
 
     public CableRenderer() {
@@ -53,6 +55,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             return;
         }
         state.size = state.blockState.hasProperty(CableBracketBlock.SIZE) ? state.blockState.getValue(CableBracketBlock.SIZE) : 0;
+        state.festoon = state.blockState.is(com.sablednah.cityworldcyberpunk.StreetKitBlocks.FESTOON.get());
         state.facing = state.blockState.hasProperty(HorizontalDirectionalBlock.FACING)
                 ? state.blockState.getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
         int n = all.length / 3;
@@ -104,7 +107,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
                 // a wire sags with its length, less as it hangs steeper
                 float sag = (0.15F + length * 0.055F) * (length == 0 ? 1 : run / length);
                 // each wire its own thickness round the bracket's: a bundle of thick and thin
-                int size = Mth.clamp(state.size + (Math.floorMod(dx * 31 + dy * 17 + dz * 7 + i, 3) - 1), 0, 2);
+                int size = state.festoon ? 0
+                        : Mth.clamp(state.size + (Math.floorMod(dx * 31 + dy * 17 + dz * 7 + i, 3) - 1), 0, 2);
                 float w = WIDTH[size] / 2;
                 // across the cable: a horizontal normal to its run, or along the wall where it hangs straight down
                 float nx, nz;
@@ -135,6 +139,17 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
                 }
                 if (!farBracket)
                     cube(vc, p, ex, ey, ez, 0.09F, far);
+                if (state.festoon) {
+                    // bulbs hung under the wire, one a block or so: all warm on one string in three, mixed on the rest
+                    int bulbs = Math.max(2, Math.round(length / 0.9F));
+                    int kind = Math.floorMod(dx * 13 + dy * 7 + dz * 29, 3);
+                    for (int b = 0; b < bulbs; b++) {
+                        float t = (b + 0.5F) / bulbs;
+                        float[] c = BULBS[kind == 0 ? 0 : (b + kind * 2) % BULBS.length];
+                        cube(vc, p, Mth.lerp(t, sx, ex), Mth.lerp(t, sy, ey) - sag * 4 * t * (1 - t) - 0.1F, Mth.lerp(t, sz, ez),
+                                0.065F, 0xF000F0, c[0], c[1], c[2]);
+                    }
+                }
             }
         });
     }
@@ -151,8 +166,17 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
     }
 
+    /** A festoon's bulbs: warm white first, then the colours a mixed string runs through. */
+    private static final float[][] BULBS = { { 1.0F, 0.84F, 0.55F }, { 1.0F, 0.35F, 0.35F }, { 0.35F, 0.86F, 1.0F },
+            { 1.0F, 0.47F, 0.86F }, { 0.47F, 1.0F, 0.55F }, { 1.0F, 0.75F, 0.24F } };
+
     /** A small dark block, the cable's fixing on a wall with no bracket. */
     private static void cube(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float r, int light) {
+        cube(vc, p, x, y, z, r, light, 0.16F, 0.16F, 0.18F);
+    }
+
+    private static void cube(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float r, int light, float red,
+            float green, float blue) {
         float[] cx = { x - r, x + r }, cy = { y - r, y + r }, cz = { z - r, z + r };
         int[][][] faces = { { { 0, 0, 0 }, { 1, 0, 0 }, { 1, 0, 1 }, { 0, 0, 1 } }, { { 0, 1, 0 }, { 0, 1, 1 }, { 1, 1, 1 }, { 1, 1, 0 } },
                 { { 0, 0, 0 }, { 0, 1, 0 }, { 1, 1, 0 }, { 1, 0, 0 } }, { { 0, 0, 1 }, { 1, 0, 1 }, { 1, 1, 1 }, { 0, 1, 1 } },
@@ -161,7 +185,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             for (int pass = 0; pass < 2; pass++)
                 for (int k = 0; k < 4; k++) {
                     int[] v = f[pass == 0 ? k : 3 - k];
-                    vc.addVertex(p, cx[v[0]], cy[v[1]], cz[v[2]]).setColor(0.16F, 0.16F, 0.18F, 1.0F).setLight(light);
+                    vc.addVertex(p, cx[v[0]], cy[v[1]], cz[v[2]]).setColor(red, green, blue, 1.0F).setLight(light);
                 }
     }
 

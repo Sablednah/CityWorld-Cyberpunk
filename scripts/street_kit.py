@@ -671,8 +671,27 @@ def trucks(lang, write, assets, data):
     return ["food_truck"]
 
 
+def festoon(lang, write, assets, data):
+    """A string of lights: the cable bracket again under another name, so the renderer hangs bulbs on its wire."""
+    bid = "festoon_bracket"
+    variants = {}
+    for facing, rot in FACINGS:
+        for size in range(3):
+            v = {"model": f"{MODID}:block/cable_bracket"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing},size={size}"] = v
+    write(os.path.join(assets, "blockstates", bid + ".json"), {"variants": variants})
+    write(os.path.join(assets, "items", bid + ".json"), {"model": {"type": "minecraft:model", "model": f"{MODID}:block/cable_bracket"}})
+    write(os.path.join(data, MODID, "loot_table/blocks", bid + ".json"), {
+        "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    lang[f"block.{MODID}.{bid}"] = "Festoon Light Bracket"
+    return [bid]
+
+
 def street_kit(lang, write, assets, data):
     stalls(lang, write, assets, data)
     crane_pieces(write, assets)
     return (["market_stall"] + bridge_pieces(lang, write, assets, data) + kiosks(lang, write, assets, data)
-            + trucks(lang, write, assets, data))
+            + trucks(lang, write, assets, data) + festoon(lang, write, assets, data))

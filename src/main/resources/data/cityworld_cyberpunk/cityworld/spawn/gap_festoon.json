@@ -1,0 +1,17 @@
+{
+  "block": "cityworld_cyberpunk:festoon_bracket",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "neighborhood",
+    "midrise"
+  ],
+  "at": "gap:6",
+  "odds": 0.8,
+  "count": 2,
+  "count_max": 4,
+  "lift": 5,
+  "run": "span"
+}

@@ -410,6 +410,13 @@ SPAWNS = {
                               row=8, run="drape", fan=2, spread=6, per=24),
     "street_cable_span_low": spawn(f"{MODID}:cable_bracket[size=0]", "facade:7-10", ["lowrise", "neighborhood", "midrise"],
                                    0.5, 1, 3, run="span", lots=["RoadLot"]),
+    # strings of lights (the same span, bulbs on the wire): across the alleys and the poorer streets, overhead
+    "gap_festoon": spawn(f"{MODID}:festoon_bracket", "gap:6", ["lowrise", "neighborhood", "midrise"], 0.8, 2, 4, lift=5,
+                         run="span"),
+    "street_festoon": spawn(f"{MODID}:festoon_bracket", "facade:7-12", ["lowrise", "neighborhood", "midrise"], 0.85, 3, 7,
+                            run="span", lots=["RoadLot"]),
+    "street_festoon_swag": spawn(f"{MODID}:festoon_bracket", "facade:7-11", ["lowrise", "neighborhood", "midrise"], 0.6,
+                                 1, 3, run="span", lots=["RoadLot"], fan=3, spread=4),
     "gap_cable_taut": spawn(f"{MODID}:power_cable", "gap:6", SPRAWL, 0.3, 1, 2, row=16, lift=8, run="across"),
     # girders across the gaps, and now and then across a street: somewhere for a sign or a billboard
     # (owner, 2026-11-25: "not seen much horizontal truss": more of them, and at more heights)

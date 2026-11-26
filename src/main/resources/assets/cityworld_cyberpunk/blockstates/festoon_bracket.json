@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,size=0": {
+      "model": "cityworld_cyberpunk:block/cable_bracket"
+    },
+    "facing=north,size=1": {
+      "model": "cityworld_cyberpunk:block/cable_bracket"
+    },
+    "facing=north,size=2": {
+      "model": "cityworld_cyberpunk:block/cable_bracket"
+    },
+    "facing=east,size=0": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 90
+    },
+    "facing=east,size=1": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 90
+    },
+    "facing=east,size=2": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 90
+    },
+    "facing=south,size=0": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 180
+    },
+    "facing=south,size=1": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 180
+    },
+    "facing=south,size=2": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 180
+    },
+    "facing=west,size=0": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 270
+    },
+    "facing=west,size=1": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 270
+    },
+    "facing=west,size=2": {
+      "model": "cityworld_cyberpunk:block/cable_bracket",
+      "y": 270
+    }
+  }
+}

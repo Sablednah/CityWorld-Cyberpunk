@@ -1,0 +1,19 @@
+{
+  "block": "cityworld_cyberpunk:festoon_bracket",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "neighborhood",
+    "midrise"
+  ],
+  "at": "facade:7-12",
+  "odds": 0.85,
+  "count": 3,
+  "count_max": 7,
+  "lots": [
+    "RoadLot"
+  ],
+  "run": "span"
+}

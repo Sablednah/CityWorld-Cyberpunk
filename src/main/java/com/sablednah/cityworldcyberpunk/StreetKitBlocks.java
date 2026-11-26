@@ -97,6 +97,11 @@ public final class StreetKitBlocks {
         }
     }
 
+    /** A string of lights: a cable bracket whose wire carries bulbs (the cable's block entity and renderer). */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.CableBracketBlock> FESTOON = add("festoon_bracket",
+            com.sablednah.cityworldcyberpunk.block.CableBracketBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 9));
+
     static <B extends Block> DeferredBlock<B> add(String id, Function<BlockBehaviour.Properties, B> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {
         DeferredBlock<B> block = CyberBlocks.BLOCKS.registerBlock(id, make, properties);

@@ -306,6 +306,10 @@ names and skins. A holographic one is the same statue through the hologram block
   pavements, singly and in pairs.
 - **Food trucks.** `food_truck`: six blocks (cab, body, rear; two high), in three liveries. The item parks the
   whole truck and breaking any part takes it all. A template parks one in a market, its hatch to the street.
+- **Festoon lights.** `festoon_bracket`: the cable bracket under another name; its wire is thin and carries a bulb
+  every block or so (warm on one string in three, mixed colours on the rest). Spawn files string them across the
+  alleys and the poorer districts' streets with the same `run: span` the cables use. A spool item for players to
+  string their own cables and lights is still to build.
 - **Video.** With the **WATERMeDIA** mod (3.x) and its binaries installed, a screen plays video: use a book on a
   screen (its first page is the address: a URL or a file under the game folder), or list addresses in
   `config/cityworld_cyberpunk/billboards/videos.txt` and one wide screen in six takes one. Silent, three at once
