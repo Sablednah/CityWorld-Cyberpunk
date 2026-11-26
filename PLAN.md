@@ -92,6 +92,12 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   mod ships two kinds through it, a corporate spire and executive apartments, as a share of the highrise
   district's picks (`scripts/gen_data.py` `KINDS`), and its world preset is stamped `made_with` 74 so they plan.
 
+- **Later:** "we can replace fire engine with a vehicle if one of the vehicle mods exists" (Immersive Vehicles'
+  official fire truck already was; Ultimate Car Mod now gets its transporter in red); "I don't mind occasional
+  decor ... just rare and some clean buildings would be fine. That said if it's MEANT to be off and some shows
+  that's a bug to check and fix before we allow occasional back in" (it was a bug, obstacle 65; fixed, then a
+  rare unit, grille, dish or aerial allowed on highrise: 3 units, 1 grille and 4 dishes in one whole district).
+
 ## 3. What the research says (the short version)
 
 The full report is `docs/research/REPORT.md` (107 sources), with the five sets of notes beside it.
@@ -467,6 +473,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 62 | Nothing let a world be built from the player's schematics alone (a CurseForge comment) | CityWorld: `world.schematics` all/own/only and the Customize button |
 | 63 | Wall files dressed the inside of a factory chimney: open to the sky and against a wall | CityWorld: a cell walled in on all four sides within four cells is a shaft, not a facade |
 | 64 | A pack could change what a tower is made of but not its shape: floors, floor heights, window rhythm, taper, roof were the district's dice | CityWorld: building kinds (`cityworld:building`): a file per kind of building, sited or as a share of a district's picks; the fire and police stations are two |
+| 65 | The clean highrise tower still wore ducts and cables on a district seam: a street chunk of the next district judged the wall by its own district, and hung them on the tower's floor-line ledges | CityWorld: a wall in the next chunk is skipped when that chunk is another district's; a kind with `flat` walls draws no ledges |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)
