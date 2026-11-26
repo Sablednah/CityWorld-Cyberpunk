@@ -436,6 +436,12 @@ SPAWNS = {
     "wall_fan": spawn(f"{MODID}:exhaust_fan", f"facade:2-{TOP}", SPRAWL, 0.3, 1, 2, per=30),
     "wall_junction_box": spawn(f"{MODID}:junction_box", "facade:2-4", SPRAWL, 0.35, 1, 2),
     # vent plates: one, or a grille of them three wide and two high, joined into one panel
+    # the wealthy core is mostly clean, with now and then a unit or a grille on a tower (owner, 2026-11-26:
+    # "occasional decor ... just rare and some clean buildings would be fine")
+    "wall_ac_highrise": spawn(f"{MODID}:air_conditioner", f"facade:10-{TOP}", ["highrise"], 0.02, 1, 2, per=40),
+    "wall_vent_plate_highrise": spawn(f"{MODID}:vent_plate", f"facade:6-{TOP}", ["highrise"], 0.015, 1, 2, per=40),
+    "roof_dish_highrise": spawn(f"{MODID}:satellite_dish[facing=*]", "roof", ["highrise"], 0.08, 1),
+    "roof_aerial_highrise": spawn("minecraft:lightning_rod", "roof", ["highrise"], 0.15, 1),
     "wall_vent_plate": spawn(f"{MODID}:vent_plate", f"facade:3-{TOP}", SPRAWL, 0.35, 1, 2, per=24),
     "wall_vent_grille": spawn(f"{MODID}:vent_plate", f"facade:4-{TOP}", SPRAWL, 0.25, 1, 2,
                               row=3, stack=2, per=30),
