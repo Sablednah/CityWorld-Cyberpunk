@@ -1,28 +1,102 @@
 package com.sablednah.cityworldcyberpunk;
 
+import java.util.Optional;
+
+import com.sablednah.cityworldcyberpunk.client.BillboardAds;
+import com.sablednah.cityworldcyberpunk.client.BillboardRenderer;
 import com.sablednah.cityworldcyberpunk.client.CableRenderer;
+import com.sablednah.cityworldcyberpunk.client.ClientOptions;
 import com.sablednah.cityworldcyberpunk.client.NeonSignRenderers;
 import com.sablednah.cityworldcyberpunk.sign.NeonSigns;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Sheets;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.BuiltInPackSource;
+import net.minecraft.server.packs.repository.KnownPack;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.resource.JarContentsPackResources;
 
-/** The client half: renderers, and the signs' place on the sign sheet. */
+/** The client half: renderers, the signs' place on the sign sheet, billboard pictures and the steady-lights choice. */
 @Mod(value = CyberpunkMod.MODID, dist = Dist.CLIENT)
 public class CyberpunkClient {
 
-    public CyberpunkClient(IEventBus modEventBus) {
+    /** What the resource packs were last built with: steady lights or not. */
+    private static volatile boolean steadyApplied;
+
+    public CyberpunkClient(IEventBus modEventBus, ModContainer container) {
         modEventBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
             event.registerBlockEntityRenderer(CyberBlockEntities.CABLE.get(), context -> new CableRenderer());
+            event.registerBlockEntityRenderer(CyberBlockEntities.BILLBOARD.get(), context -> new BillboardRenderer());
             event.registerBlockEntityRenderer(NeonSigns.SIGN_ENTITY.get(), NeonSignRenderers.Standing::new);
             event.registerBlockEntityRenderer(NeonSigns.HANGING_SIGN_ENTITY.get(), NeonSignRenderers.Hanging::new);
         });
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
+        // the pictures a billboard shows, read with the resources (and read again by F3+T)
+        modEventBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(
+                Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboards"), new BillboardAds()));
+
+        // video on a billboard, only with a media mod installed: its players are let go when nobody is looking
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientTickEvent.Post.class,
+                event -> com.sablednah.cityworldcyberpunk.client.VideoScreens.tick());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut.class,
+                event -> com.sablednah.cityworldcyberpunk.client.VideoScreens.releaseAll());
+
+        // "Steady lights" (Mods > CityWorld: Cyberpunk > Config): the mod's flickering and blinking textures are
+        // swapped for still ones by a resource pack inside this jar, laid over everything while the choice is on
+        // and gone when it is off; the screens' renderer reads the same choice.
+        container.registerConfig(ModConfig.Type.CLIENT, ClientOptions.SPEC);
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        modEventBus.addListener(ModConfigEvent.Loading.class, event -> ClientOptions.changed());
+        modEventBus.addListener(ModConfigEvent.Reloading.class, event -> {
+            ClientOptions.changed();
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.execute(() -> {
+                if (ClientOptions.steady() != steadyApplied)
+                    minecraft.reloadResourcePacks();
+            });
+        });
+        modEventBus.addListener(AddPackFindersEvent.class, event -> {
+            if (event.getPackType() != PackType.CLIENT_RESOURCES)
+                return;
+            var info = container.getModInfo();
+            String id = "mod/" + CyberpunkMod.MODID + ":steady_lights";
+            Pack pack = Pack.readMetaAndCreate(
+                    new PackLocationInfo(id, Component.literal("CityWorld: Cyberpunk steady lights"), PackSource.BUILT_IN,
+                            Optional.of(new KnownPack("neoforge", id, info.getVersion().toString()))),
+                    BuiltInPackSource.fromName(location -> new JarContentsPackResources(location,
+                            info.getOwningFile().getFile().getContents(), "resourcepacks/steady_lights")),
+                    PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Pack.Position.TOP, true));
+            if (pack == null) {
+                CyberpunkMod.LOGGER.warn("The steady-lights resource pack is missing from the jar");
+                return;
+            }
+            Pack hidden = pack.hidden();
+            // asked afresh at every reload of the packs: there while the choice is on
+            event.addRepositorySource(consumer -> {
+                steadyApplied = ClientOptions.steady();
+                if (steadyApplied)
+                    consumer.accept(hidden);
+            });
+        });
     }
 }

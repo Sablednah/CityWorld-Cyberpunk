@@ -85,7 +85,9 @@ DISTRICTS = {
         "building/wall": m("dark_concrete", "grimy_concrete", "gunmetal_plating", "dark_metal_panel")
                          + v("deepslate_bricks", "gray_concrete", "cyan_terracotta"),
         "building/window": m("smoked_glass", "amber_glass") + v("gray_stained_glass"),
-        "building/column": m("ribbed_steel", "gunmetal_plating", "dark_metal_panel", "pink_neon", "green_neon"),
+        # (a failing tube among the lit corner columns: it stutters two or three times and holds)
+        "building/column": m("ribbed_steel", "gunmetal_plating", "dark_metal_panel", "pink_neon", "green_neon",
+                             "failing_pink_neon", "failing_green_neon"),
         "building/trim": m("pink_neon", "green_neon", "amber_neon", "gunmetal_plating", "ribbed_steel",
                            "dark_metal_panel", "grimy_tiles", "vent_grille"),
     },
@@ -94,7 +96,8 @@ DISTRICTS = {
         "building/wall": m("grimy_concrete", "stained_concrete", "patched_sheet_metal", "rusted_panel",
                            "rusted_ribbed_steel") + v("mud_bricks", "brown_terracotta", "gray_terracotta"),
         "building/window": m("amber_glass", "smoked_glass") + v("brown_stained_glass", "gray_stained_glass"),
-        "building/column": m("rusted_ribbed_steel", "ribbed_steel", "patched_sheet_metal", "amber_neon"),
+        "building/column": m("rusted_ribbed_steel", "ribbed_steel", "patched_sheet_metal", "amber_neon",
+                             "failing_amber_neon"),
         "building/trim": m("rusted_ribbed_steel", "patched_sheet_metal", "rusted_panel", "ribbed_steel",
                            "red_neon", "amber_neon"),
         "building/roof": m("rusted_ribbed_steel", "patched_sheet_metal", "ribbed_steel"),
@@ -223,7 +226,7 @@ SETTINGS = {
 # Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
 # of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
 def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0, run=None, lots=None, fan=1,
-          spread=0, per=0):
+          spread=0, per=0, whole=False):
     out = {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
            "count_max": count_max}
     if lots:
@@ -242,6 +245,8 @@ def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0
         out["spread"] = spread  # how far off square a span's far end may stand (CityWorld 7.4)
     if per:
         out["per"] = per  # the odds and count are for each "per" blocks up the wall (CityWorld 7.4)
+    if whole:
+        out["whole"] = True  # the whole row and stack or none of it (CityWorld 7.4)
     return out
 
 
@@ -317,6 +322,24 @@ SPAWNS = {
     "sign_purple": spawn(sign("purple"), "facade:8", ["midrise", "highrise"], 0.45, 1, 3),
     "sign_blue": spawn(sign("blue"), "facade:12", ["highrise"], 0.4, 1, 3),
     "sign_white": spawn(sign("white"), "facade:16", ["highrise", "municipal"], 0.3, 1, 2),
+    # billboards: panels laid as a rectangle are one screen (the mod's renderer), showing an animation picked for
+    # its shape: wide boards over the shopfronts and up the towers, square ones, and tall blades
+    # (whole or not at all: a screen four by two is never a strip of three, nor one panel alone)
+    "billboard_small": spawn(f"{MODID}:billboard", "facade:5-9", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 0,
+                             row=2, whole=True),
+    "billboard_wide": spawn(f"{MODID}:billboard", "facade:6-20", ["midrise", "lowrise", "highrise"], 0.35, 1, 0,
+                            row=4, stack=2, whole=True),
+    "billboard_square": spawn(f"{MODID}:billboard", "facade:6-24", ["midrise", "highrise", "municipal"], 0.25, 1, 0,
+                              row=3, stack=3, whole=True),
+    "billboard_blade": spawn(f"{MODID}:billboard", "facade:5-30", ["midrise", "lowrise", "highrise"], 0.3, 1, 0,
+                             row=2, stack=3, whole=True),
+    "billboard_big": spawn(f"{MODID}:billboard", f"facade:12-{TOP}", ["highrise", "midrise"], 0.3, 1, 0, row=6,
+                           stack=3, per=40, whole=True),
+    "billboard_tower": spawn(f"{MODID}:billboard", f"facade:24-{TOP}", ["highrise"], 0.2, 1, 0, row=8, stack=4,
+                             per=60, whole=True),
+    "billboard_roof": standing("billboard/roof_4x2", "roof", ["midrise", "lowrise", "industrial"], 0.2, 1),
+    "billboard_roof_big": standing("billboard/roof_6x3", "roof:20", ["midrise", "highrise"], 0.2, 1),
+    "billboard_roof_square": standing("billboard/roof_3x3", "roof", ["lowrise", "neighborhood"], 0.15, 1),
     # boards: several signs of one colour joined into one (CityWorld 7.4's row and stack), and blades, a column
     # of them down a corner as on a Hong Kong street
     "board_pink": spawn(sign("pink"), "facade:4", ["midrise", "lowrise"], 0.35, 1, 0, row=3, stack=2),
@@ -434,6 +457,14 @@ SPAWNS = {
     "market_stall_l_blue": standing("stall/blue_l_right_1", "market", ["midrise"], 0.2, 0, 1),
     "market_stall_l_green": standing("stall/green_l_left_1", "market", ["neighborhood"], 0.2, 0, 1),
     "market_stall_l_yellow": standing("stall/yellow_l_right_2", "market", ["lowrise"], 0.2, 0, 1),
+    # kiosks and food trucks (owner, 2026-11-25): booths with a counter, stools and a name board, singly and in
+    # pairs, in the markets and on the pavements; a truck parked among the stalls, its hatch to the street
+    **{f"market_kiosk_{k}": standing(f"kiosk/{k}_{n}", "market", MARKET, 0.2, 0, 1)
+       for k, n in (("noodle", "pair"), ("tea", "single"), ("parts", "single"), ("news", "bare"))},
+    **{f"street_kiosk_{k}": standing(f"kiosk/{k}_{n}", "sidewalk", d, 0.12, 1)
+       for k, n, d in (("noodle", "single", ["midrise", "lowrise"]), ("news", "bare", ["midrise", "highrise", "municipal"]),
+                       ("tea", "single", ["lowrise", "neighborhood"]), ("parts", "bare", ["lowrise", "industrial"]))},
+    **{f"market_truck_{c}": standing(f"truck/{c}", "market", MARKET, 0.2, 0, 1) for c in ("blue", "red", "white")},
     "market_crates": spawn(f"{MODID}:crate_stack", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 3),
     "market_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,rotation=*]", "market", ["midrise", "lowrise", "neighborhood"],
                           0.2, 1, 3),

@@ -1,0 +1,14 @@
+{
+  "structure": "cityworld_cyberpunk:kiosk/tea_single",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "neighborhood"
+  ],
+  "at": "sidewalk",
+  "odds": 0.12,
+  "count": 1,
+  "count_max": 0
+}

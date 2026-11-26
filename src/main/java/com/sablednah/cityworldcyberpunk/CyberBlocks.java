@@ -194,6 +194,7 @@ public final class CyberBlocks {
         clutter("crane_magnet", 0, 1, 2, 1, 15, 16, 15);
         clutter("crane_grab", 0, 1, 1, 1, 15, 16, 15);
         clutter("warning_light", 7, 5, 0, 5, 11, 10, 11);
+        clutter("kiosk_stool", 0, 4, 0, 4, 12, 10, 12);
         sign("pink_neon_sign");
         sign("cyan_neon_sign");
         sign("purple_neon_sign");
@@ -202,5 +203,12 @@ public final class CyberBlocks {
         sign("red_neon_sign");
         sign("blue_neon_sign");
         sign("white_neon_sign");
+        add("failing_pink_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 13));
+        add("failing_cyan_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 13));
+        add("failing_purple_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 13));
+        add("failing_green_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 13));
+        add("failing_amber_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 13));
+        add("failing_blue_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 13));
+        add("failing_white_neon", Block::new, p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 13));
     }
 }

@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:food_truck",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:food_truck",
+              "properties": {
+                "half": "lower",
+                "part": "body",
+                "livery": "blue"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:food_truck_red",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:food_truck",
+              "properties": {
+                "half": "lower",
+                "part": "body",
+                "livery": "red"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:food_truck_white",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:food_truck",
+              "properties": {
+                "half": "lower",
+                "part": "body",
+                "livery": "white"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/eye.png",
+  "frame_width": 48,
+  "frame_height": 48,
+  "columns": 10,
+  "frames": 20,
+  "frame_ms": 110
+}

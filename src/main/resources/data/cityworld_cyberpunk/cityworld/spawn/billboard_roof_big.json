@@ -1,0 +1,14 @@
+{
+  "structure": "cityworld_cyberpunk:billboard/roof_6x3",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "highrise"
+  ],
+  "at": "roof:20",
+  "odds": 0.2,
+  "count": 1,
+  "count_max": 0
+}

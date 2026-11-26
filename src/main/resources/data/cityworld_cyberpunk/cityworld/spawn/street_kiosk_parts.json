@@ -1,0 +1,14 @@
+{
+  "structure": "cityworld_cyberpunk:kiosk/parts_bare",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "industrial"
+  ],
+  "at": "sidewalk",
+  "odds": 0.12,
+  "count": 1,
+  "count_max": 0
+}

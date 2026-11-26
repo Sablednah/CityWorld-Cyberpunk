@@ -28,6 +28,11 @@ sourceSets.main.resources {
 }
 
 repositories {
+    // WATERMeDIA, to compile the optional video support against: never bundled, never required
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 base {
@@ -51,6 +56,10 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // straight into a saved world: ./gradlew runClient -PquickPlay=<save folder under run/saves>
+            if (project.hasProperty('quickPlay')) {
+                programArguments.addAll '--quickPlaySingleplayer', project.quickPlay.toString()
+            }
         }
 
         // A second pair of hands: TestBuddy auto-joins the dev server, no second account needed.
@@ -104,6 +113,10 @@ configurations {
 
 dependencies {
     // Compiles against nothing but NeoForge: everything CityWorld needs from this mod is data it reads.
+    // The one exception is optional: a billboard plays video through WATERMeDIA when the player has installed it
+    // (client/WaterMediaVideo is the only class that names it, and is loaded only then). Its licence is its own
+    // (source-available, non-commercial): this mod never ships it.
+    compileOnly "maven.modrinth:watermedia:${watermedia_version}"
 }
 
 // ---------------------------------------------------------------------------
@@ -137,6 +150,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
             neo_version_range      : neo_version_range,
+            watermedia_version_range: watermedia_version_range,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,

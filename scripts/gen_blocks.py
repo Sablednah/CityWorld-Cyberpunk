@@ -15,6 +15,7 @@ from PIL import Image
 import fire_escape
 import wall_kit
 import street_kit
+import billboards
 import text_signs
 
 MODID = "cityworld_cyberpunk"
@@ -411,6 +412,7 @@ CLUTTER = [
     dict(id="crane_magnet", name="Lifting Magnet", box=(1, 2, 1, 15, 16, 15), light=0, own_model=True),
     dict(id="crane_grab", name="Crane Grab", box=(1, 1, 1, 15, 16, 15), light=0, own_model=True),
     dict(id="warning_light", name="Warning Light", box=(5, 0, 5, 11, 10, 11), light=7, own_model=True),
+    dict(id="kiosk_stool", name="Stool", box=(4, 0, 4, 12, 10, 12), light=0, own_model=True),
 ]
 
 
@@ -1219,6 +1221,58 @@ def road_marks(lang):
     return ids
 
 
+# Failing tubes: a neon block that blinks two or three times and then holds, on a slow shared beat. Not red (a
+# flashing red is the worst of them: PLAN.md), never faster than an on-off of eight ticks. "Steady lights" swaps
+# these textures, and the warning lamp's, for still ones: a resource pack inside the jar that the client lays over
+# everything while that choice is on (CyberpunkClient).
+FAILING = [("pink", 0), ("cyan", 1), ("purple", 0), ("green", 1), ("amber", 0), ("blue", 1), ("white", 0)]
+
+
+def flicker(lang):
+    ids = []
+    steady = os.path.join(ROOT, "src/main/resources/resourcepacks/steady_lights")
+    write(os.path.join(steady, "pack.mcmeta"), {"pack": {
+        "description": "CityWorld: Cyberpunk - steady lights", "min_format": 75, "max_format": 75}})
+    still = os.path.join(steady, "assets", MODID, "textures/block")
+    os.makedirs(os.path.join(still, "clutter"), exist_ok=True)
+    for colour, beat in FAILING:
+        base = next(b for b in BLOCKS if b["id"] == f"{colour}_neon")
+        bid = f"failing_{colour}_neon"
+        ids.append(bid)
+        on = texture(base)
+        off = Image.new("RGBA", (16, 16))
+        for y in range(16):
+            for x in range(16):
+                r, g, b, a = on.getpixel((x, y))
+                off.putpixel((x, y), (r * 28 // 100, g * 28 // 100, b * 28 // 100, a))
+        strip = Image.new("RGBA", (16, 32))
+        strip.paste(on, (0, 0))
+        strip.paste(off, (0, 16))
+        strip.save(os.path.join(ASSETS, "textures/block", bid + ".png"))
+        on.save(os.path.join(still, bid + ".png"))
+        # two beats, half a cycle apart, so a street's failing tubes are not all one blink: 160 ticks each
+        frames = ([(0, 104), (1, 4), (0, 4), (1, 4), (0, 44)] if beat == 0
+                  else [(0, 24), (1, 4), (0, 4), (1, 4), (0, 4), (1, 4), (0, 116)])
+        write(os.path.join(ASSETS, "textures/block", bid + ".png.mcmeta"),
+              {"animation": {"frames": [{"index": i, "time": t} for i, t in frames]}})
+        write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": {"": {"model": f"{MODID}:block/{bid}"}}})
+        write(os.path.join(ASSETS, "models/block", bid + ".json"), {
+            "parent": "minecraft:block/block",
+            "textures": {"all": f"{MODID}:block/{bid}", "particle": f"{MODID}:block/{bid}"},
+            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False,
+                          "faces": {f: {"texture": "#all", "cullface": f}
+                                    for f in ("down", "up", "north", "south", "west", "east")}}]})
+        write(os.path.join(ASSETS, "items", bid + ".json"), {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
+        write(os.path.join(DATA, MODID, "loot_table/blocks", bid + ".json"), {
+            "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{bid}"}],
+                                                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        lang[f"block.{MODID}.{bid}"] = f"Failing {colour.capitalize()} Neon"
+    # the warning lamp held lit
+    lens = Image.open(os.path.join(ASSETS, "textures/block/clutter/warning_lens.png"))
+    lens.crop((0, 32, 16, 48)).save(os.path.join(still, "clutter", "warning_lens.png"))
+    return ids
+
+
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -1266,7 +1320,8 @@ def main():
         lang[f"block.{MODID}.{bid}"] = b["name"]
     sign_ids = (signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + ducts(lang) + fences(lang) + lamp(lang)
                 + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA) + fire_escape.fire_escape(lang, write, ASSETS, DATA)
-                + wall_kit.wall_kit(lang, write, ASSETS, DATA) + street_kit.street_kit(lang, write, ASSETS, DATA))
+                + wall_kit.wall_kit(lang, write, ASSETS, DATA) + street_kit.street_kit(lang, write, ASSETS, DATA)
+                + billboards.billboards(lang, write, ASSETS, DATA) + flicker(lang))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -1434,6 +1489,7 @@ public final class CyberBlocks {{
 {chr(10).join(lines)}
 {chr(10).join('        clutter("%s", %d, %s);' % (c["id"], c["light"], ", ".join(str(n) for n in c["box"])) for c in CLUTTER)}
 {chr(10).join(f'        sign("{name}_neon_sign");' for name, _ in SIGN_COLOURS)}
+{chr(10).join(f'        add("failing_{colour}_neon", Block::new, {props["neon"] % 13});' for colour, _ in FAILING)}
     }}
 }}
 '''

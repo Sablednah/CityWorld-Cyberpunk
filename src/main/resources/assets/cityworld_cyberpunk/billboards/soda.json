@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/soda.png",
+  "frame_width": 32,
+  "frame_height": 48,
+  "columns": 16,
+  "frames": 16,
+  "frame_ms": 130
+}

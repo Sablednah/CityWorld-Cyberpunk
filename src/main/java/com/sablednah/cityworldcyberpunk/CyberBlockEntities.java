@@ -24,4 +24,9 @@ public final class CyberBlockEntities {
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.BinBlockEntity>> BIN =
             TYPES.register("bin", () -> new BlockEntityType<>(com.sablednah.cityworldcyberpunk.block.BinBlockEntity::new,
                     CyberBlocks.GARBAGE_CAN.get(), CyberBlocks.DUMPSTER.get()));
+
+    /** A billboard panel: its place in its screen, and the screen's stepped-on picture. */
+    public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity>> BILLBOARD =
+            TYPES.register("billboard", () -> new BlockEntityType<>(
+                    com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity::new, StreetKitBlocks.BILLBOARD.get()));
 }

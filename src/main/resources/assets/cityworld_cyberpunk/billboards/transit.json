@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/transit.png",
+  "frame_width": 32,
+  "frame_height": 48,
+  "columns": 16,
+  "frames": 20,
+  "frame_ms": 150
+}

@@ -35,3 +35,11 @@ ${mod_description}
     versionRange="[7.3,)"
     ordering="AFTER"
     side="BOTH"
+
+# Optional, client only: with WATERMeDIA installed a billboard can play video. Never needed, never bundled.
+[[dependencies.${mod_id}]]
+    modId="watermedia"
+    type="optional"
+    versionRange="${watermedia_version_range}"
+    ordering="AFTER"
+    side="CLIENT"

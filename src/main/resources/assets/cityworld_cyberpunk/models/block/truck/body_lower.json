@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "glass": "cityworld_cyberpunk:block/clutter/truck_glass",
+    "hatch": "cityworld_cyberpunk:block/clutter/truck_hatch",
+    "wheel": "cityworld_cyberpunk:block/clutter/truck_wheel",
+    "lamp": "cityworld_cyberpunk:block/clutter/truck_lamp",
+    "tail": "cityworld_cyberpunk:block/clutter/truck_tail",
+    "light": "cityworld_cyberpunk:block/clutter/stall_light",
+    "particle": "#panel"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        4,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel"
+        },
+        "south": {
+          "texture": "#panel"
+        },
+        "west": {
+          "texture": "#panel"
+        },
+        "east": {
+          "texture": "#panel"
+        },
+        "up": {
+          "texture": "#panel"
+        },
+        "down": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        -3
+      ],
+      "to": [
+        15,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    }
+  ]
+}

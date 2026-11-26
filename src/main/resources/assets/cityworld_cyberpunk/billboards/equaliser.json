@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/equaliser.png",
+  "frame_width": 48,
+  "frame_height": 48,
+  "columns": 10,
+  "frames": 16,
+  "frame_ms": 110
+}

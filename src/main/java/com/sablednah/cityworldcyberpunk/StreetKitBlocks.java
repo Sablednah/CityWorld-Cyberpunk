@@ -52,6 +52,51 @@ public final class StreetKitBlocks {
             RoadMarkSlabBlock::new, ROAD);
     public static final DeferredBlock<KerbSlabBlock> SLAB_KERB = add("asphalt_slab_kerb", KerbSlabBlock::new, ROAD);
 
+    /** A billboard panel: panels side by side are one screen (block/BillboardBlock). */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.BillboardBlock> BILLBOARD = add("billboard",
+            com.sablednah.cityworldcyberpunk.block.BillboardBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(s -> 10));
+
+    /** A street kiosk in four trades, and a food truck in three liveries: one block each, an item a variant. */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.KioskBlock> KIOSK = CyberBlocks.BLOCKS
+            .registerBlock("kiosk", com.sablednah.cityworldcyberpunk.block.KioskBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_RED).strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion()
+                            .lightLevel(s -> 11));
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.TruckBlock> FOOD_TRUCK = CyberBlocks.BLOCKS
+            .registerBlock("food_truck", com.sablednah.cityworldcyberpunk.block.TruckBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                            .lightLevel(s -> s.getValue(com.sablednah.cityworldcyberpunk.block.TruckBlock.PART)
+                                    == com.sablednah.cityworldcyberpunk.block.TruckBlock.Part.BODY ? 10 : 0));
+    static {
+        var kiosk = com.sablednah.cityworldcyberpunk.block.KioskBlock.KIND;
+        for (var kind : com.sablednah.cityworldcyberpunk.block.KioskBlock.Kind.values()) {
+            DeferredItem<? extends Item> item;
+            if (kind == com.sablednah.cityworldcyberpunk.block.KioskBlock.Kind.NOODLE) {
+                item = CyberBlocks.ITEMS.registerSimpleBlockItem("kiosk", KIOSK);
+                CyberBlocks.ALL.add(KIOSK);
+            } else {
+                item = CyberBlocks.ITEMS.registerItem("kiosk_" + kind.getSerializedName(),
+                        p -> new com.sablednah.cityworldcyberpunk.block.VariantItem<>(KIOSK.get(), p, kiosk, kind));
+                EXTRA_ITEMS.add(item);
+            }
+            com.sablednah.cityworldcyberpunk.block.KioskBlock.ITEMS.put(kind, item);
+        }
+        var livery = com.sablednah.cityworldcyberpunk.block.TruckBlock.LIVERY;
+        for (var paint : com.sablednah.cityworldcyberpunk.block.TruckBlock.Livery.values()) {
+            DeferredItem<? extends Item> item;
+            if (paint == com.sablednah.cityworldcyberpunk.block.TruckBlock.Livery.BLUE) {
+                item = CyberBlocks.ITEMS.registerSimpleBlockItem("food_truck", FOOD_TRUCK);
+                CyberBlocks.ALL.add(FOOD_TRUCK);
+            } else {
+                item = CyberBlocks.ITEMS.registerItem("food_truck_" + paint.getSerializedName(),
+                        p -> new com.sablednah.cityworldcyberpunk.block.VariantItem<>(FOOD_TRUCK.get(), p, livery, paint));
+                EXTRA_ITEMS.add(item);
+            }
+            com.sablednah.cityworldcyberpunk.block.TruckBlock.ITEMS.put(paint, item);
+        }
+    }
+
     static <B extends Block> DeferredBlock<B> add(String id, Function<BlockBehaviour.Properties, B> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {
         DeferredBlock<B> block = CyberBlocks.BLOCKS.registerBlock(id, make, properties);

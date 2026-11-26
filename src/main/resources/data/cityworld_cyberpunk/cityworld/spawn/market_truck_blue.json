@@ -1,0 +1,15 @@
+{
+  "structure": "cityworld_cyberpunk:truck/blue",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood"
+  ],
+  "at": "market",
+  "odds": 0.2,
+  "count": 0,
+  "count_max": 1
+}

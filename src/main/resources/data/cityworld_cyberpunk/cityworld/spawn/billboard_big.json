@@ -1,0 +1,18 @@
+{
+  "block": "cityworld_cyberpunk:billboard",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "highrise",
+    "midrise"
+  ],
+  "at": "facade:12-250",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 0,
+  "row": 6,
+  "stack": 3,
+  "per": 40,
+  "whole": true
+}

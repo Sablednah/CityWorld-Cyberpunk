@@ -1,0 +1,71 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:kiosk",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:kiosk",
+              "properties": {
+                "half": "lower",
+                "kind": "noodle"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:kiosk_news",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:kiosk",
+              "properties": {
+                "half": "lower",
+                "kind": "news"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:kiosk_parts",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:kiosk",
+              "properties": {
+                "half": "lower",
+                "kind": "parts"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:kiosk_tea",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:kiosk",
+              "properties": {
+                "half": "lower",
+                "kind": "tea"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

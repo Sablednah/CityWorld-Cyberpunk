@@ -1,0 +1,106 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "glass": "cityworld_cyberpunk:block/clutter/truck_glass",
+    "hatch": "cityworld_cyberpunk:block/clutter/truck_hatch",
+    "wheel": "cityworld_cyberpunk:block/clutter/truck_wheel",
+    "lamp": "cityworld_cyberpunk:block/clutter/truck_lamp",
+    "tail": "cityworld_cyberpunk:block/clutter/truck_tail",
+    "light": "cityworld_cyberpunk:block/clutter/stall_light",
+    "particle": "#panel"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        2,
+        21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel"
+        },
+        "south": {
+          "texture": "#panel"
+        },
+        "west": {
+          "texture": "#panel"
+        },
+        "east": {
+          "texture": "#panel"
+        },
+        "up": {
+          "texture": "#panel"
+        },
+        "down": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        1
+      ],
+      "to": [
+        16,
+        9,
+        21
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        9,
+        1
+      ],
+      "to": [
+        16,
+        10,
+        21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel"
+        },
+        "south": {
+          "texture": "#panel"
+        },
+        "west": {
+          "texture": "#panel"
+        },
+        "east": {
+          "texture": "#panel"
+        },
+        "up": {
+          "texture": "#panel"
+        },
+        "down": {
+          "texture": "#panel"
+        }
+      }
+    }
+  ]
+}

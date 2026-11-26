@@ -61,6 +61,7 @@
     "cityworld_cyberpunk:crane_magnet",
     "cityworld_cyberpunk:crane_grab",
     "cityworld_cyberpunk:warning_light",
+    "cityworld_cyberpunk:kiosk_stool",
     "cityworld_cyberpunk:dumpster",
     "cityworld_cyberpunk:garbage_can",
     "cityworld_cyberpunk:vending_machine",
@@ -107,6 +108,16 @@
     "cityworld_cyberpunk:vent_plate",
     "cityworld_cyberpunk:market_stall",
     "cityworld_cyberpunk:asphalt_slab_half_broken_line",
-    "cityworld_cyberpunk:asphalt_slab_kerb"
+    "cityworld_cyberpunk:asphalt_slab_kerb",
+    "cityworld_cyberpunk:kiosk",
+    "cityworld_cyberpunk:food_truck",
+    "cityworld_cyberpunk:billboard",
+    "cityworld_cyberpunk:failing_pink_neon",
+    "cityworld_cyberpunk:failing_cyan_neon",
+    "cityworld_cyberpunk:failing_purple_neon",
+    "cityworld_cyberpunk:failing_green_neon",
+    "cityworld_cyberpunk:failing_amber_neon",
+    "cityworld_cyberpunk:failing_blue_neon",
+    "cityworld_cyberpunk:failing_white_neon"
   ]
 }

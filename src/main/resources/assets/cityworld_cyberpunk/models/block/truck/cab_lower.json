@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "glass": "cityworld_cyberpunk:block/clutter/truck_glass",
+    "hatch": "cityworld_cyberpunk:block/clutter/truck_hatch",
+    "wheel": "cityworld_cyberpunk:block/clutter/truck_wheel",
+    "lamp": "cityworld_cyberpunk:block/clutter/truck_lamp",
+    "tail": "cityworld_cyberpunk:block/clutter/truck_tail",
+    "light": "cityworld_cyberpunk:block/clutter/stall_light",
+    "particle": "#panel"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        4,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel"
+        },
+        "south": {
+          "texture": "#panel"
+        },
+        "west": {
+          "texture": "#panel"
+        },
+        "east": {
+          "texture": "#panel"
+        },
+        "up": {
+          "texture": "#panel"
+        },
+        "down": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        1
+      ],
+      "to": [
+        2,
+        7,
+        21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "from": [
+        1.9,
+        9,
+        3
+      ],
+      "to": [
+        2,
+        12,
+        7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#lamp"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        1.9,
+        9,
+        15
+      ],
+      "to": [
+        2,
+        12,
+        19
+      ],
+      "faces": {
+        "west": {
+          "texture": "#lamp"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        5,
+        0,
+        0
+      ],
+      "to": [
+        13,
+        8,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wheel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wheel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        19
+      ],
+      "to": [
+        13,
+        8,
+        22
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wheel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wheel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        }
+      }
+    }
+  ]
+}

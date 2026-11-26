@@ -1,0 +1,170 @@
+package com.sablednah.cityworldcyberpunk.client;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
+import org.watermedia.api.player.MRL;
+import org.watermedia.api.player.MediaPlayer;
+import org.watermedia.api.player.PlayerAPI;
+
+import com.mojang.blaze3d.opengl.GlDevice;
+import com.mojang.blaze3d.systems.GpuDevice;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.blaze3d.textures.TextureFormat;
+import com.sablednah.cityworldcyberpunk.CyberpunkMod;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.client.blaze3d.validation.ValidationGpuDevice;
+
+/**
+ * The one class that names WATERMeDIA (3.x: org.watermedia.api.player). Loaded only when that mod is installed
+ * (VideoScreens guards every call). One player an address, shared by every screen showing it; at most
+ * {@link #MOST} at once (the nearest-asked first); silent (no sound engine: a city of screens all talking would
+ * be unbearable); let go a few seconds after the last screen showing it leaves view.
+ *
+ * <p>WATERMeDIA owns the OpenGL texture and may give a new one any frame, so each frame the current one is wrapped
+ * as a texture Minecraft's renderer can bind (NeoForge's external texture: it never deletes the name).
+ */
+final class WaterMediaVideo {
+
+    private WaterMediaVideo() {
+    }
+
+    /** What a screen draws this frame. */
+    record Playing(Identifier texture, int width, int height) {
+    }
+
+    private static final int MOST = 3, IDLE_TICKS = 100;
+
+    private static final class Video {
+        final MRL mrl;
+        final Identifier id;
+        final Wrapped texture = new Wrapped();
+        MediaPlayer player;
+        boolean failed, registered;
+        long lastAsked;
+
+        Video(String address, int n) {
+            mrl = PlayerAPI.mrl(address);
+            id = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboard_video/" + n);
+        }
+    }
+
+    /** WATERMeDIA's current frame, as a texture of Minecraft's: adopted again whenever the GL name changes. */
+    private static final class Wrapped extends AbstractTexture {
+        private int adopted, width, height;
+
+        Wrapped() {
+            sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+        }
+
+        boolean update(MediaPlayer player) {
+            int name = (int) player.texture();
+            int w = player.width(), h = player.height();
+            if (name <= 0 || w <= 0 || h <= 0)
+                return false;
+            if (name != adopted || w != width || h != height) {
+                GpuDevice device = RenderSystem.getDevice();
+                if (device instanceof ValidationGpuDevice validation)
+                    device = validation.getRealDevice();
+                if (!(device instanceof GlDevice gl))
+                    return false;
+                if (textureView != null)
+                    textureView.close();
+                texture = gl.createExternalTexture(GpuTexture.USAGE_TEXTURE_BINDING, "billboard video " + name,
+                        TextureFormat.RGBA8, w, h, 1, 1, name);
+                textureView = gl.createTextureView(texture);
+                adopted = name;
+                width = w;
+                height = h;
+            }
+            return true;
+        }
+
+        @Override
+        public void close() {
+            if (textureView != null)
+                textureView.close();
+            textureView = null;
+            texture = null;
+            adopted = 0;
+        }
+    }
+
+    private static final Map<String, Video> VIDEOS = new HashMap<>();
+    private static long ticks;
+    private static int made;
+
+    /** This frame's picture of the video at an address, or null while it is not ready (or too many are playing). */
+    static Playing playing(String address) {
+        Video video = VIDEOS.get(address);
+        if (video == null) {
+            if (VIDEOS.size() >= MOST)
+                return null;
+            video = new Video(address, made++);
+            VIDEOS.put(address, video);
+        }
+        video.lastAsked = ticks;
+        if (video.failed)
+            return null;
+        if (video.player == null) {
+            MRL.Status status = video.mrl.status();
+            if (status.failed()) {
+                video.failed = true;
+                CyberpunkMod.LOGGER.warn("Billboards: cannot play {} ({})", address, status);
+                return null;
+            }
+            if (!status.loaded())
+                return null;
+            Minecraft minecraft = Minecraft.getInstance();
+            Thread renderThread = Thread.currentThread();
+            video.player = PlayerAPI.player(video.mrl, () -> PlayerAPI.glEngine(renderThread, minecraft), () -> null);
+            if (video.player == null) {
+                video.failed = true;
+                CyberpunkMod.LOGGER.warn("Billboards: no player for {} (a video needs WATERMeDIA's binaries)", address);
+                return null;
+            }
+            video.player.repeat(true);
+            video.player.scale(512, 512);
+            video.player.start();
+        }
+        if (!video.player.canPlay() || !video.texture.update(video.player))
+            return null;
+        if (!video.registered) {
+            Minecraft.getInstance().getTextureManager().register(video.id, video.texture);
+            video.registered = true;
+        }
+        return new Playing(video.id, video.texture.width, video.texture.height);
+    }
+
+    static void tick() {
+        ticks++;
+        for (Iterator<Video> i = VIDEOS.values().iterator(); i.hasNext();) {
+            Video video = i.next();
+            if (ticks - video.lastAsked > IDLE_TICKS) {
+                release(video);
+                i.remove();
+            }
+        }
+    }
+
+    static void releaseAll() {
+        VIDEOS.values().forEach(WaterMediaVideo::release);
+        VIDEOS.clear();
+    }
+
+    private static void release(Video video) {
+        if (video.player != null)
+            video.player.release();
+        video.player = null;
+        if (video.registered)
+            Minecraft.getInstance().getTextureManager().release(video.id);
+        else
+            video.texture.close();
+    }
+}

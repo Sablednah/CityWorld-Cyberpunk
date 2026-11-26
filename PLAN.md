@@ -51,6 +51,16 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   middle of a roundabout; parks "attract a lot of girders" and "not seen much horizontal truss"; wall decor "seems
   to stop part way up. It's ok for signs, but the other stuff should be all the way up"; a bin on a bridge, and
   "wooden bridges need to be road not wood surface". All done the same day (obstacles 43-50).
+- **His third look, that night ("all the fixes from last batch looking good"):** "can the bridge sides also get
+  the new paving slab, and the kerb continuing, and the dotted lines"; "z-fighting on the market covers, right
+  height now, but can they detect and connect and not overlap; if they connect on corners as well we can do L
+  shaped stalls. Also can they come in a few colours, mostly red the lucky colour, but blue green yellow as well";
+  "floaty vent boxes on cranes"; "the crane's hook is a lantern: can it be an actual hook, magnetic pickup plate,
+  grabbers ... random for each crane; can also use the hooks on the construction crane"; the construction crane's
+  torch to be "a slow blinking red warning lamp ... we can put the same lamp on top of tall buildings too"; the
+  greebles on the buildings "are feeling good". Then, overnight: "billboards with gifs on them, the flicker,
+  kiosks, food trucks, and then seeing if we can include the WATERMeDIA Multimedia API to put a video on a
+  billboard too". All built that night (5.21-5.24, obstacles 51-58); section 6c says how each works.
 
 ## 3. What the research says (the short version)
 
@@ -174,6 +184,17 @@ naming; the structure switches; the find/lot API.
   `cityworld_spans` (every far end, three ints each).
 - **5.20 Things stand on slabs** (built 2026-11-25): a bottom slab is a floor for every spot and is made whole
   under what stands on it; a slab market paving is laid whole in the two rows along each kerb.
+- **5.21 Bridges carry the street over** (built 2026-11-26): a bridge's pavements are the world's sidewalk slabs;
+  palette part `street/bridge_rail`; its centre line and kerbs are two pieces found from the deck slab's id by
+  name (`<deck>_half_broken_line`, `<deck>_kerb`), as a road kit's are from its surface.
+- **5.22 Cranes and warning lights** (built 2026-11-26): pools `fittings/crane_hook` (one pick a crane, on the
+  quay's derrick and let down from a construction crane's jib), `fittings/crane_line`, `light/warning` (the
+  construction crane's head, the tip of a roof's tallest mast). Spot kind `roof:n` (a roof at least n up).
+- **5.23 Things that stand** (built 2026-11-26): a spawn file's `structure` at a spot that is not a wall's
+  (`market`, `sidewalk`, `roof`) stands on the ground, turned to the spot's heading (kiosks, food trucks, stalls
+  with a corner, a billboard on legs); a `sidewalk` spot faces its road.
+- **5.24 Whole or nothing** (built 2026-11-26): spawn `whole`: all of a `row` and `stack` or none (a screen of
+  panels is never a strip of three). And a wall is not a post: a crane's mast no longer takes wall dressing.
 
 **Still needed, in the order I would build them:**
 
@@ -266,6 +287,33 @@ names and skins. A holographic one is the same statue through the hologram block
 - Flicker: animated textures on a shared beat, 8 ticks or slower, red steady, and a client option named for
   its effect ("Animated signs: on / steady").
 - Designs are data: an id in the world, the definition in a datapack, the pixels in a resource pack.
+
+### 6c. Screens, flicker, kiosks and trucks (built 2026-11-26)
+
+- **Billboards.** One block, `billboard`: a thin panel. Panels side by side and one above another, facing the same
+  way, are one screen; each draws its piece of one picture (`client/BillboardRenderer`). The picture is picked for
+  the screen's shape (a wide board a wide picture) and place; using a panel steps the screen to the next (sneak:
+  back). The mod ships ten animations drawn by `scripts/billboards.py` (every brand made up). **Your own:** drop
+  `.gif`, `.png` or `.jpg` files in `config/cityworld_cyberpunk/billboards/` and press F3+T (a README is written
+  there on first run); a resource pack can ship them under `assets/<ns>/billboards/`. In the city they are spawn
+  files: rows and stacks of panels on walls (`whole`), and a board on legs on a roof (a template).
+- **Flicker.** Failing neon blocks (`failing_<colour>_neon`, not red) blink two or three times and hold, on two
+  slow shared beats; the warning lamp pulses; one screen in four dips twice every few seconds. Nothing changes
+  faster than an on-off of eight ticks. **Steady lights** (Mods > CityWorld: Cyberpunk > Config) stops all of it:
+  still textures, no dips, and screens hold one frame.
+- **Kiosks.** `kiosk`: a booth two blocks high with a counter, a canopy and a lit name board, in four trades
+  (`kind`); booths side by side share a wall. Stools are their own block. Templates stand them in markets and on
+  pavements, singly and in pairs.
+- **Food trucks.** `food_truck`: six blocks (cab, body, rear; two high), in three liveries. The item parks the
+  whole truck and breaking any part takes it all. A template parks one in a market, its hatch to the street.
+- **Video.** With the **WATERMeDIA** mod (3.x) and its binaries installed, a screen plays video: use a book on a
+  screen (its first page is the address: a URL or a file under the game folder), or list addresses in
+  `config/cityworld_cyberpunk/billboards/videos.txt` and one wide screen in six takes one. Silent, three at once
+  at most, let go when nobody is looking. Without the mod nothing changes. **Licence, for you to decide:**
+  WATERMeDIA is "Defensive Public Source (Non-Commercial) v1.0.1": source-available, not open source, not
+  GPL-compatible. It says a dependant must not bundle it (we do not) and must be non-commercial. This mod only
+  names its API in one optional class. If that is not acceptable for a GPL-3 mod, delete
+  `client/WaterMediaVideo.java` and the `compileOnly` line; nothing else depends on it.
 
 ## 7. The world, as generated tonight
 
@@ -365,6 +413,14 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 48 | A girder `across` a street was never placed: a row of 16 across a street of 16 did not look at the far wall, and a far wall set back from its chunk's edge was out of reach | CityWorld: the row looks past its last cell, may run four cells into the next chunk (`row` to 24), and a `gap`'s far wall may stand next door |
 | 49 | A bridge's ramp passes pavement level, so `sidewalk` spawns stood on it | CityWorld: a bridge takes no `sidewalk`, `market` or `facade` spawn (`RoadLot.isBridge`) |
 | 50 | A bridge's deck was birch slabs, with no palette part | CityWorld: palette part `street/bridge` (a slab, for the ramps); the mod adds an asphalt slab |
+| 51 | A bridge's deck is half slabs: a kerb lip or a line cannot stand in a cell of its own on it | CityWorld finds the deck's own pieces by name (5.21); the mod adds a kerbed slab and a lined slab |
+| 52 | Stall canopies overhung their cells and fought where two met | One stall block whose canopy joins its neighbours (north/east/south/west, as a fence does): an open side gets the overhang, a joined one none. Colours are a property, so stalls of any colours join, and CityWorld's neighbour pass (obstacle 22) joins a row as it is laid |
+| 53 | An L-shaped stall is not a row, and a truck or kiosk is several different blocks | CityWorld stands a structure template on the ground (5.23); vanilla's template placement joins the pieces |
+| 54 | A crane's mast counted as a wall (vent boxes hung off the quay's derrick) | CityWorld: neither cell of a wall's two may stand alone (a post has nothing beside it) |
+| 55 | A crane's hook and lamp were a lantern and a torch, named in code | CityWorld pools (5.22) |
+| 56 | A billboard of any size from blocks a spawn file can lay | Panels: each finds the rectangle it is in and draws its piece of one picture (a renderer); a partial rectangle was a strip, so `whole` (5.24) |
+| 57 | Flicker has to be switchable for photosensitive players, and animated textures cannot be switched off | "Steady lights" (a client option): a resource pack inside the jar with still copies of every animated texture is laid over everything while the option is on; the screens' renderer reads the same option |
+| 58 | Video needs someone else's media mod, whose licence rules out bundling and is not GPL-compatible | Optional, compile-only: one class names WATERMeDIA and is loaded only when it is installed. **Owner to decide** whether an optional link to a non-commercial, source-available library is acceptable in a GPL-3 mod (see 6c) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

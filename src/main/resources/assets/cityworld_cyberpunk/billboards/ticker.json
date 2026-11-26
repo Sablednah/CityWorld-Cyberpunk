@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/ticker.png",
+  "frame_width": 64,
+  "frame_height": 32,
+  "columns": 8,
+  "frames": 32,
+  "frame_ms": 100
+}
