@@ -1,0 +1,19 @@
+{
+  "block": "cityworld_cyberpunk:warning_light",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise",
+    "municipal"
+  ],
+  "at": "roof:40",
+  "odds": 0.7,
+  "count": 1,
+  "count_max": 2
+}

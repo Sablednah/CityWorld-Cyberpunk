@@ -1,0 +1,126 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "counter": "cityworld_cyberpunk:block/clutter/stall_counter",
+    "light": "cityworld_cyberpunk:block/clutter/stall_light",
+    "particle": "#canopy"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        1.5,
+        26,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#counter"
+        },
+        "south": {
+          "texture": "#counter"
+        },
+        "west": {
+          "texture": "#counter"
+        },
+        "east": {
+          "texture": "#counter"
+        },
+        "up": {
+          "texture": "#counter"
+        },
+        "down": {
+          "texture": "#counter"
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        26,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#counter"
+        },
+        "south": {
+          "texture": "#counter"
+        },
+        "west": {
+          "texture": "#counter"
+        },
+        "east": {
+          "texture": "#counter"
+        },
+        "up": {
+          "texture": "#counter"
+        },
+        "down": {
+          "texture": "#counter"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        26,
+        0
+      ],
+      "to": [
+        16,
+        27.5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        25.9,
+        1
+      ],
+      "to": [
+        15,
+        26,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#light"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

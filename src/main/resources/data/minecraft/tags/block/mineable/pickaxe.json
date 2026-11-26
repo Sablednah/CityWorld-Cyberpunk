@@ -56,11 +56,15 @@
     "cityworld_cyberpunk:flattened_cardboard",
     "cityworld_cyberpunk:wall_pipe",
     "cityworld_cyberpunk:power_cable",
+    "cityworld_cyberpunk:crane_cable",
+    "cityworld_cyberpunk:crane_hook",
+    "cityworld_cyberpunk:crane_magnet",
+    "cityworld_cyberpunk:crane_grab",
+    "cityworld_cyberpunk:warning_light",
     "cityworld_cyberpunk:dumpster",
     "cityworld_cyberpunk:garbage_can",
     "cityworld_cyberpunk:vending_machine",
     "cityworld_cyberpunk:rubbish_bags",
-    "cityworld_cyberpunk:market_stall",
     "cityworld_cyberpunk:cardboard_boxes",
     "cityworld_cyberpunk:asphalt_half_line",
     "cityworld_cyberpunk:asphalt_half_broken_line",
@@ -100,6 +104,9 @@
     "cityworld_cyberpunk:fire_escape_grate",
     "cityworld_cyberpunk:fire_escape_stairs",
     "cityworld_cyberpunk:fire_escape_railing",
-    "cityworld_cyberpunk:vent_plate"
+    "cityworld_cyberpunk:vent_plate",
+    "cityworld_cyberpunk:market_stall",
+    "cityworld_cyberpunk:asphalt_slab_half_broken_line",
+    "cityworld_cyberpunk:asphalt_slab_kerb"
   ]
 }

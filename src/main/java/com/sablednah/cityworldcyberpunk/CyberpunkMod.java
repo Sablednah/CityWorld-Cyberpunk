@@ -36,6 +36,7 @@ public class CyberpunkMod {
                     .icon(() -> new ItemStack(CyberBlocks.ALL.get(0).get()))
                     .displayItems((parameters, output) -> {
                         CyberBlocks.ALL.forEach(block -> output.accept(block.get()));
+                        StreetKitBlocks.EXTRA_ITEMS.forEach(item -> output.accept(item.get()));
                         com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> output.accept(item.get()));
                     })
                     .build());
@@ -44,6 +45,7 @@ public class CyberpunkMod {
         LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         FireEscapeBlocks.init();
+        StreetKitBlocks.init();
         CyberBlocks.BLOCKS.register(modEventBus);
         CyberBlocks.ITEMS.register(modEventBus);
         CyberBlockEntities.TYPES.register(modEventBus);

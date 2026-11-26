@@ -14,6 +14,7 @@ from PIL import Image
 
 import fire_escape
 import wall_kit
+import street_kit
 import text_signs
 
 MODID = "cityworld_cyberpunk"
@@ -403,6 +404,13 @@ CLUTTER = [
          front="pipe", side="pipe_end", top="pipe"),
     dict(id="power_cable", name="Power Cable", box=(7.5, 7, 0, 8.5, 8, 16), light=0,
          front="cable", side="cable", top="cable"),
+    # what hangs from a crane, and the warning lamp on its head (models by street_kit.py): CityWorld 7.4's pools
+    # fittings/crane_hook, fittings/crane_line and light/warning
+    dict(id="crane_cable", name="Crane Cable", box=(7, 0, 7, 9, 16, 9), light=0, own_model=True),
+    dict(id="crane_hook", name="Crane Hook", box=(5, 1, 6, 12, 16, 10), light=0, own_model=True),
+    dict(id="crane_magnet", name="Lifting Magnet", box=(1, 2, 1, 15, 16, 15), light=0, own_model=True),
+    dict(id="crane_grab", name="Crane Grab", box=(1, 1, 1, 15, 16, 15), light=0, own_model=True),
+    dict(id="warning_light", name="Warning Light", box=(5, 0, 5, 11, 10, 11), light=7, own_model=True),
 ]
 
 
@@ -1018,31 +1026,7 @@ def shaped(lang):
         "elements": [element((0, 0, 4, 16, 10, 13), {f: "#counter" for f in s6}),
                      element((1, 10, 5, 15, 11, 12), {"up": "#goods", "north": "#goods"}, glow=True),
                      post(0), post(14.5)]})
-    write(os.path.join(ASSETS, "models/block", "market_stall_upper.json"), {
-        "parent": "minecraft:block/block",
-        "render_type": "minecraft:cutout",
-        "textures": {"canopy": c("stall_canopy"), "banner": c("stall_banner"), "light": c("stall_light"),
-                     "counter": c("stall_counter"), "particle": c("stall_canopy")},
-        # the canopy stands above the block (a model may reach a block past its cell): 2.6 blocks over the floor,
-        # its banners' feet at 2.1, so a customer walks under them (owner, 2026-11-25: "taller so people can fit")
-        "elements": [element((0, 0, 12, 1.5, 26, 13.5), {f: "#counter" for f in s6}, uv=False),
-                     element((14.5, 0, 12, 16, 26, 13.5), {f: "#counter" for f in s6}, uv=False),
-                     # the canopy runs out over the front, past the block, as a stall's roof does
-                     element((-1, 26, -5, 17, 27.5, 15), {f: "#canopy" for f in s6}),
-                     element((0, 25.9, -4, 16, 26, 14), {"down": "#light"}, glow=True)]
-                    + [element((x, 18, -4.6, x + 4, 26, -4.6), {"north": "#banner", "south": "#banner"})
-                       for x in (1, 6, 11)]})
-    variants = {}
-    for facing, rot in FACINGS:
-        for half in ("lower", "upper"):
-            v = {"model": f"{MODID}:block/market_stall_{half}"}
-            if rot:
-                v["y"] = rot
-            variants[f"facing={facing},half={half}"] = v
-    write(os.path.join(ASSETS, "blockstates", "market_stall.json"), {"variants": variants})
-    write(os.path.join(ASSETS, "items", "market_stall.json"),
-          {"model": {"type": "minecraft:model", "model": f"{MODID}:block/market_stall_lower"}})
-    loot_and_lang(lang, "market_stall", "Market Stall", half="lower")
+    # (the canopy, its joins and colours, the blockstate and the item: scripts/street_kit.py)
     # the garbage can, the right way up: a ribbed body with its band under the lid, a lid that overhangs it, a handle
     for kind in ("can_rim", "can_side", "can_lid", "bin_wall", "bin_rubbish"):
         clutter_texture(kind).save(os.path.join(ASSETS, "textures/block/clutter", kind + ".png"))
@@ -1110,7 +1094,7 @@ def shaped(lang):
     write(os.path.join(ASSETS, "items", "cardboard_boxes.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/cardboard_boxes_2_0"}})
     loot_and_lang(lang, "cardboard_boxes", "Cardboard Boxes")
-    return ["dumpster", "garbage_can", "vending_machine", "rubbish_bags", "market_stall", "cardboard_boxes"]
+    return ["dumpster", "garbage_can", "vending_machine", "rubbish_bags", "cardboard_boxes"]
 
 
 def ducts(lang):
@@ -1282,7 +1266,7 @@ def main():
         lang[f"block.{MODID}.{bid}"] = b["name"]
     sign_ids = (signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + ducts(lang) + fences(lang) + lamp(lang)
                 + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA) + fire_escape.fire_escape(lang, write, ASSETS, DATA)
-                + wall_kit.wall_kit(lang, write, ASSETS, DATA))
+                + wall_kit.wall_kit(lang, write, ASSETS, DATA) + street_kit.street_kit(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -1413,12 +1397,6 @@ public final class CyberBlocks {{
                     p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.WOOL).noOcclusion());
             ITEMS.registerSimpleBlockItem("rubbish_bags", bags);
             ALL.add(bags);
-            var stall = BLOCKS.registerBlock("market_stall",
-                    p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 0, 4, 16, 13, true),
-                    p -> p.mapColor(MapColor.COLOR_RED).strength(2.0F, 4.0F).sound(SoundType.WOOD).noOcclusion()
-                            .lightLevel(s -> 11));
-            ITEMS.registerSimpleBlockItem("market_stall", stall);
-            ALL.add(stall);
             var duct = BLOCKS.registerBlock("wall_duct", com.sablednah.cityworldcyberpunk.block.DuctBlock::new,
                     p -> p.mapColor(MapColor.METAL).strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion());
             ITEMS.registerSimpleBlockItem("wall_duct", duct);

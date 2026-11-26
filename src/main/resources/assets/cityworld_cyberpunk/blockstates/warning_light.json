@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/warning_light"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/warning_light",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/warning_light",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/warning_light",
+      "y": 270
+    }
+  }
+}

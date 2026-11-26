@@ -108,12 +108,6 @@ public final class CyberBlocks {
                     p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.WOOL).noOcclusion());
             ITEMS.registerSimpleBlockItem("rubbish_bags", bags);
             ALL.add(bags);
-            var stall = BLOCKS.registerBlock("market_stall",
-                    p -> new com.sablednah.cityworldcyberpunk.block.TallClutterBlock(p, 0, 4, 16, 13, true),
-                    p -> p.mapColor(MapColor.COLOR_RED).strength(2.0F, 4.0F).sound(SoundType.WOOD).noOcclusion()
-                            .lightLevel(s -> 11));
-            ITEMS.registerSimpleBlockItem("market_stall", stall);
-            ALL.add(stall);
             var duct = BLOCKS.registerBlock("wall_duct", com.sablednah.cityworldcyberpunk.block.DuctBlock::new,
                     p -> p.mapColor(MapColor.METAL).strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion());
             ITEMS.registerSimpleBlockItem("wall_duct", duct);
@@ -195,6 +189,11 @@ public final class CyberBlocks {
         clutter("flattened_cardboard", 0, 1, 0, 1, 15, 1, 15);
         clutter("wall_pipe", 0, 0, 10, 12, 16, 14, 16);
         clutter("power_cable", 0, 7.5, 7, 0, 8.5, 8, 16);
+        clutter("crane_cable", 0, 7, 0, 7, 9, 16, 9);
+        clutter("crane_hook", 0, 5, 1, 6, 12, 16, 10);
+        clutter("crane_magnet", 0, 1, 2, 1, 15, 16, 15);
+        clutter("crane_grab", 0, 1, 1, 1, 15, 16, 15);
+        clutter("warning_light", 7, 5, 0, 5, 11, 10, 11);
         sign("pink_neon_sign");
         sign("cyan_neon_sign");
         sign("purple_neon_sign");

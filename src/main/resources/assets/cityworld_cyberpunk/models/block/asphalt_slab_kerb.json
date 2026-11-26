@@ -1,0 +1,96 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "asphalt": "cityworld_cyberpunk:block/asphalt",
+    "kerb": "cityworld_cyberpunk:block/clutter/kerb",
+    "top": "cityworld_cyberpunk:block/clutter/kerb_top",
+    "particle": "cityworld_cyberpunk:block/asphalt"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asphalt",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#asphalt",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#asphalt",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#asphalt",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#asphalt"
+        },
+        "down": {
+          "texture": "#asphalt"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kerb"
+        },
+        "south": {
+          "texture": "#kerb"
+        },
+        "west": {
+          "texture": "#kerb"
+        },
+        "east": {
+          "texture": "#kerb"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

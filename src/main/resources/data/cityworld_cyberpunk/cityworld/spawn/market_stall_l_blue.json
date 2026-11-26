@@ -1,0 +1,13 @@
+{
+  "structure": "cityworld_cyberpunk:stall/blue_l_right_1",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise"
+  ],
+  "at": "market",
+  "odds": 0.2,
+  "count": 0,
+  "count_max": 1
+}

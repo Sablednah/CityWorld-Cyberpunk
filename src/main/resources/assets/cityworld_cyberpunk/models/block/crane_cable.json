@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "hazard": "cityworld_cyberpunk:block/clutter/crane_hazard",
+    "cable": "cityworld_cyberpunk:block/clutter/crane_cable",
+    "particle": "cityworld_cyberpunk:block/clutter/crane_steel"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable"
+        },
+        "south": {
+          "texture": "#cable"
+        },
+        "west": {
+          "texture": "#cable"
+        },
+        "east": {
+          "texture": "#cable"
+        },
+        "up": {
+          "texture": "#cable"
+        },
+        "down": {
+          "texture": "#cable"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/crane_grab"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/crane_grab",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/crane_grab",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/crane_grab",
+      "y": 270
+    }
+  }
+}

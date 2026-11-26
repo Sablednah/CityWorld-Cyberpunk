@@ -145,6 +145,11 @@ POOLS = {
                        "rusty_corrugated_fence_gate", "worn_sheet_fence_gate"),
     "fittings/site_fence": m("rusty_chainlink_fence", "worn_chainlink_fence", "rusty_corrugated_fence",
                              "worn_corrugated_fence", "rusty_sheet_fence"),
+    # cranes (CityWorld 7.4): what hangs from one (a pick for each crane), the cable it hangs by, and the slow
+    # red lamp on a construction crane's head and a roof mast's tip (owner, 2026-11-25)
+    "fittings/crane_hook": m("crane_hook", "crane_magnet", "crane_grab"),
+    "fittings/crane_line": m("crane_cable"),
+    "light/warning": m("warning_light"),
 }
 
 # Block swaps for this look only (CityWorld 7.4, registry cityworld:look_swap): the catch-all. CityWorld stands a
@@ -169,6 +174,9 @@ STREET = {
     "street/pedestrian": m("market_paving_slab"),
     # a bridge is road, not planks (CityWorld 7.4's street/bridge: a slab, for the ramps' half steps)
     "street/bridge": m("asphalt_slab"),
+    # and its rails are mesh, not a spruce fence (CityWorld 7.4's street/bridge_rail). Its pavements are the
+    # sidewalk's slabs, and CityWorld finds asphalt_slab_kerb and asphalt_slab_half_broken_line from the deck by name.
+    "street/bridge_rail": m("chainlink_fence"),
     # the quay's derrick, in girders (CityWorld 7.4 palette parts)
     "quay/crane_mast": m("steel_truss", "rusty_truss"),
     "quay/crane_arm": m("steel_truss"),
@@ -246,6 +254,12 @@ def wall_piece(name, at, odds, districts=None, per=0):
     return out
 
 
+def standing(name, at, districts, odds, count, count_max=0):
+    """A structure template stood on the ground at a spot (CityWorld 7.4): a stall with a corner, a kiosk, a truck."""
+    return {"structure": f"{MODID}:{name}", "styles": [SET], "districts": districts, "at": at, "odds": odds,
+            "count": count, "count_max": count_max}
+
+
 def bin_with(kind):
     """A bin that holds rubbish: its loot table in the block's data (CityWorld leaves a tabled container alone)."""
     return f'{MODID}:{kind}{{LootTable:"{MODID}:chests/{kind}"}}'
@@ -283,6 +297,7 @@ RUBBISH = [("rotten_flesh", 20, 1, 3), ("paper", 16, 1, 5), ("glass_bottle", 12,
 LOOT = {"dumpster": junk(RUBBISH, (3, 8)), "garbage_can": junk(RUBBISH, (1, 4))}
 
 SPRAWL = ["midrise", "lowrise", "neighborhood", "industrial", "construction"]
+MARKET = ["midrise", "lowrise", "neighborhood"]
 TOP = 250  # a wall band's top: above any tower (CityWorld stops at the wall's own top)
 
 
@@ -406,8 +421,19 @@ SPAWNS = {
     "stall_smoker": spawn("minecraft:smoker", "sidewalk", ["midrise", "lowrise"], 0.2, 1, 2),
     # market streets: one street in five in the poorer districts is given over to stalls. "market" files agree on
     # which streets (the roll is the street's), so stalls, crates and cooking fires share them.
-    "market_stall": spawn(f"{MODID}:market_stall", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 2, 4,
-                          row=3),
+    # Stalls: rows of three whose canopies join into one, mostly red, the lucky colour, with blue, green and yellow
+    # for variety, and now and then one with a corner in it (owner, 2026-11-25). A market file's odds is the share
+    # of streets, so how many stand in a chunk is the count's business.
+    "market_stall": spawn(f"{MODID}:market_stall", "market", MARKET, 0.2, 1, 2, row=3),
+    **{f"market_stall_{c}": spawn(f"{MODID}:market_stall[color={c}]", "market", MARKET, 0.2, 0, 1, row=3)
+       for c in ("blue", "green", "yellow")},
+    "market_stall_pair": spawn(f"{MODID}:market_stall", "market", MARKET, 0.2, 0, 1, row=2),
+    "market_stall_l_left": standing("stall/red_l_left_1", "market", MARKET, 0.2, 0, 1),
+    "market_stall_l_right": standing("stall/red_l_right_1", "market", MARKET, 0.2, 0, 1),
+    "market_stall_l_long": standing("stall/red_l_left_2", "market", ["lowrise"], 0.2, 0, 1),
+    "market_stall_l_blue": standing("stall/blue_l_right_1", "market", ["midrise"], 0.2, 0, 1),
+    "market_stall_l_green": standing("stall/green_l_left_1", "market", ["neighborhood"], 0.2, 0, 1),
+    "market_stall_l_yellow": standing("stall/yellow_l_right_2", "market", ["lowrise"], 0.2, 0, 1),
     "market_crates": spawn(f"{MODID}:crate_stack", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 3),
     "market_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,rotation=*]", "market", ["midrise", "lowrise", "neighborhood"],
                           0.2, 1, 3),
@@ -422,6 +448,8 @@ SPAWNS = {
     "roof_fan": spawn(f"{MODID}:vent_box[facing=*]", "roof", SPRAWL + ["highrise", "industrial"], 0.3, 1, 3),
     "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["highrise", "midrise", "lowrise", "industrial"], 0.5, 1,
                          3),
+    # a slow red lamp on any roof forty blocks up (CityWorld 7.4's roof:n), as on a crane's head
+    "roof_warning_light": spawn(f"{MODID}:warning_light", "roof:40", SPRAWL + ["highrise", "municipal"], 0.7, 1, 2),
 }
 
 PRESET = {

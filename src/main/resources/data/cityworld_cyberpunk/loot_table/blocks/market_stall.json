@@ -3,22 +3,67 @@
   "pools": [
     {
       "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "cityworld_cyberpunk:market_stall"
-        }
-      ],
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:market_stall",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:market_stall",
+              "properties": {
+                "half": "lower",
+                "color": "red"
+              }
+            }
+          ]
         },
         {
-          "condition": "minecraft:block_state_property",
-          "block": "cityworld_cyberpunk:market_stall",
-          "properties": {
-            "half": "lower"
-          }
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:market_stall_blue",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:market_stall",
+              "properties": {
+                "half": "lower",
+                "color": "blue"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:market_stall_green",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:market_stall",
+              "properties": {
+                "half": "lower",
+                "color": "green"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:market_stall_yellow",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "cityworld_cyberpunk:market_stall",
+              "properties": {
+                "half": "lower",
+                "color": "yellow"
+              }
+            }
+          ]
         }
       ]
     }

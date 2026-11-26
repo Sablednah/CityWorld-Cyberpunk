@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#canopy"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        26,
+        16
+      ],
+      "to": [
+        16,
+        27.5,
+        19
+      ],
+      "faces": {
+        "up": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            3,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#canopy",
+          "uv": [
+            13,
+            0,
+            16,
+            1.5
+          ]
+        }
+      }
+    }
+  ]
+}

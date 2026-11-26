@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_cyberpunk:block/market_stall_lower"
+    "model": "cityworld_cyberpunk:item/market_stall"
   }
 }
