@@ -1,0 +1,83 @@
+{
+  "title": "Executive apartments",
+  "districts": [
+    "highrise"
+  ],
+  "looks": [
+    "cyberpunk"
+  ],
+  "placement": {
+    "kind": "infill",
+    "odds": 0.2,
+    "floods": true,
+    "beside_road": false
+  },
+  "floors": {
+    "above": [
+      16,
+      36
+    ],
+    "height": 4,
+    "ground_height": 6
+  },
+  "walls": {
+    "inset": [
+      1,
+      2
+    ],
+    "flat": true,
+    "rounded": true,
+    "corners": [
+      "filled"
+    ],
+    "taper": [
+      "straight"
+    ],
+    "pattern": [
+      "same"
+    ],
+    "across": [
+      "wgg",
+      "wwgg"
+    ],
+    "up": [
+      "glass"
+    ]
+  },
+  "roof": {
+    "styles": [
+      "flat",
+      "edged"
+    ],
+    "features": [
+      "skylight",
+      "plain",
+      "tile"
+    ]
+  },
+  "palette": {
+    "wall": [
+      "cityworld_cyberpunk:white_composite_panel",
+      "cityworld_cyberpunk:polished_white_marble"
+    ],
+    "window": [
+      "cityworld_cyberpunk:corporate_glass"
+    ],
+    "trim": [
+      "cityworld_cyberpunk:blue_neon",
+      "cityworld_cyberpunk:white_neon"
+    ],
+    "floor": [
+      "cityworld_cyberpunk:polished_white_marble"
+    ]
+  },
+  "interior": {
+    "ground": [
+      "cityworld:lounges"
+    ],
+    "floors": [
+      "cityworld:flats"
+    ],
+    "layout": "walls"
+  }
+}

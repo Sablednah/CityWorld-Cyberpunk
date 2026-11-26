@@ -84,6 +84,14 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   a "rogue post on the corner", the goods "one L shape, not two rectangles touching"; "decorations inside a
   chimney".
 
+- **Same day, evening:** on "building shapes are still CityWorld's own; changing those would need a new hook":
+  "is that something we can do? is there a good way to define a building blueprint in a data file?", then "can we
+  go for level 2. I'd like to roll out fire and police stations with next release, so as well as all the API
+  stuff, regular city users get something too" and "can we add to the cityfind lot suggestion list hospitals
+  and the new fire and police lots". CityWorld got the `cityworld:building` registry (BUILDINGS.md there); this
+  mod ships two kinds through it, a corporate spire and executive apartments, as a share of the highrise
+  district's picks (`scripts/gen_data.py` `KINDS`), and its world preset is stamped `made_with` 74 so they plan.
+
 ## 3. What the research says (the short version)
 
 The full report is `docs/research/REPORT.md` (107 sources), with the five sets of notes beside it.
@@ -458,6 +466,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 61 | A screen was refused wherever glass was behind any of its panels, and the towers are mostly glass | CityWorld: spawn `windows` (glass counts as wall for that file) |
 | 62 | Nothing let a world be built from the player's schematics alone (a CurseForge comment) | CityWorld: `world.schematics` all/own/only and the Customize button |
 | 63 | Wall files dressed the inside of a factory chimney: open to the sky and against a wall | CityWorld: a cell walled in on all four sides within four cells is a shaft, not a facade |
+| 64 | A pack could change what a tower is made of but not its shape: floors, floor heights, window rhythm, taper, roof were the district's dice | CityWorld: building kinds (`cityworld:building`): a file per kind of building, sited or as a share of a district's picks; the fire and police stations are two |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

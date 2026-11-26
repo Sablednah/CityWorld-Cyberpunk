@@ -1,0 +1,93 @@
+{
+  "title": "Corporate spire",
+  "districts": [
+    "highrise"
+  ],
+  "looks": [
+    "cyberpunk"
+  ],
+  "placement": {
+    "kind": "infill",
+    "odds": 0.3,
+    "floods": true,
+    "beside_road": false
+  },
+  "floors": {
+    "above": [
+      28,
+      60
+    ],
+    "height": 5,
+    "ground_height": 8
+  },
+  "walls": {
+    "inset": 1,
+    "flat": true,
+    "rounded": false,
+    "corners": [
+      "filled"
+    ],
+    "taper": [
+      "big_to_small",
+      "big_to_small",
+      "straight"
+    ],
+    "pattern": [
+      "same"
+    ],
+    "across": [
+      "glass"
+    ],
+    "up": [
+      "band",
+      "glass"
+    ]
+  },
+  "roof": {
+    "styles": [
+      "flat",
+      "edged"
+    ],
+    "features": [
+      "helipad",
+      "skylight",
+      "plain"
+    ]
+  },
+  "palette": {
+    "wall": [
+      "cityworld_cyberpunk:chrome_plating",
+      "cityworld_cyberpunk:obsidian_panel",
+      "cityworld_cyberpunk:white_composite_panel"
+    ],
+    "window": [
+      "cityworld_cyberpunk:mirror_glass"
+    ],
+    "trim": [
+      "cityworld_cyberpunk:white_neon",
+      "cityworld_cyberpunk:cyan_neon",
+      "cityworld_cyberpunk:chrome_plating"
+    ],
+    "floor": [
+      "cityworld_cyberpunk:polished_black_marble",
+      "cityworld_cyberpunk:polished_white_marble"
+    ],
+    "roof": [
+      "cityworld_cyberpunk:obsidian_panel",
+      "cityworld_cyberpunk:chrome_plating"
+    ]
+  },
+  "interior": {
+    "ground": [
+      "cityworld:lounges"
+    ],
+    "floors": [
+      "cityworld:cubicles",
+      "cityworld:offices"
+    ],
+    "top": [
+      "cityworld:lounges"
+    ],
+    "layout": "columns"
+  }
+}

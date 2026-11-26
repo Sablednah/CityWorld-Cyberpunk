@@ -578,7 +578,7 @@ PRESET = {
             "type": "minecraft:overworld",
             "generator": {
                 "type": "cityworld:city",
-                "made_with": 73,
+                "made_with": 74,
                 "settings": f"{MODID}:{SET}",
                 "style": "modern",
                 "biome_source": {"type": "cityworld:climate"},
@@ -599,6 +599,46 @@ PRESET = {
             },
         },
     }
+}
+
+
+# Kinds of building (CityWorld 7.4's cityworld:building registry): the wealthy districts' own towers, so the
+# zoning reads from the skyline as well as the walls (owner, 2026-11-26: "more sleek building designs for the
+# wealthy apartments and offices"). Infill: each takes a share of the highrise district's building picks.
+KINDS = {
+    "corporate_spire": {
+        "title": "Corporate spire",
+        "districts": ["highrise"],
+        "looks": [SET],
+        "placement": {"kind": "infill", "odds": 0.3, "floods": True, "beside_road": False},
+        "floors": {"above": [28, 60], "height": 5, "ground_height": 8},
+        "walls": {"inset": 1, "flat": True, "rounded": False, "corners": ["filled"],
+                  "taper": ["big_to_small", "big_to_small", "straight"], "pattern": ["same"],
+                  "across": ["glass"], "up": ["band", "glass"]},
+        "roof": {"styles": ["flat", "edged"], "features": ["helipad", "skylight", "plain"]},
+        "palette": {"wall": m("chrome_plating", "obsidian_panel", "white_composite_panel"),
+                    "window": m("mirror_glass"),
+                    "trim": m("white_neon", "cyan_neon", "chrome_plating"),
+                    "floor": m("polished_black_marble", "polished_white_marble"),
+                    "roof": m("obsidian_panel", "chrome_plating")},
+        "interior": {"ground": ["cityworld:lounges"], "floors": ["cityworld:cubicles", "cityworld:offices"],
+                     "top": ["cityworld:lounges"], "layout": "columns"},
+    },
+    "executive_apartments": {
+        "title": "Executive apartments",
+        "districts": ["highrise"],
+        "looks": [SET],
+        "placement": {"kind": "infill", "odds": 0.2, "floods": True, "beside_road": False},
+        "floors": {"above": [16, 36], "height": 4, "ground_height": 6},
+        "walls": {"inset": [1, 2], "flat": True, "rounded": True, "corners": ["filled"], "taper": ["straight"],
+                  "pattern": ["same"], "across": ["wgg", "wwgg"], "up": ["glass"]},
+        "roof": {"styles": ["flat", "edged"], "features": ["skylight", "plain", "tile"]},
+        "palette": {"wall": m("white_composite_panel", "polished_white_marble"),
+                    "window": m("corporate_glass"),
+                    "trim": m("blue_neon", "white_neon"),
+                    "floor": m("polished_white_marble")},
+        "interior": {"ground": ["cityworld:lounges"], "floors": ["cityworld:flats"], "layout": "walls"},
+    },
 }
 
 
@@ -633,6 +673,8 @@ def main():
         write(os.path.join(DATA, MODID, "loot_table/chests", name + ".json"), table)
     for name, data in SPAWNS.items():
         write(os.path.join(DATA, MODID, "cityworld/spawn", name + ".json"), data)
+    for name, kind in KINDS.items():
+        write(os.path.join(DATA, MODID, "cityworld/building", name + ".json"), kind)
     write(os.path.join(DATA, MODID, "cityworld/world_settings", SET + ".json"), SETTINGS)
     write(os.path.join(DATA, MODID, "worldgen/world_preset", SET + ".json"), PRESET)
     # listed among the create-world screen's world types
