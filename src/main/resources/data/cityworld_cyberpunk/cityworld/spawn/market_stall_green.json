@@ -6,7 +6,8 @@
   "districts": [
     "midrise",
     "lowrise",
-    "neighborhood"
+    "neighborhood",
+    "shopping"
   ],
   "at": "market",
   "odds": 0.2,

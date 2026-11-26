@@ -1,0 +1,18 @@
+{
+  "block": "cityworld_cyberpunk:billboard",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "facade:6-250",
+  "odds": 0.85,
+  "count": 1,
+  "count_max": 3,
+  "row": 3,
+  "stack": 3,
+  "per": 12,
+  "whole": true,
+  "windows": true
+}

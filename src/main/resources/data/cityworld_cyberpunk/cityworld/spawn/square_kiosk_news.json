@@ -1,0 +1,13 @@
+{
+  "structure": "cityworld_cyberpunk:kiosk/news_bare",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "sidewalk",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 0
+}

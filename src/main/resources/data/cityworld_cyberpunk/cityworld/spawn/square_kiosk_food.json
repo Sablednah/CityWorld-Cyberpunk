@@ -1,0 +1,13 @@
+{
+  "structure": "cityworld_cyberpunk:kiosk/food_pair",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "sidewalk",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 0
+}

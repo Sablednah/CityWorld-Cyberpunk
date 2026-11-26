@@ -1,0 +1,13 @@
+{
+  "structure": "cityworld_cyberpunk:billboard/roof_6x3",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "shopping"
+  ],
+  "at": "roof",
+  "odds": 0.6,
+  "count": 1,
+  "count_max": 2
+}

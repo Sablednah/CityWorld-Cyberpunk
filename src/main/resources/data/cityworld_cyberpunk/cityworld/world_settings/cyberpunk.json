@@ -31,7 +31,8 @@
         "industrial": 2,
         "municipal": 1,
         "neighborhood": 2,
-        "construction": 1
+        "construction": 1,
+        "shopping": 2
       },
       "farm": {
         "industrial": 2,
@@ -50,7 +51,11 @@
       "neighborhood": 0.04,
       "construction": 0.08
     },
-    "marketStreets": 0.2
+    "marketStreets": 0.2,
+    "oceans": {
+      "seas": 0.8,
+      "rarity": 0.62
+    }
   },
   "roads": {
     "skybridges": true

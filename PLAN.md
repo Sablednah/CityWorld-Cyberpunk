@@ -321,6 +321,12 @@ names and skins. A holographic one is the same statue through the hologram block
   every block or so (warm on one string in three, mixed colours on the rest). Spawn files string them across the
   alleys and the poorer districts' streets with the same `run: span` the cables use. A spool item for players to
   string their own cables and lights is still to build.
+- **The shopping district and less sea (2026-11-26).** CityWorld had no shopping district (in its urban districts
+  about a building in four rolls as a store; malls stand at the edge of town), so it has one now: `shopping`,
+  dealt only by `cities.districtMix`. This look deals two in every 25 of the flat-land districts and dresses it
+  as a square of screens (`square_*` spawn files: billboards of every shape up the walls, over the windows too,
+  sign boards, festoons, kiosks, boards on the roofs). `cities.oceans.seas` 0.8 fills in the shallows: the
+  ordinary seas go from about 15% of the land to 5%, and the deep oceans are rarer.
 - **Video.** With the **WATERMeDIA** mod (3.x) and its binaries installed, a screen plays video: use a book on a
   screen (its first page is the address: a URL or a file under the game folder), or list addresses in
   `config/cityworld_cyberpunk/billboards/videos.txt` and one wide screen in six takes one. Silent, three at once
@@ -436,6 +442,9 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 56 | A billboard of any size from blocks a spawn file can lay | Panels: each finds the rectangle it is in and draws its piece of one picture (a renderer); a partial rectangle was a strip, so `whole` (5.24) |
 | 57 | Flicker has to be switchable for photosensitive players, and animated textures cannot be switched off | "Steady lights" (a client option): a resource pack inside the jar with still copies of every animated texture is laid over everything while the option is on; the screens' renderer reads the same option |
 | 58 | Video needs someone else's media mod, whose licence rules out bundling and is not GPL-compatible | Optional, compile-only: one class names WATERMeDIA and is loaded only when it is installed. **Owner to decide** whether an optional link to a non-commercial, source-available library is acceptable in a GPL-3 mod (see 6c) |
+| 59 | Spawn files stopped at y 254 (walls) and 160 above the street (roofs): the generator's old terrain ceiling | CityWorld: they reach the world's own top |
+| 60 | No shopping district, and nothing but on/off for the seas | CityWorld: district `shopping` (only through `cities.districtMix`), `cities.oceans.seas`, probe `survey:seas` and `find:district:<name>` |
+| 61 | A screen was refused wherever glass was behind any of its panels, and the towers are mostly glass | CityWorld: spawn `windows` (glass counts as wall for that file) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

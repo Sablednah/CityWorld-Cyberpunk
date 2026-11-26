@@ -120,6 +120,19 @@ DISTRICTS = {
         # no light on the works: plain bands only (owner, first look: "pull the neon out of the industrial builds")
         "building/trim": m("rusted_ribbed_steel", "ribbed_steel", "gunmetal_plating", "vent_grille"),
     },
+    # the shopping district: dark glass and plating, every band and column lit
+    "shopping": {
+        "building/wall": m("carbon_panel", "dark_metal_panel", "gunmetal_plating", "dark_concrete")
+                         + v("polished_blackstone", "black_concrete"),
+        "building/window": m("corporate_glass", "smoked_glass", "amber_glass"),
+        "building/column": m("pink_neon", "cyan_neon", "purple_neon", "amber_neon", "white_neon", "blue_neon",
+                             "green_neon", "failing_pink_neon", "failing_cyan_neon"),
+        "building/trim": m("pink_neon", "cyan_neon", "purple_neon", "amber_neon", "green_neon", "blue_neon",
+                           "white_neon", "red_neon", "failing_purple_neon", "failing_white_neon"),
+        "building/roof": m("dark_metal_panel", "carbon_panel"),
+        "building/floor": m("dark_concrete", "grimy_tiles") + v("polished_blackstone"),
+        "building/post": m("steel_post"),
+    },
     "municipal": {
         # the civic buildings: the city's metals and concretes, and now and then marble (owner, 2026-11-25)
         "building/wall": m("dark_concrete", "gunmetal_plating", "grimy_tiles", "white_marble", "polished_white_marble",
@@ -205,9 +218,11 @@ SETTINGS = {
         # CityWorld's own rule reads flat land as downtown, and with no mountains nearly all of it is flat, so
         # "highrise" is re-dealt: mostly sprawl, the odd corporate core. Farm and outland become industry and
         # run-down lowrise; houses at the edge stay (the failed suburb). cities.districtMix, CityWorld 7.4.
+        # ...and now and then a shopping district (CityWorld 7.4's "shopping": three buildings in four are stores),
+        # which this look dresses as a square of screens
         "districtMix": {
             "highrise": {"highrise": 5, "midrise": 6, "lowrise": 6, "industrial": 2, "municipal": 1,
-                         "neighborhood": 2, "construction": 1},
+                         "neighborhood": 2, "construction": 1, "shopping": 2},
             "farm": {"industrial": 2, "lowrise": 2, "midrise": 1},
             "outland": {"lowrise": 2, "industrial": 1},
         },
@@ -218,6 +233,11 @@ SETTINGS = {
         # a street in five is a pedestrian market: paved over, stalls along both kerbs (cities.marketStreets); the
         # market files' odds are no more than this, so their stalls stand only there
         "marketStreets": 0.2,
+        # Water, but less open sea (owner, 2026-11-26: "I like the bridges, so we want water, but less open sea
+        # areas"): cities.oceans.seas raises the sea bed, so the shallows become city and the deeper water stays
+        # as channels and basins to bridge. Measured over 8 km on the test seed (survey:seas): the ordinary seas
+        # go from about 15% of the land to 5%. The deep oceans are made rarer too (about 2% from 6%).
+        "oceans": {"seas": 0.8, "rarity": 0.62},
     },
     "roads": {"skybridges": True},
     # a ruin smoulders in a spot or two rather than burning from end to end (decay.oddsOfDecayFire; CityWorld's
@@ -228,7 +248,7 @@ SETTINGS = {
 # Street dressing, through CityWorld's spawn registry. Stand-ins until the mod has sign, clutter and stall blocks
 # of its own: a lit cube for a sign, a barrel for a bin. Each is one file; "styles" keeps it to this world type.
 def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0, run=None, lots=None, fan=1,
-          spread=0, per=0, whole=False):
+          spread=0, per=0, whole=False, windows=False):
     out = {"block": block, "styles": [SET], "districts": districts, "at": at, "odds": odds, "count": count,
            "count_max": count_max}
     if lots:
@@ -249,6 +269,8 @@ def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0
         out["per"] = per  # the odds and count are for each "per" blocks up the wall (CityWorld 7.4)
     if whole:
         out["whole"] = True  # the whole row and stack or none of it (CityWorld 7.4)
+    if windows:
+        out["windows"] = True  # glass counts as wall behind it: a screen over a tower's windows (CityWorld 7.4)
     return out
 
 
@@ -304,7 +326,8 @@ RUBBISH = [("rotten_flesh", 20, 1, 3), ("paper", 16, 1, 5), ("glass_bottle", 12,
 LOOT = {"dumpster": junk(RUBBISH, (3, 8)), "garbage_can": junk(RUBBISH, (1, 4))}
 
 SPRAWL = ["midrise", "lowrise", "neighborhood", "industrial", "construction"]
-MARKET = ["midrise", "lowrise", "neighborhood"]
+MARKET = ["midrise", "lowrise", "neighborhood", "shopping"]
+SHOPPING = ["shopping"]
 TOP = 250  # a wall band's top: above any tower (CityWorld stops at the wall's own top)
 
 
@@ -342,6 +365,37 @@ SPAWNS = {
     "billboard_roof": standing("billboard/roof_4x2", "roof", ["midrise", "lowrise", "industrial"], 0.2, 1),
     "billboard_roof_big": standing("billboard/roof_6x3", "roof:20", ["midrise", "highrise"], 0.2, 1),
     "billboard_roof_square": standing("billboard/roof_3x3", "roof", ["lowrise", "neighborhood"], 0.15, 1),
+    # The shopping district as a square of screens (owner, 2026-11-26: "can we go full Times Square sometimes"):
+    # billboards of every shape from above the shopfronts to the roof, a few for every dozen blocks of wall
+    # ("per"), sign boards between them, lights strung across the street, kiosks on the pavement, boards on the
+    # roofs. Every one whole or not at all.
+    # (over the windows too, CityWorld 7.4's "windows": these towers are mostly glass)
+    "square_wide": spawn(f"{MODID}:billboard", f"facade:5-{TOP}", SHOPPING, 0.95, 2, 4, row=4, stack=2, per=9,
+                         whole=True, windows=True),
+    "square_big": spawn(f"{MODID}:billboard", f"facade:7-{TOP}", SHOPPING, 0.9, 1, 3, row=6, stack=3, per=12,
+                        whole=True, windows=True),
+    "square_huge": spawn(f"{MODID}:billboard", f"facade:9-{TOP}", SHOPPING, 0.7, 1, 0, row=8, stack=4, per=24,
+                         whole=True, windows=True),
+    "square_tall": spawn(f"{MODID}:billboard", f"facade:5-{TOP}", SHOPPING, 0.9, 2, 3, row=2, stack=4, per=12,
+                         whole=True, windows=True),
+    "square_square": spawn(f"{MODID}:billboard", f"facade:6-{TOP}", SHOPPING, 0.85, 1, 3, row=3, stack=3, per=12,
+                           whole=True, windows=True),
+    "square_strip": spawn(f"{MODID}:billboard", "facade:4-6", SHOPPING, 0.8, 1, 3, row=2, whole=True),
+    **{f"square_board_{c}": spawn(sign(c), f"facade:4-{TOP}", SHOPPING, 0.7, 1, 2, row=3, stack=2, per=16)
+       for c in ("pink", "cyan", "amber", "purple")},
+    **{f"square_blade_{c}": spawn(sign(c), f"facade:5-{TOP}", SHOPPING, 0.6, 1, 2, stack=5, per=20)
+       for c in ("red", "green", "blue", "white")},
+    "square_festoon": spawn(f"{MODID}:festoon_bracket", "facade:7-14", SHOPPING, 0.8, 2, 5, run="span",
+                            lots=["RoadLot"]),
+    "square_roof_big": standing("billboard/roof_6x3", "roof", SHOPPING, 0.6, 1, 2),
+    "square_roof": standing("billboard/roof_4x2", "roof", SHOPPING, 0.6, 1, 2),
+    "square_kiosk_food": standing("kiosk/food_pair", "sidewalk", SHOPPING, 0.35, 1),
+    "square_kiosk_news": standing("kiosk/news_bare", "sidewalk", SHOPPING, 0.3, 1),
+    "square_kiosk_tech": standing("kiosk/parts_single", "sidewalk", SHOPPING, 0.25, 1),
+    "square_vending": spawn(f"{MODID}:vending_machine", "sidewalk", SHOPPING, 0.5, 1, 3),
+    "square_ac": spawn(f"{MODID}:air_conditioner", f"facade:4-{TOP}", SHOPPING, 0.3, 1, 2, per=30),
+    "square_cable": spawn(f"{MODID}:cable_bracket[size=*]", "facade:8-20", SHOPPING, 0.6, 1, 4, run="span",
+                          lots=["RoadLot"]),
     # boards: several signs of one colour joined into one (CityWorld 7.4's row and stack), and blades, a column
     # of them down a corner as on a Hong Kong street
     "board_pink": spawn(sign("pink"), "facade:4", ["midrise", "lowrise"], 0.35, 1, 0, row=3, stack=2),
