@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/orbital.png",
+  "frame_width": 64,
+  "frame_height": 32,
+  "columns": 8,
+  "frames": 24,
+  "frame_ms": 110
+}

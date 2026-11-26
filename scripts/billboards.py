@@ -25,7 +25,7 @@ FONT = {  # three wide, five high
     "I": "111010010010111", "J": "001001001101010", "K": "101101110101101", "L": "100100100100111",
     "M": "101111111101101", "N": "110101101101101", "O": "010101101101010", "P": "110101110100100",
     "Q": "010101101111011", "R": "110101110101101", "S": "011100010001110", "T": "111010010010010",
-    "U": "101101101101111", "V": "101101101101010", "W": "101101111111101", "X": "101101010101101",
+    "U": "101101101101111", "V": "101101101101010", "W": "101101101111101", "X": "101101010101101",
     "Y": "101101010010010", "Z": "111001010100111", "0": "111101101101111", "1": "010110010010111",
     "2": "110001010100111", "3": "110001010001110", "4": "101101111001001", "5": "111100110001110",
     "6": "011100110101010", "7": "111001010010010", "8": "010101010101010", "9": "010101011001110",
@@ -351,7 +351,95 @@ def transit():
     return 32, 48, 150, frames
 
 
-ADS = {"noodles": noodles, "ticker": ticker, "glitch": glitch, "wire": wire, "sale": sale, "eye": eye,
+def weather():
+    frames = []
+    for f in range(24):
+        fr = Frame(64, 32, (6, 10, 18))
+        fr.text(2, 2, "CITY WEATHER", CYAN, 1)
+        fr.rect(0, 8, 64, 9, (30, 60, 90))
+        fr.disc(11, 17, 5, (70, 78, 92), ry=3)  # a cloud
+        fr.disc(16, 16, 4, (86, 94, 108), ry=3)
+        for k in range(5):  # rain falling from it, slanting
+            y = (f + k * 3) % 9
+            fr.put(7 + k * 3 - y * 0.3, 20 + y, GREEN, 0.9)
+            fr.put(7 + k * 3 - y * 0.3, 21 + y, GREEN, 0.4)
+        fr.text(26, 11, "31C", AMBER, 2)
+        fr.text(52, 11, "PM", WHITE, 1)
+        fr.text(26, 23, "ACID RAIN", GREEN if (f // 12) % 2 == 0 else mixc(GREEN, (6, 10, 18), 0.5), 1)
+        fr.glow(0.3)
+        frames.append(fr)
+    return 64, 32, 130, frames
+
+
+def orbital():
+    frames, rnd = [], random.Random("stars")
+    stars = [(rnd.randrange(64), rnd.randrange(32), rnd.random()) for _ in range(34)]
+    for f in range(24):
+        fr = Frame(64, 32, (2, 2, 10))
+        for (x, y, b) in stars:  # stars drifting down as the ship climbs
+            fr.put(x, (y + f * (1 + (b > 0.6))) % 32, mixc((60, 70, 110), WHITE, b))
+        fr.disc(54, 40, 16, (40, 90, 160), ry=14)  # the world's limb
+        fr.ring(54, 40, 16, (120, 190, 255), ry=14)
+        wob = math.sin(f / 24 * math.tau) * 0.6
+        fr.rect(49, 8 + wob, 53, 19 + wob, (220, 224, 230))  # the ship
+        fr.line(49, 8 + wob, 51, 4 + wob, (220, 224, 230))
+        fr.line(52, 8 + wob, 51, 4 + wob, (220, 224, 230))
+        fr.rect(47, 16 + wob, 49, 20 + wob, RED)
+        fr.rect(53, 16 + wob, 55, 20 + wob, RED)
+        for k in range(4):  # its flame
+            fr.put(50 + (f + k) % 2, 20 + wob + k, AMBER if k < 2 else RED, 1 - k * 0.2)
+        fr.text(2, 4, "ORBITAL", WHITE, 2)
+        fr.text(2, 16, "LEAVE THE", PURPLE, 1)
+        fr.text(2, 23, "RAIN BEHIND", PURPLE, 1)
+        fr.glow(0.3)
+        frames.append(fr)
+    return 64, 32, 110, frames
+
+
+def sushi():
+    frames = []
+    for f in range(24):
+        fr = Frame(64, 32, (16, 8, 8))
+        fr.text((64 - text_width("BELT SUSHI", 1)) // 2, 2, "BELT SUSHI", AMBER, 1)
+        fr.rect(0, 22, 64, 26, (70, 72, 78))  # the belt, its links sliding along
+        for x in range(-8, 64, 4):
+            fr.rect(x + (f % 4), 22, x + (f % 4) + 1, 26, (40, 42, 46))
+        for k in range(4):  # plates riding it
+            x = (k * 20 + f * 20 // 24 * 1 + f) % 80 - 10
+            fr.disc(x + 5, 20, 6, (230, 232, 236), ry=2)
+            c = ((250, 120, 90), (250, 250, 240), (90, 200, 120), (250, 200, 80))[k]
+            fr.rect(x + 2, 15, x + 9, 19, (250, 250, 240))
+            fr.rect(x + 2, 14, x + 9, 16, c)
+        fr.text(2, 27, "ALL YOU CAN EAT", (250, 250, 240), 1)
+        fr.glow(0.25)
+        frames.append(fr)
+    return 64, 32, 110, frames
+
+
+def nosignal():
+    frames = []
+    bars = [(200, 200, 200), (200, 200, 40), (40, 200, 200), (40, 200, 40), (200, 40, 200), (200, 40, 40), (40, 40, 200)]
+    w = text_width("NO SIGNAL") + 6
+    x, y, dx, dy = 5.0, 4.0, 1.5, 1.0
+    for f in range(48):
+        fr = Frame(64, 32, (4, 4, 6))
+        for k, c in enumerate(bars):  # a test card's bars, dim
+            fr.rect(k * 64 // 7, 0, (k + 1) * 64 // 7, 32, c, 0.22)
+        fr.rect(x, y, x + w, y + 11, (10, 10, 14))  # the box that wanders and bounces
+        fr.rect(x, y, x + w, y + 1, WHITE)
+        fr.rect(x, y + 10, x + w, y + 11, WHITE)
+        fr.text(x + 3, y + 3, "NO SIGNAL", WHITE, 1)
+        x, y = x + dx, y + dy
+        if x <= 0 or x + w >= 64:
+            dx = -dx
+        if y <= 0 or y + 11 >= 32:
+            dy = -dy
+        fr.scanlines(0.86)
+        frames.append(fr)
+    return 64, 32, 100, frames
+
+
+ADS = {"weather": weather, "orbital": orbital, "sushi": sushi, "nosignal": nosignal, "noodles": noodles, "ticker": ticker, "glitch": glitch, "wire": wire, "sale": sale, "eye": eye,
        "equaliser": equaliser, "rain": rain, "soda": soda, "transit": transit}
 
 
