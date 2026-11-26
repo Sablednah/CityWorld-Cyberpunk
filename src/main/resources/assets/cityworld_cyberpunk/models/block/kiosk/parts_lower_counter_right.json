@@ -1,0 +1,8 @@
+{
+  "parent": "cityworld_cyberpunk:block/kiosk/lower_counter_right",
+  "textures": {
+    "wall": "cityworld_cyberpunk:block/clutter/kiosk_wall_parts",
+    "board": "cityworld_cyberpunk:block/clutter/kiosk_board_parts",
+    "canopy": "cityworld_cyberpunk:block/clutter/stall_canopy_green"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "cityworld_cyberpunk:block/light_truss"
+    },
+    "axis=z": {
+      "model": "cityworld_cyberpunk:block/light_truss",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "cityworld_cyberpunk:block/light_truss",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

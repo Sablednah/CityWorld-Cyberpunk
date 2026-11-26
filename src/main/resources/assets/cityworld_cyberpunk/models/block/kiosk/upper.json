@@ -2,54 +2,13 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "inside": "cityworld_cyberpunk:block/clutter/kiosk_inside",
+    "counter": "cityworld_cyberpunk:block/clutter/kiosk_counter",
     "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "inside": "cityworld_cyberpunk:block/clutter/kiosk_inside",
     "light": "cityworld_cyberpunk:block/clutter/stall_light",
     "particle": "#wall"
   },
   "elements": [
-    {
-      "from": [
-        0,
-        0,
-        15
-      ],
-      "to": [
-        16,
-        12,
-        16
-      ],
-      "faces": {
-        "south": {
-          "texture": "#wall"
-        },
-        "west": {
-          "texture": "#wall"
-        },
-        "east": {
-          "texture": "#wall"
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        0,
-        14.9
-      ],
-      "to": [
-        16,
-        12,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#inside"
-        }
-      },
-      "light_emission": 15,
-      "shade": false
-    },
     {
       "from": [
         0,
@@ -94,6 +53,42 @@
         4
       ],
       "faces": {
+        "north": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
         "up": {
           "texture": "#canopy",
           "uv": [
@@ -110,33 +105,6 @@
             0,
             16,
             9
-          ]
-        },
-        "north": {
-          "texture": "#canopy",
-          "uv": [
-            0,
-            0,
-            16,
-            1
-          ]
-        },
-        "west": {
-          "texture": "#canopy",
-          "uv": [
-            0,
-            0,
-            9,
-            1
-          ]
-        },
-        "east": {
-          "texture": "#canopy",
-          "uv": [
-            0,
-            0,
-            9,
-            1
           ]
         }
       }

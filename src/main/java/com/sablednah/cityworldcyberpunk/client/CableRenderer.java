@@ -35,6 +35,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         Direction facing = Direction.NORTH;
         /** A string of lights: a thin wire with a bulb every block or so. */
         boolean festoon;
+        /** The world's clock in ticks, and a number of this bracket's own: which strings stutter, which bulbs are dead. */
+        long ticks, seed;
     }
 
     public CableRenderer() {
@@ -56,6 +58,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         }
         state.size = state.blockState.hasProperty(CableBracketBlock.SIZE) ? state.blockState.getValue(CableBracketBlock.SIZE) : 0;
         state.festoon = state.blockState.is(com.sablednah.cityworldcyberpunk.StreetKitBlocks.FESTOON.get());
+        state.ticks = cable.getLevel() == null || ClientOptions.steady() ? -1 : cable.getLevel().getGameTime();
+        state.seed = cable.getBlockPos().asLong();
         state.facing = state.blockState.hasProperty(HorizontalDirectionalBlock.FACING)
                 ? state.blockState.getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
         int n = all.length / 3;
@@ -143,11 +147,23 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
                     // bulbs hung under the wire, one a block or so: all warm on one string in three, mixed on the rest
                     int bulbs = Math.max(2, Math.round(length / 0.9F));
                     int kind = Math.floorMod(dx * 13 + dy * 7 + dz * 29, 3);
+                    // a string in four has a loose connection: every eight seconds it stutters twice and holds (never
+                    // faster than an on-off of eight ticks; not at all with steady lights). One bulb in nine is dead.
+                    long h = (state.seed + i * 7919L) * 0x9E3779B97F4A7C15L;
+                    h ^= h >>> 31;
+                    float lit = 1;
+                    if ((h & 3) == 0 && state.ticks >= 0) {
+                        long phase = Math.floorMod(state.ticks + (h >>> 8), 160L);
+                        if (phase < 4 || (phase >= 8 && phase < 12))
+                            lit = 0.22F;
+                    }
                     for (int b = 0; b < bulbs; b++) {
                         float t = (b + 0.5F) / bulbs;
                         float[] c = BULBS[kind == 0 ? 0 : (b + kind * 2) % BULBS.length];
+                        long hb = (h + b * 31L) * 0xD6E8FEB86659FD93L;
+                        float glow = Math.floorMod(hb >>> 20, 9) == 0 ? 0.12F : lit;
                         cube(vc, p, Mth.lerp(t, sx, ex), Mth.lerp(t, sy, ey) - sag * 4 * t * (1 - t) - 0.1F, Mth.lerp(t, sz, ez),
-                                0.065F, 0xF000F0, c[0], c[1], c[2]);
+                                0.065F, 0xF000F0, c[0] * glow, c[1] * glow, c[2] * glow);
                     }
                 }
             }

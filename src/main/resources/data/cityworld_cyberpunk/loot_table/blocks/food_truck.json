@@ -18,7 +18,8 @@
               "block": "cityworld_cyberpunk:food_truck",
               "properties": {
                 "half": "lower",
-                "part": "body",
+                "part": "galley",
+                "back": "false",
                 "livery": "blue"
               }
             }
@@ -33,7 +34,8 @@
               "block": "cityworld_cyberpunk:food_truck",
               "properties": {
                 "half": "lower",
-                "part": "body",
+                "part": "galley",
+                "back": "false",
                 "livery": "red"
               }
             }
@@ -48,7 +50,8 @@
               "block": "cityworld_cyberpunk:food_truck",
               "properties": {
                 "half": "lower",
-                "part": "body",
+                "part": "galley",
+                "back": "false",
                 "livery": "white"
               }
             }

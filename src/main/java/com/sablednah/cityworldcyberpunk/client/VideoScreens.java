@@ -81,7 +81,8 @@ public final class VideoScreens {
             state.u1 = 0.5F - cu / 2 + cu * (left + 1) / wide;
             state.v0 = 0.5F - cv / 2 + cv * (high - 1 - down) / high;
             state.v1 = 0.5F - cv / 2 + cv * (high - down) / high;
-            state.bright = 1;
+            state.red = state.green = state.blue = 1;
+            state.torn = false;
             return true;
         } catch (Throwable t) {
             // a media mod that fails must cost a picture, never the game

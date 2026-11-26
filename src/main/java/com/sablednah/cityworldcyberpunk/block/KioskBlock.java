@@ -48,11 +48,27 @@ public class KioskBlock extends HorizontalDirectionalBlock {
         }
     }
 
+    /** A booth's side: a wall, open to the booth beside it, or a second counter where the bar turns a corner. */
+    public enum Side implements StringRepresentable {
+        WALL, OPEN, COUNTER;
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+    }
+
     public static final MapCodec<KioskBlock> CODEC = simpleCodec(KioskBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Kind> KIND = EnumProperty.create("kind", Kind.class);
-    /** A booth joins on this side: left is the west side of a booth facing north. */
-    public static final BooleanProperty LEFT = BooleanProperty.create("left"), RIGHT = BooleanProperty.create("right");
+    /**
+     * Each side (left is the west side of a booth facing north): open where a booth facing the same way stands
+     * beside it, or one standing across its end with its back to it (a bar round a corner); the booth across the
+     * end has an open {@code back} and a counter down the side that carries the first booth's counter on.
+     */
+    public static final EnumProperty<Side> LEFT = EnumProperty.create("left", Side.class),
+            RIGHT = EnumProperty.create("right", Side.class);
+    public static final BooleanProperty BACK = BooleanProperty.create("back");
     public static final Map<Kind, Supplier<? extends Item>> ITEMS = new EnumMap<>(Kind.class);
 
     private static final Map<Direction, VoxelShape> LOWER = new EnumMap<>(Direction.class), UPPER = new EnumMap<>(Direction.class);
@@ -70,7 +86,7 @@ public class KioskBlock extends HorizontalDirectionalBlock {
     public KioskBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER)
-                .setValue(KIND, Kind.NOODLE).setValue(LEFT, false).setValue(RIGHT, false));
+                .setValue(KIND, Kind.NOODLE).setValue(LEFT, Side.WALL).setValue(RIGHT, Side.WALL).setValue(BACK, false));
     }
 
     @Override
@@ -80,7 +96,7 @@ public class KioskBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, HALF, KIND, LEFT, RIGHT);
+        builder.add(FACING, HALF, KIND, LEFT, RIGHT, BACK);
     }
 
     /** The world's side that is this booth's left: west for one facing north. */
@@ -88,15 +104,32 @@ public class KioskBlock extends HorizontalDirectionalBlock {
         return state.getValue(FACING).getCounterClockWise();
     }
 
-    private static boolean joins(BlockState state, BlockState neighbour) {
-        return neighbour.getBlock() instanceof KioskBlock && neighbour.getValue(HALF) == state.getValue(HALF)
-                && neighbour.getValue(FACING) == state.getValue(FACING);
+    private static boolean booth(BlockState state, BlockState neighbour) {
+        return neighbour.getBlock() instanceof KioskBlock && neighbour.getValue(HALF) == state.getValue(HALF);
+    }
+
+    /** A side: open to a booth facing as this one does, or to one with its back to this one. */
+    private static Side side(BlockState state, BlockGetter level, BlockPos pos, Direction toward) {
+        BlockState neighbour = level.getBlockState(pos.relative(toward));
+        if (!booth(state, neighbour))
+            return Side.WALL;
+        Direction faces = neighbour.getValue(FACING);
+        return faces == state.getValue(FACING) || faces == toward ? Side.OPEN : Side.WALL;
     }
 
     private static BlockState joined(BlockState state, BlockGetter level, BlockPos pos) {
-        Direction left = leftOf(state);
-        return state.setValue(LEFT, joins(state, level.getBlockState(pos.relative(left))))
-                .setValue(RIGHT, joins(state, level.getBlockState(pos.relative(left.getOpposite()))));
+        Direction facing = state.getValue(FACING), left = leftOf(state), right = left.getOpposite();
+        Side l = side(state, level, pos, left), r = side(state, level, pos, right);
+        // a booth behind this one that faces sideways: this one stands across its end, the bar turns the corner
+        BlockState behind = level.getBlockState(pos.relative(facing.getOpposite()));
+        boolean back = booth(state, behind) && behind.getValue(FACING).getAxis() != facing.getAxis();
+        if (back) {
+            if (behind.getValue(FACING) == left && l == Side.WALL)
+                l = Side.COUNTER;
+            else if (behind.getValue(FACING) == right && r == Side.WALL)
+                r = Side.COUNTER;
+        }
+        return state.setValue(LEFT, l).setValue(RIGHT, r).setValue(BACK, back);
     }
 
     @Override
@@ -120,12 +153,7 @@ public class KioskBlock extends HorizontalDirectionalBlock {
         if (direction == (lower ? Direction.UP : Direction.DOWN)
                 && !(neighbour.is(this) && neighbour.getValue(HALF) != state.getValue(HALF)))
             return Blocks.AIR.defaultBlockState();
-        Direction left = leftOf(state);
-        if (direction == left)
-            return state.setValue(LEFT, joins(state, neighbour));
-        if (direction == left.getOpposite())
-            return state.setValue(RIGHT, joins(state, neighbour));
-        return state;
+        return direction.getAxis().isHorizontal() ? joined(state, level, pos) : state;
     }
 
     @Override

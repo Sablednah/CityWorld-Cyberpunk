@@ -62,6 +62,17 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   kiosks, food trucks, and then seeing if we can include the WATERMeDIA Multimedia API to put a video on a
   billboard too". All built that night (5.21-5.24, obstacles 51-58); section 6c says how each works.
 
+- **2026-11-26, his morning look at the overnight work (video "is working"):** trucks "slightly bigger ... 2 wide,
+  4 long and 2.5 tall"; the tea and eats kiosks "are great, but sometimes appear solo which looks lonely ...
+  should always be 2 or more" (tech and news may stand alone); "can kiosks and stalls connect on corners as
+  well" (the L-stall's counters did not meet); inventory icons for kiosks and trucks "look a little weird";
+  flicker "seems very rare ... billboards can sometimes glitch out as well"; festoons "look good, but slightly
+  dial the frequency back. Can they flicker sometimes too?"; a roof billboard's "trusswork should go up behind
+  the billboard so the billboard is attached to it, not stood on it. Might need a lighter trusswork"; decoration
+  on the sides and tops of buildings "stops at 255 blocks high"; "I like the bridges, so we want water, but less
+  open sea areas"; "in the shopping areas, can we go full Times Square sometimes. Do we have a shopping
+  district?"
+
 ## 3. What the research says (the short version)
 
 The full report is `docs/research/REPORT.md` (107 sources), with the five sets of notes beside it.

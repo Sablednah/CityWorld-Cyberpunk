@@ -1,0 +1,85 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "counter": "cityworld_cyberpunk:block/clutter/stall_counter",
+    "goods": "cityworld_cyberpunk:block/clutter/stall_goods",
+    "particle": "cityworld_cyberpunk:block/clutter/stall_counter"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        13
+      ],
+      "to": [
+        13,
+        10,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#counter",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#counter",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#counter",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#counter",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        10,
+        12
+      ],
+      "to": [
+        12,
+        11,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#goods",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

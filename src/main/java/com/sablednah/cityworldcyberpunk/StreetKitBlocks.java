@@ -66,8 +66,11 @@ public final class StreetKitBlocks {
     public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.TruckBlock> FOOD_TRUCK = CyberBlocks.BLOCKS
             .registerBlock("food_truck", com.sablednah.cityworldcyberpunk.block.TruckBlock::new,
                     p -> p.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
-                            .lightLevel(s -> s.getValue(com.sablednah.cityworldcyberpunk.block.TruckBlock.PART)
-                                    == com.sablednah.cityworldcyberpunk.block.TruckBlock.Part.BODY ? 10 : 0));
+                            .lightLevel(s -> !s.getValue(com.sablednah.cityworldcyberpunk.block.TruckBlock.BACK)
+                                    && (s.getValue(com.sablednah.cityworldcyberpunk.block.TruckBlock.PART)
+                                            == com.sablednah.cityworldcyberpunk.block.TruckBlock.Part.BODY
+                                            || s.getValue(com.sablednah.cityworldcyberpunk.block.TruckBlock.PART)
+                                                    == com.sablednah.cityworldcyberpunk.block.TruckBlock.Part.GALLEY) ? 10 : 0));
     static {
         var kiosk = com.sablednah.cityworldcyberpunk.block.KioskBlock.KIND;
         for (var kind : com.sablednah.cityworldcyberpunk.block.KioskBlock.Kind.values()) {
@@ -101,6 +104,12 @@ public final class StreetKitBlocks {
     public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.CableBracketBlock> FESTOON = add("festoon_bracket",
             com.sablednah.cityworldcyberpunk.block.CableBracketBlock::new,
             p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 9));
+
+    /** A light lattice member, for the frame behind a billboard. */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.LatticeBlock> LIGHT_TRUSS = add("light_truss",
+            com.sablednah.cityworldcyberpunk.block.LatticeBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+                    .requiresCorrectToolForDrops());
 
     static <B extends Block> DeferredBlock<B> add(String id, Function<BlockBehaviour.Properties, B> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {

@@ -478,7 +478,10 @@ def billboards(lang, write, assets, data):
         "textures": {"back": c("billboard_back"), "screen": c("billboard_screen"), "particle": c("billboard_back")},
         "elements": [{"from": [0, 0, 13], "to": [16, 16, 16], "faces": {
             "north": {"texture": "#screen"}, "south": {"texture": "#back"}, "west": {"texture": "#back"},
-            "east": {"texture": "#back"}, "up": {"texture": "#back"}, "down": {"texture": "#back"}}}]})
+            "east": {"texture": "#back"}, "up": {"texture": "#back"}, "down": {"texture": "#back"}}},
+            # its fixing: a stub out of the back, reaching the frame's member (or lost in the wall) behind it
+            {"from": [6.5, 6.5, 16], "to": [9.5, 9.5, 20.5], "faces": {
+                f: {"texture": "#back", "uv": [0, 0, 3, 3]} for f in ("west", "east", "up", "down", "south")}}]})
     variants = {}
     for facing, rot in FACINGS:
         v = {"model": f"{MODID}:block/billboard"}
@@ -494,23 +497,62 @@ def billboards(lang, write, assets, data):
     import gzip
     out = os.path.join(data, MODID, "structure/billboard")
     os.makedirs(out, exist_ok=True)
-    panel, truss = f"{MODID}:billboard[facing=north]", f"{MODID}:steel_truss"
+    panel = f"{MODID}:billboard[facing=north]"
+    post, rail = f"{MODID}:light_truss[axis=y]", f"{MODID}:light_truss[axis=x]"
+    # The board hangs on a light frame that stands behind it (owner, 2026-11-26: "attached to it, not stood on
+    # it"): uprights from the roof to the board's top at each end (and the middle of a wide one), a rail behind
+    # every row of panels between them. The template's front row is the panels', its back row the frame's.
     for name, wide, high, legs in (("roof_4x2", 4, 2, 2), ("roof_6x3", 6, 3, 2), ("roof_3x3", 3, 3, 1)):
         cells = {}
-        for x in ((0, wide - 1) if wide > 3 else (1,)):
-            for y in range(legs):
-                cells[(x, y, 0)] = truss
+        ups = {0, wide - 1} | ({2, 3} if wide >= 6 else set())
         for x in range(wide):
+            for y in range(legs + high):
+                if x in ups:
+                    cells[(x, y, 1)] = post
+                elif y >= legs:
+                    cells[(x, y, 1)] = rail
             for y in range(high):
                 cells[(x, legs + y, 0)] = panel
         with gzip.GzipFile(os.path.join(out, name + ".nbt"), "wb", mtime=0) as f:
-            f.write(fire_escape.template(cells, (wide, legs + high, 1)))
+            f.write(fire_escape.template(cells, (wide, legs + high, 2)))
+    # the lattice itself: half a block square, its bracing cut out of the texture
+    rnd = random.Random("lattice")
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(4, 12):
+            edge = x in (4, 11)
+            brace = (x - 4) == (y % 8) or (11 - x) == (y % 8)
+            if edge or brace or y in (0, 15):
+                c = 150 + rnd.randint(-8, 8) if edge else 118 + rnd.randint(-8, 8)
+                img.putpixel((x, y), (c - 6, c, c + 8, 255))
+    img.save(os.path.join(assets, "textures/block", "light_truss.png"))
+    end = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y in range(4, 12):
+        for x in range(4, 12):
+            if x in (4, 11) or y in (4, 11) or x - 4 == y - 4 or 11 - x == y - 4:
+                end.putpixel((x, y), (140, 146, 154, 255))
+    end.save(os.path.join(assets, "textures/block", "light_truss_end.png"))
+    t = f"{MODID}:block/light_truss"
+    write(os.path.join(assets, "models/block", "light_truss.json"), {
+        "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+        "textures": {"side": t, "end": t + "_end", "particle": t},
+        "elements": [{"from": [4, 0, 4], "to": [12, 16, 12], "faces": {
+            "north": {"texture": "#side", "uv": [4, 0, 12, 16]}, "south": {"texture": "#side", "uv": [4, 0, 12, 16]},
+            "west": {"texture": "#side", "uv": [4, 0, 12, 16]}, "east": {"texture": "#side", "uv": [4, 0, 12, 16]},
+            "up": {"texture": "#end", "uv": [4, 4, 12, 12]}, "down": {"texture": "#end", "uv": [4, 4, 12, 12]}}}]})
+    write(os.path.join(assets, "blockstates", "light_truss.json"), {"variants": {
+        "axis=y": {"model": t}, "axis=z": {"model": t, "x": 90}, "axis=x": {"model": t, "x": 90, "y": 90}}})
+    write(os.path.join(assets, "items", "light_truss.json"), {"model": {"type": "minecraft:model", "model": t}})
+    write(os.path.join(data, MODID, "loot_table/blocks", "light_truss.json"), {
+        "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:light_truss"}],
+                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    lang[f"block.{MODID}.light_truss"] = "Light Truss"
     lang[f"block.{MODID}.billboard"] = "Billboard Panel"
     lang[f"{MODID}.configuration.steadyLights"] = "Steady lights"
     lang[f"{MODID}.configuration.steadyLights.tooltip"] = ("No flickering tubes, blinking lamps or faulty screens, and "
                                                            "billboards hold one frame. For anyone a flashing light troubles.")
     lang[f"{MODID}.configuration.title"] = "CityWorld: Cyberpunk"
-    return ["billboard"]
+    return ["billboard", "light_truss"]
 
 
 def sheet(path, scale=3):

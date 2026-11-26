@@ -2,6 +2,7 @@
   "parent": "cityworld_cyberpunk:block/truck/cab_lower",
   "textures": {
     "panel": "cityworld_cyberpunk:block/clutter/truck_panel_white",
+    "upper": "cityworld_cyberpunk:block/clutter/truck_upper_white",
     "board": "cityworld_cyberpunk:block/clutter/truck_board_white",
     "canopy": "cityworld_cyberpunk:block/clutter/stall_canopy_blue"
   }

@@ -1,0 +1,14 @@
+{
+  "structure": "cityworld_cyberpunk:kiosk/noodle_pair",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise"
+  ],
+  "at": "sidewalk",
+  "odds": 0.12,
+  "count": 1,
+  "count_max": 0
+}

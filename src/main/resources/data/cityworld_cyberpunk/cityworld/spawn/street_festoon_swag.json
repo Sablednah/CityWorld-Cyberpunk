@@ -9,9 +9,9 @@
     "midrise"
   ],
   "at": "facade:7-11",
-  "odds": 0.6,
+  "odds": 0.4,
   "count": 1,
-  "count_max": 3,
+  "count_max": 2,
   "lots": [
     "RoadLot"
   ],

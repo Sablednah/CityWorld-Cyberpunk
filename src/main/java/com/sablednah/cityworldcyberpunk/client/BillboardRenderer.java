@@ -1,7 +1,6 @@
 package com.sablednah.cityworldcyberpunk.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity;
 
@@ -22,15 +21,21 @@ import net.minecraft.world.phys.Vec3;
  * Draws a billboard panel's piece of its screen's picture: the screen is the rectangle of panels this one is in
  * (BillboardBlockEntity.group), the picture one of BillboardAds picked for the screen's shape and place, the frame
  * by the world's clock, so every panel of a screen and every player shows the same one. Full bright. One screen in
- * four has a fault: every few seconds it dips twice (slower than three flashes a second, PLAN.md's rule); with
- * "steady lights" chosen nothing dips and a screen holds its first frame.
+ * three has a fault and glitches out every few seconds, each in its own way: it dips twice, its picture tears
+ * sideways in bands, it takes a colour cast, or it goes dark for a moment (owner, 2026-11-26: "billboards can
+ * sometimes glitch out"). Nothing changes faster than every four ticks (PLAN.md's rule); with "steady lights"
+ * chosen nothing glitches and a screen holds its first frame.
  */
 public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEntity, BillboardRenderer.State> {
 
     public static class State extends BlockEntityRenderState {
         Direction facing = Direction.NORTH;
         Identifier texture;
-        float u0, v0, u1, v1, bright = 1;
+        float u0, v0, u1, v1;
+        /** The glitch, if one is on: red, green and blue (1 is whole), and how far each of four bands is torn sideways. */
+        float red = 1, green = 1, blue = 1;
+        final float[] tear = new float[4];
+        boolean torn;
     }
 
     @Override
@@ -70,17 +75,52 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         state.u1 = (col + fu1) / ad.columns();
         state.v0 = (row + fv0) / ad.rows();
         state.v1 = (row + fv1) / ad.rows();
-        state.bright = steady ? 1 : fault(seed, ms);
+        state.red = state.green = state.blue = 1;
+        state.torn = false;
+        if (!steady)
+            glitch(state, seed, ms, high - 1 - down, (col + 0F) / ad.columns() - state.u0, (col + 1F) / ad.columns() - state.u1);
     }
 
-    /** A faulty screen's brightness: two dips of four ticks, four ticks apart, every few seconds. */
-    static float fault(long seed, long ms) {
+    /**
+     * A faulty screen's glitch at this moment, written into the state: for 800 ms in every five to nine seconds,
+     * in steps of 200 ms (four ticks). {@code row} is the panel's row from the top, so a tear's bands line up
+     * across the screen; a tear never reaches past the frame ({@code roomLeft} is negative, {@code roomRight} positive).
+     */
+    static void glitch(State state, long seed, long ms, int row, float roomLeft, float roomRight) {
         long h = seed * 0xD6E8FEB86659FD93L;
         h ^= h >>> 32;
-        if ((h & 3) != 0)
-            return 1;
-        long cycle = 4000 + ((h >>> 8) & 0xFFF), phase = Math.floorMod(ms + (h >>> 24), cycle);
-        return phase < 200 || (phase >= 400 && phase < 600) ? 0.3F : 1;
+        if (Math.floorMod(h, 3) != 0)
+            return;
+        long cycle = 5000 + ((h >>> 8) & 0xFFF), phase = Math.floorMod(ms + (h >>> 24), cycle);
+        if (phase >= 800)
+            return;
+        int step = (int) (phase / 200), kind = (int) Math.floorMod(h >>> 40, 4);
+        switch (kind) {
+        case 0 -> { // two dips
+            if (step == 0 || step == 2)
+                state.red = state.green = state.blue = 0.3F;
+        }
+        case 1 -> { // the picture tears sideways, each band its own way, anew each step
+            state.torn = true;
+            for (int band = 0; band < 4; band++) {
+                long t = (h + (row * 4L + band) * 0x9E3779B97F4A7C15L + step * 0xC2B2AE3D27D4EB4FL);
+                t ^= t >>> 29;
+                float shift = (Math.floorMod(t, 7) - 3) * 0.06F * (state.u1 - state.u0) * 4;
+                state.tear[band] = Math.max(roomLeft, Math.min(roomRight, shift));
+            }
+        }
+        case 2 -> { // a colour cast, one way and then the other
+            if (step % 2 == 0) {
+                state.green = 0.35F;
+            } else {
+                state.red = 0.35F;
+            }
+        }
+        default -> { // dark, but for the last step
+            if (step < 3)
+                state.red = state.green = state.blue = 0.08F;
+        }
+        }
     }
 
     @Override
@@ -93,22 +133,25 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         pose.mulPose(Axis.YP.rotationDegrees(-state.facing.toYRot()));
         pose.translate(-0.5F, 0, -0.5F);
         float z = 3F / 16F + 0.004F;
-        int c = (int) (state.bright * 255);
+        int r = (int) (state.red * 255), g = (int) (state.green * 255), b = (int) (state.blue * 255);
         collector.submitCustomGeometry(pose, RenderTypes.text(state.texture), (p, vc) -> {
-            // someone in front of it (to the south) has west on their left: the picture's left edge
-            float[][] v = { { 0, 1, state.u0, state.v0 }, { 0, 0, state.u0, state.v1 }, { 1, 0, state.u1, state.v1 },
-                    { 1, 1, state.u1, state.v0 } };
-            for (int pass = 0; pass < 2; pass++) // both ways round: whichever the pipeline keeps
-                for (int k = 0; k < 4; k++) {
-                    float[] q = v[pass == 0 ? k : 3 - k];
-                    vertex(vc, p, q[0], q[1], z, q[2], q[3], c);
-                }
+            // someone in front of it (to the south) has west on their left: the picture's left edge. Whole, or
+            // in four bands from the top when the picture is torn
+            int bands = state.torn ? 4 : 1;
+            for (int band = 0; band < bands; band++) {
+                float top = 1 - band / (float) bands, bottom = 1 - (band + 1) / (float) bands;
+                float vt = state.v0 + (state.v1 - state.v0) * band / bands, vb = state.v0 + (state.v1 - state.v0) * (band + 1) / bands;
+                float du = state.torn ? state.tear[band] : 0;
+                float[][] v = { { 0, top, state.u0 + du, vt }, { 0, bottom, state.u0 + du, vb }, { 1, bottom, state.u1 + du, vb },
+                        { 1, top, state.u1 + du, vt } };
+                for (int pass = 0; pass < 2; pass++) // both ways round: whichever the pipeline keeps
+                    for (int k = 0; k < 4; k++) {
+                        float[] q = v[pass == 0 ? k : 3 - k];
+                        vc.addVertex(p, q[0], q[1], z).setColor(r, g, b, 255).setUv(q[2], q[3]).setLight(LightTexture.FULL_BRIGHT);
+                    }
+            }
         });
         pose.popPose();
-    }
-
-    private static void vertex(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float u, float v, int c) {
-        vc.addVertex(p, x, y, z).setColor(c, c, c, 255).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
     }
 
     @Override

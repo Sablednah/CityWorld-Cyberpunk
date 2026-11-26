@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "counter": "cityworld_cyberpunk:block/clutter/kiosk_counter",
+    "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "inside": "cityworld_cyberpunk:block/clutter/kiosk_inside",
+    "light": "cityworld_cyberpunk:block/clutter/stall_light",
+    "particle": "#wall"
+  },
+  "elements": [
+    {
+      "from": [
+        -5,
+        12.5,
+        -5
+      ],
+      "to": [
+        0,
+        13.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#canopy",
+          "uv": [
+            0,
+            0,
+            16,
+            9
+          ]
+        }
+      }
+    }
+  ]
+}

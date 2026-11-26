@@ -2,6 +2,10 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
+    "counter": "cityworld_cyberpunk:block/clutter/kiosk_counter",
+    "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "inside": "cityworld_cyberpunk:block/clutter/kiosk_inside",
+    "light": "cityworld_cyberpunk:block/clutter/stall_light",
     "particle": "#wall"
   },
   "elements": [

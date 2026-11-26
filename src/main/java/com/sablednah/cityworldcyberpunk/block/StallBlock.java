@@ -51,7 +51,22 @@ public class StallBlock extends HorizontalDirectionalBlock {
         }
     }
 
+    /** The stall behind this one, where it stands across this one's end: which way it faces, as this one sees it. */
+    public enum Corner implements StringRepresentable {
+        NONE, LEFT, RIGHT;
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+    }
+
     public static final MapCodec<StallBlock> CODEC = simpleCodec(StallBlock::new);
+    /**
+     * A stall behind this one that faces sideways (an L's other arm): this one's counter runs back to meet it, and
+     * stops flush with its face where nothing joins on that side. Left is the west side of a stall facing north.
+     */
+    public static final EnumProperty<Corner> CORNER = EnumProperty.create("corner", Corner.class);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Colour> COLOUR = EnumProperty.create("color", Colour.class);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, EAST = BlockStateProperties.EAST,
@@ -72,7 +87,7 @@ public class StallBlock extends HorizontalDirectionalBlock {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER)
                 .setValue(COLOUR, Colour.RED).setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false)
-                .setValue(WEST, false));
+                .setValue(WEST, false).setValue(CORNER, Corner.NONE));
     }
 
     @Override
@@ -82,7 +97,7 @@ public class StallBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, HALF, COLOUR, NORTH, EAST, SOUTH, WEST);
+        builder.add(FACING, HALF, COLOUR, NORTH, EAST, SOUTH, WEST, CORNER);
     }
 
     public static BooleanProperty side(Direction direction) {
@@ -102,7 +117,16 @@ public class StallBlock extends HorizontalDirectionalBlock {
     private static BlockState joined(BlockState state, BlockGetter level, BlockPos pos) {
         for (Direction d : Direction.Plane.HORIZONTAL)
             state = state.setValue(side(d), joins(state, level.getBlockState(pos.relative(d))));
-        return state;
+        Direction facing = state.getValue(FACING);
+        BlockState behind = level.getBlockState(pos.relative(facing.getOpposite()));
+        Corner corner = Corner.NONE;
+        if (joins(state, behind)) {
+            if (behind.getValue(FACING) == facing.getCounterClockWise())
+                corner = Corner.LEFT;
+            else if (behind.getValue(FACING) == facing.getClockWise())
+                corner = Corner.RIGHT;
+        }
+        return state.setValue(CORNER, corner);
     }
 
     @Override
@@ -127,9 +151,7 @@ public class StallBlock extends HorizontalDirectionalBlock {
         if (direction == (lower ? Direction.UP : Direction.DOWN)
                 && !(neighbour.is(this) && neighbour.getValue(HALF) != state.getValue(HALF)))
             return Blocks.AIR.defaultBlockState();
-        if (direction.getAxis().isHorizontal())
-            return state.setValue(side(direction), joins(state, neighbour));
-        return state;
+        return direction.getAxis().isHorizontal() ? joined(state, level, pos) : state;
     }
 
     @Override

@@ -76,8 +76,8 @@ DISTRICTS = {
                              "white_neon"),
         "building/roof": m("dark_metal_panel", "carbon_panel"),
         "building/floor": m("dark_concrete") + v("polished_blackstone", "polished_deepslate"),
-        "building/trim": m("cyan_neon", "purple_neon", "blue_neon", "carbon_panel", "dark_metal_panel",
-                           "gunmetal_plating", "ribbed_steel"),
+        "building/trim": m("cyan_neon", "purple_neon", "blue_neon", "failing_cyan_neon", "carbon_panel",
+                           "dark_metal_panel", "gunmetal_plating", "ribbed_steel"),
         "building/post": m("steel_post"),
     },
     # the working city: concrete and plating, more colour in the lights
@@ -88,8 +88,10 @@ DISTRICTS = {
         # (a failing tube among the lit corner columns: it stutters two or three times and holds)
         "building/column": m("ribbed_steel", "gunmetal_plating", "dark_metal_panel", "pink_neon", "green_neon",
                              "failing_pink_neon", "failing_green_neon"),
-        "building/trim": m("pink_neon", "green_neon", "amber_neon", "gunmetal_plating", "ribbed_steel",
-                           "dark_metal_panel", "grimy_tiles", "vent_grille"),
+        # (a failing tube among them: the bands of one building in nine stutter and hold. Owner, 2026-11-26: the
+        # flicker was "very rare" with it on the corner columns alone)
+        "building/trim": m("pink_neon", "green_neon", "amber_neon", "failing_pink_neon", "gunmetal_plating",
+                           "ribbed_steel", "dark_metal_panel", "grimy_tiles", "vent_grille"),
     },
     # the sprawl: run down, patched, rusted
     "lowrise": {
@@ -99,7 +101,7 @@ DISTRICTS = {
         "building/column": m("rusted_ribbed_steel", "ribbed_steel", "patched_sheet_metal", "amber_neon",
                              "failing_amber_neon"),
         "building/trim": m("rusted_ribbed_steel", "patched_sheet_metal", "rusted_panel", "ribbed_steel",
-                           "red_neon", "amber_neon"),
+                           "red_neon", "amber_neon", "failing_amber_neon"),
         "building/roof": m("rusted_ribbed_steel", "patched_sheet_metal", "ribbed_steel"),
         "building/floor": m("stained_concrete", "grimy_tiles"),
     },
@@ -411,12 +413,13 @@ SPAWNS = {
     "street_cable_span_low": spawn(f"{MODID}:cable_bracket[size=0]", "facade:7-10", ["lowrise", "neighborhood", "midrise"],
                                    0.5, 1, 3, run="span", lots=["RoadLot"]),
     # strings of lights (the same span, bulbs on the wire): across the alleys and the poorer streets, overhead
-    "gap_festoon": spawn(f"{MODID}:festoon_bracket", "gap:6", ["lowrise", "neighborhood", "midrise"], 0.8, 2, 4, lift=5,
+    # (dialled back a little, owner 2026-11-26)
+    "gap_festoon": spawn(f"{MODID}:festoon_bracket", "gap:6", ["lowrise", "neighborhood", "midrise"], 0.6, 1, 3, lift=5,
                          run="span"),
-    "street_festoon": spawn(f"{MODID}:festoon_bracket", "facade:7-12", ["lowrise", "neighborhood", "midrise"], 0.85, 3, 7,
+    "street_festoon": spawn(f"{MODID}:festoon_bracket", "facade:7-12", ["lowrise", "neighborhood", "midrise"], 0.65, 2, 5,
                             run="span", lots=["RoadLot"]),
-    "street_festoon_swag": spawn(f"{MODID}:festoon_bracket", "facade:7-11", ["lowrise", "neighborhood", "midrise"], 0.6,
-                                 1, 3, run="span", lots=["RoadLot"], fan=3, spread=4),
+    "street_festoon_swag": spawn(f"{MODID}:festoon_bracket", "facade:7-11", ["lowrise", "neighborhood", "midrise"], 0.4,
+                                 1, 2, run="span", lots=["RoadLot"], fan=3, spread=4),
     "gap_cable_taut": spawn(f"{MODID}:power_cable", "gap:6", SPRAWL, 0.3, 1, 2, row=16, lift=8, run="across"),
     # girders across the gaps, and now and then across a street: somewhere for a sign or a billboard
     # (owner, 2026-11-25: "not seen much horizontal truss": more of them, and at more heights)
@@ -466,11 +469,14 @@ SPAWNS = {
     "market_stall_l_yellow": standing("stall/yellow_l_right_2", "market", ["lowrise"], 0.2, 0, 1),
     # kiosks and food trucks (owner, 2026-11-25): booths with a counter, stools and a name board, singly and in
     # pairs, in the markets and on the pavements; a truck parked among the stalls, its hatch to the street
-    **{f"market_kiosk_{k}": standing(f"kiosk/{k}_{n}", "market", MARKET, 0.2, 0, 1)
-       for k, n in (("noodle", "pair"), ("tea", "single"), ("parts", "single"), ("news", "bare"))},
-    **{f"street_kiosk_{k}": standing(f"kiosk/{k}_{n}", "sidewalk", d, 0.12, 1)
-       for k, n, d in (("noodle", "single", ["midrise", "lowrise"]), ("news", "bare", ["midrise", "highrise", "municipal"]),
-                       ("tea", "single", ["lowrise", "neighborhood"]), ("parts", "bare", ["lowrise", "industrial"]))},
+    # (tea and eats never stand alone, owner 2026-11-26: a pair, three in a row, or a bar round a corner; the
+    # parts and news booths may)
+    **{f"market_kiosk_{n}": standing(f"kiosk/{n}", "market", MARKET, 0.2, 0, 1)
+       for n in ("noodle_pair", "food_pair", "food_corner", "tea_pair", "noodle_triple", "parts_single", "news_bare")},
+    **{f"street_kiosk_{n}": standing(f"kiosk/{n}", "sidewalk", d, 0.12, 1)
+       for n, d in (("noodle_pair", ["midrise", "lowrise"]), ("news_bare", ["midrise", "highrise", "municipal"]),
+                    ("food_pair", ["lowrise", "neighborhood"]), ("tea_pair", ["neighborhood", "midrise"]),
+                    ("parts_bare", ["lowrise", "industrial"]))},
     **{f"market_truck_{c}": standing(f"truck/{c}", "market", MARKET, 0.2, 0, 1) for c in ("blue", "red", "white")},
     "market_crates": spawn(f"{MODID}:crate_stack", "market", ["midrise", "lowrise", "neighborhood"], 0.2, 1, 3),
     "market_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,rotation=*]", "market", ["midrise", "lowrise", "neighborhood"],

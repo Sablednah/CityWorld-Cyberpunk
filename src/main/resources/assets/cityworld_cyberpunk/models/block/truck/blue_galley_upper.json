@@ -1,0 +1,9 @@
+{
+  "parent": "cityworld_cyberpunk:block/truck/galley_upper",
+  "textures": {
+    "panel": "cityworld_cyberpunk:block/clutter/truck_panel_blue",
+    "upper": "cityworld_cyberpunk:block/clutter/truck_upper_blue",
+    "board": "cityworld_cyberpunk:block/clutter/truck_board_blue",
+    "canopy": "cityworld_cyberpunk:block/clutter/stall_canopy_yellow"
+  }
+}

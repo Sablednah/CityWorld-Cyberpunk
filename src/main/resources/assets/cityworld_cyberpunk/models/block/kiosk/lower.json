@@ -4,6 +4,8 @@
   "textures": {
     "counter": "cityworld_cyberpunk:block/clutter/kiosk_counter",
     "steel": "cityworld_cyberpunk:block/clutter/crane_steel",
+    "inside": "cityworld_cyberpunk:block/clutter/kiosk_inside",
+    "light": "cityworld_cyberpunk:block/clutter/stall_light",
     "particle": "#wall"
   },
   "elements": [
@@ -42,38 +44,6 @@
     {
       "from": [
         0,
-        0,
-        15
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wall"
-        },
-        "south": {
-          "texture": "#wall"
-        },
-        "west": {
-          "texture": "#wall"
-        },
-        "east": {
-          "texture": "#wall"
-        },
-        "up": {
-          "texture": "#wall"
-        },
-        "down": {
-          "texture": "#wall"
-        }
-      }
-    },
-    {
-      "from": [
-        0,
         12,
         1
       ],
@@ -84,7 +54,13 @@
       ],
       "faces": {
         "up": {
-          "texture": "#counter"
+          "texture": "#counter",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
           "texture": "#steel"

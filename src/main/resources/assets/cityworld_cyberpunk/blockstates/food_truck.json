@@ -1,274 +1,652 @@
 {
   "variants": {
-    "facing=north,half=lower,livery=blue,part=cab": {
+    "back=false,facing=north,half=lower,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_lower"
     },
-    "facing=north,half=upper,livery=blue,part=cab": {
+    "back=true,facing=north,half=lower,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_upper"
     },
-    "facing=north,half=lower,livery=blue,part=body": {
+    "back=true,facing=north,half=upper,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_lower"
+    },
+    "back=true,facing=north,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_upper"
+    },
+    "back=true,facing=north,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_lower"
     },
-    "facing=north,half=upper,livery=blue,part=body": {
+    "back=true,facing=north,half=lower,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_upper"
     },
-    "facing=north,half=lower,livery=blue,part=rear": {
+    "back=true,facing=north,half=upper,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_lower"
     },
-    "facing=north,half=upper,livery=blue,part=rear": {
+    "back=true,facing=north,half=lower,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_upper"
     },
-    "facing=north,half=lower,livery=red,part=cab": {
+    "back=true,facing=north,half=upper,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_lower"
     },
-    "facing=north,half=upper,livery=red,part=cab": {
+    "back=true,facing=north,half=lower,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_upper"
     },
-    "facing=north,half=lower,livery=red,part=body": {
+    "back=true,facing=north,half=upper,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_lower"
+    },
+    "back=true,facing=north,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_upper"
+    },
+    "back=true,facing=north,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_lower"
     },
-    "facing=north,half=upper,livery=red,part=body": {
+    "back=true,facing=north,half=lower,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_upper"
     },
-    "facing=north,half=lower,livery=red,part=rear": {
+    "back=true,facing=north,half=upper,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_lower"
     },
-    "facing=north,half=upper,livery=red,part=rear": {
+    "back=true,facing=north,half=lower,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_upper"
     },
-    "facing=north,half=lower,livery=white,part=cab": {
+    "back=true,facing=north,half=upper,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_lower"
     },
-    "facing=north,half=upper,livery=white,part=cab": {
+    "back=true,facing=north,half=lower,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_upper"
     },
-    "facing=north,half=lower,livery=white,part=body": {
+    "back=true,facing=north,half=upper,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_lower"
+    },
+    "back=true,facing=north,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_upper"
+    },
+    "back=true,facing=north,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_lower"
     },
-    "facing=north,half=upper,livery=white,part=body": {
+    "back=true,facing=north,half=lower,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_upper"
     },
-    "facing=north,half=lower,livery=white,part=rear": {
+    "back=true,facing=north,half=upper,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=lower,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_lower"
     },
-    "facing=north,half=upper,livery=white,part=rear": {
+    "back=true,facing=north,half=lower,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=north,half=upper,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_upper"
     },
-    "facing=east,half=lower,livery=blue,part=cab": {
+    "back=true,facing=north,half=upper,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=blue,part=cab": {
+    "back=true,facing=east,half=lower,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=blue,part=body": {
+    "back=true,facing=east,half=upper,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_lower",
+      "y": 90
+    },
+    "back=true,facing=east,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_upper",
+      "y": 90
+    },
+    "back=true,facing=east,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=blue,part=body": {
+    "back=true,facing=east,half=lower,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=blue,part=rear": {
+    "back=true,facing=east,half=upper,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=blue,part=rear": {
+    "back=true,facing=east,half=lower,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=red,part=cab": {
+    "back=true,facing=east,half=upper,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=red,part=cab": {
+    "back=true,facing=east,half=lower,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=red,part=body": {
+    "back=true,facing=east,half=upper,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_lower",
+      "y": 90
+    },
+    "back=true,facing=east,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_upper",
+      "y": 90
+    },
+    "back=true,facing=east,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=red,part=body": {
+    "back=true,facing=east,half=lower,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=red,part=rear": {
+    "back=true,facing=east,half=upper,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=red,part=rear": {
+    "back=true,facing=east,half=lower,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=white,part=cab": {
+    "back=true,facing=east,half=upper,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=white,part=cab": {
+    "back=true,facing=east,half=lower,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=white,part=body": {
+    "back=true,facing=east,half=upper,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_lower",
+      "y": 90
+    },
+    "back=true,facing=east,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_upper",
+      "y": 90
+    },
+    "back=true,facing=east,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=white,part=body": {
+    "back=true,facing=east,half=lower,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_upper",
       "y": 90
     },
-    "facing=east,half=lower,livery=white,part=rear": {
+    "back=true,facing=east,half=upper,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=lower,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_lower",
       "y": 90
     },
-    "facing=east,half=upper,livery=white,part=rear": {
+    "back=true,facing=east,half=lower,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=east,half=upper,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_upper",
       "y": 90
     },
-    "facing=south,half=lower,livery=blue,part=cab": {
+    "back=true,facing=east,half=upper,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=blue,part=cab": {
+    "back=true,facing=south,half=lower,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=blue,part=body": {
+    "back=true,facing=south,half=upper,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_lower",
+      "y": 180
+    },
+    "back=true,facing=south,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_upper",
+      "y": 180
+    },
+    "back=true,facing=south,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=blue,part=body": {
+    "back=true,facing=south,half=lower,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=blue,part=rear": {
+    "back=true,facing=south,half=upper,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=blue,part=rear": {
+    "back=true,facing=south,half=lower,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=red,part=cab": {
+    "back=true,facing=south,half=upper,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=red,part=cab": {
+    "back=true,facing=south,half=lower,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=red,part=body": {
+    "back=true,facing=south,half=upper,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_lower",
+      "y": 180
+    },
+    "back=true,facing=south,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_upper",
+      "y": 180
+    },
+    "back=true,facing=south,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=red,part=body": {
+    "back=true,facing=south,half=lower,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=red,part=rear": {
+    "back=true,facing=south,half=upper,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=red,part=rear": {
+    "back=true,facing=south,half=lower,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=white,part=cab": {
+    "back=true,facing=south,half=upper,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=white,part=cab": {
+    "back=true,facing=south,half=lower,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=white,part=body": {
+    "back=true,facing=south,half=upper,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_lower",
+      "y": 180
+    },
+    "back=true,facing=south,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_upper",
+      "y": 180
+    },
+    "back=true,facing=south,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=white,part=body": {
+    "back=true,facing=south,half=lower,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_upper",
       "y": 180
     },
-    "facing=south,half=lower,livery=white,part=rear": {
+    "back=true,facing=south,half=upper,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=lower,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_lower",
       "y": 180
     },
-    "facing=south,half=upper,livery=white,part=rear": {
+    "back=true,facing=south,half=lower,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=south,half=upper,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_upper",
       "y": 180
     },
-    "facing=west,half=lower,livery=blue,part=cab": {
+    "back=true,facing=south,half=upper,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=blue,part=cab": {
+    "back=true,facing=west,half=lower,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=blue,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/blue_cab_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=blue,part=body": {
+    "back=true,facing=west,half=upper,livery=blue,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_lower",
+      "y": 270
+    },
+    "back=true,facing=west,half=lower,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/blue_galley_upper",
+      "y": 270
+    },
+    "back=true,facing=west,half=upper,livery=blue,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=blue,part=body": {
+    "back=true,facing=west,half=lower,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=blue,part=body": {
       "model": "cityworld_cyberpunk:block/truck/blue_body_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=blue,part=rear": {
+    "back=true,facing=west,half=upper,livery=blue,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=blue,part=rear": {
+    "back=true,facing=west,half=lower,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=blue,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/blue_rear_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=red,part=cab": {
+    "back=true,facing=west,half=upper,livery=blue,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=red,part=cab": {
+    "back=true,facing=west,half=lower,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=red,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/red_cab_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=red,part=body": {
+    "back=true,facing=west,half=upper,livery=red,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_lower",
+      "y": 270
+    },
+    "back=true,facing=west,half=lower,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/red_galley_upper",
+      "y": 270
+    },
+    "back=true,facing=west,half=upper,livery=red,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=red,part=body": {
+    "back=true,facing=west,half=lower,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=red,part=body": {
       "model": "cityworld_cyberpunk:block/truck/red_body_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=red,part=rear": {
+    "back=true,facing=west,half=upper,livery=red,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=red,part=rear": {
+    "back=true,facing=west,half=lower,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=red,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/red_rear_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=white,part=cab": {
+    "back=true,facing=west,half=upper,livery=red,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=white,part=cab": {
+    "back=true,facing=west,half=lower,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=white,part=cab": {
       "model": "cityworld_cyberpunk:block/truck/white_cab_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=white,part=body": {
+    "back=true,facing=west,half=upper,livery=white,part=cab": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_lower",
+      "y": 270
+    },
+    "back=true,facing=west,half=lower,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/white_galley_upper",
+      "y": 270
+    },
+    "back=true,facing=west,half=upper,livery=white,part=galley": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=white,part=body": {
+    "back=true,facing=west,half=lower,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=white,part=body": {
       "model": "cityworld_cyberpunk:block/truck/white_body_upper",
       "y": 270
     },
-    "facing=west,half=lower,livery=white,part=rear": {
+    "back=true,facing=west,half=upper,livery=white,part=body": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=lower,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_lower",
       "y": 270
     },
-    "facing=west,half=upper,livery=white,part=rear": {
+    "back=true,facing=west,half=lower,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
+    },
+    "back=false,facing=west,half=upper,livery=white,part=rear": {
       "model": "cityworld_cyberpunk:block/truck/white_rear_upper",
       "y": 270
+    },
+    "back=true,facing=west,half=upper,livery=white,part=rear": {
+      "model": "cityworld_cyberpunk:block/truck/empty"
     }
   }
 }

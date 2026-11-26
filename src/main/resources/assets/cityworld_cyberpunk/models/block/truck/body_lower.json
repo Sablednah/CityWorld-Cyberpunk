@@ -8,6 +8,7 @@
     "wheel": "cityworld_cyberpunk:block/clutter/truck_wheel",
     "lamp": "cityworld_cyberpunk:block/clutter/truck_lamp",
     "tail": "cityworld_cyberpunk:block/clutter/truck_tail",
+    "door": "cityworld_cyberpunk:block/clutter/truck_door",
     "light": "cityworld_cyberpunk:block/clutter/stall_light",
     "particle": "#panel"
   },
@@ -15,44 +16,76 @@
     {
       "from": [
         0,
-        4,
+        5,
         1
       ],
       "to": [
         16,
         16,
-        21
+        16
       ],
       "faces": {
         "north": {
-          "texture": "#panel"
-        },
-        "south": {
-          "texture": "#panel"
-        },
-        "west": {
-          "texture": "#panel"
-        },
-        "east": {
-          "texture": "#panel"
-        },
-        "up": {
-          "texture": "#panel"
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            16,
+            11
+          ]
         },
         "down": {
-          "texture": "#panel"
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            16,
+            15
+          ]
         }
       }
     },
     {
       "from": [
-        1,
-        14,
-        -3
+        0,
+        5,
+        16
       ],
       "to": [
-        15,
-        15,
+        16,
+        16,
+        31
+      ],
+      "faces": {
+        "south": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            1,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14.5,
+        -4
+      ],
+      "to": [
+        14,
+        15.5,
         1
       ],
       "faces": {

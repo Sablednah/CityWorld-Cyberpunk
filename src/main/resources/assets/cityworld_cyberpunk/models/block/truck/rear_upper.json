@@ -8,6 +8,7 @@
     "wheel": "cityworld_cyberpunk:block/clutter/truck_wheel",
     "lamp": "cityworld_cyberpunk:block/clutter/truck_lamp",
     "tail": "cityworld_cyberpunk:block/clutter/truck_tail",
+    "door": "cityworld_cyberpunk:block/clutter/truck_door",
     "light": "cityworld_cyberpunk:block/clutter/stall_light",
     "particle": "#panel"
   },
@@ -19,41 +20,233 @@
         1
       ],
       "to": [
-        14,
-        13,
-        21
+        15,
+        16,
+        16
       ],
       "faces": {
         "north": {
-          "texture": "#panel"
-        },
-        "south": {
-          "texture": "#panel"
-        },
-        "west": {
-          "texture": "#panel"
+          "texture": "#upper",
+          "uv": [
+            1,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#panel"
+          "texture": "#upper",
+          "uv": [
+            0,
+            0,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        16
+      ],
+      "to": [
+        15,
+        16,
+        31
+      ],
+      "faces": {
+        "south": {
+          "texture": "#upper",
+          "uv": [
+            0,
+            0,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#upper",
+          "uv": [
+            1,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        1
+      ],
+      "to": [
+        15,
+        24,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#upper",
+          "uv": [
+            1,
+            8,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#upper",
+          "uv": [
+            0,
+            8,
+            15,
+            16
+          ]
         },
         "up": {
-          "texture": "#panel"
+          "texture": "#upper",
+          "uv": [
+            0,
+            1,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        16
+      ],
+      "to": [
+        15,
+        24,
+        31
+      ],
+      "faces": {
+        "south": {
+          "texture": "#upper",
+          "uv": [
+            0,
+            8,
+            15,
+            16
+          ]
         },
-        "down": {
-          "texture": "#panel"
+        "east": {
+          "texture": "#upper",
+          "uv": [
+            1,
+            8,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#upper",
+          "uv": [
+            0,
+            0,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        1,
+        4
+      ],
+      "to": [
+        15.05,
+        22,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#door",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        1,
+        16
+      ],
+      "to": [
+        15.05,
+        22,
+        28
+      ],
+      "faces": {
+        "east": {
+          "texture": "#door",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
         }
       }
     },
     {
       "from": [
         4,
-        13,
+        24,
         6
       ],
       "to": [
-        10,
-        15,
-        12
+        11,
+        27,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        24,
+        19
+      ],
+      "to": [
+        12,
+        28,
+        28
       ],
       "faces": {
         "north": {

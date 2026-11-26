@@ -8,88 +8,213 @@
     "wheel": "cityworld_cyberpunk:block/clutter/truck_wheel",
     "lamp": "cityworld_cyberpunk:block/clutter/truck_lamp",
     "tail": "cityworld_cyberpunk:block/clutter/truck_tail",
+    "door": "cityworld_cyberpunk:block/clutter/truck_door",
     "light": "cityworld_cyberpunk:block/clutter/stall_light",
     "particle": "#panel"
   },
   "elements": [
     {
       "from": [
-        2,
-        4,
+        1,
+        5,
         1
       ],
       "to": [
         16,
         16,
-        21
+        16
       ],
       "faces": {
         "north": {
-          "texture": "#panel"
-        },
-        "south": {
-          "texture": "#panel"
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            15,
+            11
+          ]
         },
         "west": {
-          "texture": "#panel"
-        },
-        "east": {
-          "texture": "#panel"
-        },
-        "up": {
-          "texture": "#panel"
+          "texture": "#panel",
+          "uv": [
+            1,
+            0,
+            16,
+            11
+          ]
         },
         "down": {
-          "texture": "#panel"
+          "texture": "#steel",
+          "uv": [
+            1,
+            0,
+            16,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        5,
+        16
+      ],
+      "to": [
+        16,
+        16,
+        31
+      ],
+      "faces": {
+        "south": {
+          "texture": "#panel",
+          "uv": [
+            1,
+            0,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            15,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            1,
+            1,
+            16,
+            16
+          ]
         }
       }
     },
     {
       "from": [
         0,
-        4,
+        5,
         1
       ],
       "to": [
-        2,
-        7,
-        21
+        1.5,
+        8,
+        16
       ],
       "faces": {
         "north": {
-          "texture": "#steel"
-        },
-        "south": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            14.5,
+            8,
+            16,
+            11
+          ]
         },
         "west": {
-          "texture": "#steel"
-        },
-        "east": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            1,
+            8,
+            16,
+            11
+          ]
         },
         "up": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            0,
+            1,
+            1.5,
+            16
+          ]
         },
         "down": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            1.5,
+            15
+          ]
         }
       }
     },
     {
       "from": [
-        1.9,
-        9,
+        0,
+        5,
+        16
+      ],
+      "to": [
+        1.5,
+        8,
+        31
+      ],
+      "faces": {
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            8,
+            1.5,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            8,
+            15,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            1.5,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            1,
+            1.5,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.9,
+        10,
         3
       ],
       "to": [
-        2,
-        12,
-        7
+        1,
+        13,
+        8
       ],
       "faces": {
         "west": {
-          "texture": "#lamp"
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       },
       "light_emission": 15,
@@ -97,18 +222,24 @@
     },
     {
       "from": [
-        1.9,
-        9,
-        15
+        0.9,
+        10,
+        24
       ],
       "to": [
-        2,
-        12,
-        19
+        1,
+        13,
+        29
       ],
       "faces": {
         "west": {
-          "texture": "#lamp"
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       },
       "light_emission": 15,
@@ -116,14 +247,14 @@
     },
     {
       "from": [
-        5,
+        4,
         0,
         0
       ],
       "to": [
-        13,
-        8,
-        3
+        14,
+        10,
+        4
       ],
       "faces": {
         "north": {
@@ -160,14 +291,14 @@
     },
     {
       "from": [
-        5,
+        4,
         0,
-        19
+        28
       ],
       "to": [
-        13,
-        8,
-        22
+        14,
+        10,
+        32
       ],
       "faces": {
         "north": {
