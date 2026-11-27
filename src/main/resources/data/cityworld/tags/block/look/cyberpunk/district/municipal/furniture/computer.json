@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:workstation",
+    "cityworld_cyberpunk:laptop",
+    "cityworld_cyberpunk:crt_terminal",
+    "cityworld_cyberpunk:desktop_computer"
+  ]
+}

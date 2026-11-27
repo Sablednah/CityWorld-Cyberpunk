@@ -1,0 +1,201 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "beige": "cityworld_cyberpunk:block/furniture/beige",
+    "tv_static": "cityworld_cyberpunk:block/furniture/tv_static",
+    "screen_tv": "cityworld_cyberpunk:block/furniture/screen_tv",
+    "crt_screen": "cityworld_cyberpunk:block/furniture/crt_screen",
+    "steel_worn": "cityworld_cyberpunk:block/furniture/steel_worn",
+    "particle": "cityworld_cyberpunk:block/furniture/beige"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beige"
+        },
+        "south": {
+          "texture": "#beige"
+        },
+        "west": {
+          "texture": "#beige"
+        },
+        "east": {
+          "texture": "#beige"
+        },
+        "up": {
+          "texture": "#beige"
+        },
+        "down": {
+          "texture": "#beige"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1,
+        2.9
+      ],
+      "to": [
+        12,
+        8,
+        3
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#tv_static",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        2,
+        2.8
+      ],
+      "to": [
+        14,
+        7,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        9,
+        4
+      ],
+      "to": [
+        8,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beige"
+        },
+        "south": {
+          "texture": "#beige"
+        },
+        "west": {
+          "texture": "#beige"
+        },
+        "east": {
+          "texture": "#beige"
+        },
+        "up": {
+          "texture": "#beige"
+        },
+        "down": {
+          "texture": "#beige"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        9.5,
+        3.9
+      ],
+      "to": [
+        7.5,
+        15.5,
+        4
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#screen_tv",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        9,
+        4.5
+      ],
+      "to": [
+        14.5,
+        15,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beige"
+        },
+        "south": {
+          "texture": "#beige"
+        },
+        "west": {
+          "texture": "#beige"
+        },
+        "east": {
+          "texture": "#beige"
+        },
+        "up": {
+          "texture": "#beige"
+        },
+        "down": {
+          "texture": "#beige"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        9.5,
+        4.4
+      ],
+      "to": [
+        14,
+        14.5,
+        4.5
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crt_screen",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}

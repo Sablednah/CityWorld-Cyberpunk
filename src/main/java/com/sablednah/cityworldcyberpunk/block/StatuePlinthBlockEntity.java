@@ -65,9 +65,9 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         if (hologram)
             tag.putBoolean("NoAI", true);
         CompoundTag profile = new CompoundTag();
+        // the id and nothing else: a profile with an id AND a name counts as complete, is never looked up, and
+        // wears a default skin (every statue of the owner while he was in the game, 2026-11-27)
         profile.putIntArray("id", UUIDUtil.uuidToIntArray(who));
-        if (online != null)
-            profile.putString("name", online.getGameProfile().name());
         tag.put("profile", profile);
         tag.putBoolean("immovable", true);
         tag.putBoolean("hide_description", true);

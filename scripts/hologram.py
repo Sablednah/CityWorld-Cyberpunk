@@ -9,12 +9,12 @@ MODID = "cityworld_cyberpunk"
 
 
 def hologram(lang, write, assets, data):
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for y in range(16):
-        for x in range(16):
-            # level lines a quarter of a block apart, and nothing at the edges: laid on every face of a statue of
-            # these by where the face is, the lines run through it unbroken and no block is outlined
-            img.putpixel((x, y), (190, 240, 255, 200) if y % 4 == 0 else (90, 200, 255, 70))
+    # the light laid over a hologram's faces: a thin bright line four times a block and almost nothing between, so
+    # the block's own colours show ("too blue ... thinner, more sparse scan lines", owner 2026-11-27)
+    img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    for y in range(32):
+        for x in range(32):
+            img.putpixel((x, y), (205, 242, 255, 150) if y % 8 == 0 else (120, 210, 255, 20))
     os.makedirs(os.path.join(assets, "textures/block"), exist_ok=True)
     img.save(os.path.join(assets, "textures/block/hologram.png"))
     plate = Image.new("RGBA", (16, 16), (0, 0, 0, 0))

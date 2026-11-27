@@ -58,6 +58,9 @@ public class CyberpunkClient {
         modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
                 com.sablednah.cityworldcyberpunk.client.HoverCarModel.LAYER,
                 com.sablednah.cityworldcyberpunk.client.HoverCarModel::createBodyLayer));
+        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
+                com.sablednah.cityworldcyberpunk.client.HoverCarModel.GLASS,
+                com.sablednah.cityworldcyberpunk.client.HoverCarModel::createGlassLayer));
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)

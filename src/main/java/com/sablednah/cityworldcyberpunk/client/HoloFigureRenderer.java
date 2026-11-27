@@ -39,7 +39,7 @@ public class HoloFigureRenderer extends LivingEntityRenderer<HoloFigureEntity, H
         /** What the player model poses from: a figure standing still. */
         final AvatarRenderState stance = new AvatarRenderState();
         PlayerSkin skin = DefaultPlayerSkin.getDefaultSkin();
-        float alpha = 0.6F;
+        float alpha = 0.42F;
     }
 
     /** The player model, taking this renderer's state. */
@@ -78,7 +78,7 @@ public class HoloFigureRenderer extends LivingEntityRenderer<HoloFigureEntity, H
                 .orElse(DefaultPlayerSkin.getDefaultSkin());
         state.stance.skin = state.skin;
         long ticks = ClientOptions.steady() ? -1 : figure.level().getGameTime();
-        state.alpha = ticks < 0 ? 0.6F : 0.6F + 0.1F * Mth.sin((ticks + figure.getId() * 37) * (Mth.TWO_PI / 120F));
+        state.alpha = ticks < 0 ? 0.42F : 0.42F + 0.07F * Mth.sin((ticks + figure.getId() * 37) * (Mth.TWO_PI / 120F));
     }
 
     @Override
@@ -99,7 +99,7 @@ public class HoloFigureRenderer extends LivingEntityRenderer<HoloFigureEntity, H
 
     @Override
     protected int getModelTint(State state) {
-        return ARGB.color(Mth.clamp((int) (state.alpha * 255), 0, 255), 120, 215, 255);
+        return ARGB.color(Mth.clamp((int) (state.alpha * 255), 0, 255), 150, 222, 255);
     }
 
     @Override

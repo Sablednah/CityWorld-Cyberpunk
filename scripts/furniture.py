@@ -26,19 +26,25 @@ S6 = ("north", "south", "west", "east", "up", "down")
 # id, name, the tier, the box (collision and outline), light
 FURNITURE = [
     dict(id="plastic_chair", name="Plastic Chair", box=(3, 0, 3, 13, 9.5, 13), light=0, own_model=True),
-    dict(id="folding_table", name="Folding Table", box=(0, 0, 0, 16, 14.5, 16), light=0, own_model=True),
+    dict(id="folding_table", name="Folding Table", box=(0, 0, 0, 16, 16, 16), light=0, own_model=True),
     dict(id="worn_sofa", name="Worn Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True),
-    dict(id="metal_desk", name="Steel Desk with Terminal", box=(0, 0, 1, 16, 13.5, 15), light=5, own_model=True),
+    dict(id="metal_desk", name="Steel Desk", box=(0, 0, 1, 16, 16, 15), light=0, own_model=True),
     dict(id="metal_locker", name="Dented Locker", box=(1, 0, 4, 15, 16, 16), light=0, own_model=True),
-    dict(id="old_tv", name="Old Television", box=(2, 0, 3, 14, 15, 13), light=6, own_model=True),
+    dict(id="old_tv", name="Old Television", box=(2.5, 0, 4, 13.5, 9, 13), light=6, own_model=True),
     dict(id="office_chair", name="Office Chair", box=(3.5, 0, 3.5, 12.5, 9, 12.5), light=0, own_model=True),
-    dict(id="glass_table", name="Glass Table", box=(0, 0, 0, 16, 13.5, 16), light=0, own_model=True),
+    dict(id="glass_table", name="Glass Table", box=(0, 0, 0, 16, 16, 16), light=0, own_model=True),
     dict(id="leather_sofa", name="Leather Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True),
-    dict(id="executive_desk", name="Executive Desk", box=(0, 0, 1, 16, 14, 15), light=7, own_model=True),
+    dict(id="executive_desk", name="Executive Desk", box=(0, 0, 1, 16, 16, 15), light=0, own_model=True),
     dict(id="sleek_cabinet", name="Composite Cabinet", box=(0, 0, 3, 16, 16, 16), light=0, own_model=True),
     dict(id="wall_screen", name="Wall Screen", box=(0, 2, 14, 16, 13, 16), light=9, own_model=True),
     dict(id="server_rack", name="Server Rack", box=(1, 0, 2, 15, 24, 16), light=4, own_model=True),
     dict(id="laptop", name="Laptop", box=(3, 0, 5, 13, 1, 12), light=5, own_model=True),
+    # computers are their own blocks, stood on a desk (owner, 2026-11-27: built into the desks, "lamps and candles
+    # ON the table are inside the computer"; "can then use computer as decor elsewhere")
+    dict(id="crt_terminal", name="Terminal", box=(4, 0, 2.5, 12, 7.5, 14), light=5, own_model=True),
+    dict(id="desktop_computer", name="Old Computer", box=(2, 0, 1.5, 14, 10, 14), light=5, own_model=True),
+    dict(id="workstation", name="Workstation", box=(1, 0, 3, 15, 6.5, 12), light=7, own_model=True),
+    dict(id="tv_stack", name="Stack of Televisions", box=(1, 0, 3, 15, 16, 13), light=8, own_model=True),
 ]
 
 # CityWorld's pools, by tier: role -> pieces. "#..." keeps CityWorld's own pool in the mix (a tag may name a tag).
@@ -50,8 +56,11 @@ FURNITURE_POOLS = {
         "furniture/desk": ["metal_desk"],
         "furniture/cabinet": ["metal_locker"],
         "furniture/wardrobe": ["metal_locker"],
-        "decor/floor": ["#cityworld:decor/floor", "old_tv", "crate_stack"],
-        "decor/surface": ["#cityworld:decor/surface"],
+        "furniture/computer": ["crt_terminal", "desktop_computer"],
+        "decor/desk": ["#cityworld:decor/desk", "crt_terminal", "desktop_computer"],
+        "decor/floor": ["#cityworld:decor/floor", "crate_stack", "tv_stack"],
+        # a television stands on something (it was a floor piece: "tv on the floor")
+        "decor/surface": ["#cityworld:decor/surface", "old_tv"],
         "decor/wall": ["#cityworld:decor/wall"],
     },
     "sleek": {
@@ -62,6 +71,8 @@ FURNITURE_POOLS = {
         "furniture/cabinet": ["sleek_cabinet"],
         "furniture/drawer": ["sleek_cabinet"],
         "furniture/wardrobe": ["sleek_cabinet"],
+        "furniture/computer": ["workstation", "laptop"],
+        "decor/desk": ["#cityworld:decor/desk", "workstation", "laptop"],
         "decor/floor": ["#cityworld:decor/floor", "server_rack"],
         "decor/surface": ["#cityworld:decor/surface", "laptop"],
         "decor/wall": ["#cityworld:decor/wall", "wall_screen"],
@@ -79,6 +90,15 @@ def mix(a, b, t):
 
 def texture(kind):
     rnd = random.Random("furniture-" + kind)
+    if kind == "keyboard":  # 64 to the block: a key is a sixteenth of one ("keyboard's buttons are chunky")
+        img = Image.new("RGBA", (64, 64), (38, 38, 42, 255))
+        for ky in range(1, 64, 4):
+            for kx in range(1, 64, 4):
+                c = shade((104, 106, 112), rnd.randint(-8, 8))
+                for dy in range(3):
+                    for dx in range(3):
+                        img.putpixel((kx + dx, ky + dy), shade(c, -14 if dy == 2 else 0) + (255,))
+        return img
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
 
     def put(x, y, c, a=255):
@@ -296,47 +316,67 @@ def models():
                           [box((x, 0, z, x + 1, 8, z + 1), "#steel_worn") for x in (3, 12) for z in (3, 12)]
                           + [box((3, 8, 3, 13, 9.5, 13), "#plastic"), box((3, 9.5, 12, 13, 18, 13), "#plastic")])
     m["folding_table"] = (["laminate", "steel_worn"], None,
-                          legs("#steel_worn", 13) + [box((1, 6, 7.5, 15, 7, 8.5), "#steel_worn"),
-                                                     box((0, 13, 0, 16, 14.5, 16), "#laminate")])
+                          # (a brace between each pair of legs and a stretcher joining the two: the one bar
+                          # it had ran down the middle and met nothing)
+                          legs("#steel_worn", 14.5) + [box((1, 6, 2, 2, 7, 14), "#steel_worn"),
+                                                       box((14, 6, 2, 15, 7, 14), "#steel_worn"),
+                                                       box((2, 6, 7.5, 14, 7, 8.5), "#steel_worn"),
+                                                       box((0, 14.5, 0, 16, 16, 16), "#laminate")])
     m["worn_sofa"] = (["fabric_worn", "crate_dark"], None,
                       [box((0, 0, 2, 16, 2, 15), "#crate_dark"), box((0, 2, 2, 16, 6, 15), "#fabric_worn"),
                        box((0.5, 6, 2, 15.5, 8, 12), "#fabric_worn"), box((0, 6, 12, 16, 15, 15), "#fabric_worn")])
-    m["metal_desk"] = (["steel_worn", "beige", "crt_screen", "keyboard"], None,
-                       [box((0, 12, 1, 16, 13.5, 15), "#steel_worn"), box((0, 0, 2, 1.5, 12, 14), "#steel_worn"),
-                        box((14.5, 0, 2, 16, 12, 14), "#steel_worn"), box((1.5, 4, 13, 14.5, 12, 14), "#steel_worn"),
-                        box((10, 5, 2, 14.5, 12, 13), "#steel_worn"),
-                        box((4, 13.5, 7, 12, 21, 14), "#beige"), box((6, 13.5, 6, 10, 14.5, 7), "#beige"),
-                        screen((4.5, 14, 6.9, 11.5, 20.5, 7), "#crt_screen", (1, 1, 15, 15)),
-                        box((4, 13.5, 2.5, 12, 14.2, 5.5), "#beige", up="#keyboard")])
+    # a desk's top is the top of its cell, so what stands on it (in the cell above) stands ON it
+    m["metal_desk"] = (["steel_worn"], None,
+                       [box((0, 14.5, 1, 16, 16, 15), "#steel_worn"), box((0, 0, 2, 1.5, 14.5, 14), "#steel_worn"),
+                        box((14.5, 0, 2, 16, 14.5, 14), "#steel_worn"), box((1.5, 5, 13, 14.5, 14.5, 14), "#steel_worn"),
+                        box((10, 6, 2, 14.5, 14.5, 13), "#steel_worn")])
+    m["crt_terminal"] = (["beige", "crt_screen", "keyboard"], None,
+                         [box((4, 0, 7, 12, 7.5, 14), "#beige"), box((6, 0, 6, 10, 1, 7), "#beige"),
+                          screen((4.5, 0.5, 6.9, 11.5, 7, 7), "#crt_screen", (1, 1, 15, 15)),
+                          box((4, 0, 2.5, 12, 0.7, 5.5), "#beige", up="#keyboard")])
+    m["desktop_computer"] = (["beige", "crt_screen", "keyboard"], None,
+                             [box((2, 0, 6, 14, 3, 14), "#beige"), box((4, 3, 7, 12, 10, 13.5), "#beige"),
+                              screen((4.5, 3.5, 6.9, 11.5, 9.5, 7), "#crt_screen", (1, 1, 15, 15)),
+                              box((3, 0, 1.5, 13, 0.7, 4.5), "#beige", up="#keyboard")])
     m["metal_locker"] = (["locker_front", "locker_side"], None,
                          [box((1, 0, 4, 15, 16, 16), "#locker_side", north="#locker_front")])
     m["old_tv"] = (["crate_dark", "beige", "tv_static", "steel_worn"], None,
-                   [box((2, 0, 3, 14, 6, 13), "#crate_dark"), box((2.5, 6, 4, 13.5, 15, 13), "#beige"),
-                    screen((3.5, 7, 3.9, 11.5, 14, 4), "#tv_static", (2, 2, 14, 14)),
-                    box((12, 8, 3.8, 13, 13, 4), "#steel_worn", faces=("north",)),
-                    box((6, 15, 8, 6.4, 22, 8.4), "#steel_worn"), box((9.6, 15, 8, 10, 21, 8.4), "#steel_worn")])
+                   [box((2.5, 0, 4, 13.5, 9, 13), "#beige"),
+                    screen((3.5, 1, 3.9, 11.5, 8, 4), "#tv_static", (2, 2, 14, 14)),
+                    box((12, 2, 3.8, 13, 7, 4), "#steel_worn", faces=("north",)),
+                    box((6, 9, 8, 6.4, 16, 8.4), "#steel_worn"), box((9.6, 9, 8, 10, 15, 8.4), "#steel_worn")])
+    m["tv_stack"] = (["beige", "tv_static", "screen_tv", "crt_screen", "steel_worn"], None,
+                     [box((1, 0, 3, 15, 9, 13), "#beige"),
+                      screen((2, 1, 2.9, 12, 8, 3), "#tv_static", (2, 2, 14, 14)),
+                      box((13, 2, 2.8, 14, 7, 3), "#steel_worn", faces=("north",)),
+                      box((1.5, 9, 4, 8, 16, 12), "#beige"),
+                      screen((2, 9.5, 3.9, 7.5, 15.5, 4), "#screen_tv", (0, 0, 16, 16)),
+                      box((8.5, 9, 4.5, 14.5, 15, 12), "#beige"),
+                      screen((9, 9.5, 4.4, 14, 14.5, 4.5), "#crt_screen", (1, 1, 15, 15))])
     m["office_chair"] = (["leather", "chrome", "black_gloss"], None,
                          [box((3, 0, 7.5, 13, 1, 8.5), "#black_gloss"), box((7.5, 0, 3, 8.5, 1, 13), "#black_gloss"),
                           box((7.25, 1, 7.25, 8.75, 7, 8.75), "#chrome"), box((3.5, 7, 3.5, 12.5, 9, 12.5), "#leather"),
                           box((4, 9.5, 11.5, 12, 19, 13), "#leather"), box((7.5, 9, 12.2, 8.5, 10, 13.2), "#chrome"),
                           box((2.5, 9, 5, 3.5, 12, 11), "#black_gloss"), box((12.5, 9, 5, 13.5, 12, 11), "#black_gloss")])
     m["glass_table"] = (["glass_top", "chrome"], "minecraft:translucent",
-                        legs("#chrome", 12.5) + [box((1, 11.5, 1.2, 15, 12.5, 1.8), "#chrome"),
-                                                 box((1, 11.5, 14.2, 15, 12.5, 14.8), "#chrome"),
-                                                 box((0, 12.5, 0, 16, 13.5, 16), "#glass_top")])
+                        legs("#chrome", 15) + [box((1, 14, 1.2, 15, 15, 1.8), "#chrome"),
+                                               box((1, 14, 14.2, 15, 15, 14.8), "#chrome"),
+                                               box((0, 15, 0, 16, 16, 16), "#glass_top")])
     m["leather_sofa"] = (["leather", "chrome"], None,
                          [box((x, 0, z, x + 1, 2, z + 1), "#chrome") for x in (1, 14) for z in (3, 13)]
                          + [box((0, 2, 2, 16, 6, 15), "#leather"), box((0.5, 6, 2, 15.5, 8, 12), "#leather"),
                             box((0, 6, 12, 16, 14, 15), "#leather")])
-    m["executive_desk"] = (["black_gloss", "chrome", "screen_ui", "keyboard"], None,
-                           [box((0, 12.5, 1, 16, 14, 15), "#black_gloss"), box((0, 0, 2, 1, 12.5, 14), "#black_gloss"),
-                            box((15, 0, 2, 16, 12.5, 14), "#black_gloss"), box((1, 3, 13, 15, 12.5, 13.5), "#black_gloss"),
-                            box((7, 14, 10.5, 9, 15.5, 12), "#chrome"),
-                            box((1, 15, 10.7, 7.8, 20.5, 11.2), "#black_gloss"),
-                            box((8.2, 15, 10.7, 15, 20.5, 11.2), "#black_gloss"),
-                            screen((1.3, 15.3, 10.6, 7.5, 20.2, 10.7), "#screen_ui", (0, 0, 9, 8)),
-                            screen((8.5, 15.3, 10.6, 14.7, 20.2, 10.7), "#screen_ui", (7, 8, 16, 16)),
-                            box((5, 14, 3, 11, 14.4, 5.5), "#black_gloss", up="#keyboard")])
+    m["executive_desk"] = (["black_gloss", "chrome"], None,
+                           [box((0, 14.5, 1, 16, 16, 15), "#black_gloss"), box((0, 0, 2, 1, 14.5, 14), "#black_gloss"),
+                            box((15, 0, 2, 16, 14.5, 14), "#black_gloss"), box((1, 4, 13, 15, 14.5, 13.5), "#black_gloss"),
+                            box((1, 13.5, 2, 15, 14.5, 2.5), "#chrome")])
+    m["workstation"] = (["black_gloss", "chrome", "screen_ui", "keyboard"], None,
+                        [box((7, 0, 10.5, 9, 1.5, 12), "#chrome"),
+                         box((1, 1, 10.7, 7.8, 6.5, 11.2), "#black_gloss"),
+                         box((8.2, 1, 10.7, 15, 6.5, 11.2), "#black_gloss"),
+                         screen((1.3, 1.3, 10.6, 7.5, 6.2, 10.7), "#screen_ui", (0, 0, 9, 8)),
+                         screen((8.5, 1.3, 10.6, 14.7, 6.2, 10.7), "#screen_ui", (7, 8, 16, 16)),
+                         box((5, 0, 3, 11, 0.4, 5.5), "#black_gloss", up="#keyboard")])
     m["sleek_cabinet"] = (["white", "cabinet_front", "chrome"], None,
                           [box((0, 1, 3, 16, 16, 16), "#white", north="#cabinet_front"),
                            box((1, 0, 4, 15, 1, 15), "#chrome")])
@@ -350,7 +390,8 @@ def models():
                          screen((1, 0, 2, 15, 16, 2), "#rack_front", (1, 0, 15, 16)),
                          screen((1, 16, 2, 15, 26, 2), "#rack_front", (1, 0, 15, 10))])
     m["laptop"] = (["black_gloss", "keyboard", "screen_ui"], None,
-                   [box((3, 0, 5, 13, 0.8, 12), "#black_gloss", up="#keyboard"),
+                   [box((3, 0, 5, 13, 0.8, 12), "#black_gloss"),
+                    box((3.5, 0.8, 7, 12.5, 0.85, 11), "#keyboard", faces=("up",), uv={"up": (0, 0, 9, 4)}),
                     box((3, 0.8, 11.5, 13, 8, 12.2), "#black_gloss"),
                     screen((3.5, 1.3, 11.4, 12.5, 7.5, 11.5), "#screen_ui")])
     return m

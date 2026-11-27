@@ -2,9 +2,9 @@
   "trade": "cartographer",
   "name": "Screens & Sets",
   "share": 0.7,
-  "counter": "cityworld_cyberpunk:old_tv",
+  "counter": "cityworld_cyberpunk:metal_desk",
   "wares": [
-    "cityworld_cyberpunk:old_tv"
+    "cityworld_cyberpunk:tv_stack"
   ],
   "loot": "cityworld_cyberpunk:chests/shop_cyberdecks",
   "looks": [

@@ -32,10 +32,33 @@
           "texture": "#black_gloss"
         },
         "up": {
-          "texture": "#keyboard"
+          "texture": "#black_gloss"
         },
         "down": {
           "texture": "#black_gloss"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        0.8,
+        7
+      ],
+      "to": [
+        12.5,
+        0.85,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#keyboard",
+          "uv": [
+            0,
+            0,
+            9,
+            4
+          ]
         }
       }
     },

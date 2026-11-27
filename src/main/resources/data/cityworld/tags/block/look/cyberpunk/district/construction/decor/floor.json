@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     "#cityworld:decor/floor",
-    "cityworld_cyberpunk:old_tv",
-    "cityworld_cyberpunk:crate_stack"
+    "cityworld_cyberpunk:crate_stack",
+    "cityworld_cyberpunk:tv_stack"
   ]
 }

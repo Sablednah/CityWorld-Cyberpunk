@@ -29,8 +29,11 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A hover car (owner's brief: "maybe sci-fi vehicles in the streets, simple drivable ones, no fuel or anything like
- * that"). Use it to get in; it goes where the driver looks, at a good run, and climbs a kerb or a step by itself.
- * A second player may ride beside the driver. Hit it to pick it up. It needs no fuel and takes no harm.
+ * that"). Use it to get in. It glides: its nose swings round after the driver's look, never at once; it gathers
+ * speed slowly and keeps it when the driver lets go; and through a turn it carries on sideways for a moment
+ * before it bites (owner, 2026-11-27: "a bit harder to control and more glidey (think f-zero drifting)"). It climbs
+ * a kerb or a step by itself. A second player may ride beside the driver. Hit it to pick it up. It needs no fuel
+ * and takes no harm.
  *
  * <p>CityWorld parks them through its vehicle registry (data/cityworld_cyberpunk/cityworld/vehicle/hover_car.json):
  * car parks and kerbs, in one of five paints.</p>
@@ -84,19 +87,45 @@ public class HoverCarEntity extends Mob {
         return getFirstPassenger() instanceof Player player ? player : null;
     }
 
+    /** A tick's push at full throttle, what a tick of gliding keeps of its speed, and of its sideways slide. */
+    private static final double THRUST = 0.026, GLIDE = 0.97, GRIP = 0.9, TOP = 0.85, REVERSE = 0.3;
+    /** How fast the nose follows the driver's look: a share of the angle left, at most this many degrees a tick. */
+    private static final float SWING = 0.14F, SWING_MOST = 5.5F;
+
     @Override
     protected void tickRidden(Player driver, Vec3 input) {
         super.tickRidden(driver, input);
-        setRot(driver.getYRot(), 0);
-        yRotO = yBodyRot = yHeadRot = getYRot();
+        float left = Mth.wrapDegrees(driver.getYRot() - getYRot());
+        setRot(getYRot() + Mth.clamp(left * SWING, -SWING_MOST, SWING_MOST), 0);
+        yBodyRot = yHeadRot = getYRot();
+    }
+
+    @Override
+    public void travel(Vec3 input) {
+        if (!(getControllingPassenger() instanceof Player)) {
+            super.travel(input);
+            return;
+        }
+        // its speed, as so much along its nose and so much across it: the throttle adds to the first, the air takes
+        // a little of both, and the second (a slide) dies quicker than the first
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        double fx = -Mth.sin(yaw), fz = Mth.cos(yaw);
+        Vec3 speed = getDeltaMovement();
+        double along = speed.x * fx + speed.z * fz, across = speed.x * fz + speed.z * -fx;
+        along = Mth.clamp((along + input.z * THRUST) * GLIDE, -REVERSE, TOP);
+        across = (across + input.x * THRUST) * GRIP;
+        setDeltaMovement(fx * along + fz * across, speed.y - 0.08, fz * along - fx * across);
+        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+        if (horizontalCollision)
+            setDeltaMovement(getDeltaMovement().multiply(0.4, 1, 0.4)); // a wall takes most of it
     }
 
     @Override
     protected Vec3 getRiddenInput(Player driver, Vec3 input) {
         float forward = driver.zza;
         if (forward <= 0)
-            forward *= 0.4F; // reversing is slow
-        return new Vec3(driver.xxa * 0.3F, 0, forward);
+            forward *= 0.5F; // braking and reversing are gentler than the throttle
+        return new Vec3(driver.xxa * 0.4F, 0, forward);
     }
 
     @Override
@@ -121,8 +150,9 @@ public class HoverCarEntity extends Mob {
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
         // two seats abreast, the driver on the left
-        float side = getPassengers().indexOf(passenger) <= 0 ? 0.42F : -0.42F;
-        return new Vec3(side, 0.35, 0.1).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        // (on the seats, inside: the model's are half a block either side of its middle and half a block back)
+        float side = getPassengers().indexOf(passenger) <= 0 ? 0.5F : -0.5F;
+        return new Vec3(side, 0.5, -0.5).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
 
     // ---- a thing, not a creature -------------------------------------------------------------------------------

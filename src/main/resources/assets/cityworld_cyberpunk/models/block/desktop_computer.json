@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "beige": "cityworld_cyberpunk:block/furniture/beige",
+    "crt_screen": "cityworld_cyberpunk:block/furniture/crt_screen",
+    "keyboard": "cityworld_cyberpunk:block/furniture/keyboard",
+    "particle": "cityworld_cyberpunk:block/furniture/beige"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        6
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beige"
+        },
+        "south": {
+          "texture": "#beige"
+        },
+        "west": {
+          "texture": "#beige"
+        },
+        "east": {
+          "texture": "#beige"
+        },
+        "up": {
+          "texture": "#beige"
+        },
+        "down": {
+          "texture": "#beige"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        3,
+        7
+      ],
+      "to": [
+        12,
+        10,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beige"
+        },
+        "south": {
+          "texture": "#beige"
+        },
+        "west": {
+          "texture": "#beige"
+        },
+        "east": {
+          "texture": "#beige"
+        },
+        "up": {
+          "texture": "#beige"
+        },
+        "down": {
+          "texture": "#beige"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        3.5,
+        6.9
+      ],
+      "to": [
+        11.5,
+        9.5,
+        7
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crt_screen",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        1.5
+      ],
+      "to": [
+        13,
+        0.7,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beige"
+        },
+        "south": {
+          "texture": "#beige"
+        },
+        "west": {
+          "texture": "#beige"
+        },
+        "east": {
+          "texture": "#beige"
+        },
+        "up": {
+          "texture": "#keyboard"
+        },
+        "down": {
+          "texture": "#beige"
+        }
+      }
+    }
+  ]
+}

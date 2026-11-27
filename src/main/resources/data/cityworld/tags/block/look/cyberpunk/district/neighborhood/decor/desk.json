@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#cityworld:decor/desk",
+    "cityworld_cyberpunk:crt_terminal",
+    "cityworld_cyberpunk:desktop_computer"
+  ]
+}

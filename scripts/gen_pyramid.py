@@ -114,9 +114,11 @@ def build():
                 return False  # round the core and its ladder
             return not (tier == 0 and abs(x - 23.5) < 4 and z > 23)  # the way in from the door
 
-        def stand(x, z, block):
+        def stand(x, z, block, on=None):
             if free(x, z):
                 put(x, y, z, block)
+                if on:  # what stands on it: a computer is its own block, in the cell above its desk
+                    put(x, y + 1, z, on)
 
         if tier == 0:
             # the lobby: sofas down both sides with a low table before each pair, a reception desk facing the door
@@ -126,7 +128,8 @@ def build():
                     stand(x, z + 1, piece("leather_sofa", face))
                     stand(x + 2 * inward, z, mod("glass_table") + "[facing=north]")
             for x in range(20, 28):
-                stand(x, 17, piece("executive_desk", "north"))  # the receptionists sit behind it, facing the door
+                # the receptionists sit behind it, facing the door
+                stand(x, 17, piece("executive_desk", "north"), piece("workstation", "north") if x % 2 == 0 else None)
                 if x % 2 == 0:
                     stand(x, 16, piece("office_chair", "south"))
         elif tier < TIERS - 2:
@@ -134,14 +137,15 @@ def build():
             for z in range(lo + 3, hi - 1, 4):
                 for x in range(lo + 1, hi):
                     if (x - lo) % 5 != 0:
-                        stand(x, z, piece("executive_desk", "north"))
+                        stand(x, z, piece("executive_desk", "north"),
+                              piece("laptop" if (x + z) % 4 == 0 else "workstation", "north"))
                         stand(x, z - 1, piece("office_chair", "south"))
             for x in range(lo + 1, hi, 2):
                 stand(x, lo, piece("server_rack", "south"))
         else:
             # the directors: one long glass table, chairs down both sides, sofas at the windows, a screen wall
             for x in range(lo + 2, hi - 1):
-                stand(x, 20, mod("glass_table") + "[facing=north]")
+                stand(x, 20, mod("glass_table") + "[facing=north]", piece("laptop", "north") if x % 3 == 0 else None)
                 stand(x, 19, piece("office_chair", "south"))
                 stand(x, 21, piece("office_chair", "north"))
             for z in range(lo + 1, hi, 3):

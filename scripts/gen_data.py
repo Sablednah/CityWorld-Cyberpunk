@@ -350,8 +350,8 @@ SHOP_KINDS = {
     "arms_dealer": dict(trade="weaponsmith", name="Arms Dealer", wares=[f"{MODID}:metal_locker"]),
     "body_armour": dict(trade="armourer", name="Body Armour", share=0.7, wares=[f"{MODID}:metal_locker"]),
     "synth_threads": dict(trade="draper", name="Synth Threads", share=0.7),
-    "screens": dict(trade="cartographer", name="Screens & Sets", share=0.7, counter=f"{MODID}:old_tv",
-                    wares=[f"{MODID}:old_tv"], loot=f"{MODID}:chests/shop_cyberdecks"),
+    "screens": dict(trade="cartographer", name="Screens & Sets", share=0.7, counter=f"{MODID}:metal_desk",
+                    wares=[f"{MODID}:tv_stack"], loot=f"{MODID}:chests/shop_cyberdecks"),
 }
 LOOT.update({
     "shop_street_doc": junk([("glass_bottle", 14, 1, 4), ("golden_carrot", 8, 1, 3), ("glistering_melon_slice", 8, 1, 3),
@@ -414,20 +414,22 @@ SPAWNS = {
     # ("per"), sign boards between them, lights strung across the street, kiosks on the pavement, boards on the
     # roofs. Every one whole or not at all.
     # (over the windows too, CityWorld 7.4's "windows": these towers are mostly glass)
-    "square_wide": spawn(f"{MODID}:billboard", f"facade:5-{TOP}", SHOPPING, 0.95, 2, 4, row=4, stack=2, per=9,
+    # (2026-11-27, owner: "it is a bit much - still needs to be a lot - maybe 75% of whats there now": every
+    # "per" below is four thirds of what it was)
+    "square_wide": spawn(f"{MODID}:billboard", f"facade:5-{TOP}", SHOPPING, 0.95, 2, 4, row=4, stack=2, per=12,
                          whole=True, windows=True),
-    "square_big": spawn(f"{MODID}:billboard", f"facade:7-{TOP}", SHOPPING, 0.9, 1, 3, row=6, stack=3, per=12,
+    "square_big": spawn(f"{MODID}:billboard", f"facade:7-{TOP}", SHOPPING, 0.9, 1, 3, row=6, stack=3, per=16,
                         whole=True, windows=True),
-    "square_huge": spawn(f"{MODID}:billboard", f"facade:9-{TOP}", SHOPPING, 0.7, 1, 0, row=8, stack=4, per=24,
+    "square_huge": spawn(f"{MODID}:billboard", f"facade:9-{TOP}", SHOPPING, 0.7, 1, 0, row=8, stack=4, per=32,
                          whole=True, windows=True),
-    "square_tall": spawn(f"{MODID}:billboard", f"facade:5-{TOP}", SHOPPING, 0.9, 2, 3, row=2, stack=4, per=12,
+    "square_tall": spawn(f"{MODID}:billboard", f"facade:5-{TOP}", SHOPPING, 0.9, 2, 3, row=2, stack=4, per=16,
                          whole=True, windows=True),
-    "square_square": spawn(f"{MODID}:billboard", f"facade:6-{TOP}", SHOPPING, 0.85, 1, 3, row=3, stack=3, per=12,
+    "square_square": spawn(f"{MODID}:billboard", f"facade:6-{TOP}", SHOPPING, 0.85, 1, 3, row=3, stack=3, per=16,
                            whole=True, windows=True),
     "square_strip": spawn(f"{MODID}:billboard", "facade:4-6", SHOPPING, 0.8, 1, 3, row=2, whole=True),
-    **{f"square_board_{c}": spawn(sign(c), f"facade:4-{TOP}", SHOPPING, 0.7, 1, 2, row=3, stack=2, per=16)
+    **{f"square_board_{c}": spawn(sign(c), f"facade:4-{TOP}", SHOPPING, 0.7, 1, 2, row=3, stack=2, per=21)
        for c in ("pink", "cyan", "amber", "purple")},
-    **{f"square_blade_{c}": spawn(sign(c), f"facade:5-{TOP}", SHOPPING, 0.6, 1, 2, stack=5, per=20)
+    **{f"square_blade_{c}": spawn(sign(c), f"facade:5-{TOP}", SHOPPING, 0.6, 1, 2, stack=5, per=27)
        for c in ("red", "green", "blue", "white")},
     "square_festoon": spawn(f"{MODID}:festoon_bracket", "facade:7-14", SHOPPING, 0.8, 2, 5, run="span",
                             lots=["RoadLot"]),

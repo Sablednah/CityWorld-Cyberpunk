@@ -28,7 +28,7 @@ public final class CyberEntities {
     /** A hover car: two seats, no fuel (entity/HoverCarEntity). Its item stands one where it is used. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.HoverCarEntity>> HOVER_CAR =
             TYPES.registerEntityType("hover_car", com.sablednah.cityworldcyberpunk.entity.HoverCarEntity::new, MobCategory.MISC,
-                    builder -> builder.sized(1.9F, 1.2F).eyeHeight(0.9F).clientTrackingRange(10));
+                    builder -> builder.sized(2.2F, 1.85F).eyeHeight(1.4F).clientTrackingRange(10));
     public static final DeferredItem<SpawnEggItem> HOVER_CAR_ITEM = CyberBlocks.ITEMS.registerItem("hover_car",
             p -> new SpawnEggItem(p.spawnEgg(HOVER_CAR.get()).stacksTo(1)));
 

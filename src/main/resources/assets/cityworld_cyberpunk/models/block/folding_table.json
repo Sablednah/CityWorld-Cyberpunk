@@ -14,7 +14,7 @@
       ],
       "to": [
         2.0,
-        13,
+        14.5,
         2.0
       ],
       "faces": {
@@ -46,7 +46,7 @@
       ],
       "to": [
         2.0,
-        13,
+        14.5,
         15.0
       ],
       "faces": {
@@ -78,7 +78,7 @@
       ],
       "to": [
         15.0,
-        13,
+        14.5,
         2.0
       ],
       "faces": {
@@ -110,7 +110,7 @@
       ],
       "to": [
         15.0,
-        13,
+        14.5,
         15.0
       ],
       "faces": {
@@ -138,10 +138,74 @@
       "from": [
         1,
         6,
-        7.5
+        2
+      ],
+      "to": [
+        2,
+        7,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        },
+        "south": {
+          "texture": "#steel_worn"
+        },
+        "west": {
+          "texture": "#steel_worn"
+        },
+        "east": {
+          "texture": "#steel_worn"
+        },
+        "up": {
+          "texture": "#steel_worn"
+        },
+        "down": {
+          "texture": "#steel_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        6,
+        2
       ],
       "to": [
         15,
+        7,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        },
+        "south": {
+          "texture": "#steel_worn"
+        },
+        "west": {
+          "texture": "#steel_worn"
+        },
+        "east": {
+          "texture": "#steel_worn"
+        },
+        "up": {
+          "texture": "#steel_worn"
+        },
+        "down": {
+          "texture": "#steel_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        6,
+        7.5
+      ],
+      "to": [
+        14,
         7,
         8.5
       ],
@@ -169,12 +233,12 @@
     {
       "from": [
         0,
-        13,
+        14.5,
         0
       ],
       "to": [
         16,
-        14.5,
+        16,
         16
       ],
       "faces": {

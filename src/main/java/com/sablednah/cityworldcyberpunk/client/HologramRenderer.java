@@ -94,9 +94,9 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         pose.pushPose();
         pose.translate(dx, 0, 0);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS), (p, vc) -> {
-            // the block's own picture, faint and blue: enough to tell brick from glass
+            // the block's own picture, see-through and only a little cooled: its colours are still its own
             for (BakedQuad quad : state.quads)
-                vc.putBulkData(p, quad, 0.45F, 0.85F, 1.0F, a * 0.55F, 0xF000F0, OverlayTexture.NO_OVERLAY);
+                vc.putBulkData(p, quad, 0.8F, 0.94F, 1.0F, a * 0.9F, 0xF000F0, OverlayTexture.NO_OVERLAY);
             // and over it the light itself: bright scan lines that run level through every block of the thing,
             // laid on each face by where it is, so a statue's lines do not break at its blocks' edges
             if (state.u1 > state.u0)
@@ -106,7 +106,7 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
                         var at = quad.position(k);
                         float across = side.getAxis() == Direction.Axis.X ? at.z() : at.x();
                         float down = side.getAxis() == Direction.Axis.Y ? at.z() : 1 - at.y();
-                        vc.addVertex(p, at.x(), at.y(), at.z()).setColor(0.55F, 0.92F, 1.0F, a)
+                        vc.addVertex(p, at.x(), at.y(), at.z()).setColor(0.8F, 0.95F, 1.0F, a)
                                 .setUv(Mth.lerp(Mth.clamp(across, 0, 1), state.u0, state.u1),
                                         Mth.lerp(Mth.clamp(down, 0, 1), state.v0, state.v1))
                                 .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0)

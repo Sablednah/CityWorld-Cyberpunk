@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#cityworld:decor/surface",
+    "cityworld_cyberpunk:old_tv",
     "cityworld_cyberpunk:laptop"
   ]
 }
