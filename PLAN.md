@@ -416,8 +416,10 @@ names and skins. A holographic one is the same statue through the hologram block
   Not built: a statue made of blocks from the skin's pixels (that needs the server to fetch the image), and a
   holographic one (a mannequin is an entity, not blocks).
 - **Hover car** (`entity/HoverCarEntity`): ridden the way a saddled horse is (it goes where the driver looks), two
-  seats, climbs a block, no fuel, takes no harm; hit it to pick it up. Five paints. **Not driven by me**: the
-  dev client's script cannot hold a key down.
+  seats, climbs a block, no fuel, takes no harm; hit it to pick it up. Five paints. Mounted by command in the dev
+  client (the view from the seat is right); **not driven by me**: its script cannot hold a key down. CityWorld
+  parks them: the world's settings raise `roads.vehicles` to three a car-park chunk and three a district's kerbs
+  (its default of one each was set for Immersive Vehicles' heavy ones); two seen in their bays in a car park.
 
 ## 7. The world, as generated tonight
 

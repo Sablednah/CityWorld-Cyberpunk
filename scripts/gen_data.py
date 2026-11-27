@@ -244,7 +244,11 @@ SETTINGS = {
         # go from about 15% of the land to 5%. The deep oceans are made rarer too (about 2% from 6%).
         "oceans": {"seas": 0.8, "rarity": 0.62},
     },
-    "roads": {"skybridges": True},
+    # hover cars are light (one small mob each), so more of them are parked than CityWorld's cautious default of
+    # one a car-park chunk and one a district's kerbs, which was set for Immersive Vehicles' heavy ones. (With
+    # one of the big vehicle mods installed as well, these numbers park its vehicles too.)
+    "roads": {"skybridges": True, "vehicles": {"enabled": True, "carParkVehicles": 3, "oddsOfParkedVehicle": 0.6,
+                                               "streetVehicles": 3, "oddsOfStreetVehicle": 0.6}},
     # a ruin smoulders in a spot or two rather than burning from end to end (decay.oddsOfDecayFire; CityWorld's
     # default is about one rubble pile in four)
     "decay": {"oddsOfDecayFire": 0.03},

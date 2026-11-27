@@ -58,7 +58,14 @@
     }
   },
   "roads": {
-    "skybridges": true
+    "skybridges": true,
+    "vehicles": {
+      "enabled": true,
+      "carParkVehicles": 3,
+      "oddsOfParkedVehicle": 0.6,
+      "streetVehicles": 3,
+      "oddsOfStreetVehicle": 0.6
+    }
   },
   "decay": {
     "oddsOfDecayFire": 0.03
