@@ -728,7 +728,7 @@ KINDS = {
         "placement": {"kind": "site", "odds": 0.3, "count": 1, "width": [3, 4]},
         "floors": {"above": [30, 46], "height": 4, "ground_height": 7},
         "walls": {"inset": 1, "flat": False, "rounded": False, "corners": ["filled"], "taper": ["straight"],
-                  "pattern": ["same"], "across": ["wwgg", "wgwg", "wwg"], "up": ["sill", "band"]},
+                  "pattern": ["same"], "across": ["wwgg", "wwg", "wg"], "up": ["sill", "band"]},
         "roof": {"styles": ["flat", "edged"], "features": ["conditioners", "plain", "antennas"]},
         "palette": {"wall": m("dark_concrete", "grimy_concrete", "stained_concrete"),
                     "window": m("amber_glass", "smoked_glass"),
