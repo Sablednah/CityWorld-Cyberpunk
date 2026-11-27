@@ -1,0 +1,93 @@
+{
+  "title": "Megabuilding",
+  "districts": [
+    "midrise"
+  ],
+  "looks": [
+    "cyberpunk"
+  ],
+  "placement": {
+    "kind": "infill",
+    "odds": 0.1,
+    "floods": true,
+    "beside_road": false
+  },
+  "floors": {
+    "above": [
+      30,
+      46
+    ],
+    "height": 4,
+    "ground_height": 7
+  },
+  "walls": {
+    "inset": 1,
+    "flat": false,
+    "rounded": false,
+    "corners": [
+      "filled"
+    ],
+    "taper": [
+      "straight"
+    ],
+    "pattern": [
+      "same"
+    ],
+    "across": [
+      "wwgg",
+      "wgwg",
+      "wwg"
+    ],
+    "up": [
+      "sill",
+      "band"
+    ]
+  },
+  "roof": {
+    "styles": [
+      "flat",
+      "edged"
+    ],
+    "features": [
+      "conditioners",
+      "plain",
+      "antennas"
+    ]
+  },
+  "palette": {
+    "wall": [
+      "cityworld_cyberpunk:dark_concrete",
+      "cityworld_cyberpunk:grimy_concrete",
+      "cityworld_cyberpunk:stained_concrete"
+    ],
+    "window": [
+      "cityworld_cyberpunk:amber_glass",
+      "cityworld_cyberpunk:smoked_glass"
+    ],
+    "trim": [
+      "cityworld_cyberpunk:pink_neon",
+      "cityworld_cyberpunk:amber_neon",
+      "cityworld_cyberpunk:grimy_tiles",
+      "cityworld_cyberpunk:vent_grille"
+    ],
+    "floor": [
+      "cityworld_cyberpunk:grimy_tiles"
+    ],
+    "roof": [
+      "cityworld_cyberpunk:dark_concrete"
+    ]
+  },
+  "interior": {
+    "ground": [
+      "cityworld:shop",
+      "cityworld:cafe"
+    ],
+    "floors": [
+      "cityworld:flats"
+    ],
+    "top": [
+      "cityworld:storage"
+    ],
+    "layout": "walls"
+  }
+}

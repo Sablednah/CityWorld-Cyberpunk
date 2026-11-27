@@ -61,6 +61,16 @@ public final class HoloBlocks {
     public static final DeferredItem<com.sablednah.cityworldcyberpunk.block.CableSpoolItem> CABLE_SPOOL = CyberBlocks.ITEMS
             .registerItem("cable_spool", com.sablednah.cityworldcyberpunk.block.CableSpoolItem::new);
 
+    /** A statue's plinth, which stands a figure of one of the world's players on itself (block/StatuePlinth*.java). */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.StatuePlinthBlock> PLINTH = CyberBlocks.BLOCKS
+            .registerBlock("statue_plinth", com.sablednah.cityworldcyberpunk.block.StatuePlinthBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).sound(SoundType.STONE).lightLevel(s -> 6));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> PLINTH_ITEM = CyberBlocks.ITEMS
+            .registerSimpleBlockItem("statue_plinth", PLINTH);
+    public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity>> PLINTH_ENTITY =
+            CyberBlockEntities.TYPES.register("statue_plinth", () -> new BlockEntityType<>(
+                    com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity::new, PLINTH.get()));
+
     public static void init() {
         // the fields above register on class load
     }

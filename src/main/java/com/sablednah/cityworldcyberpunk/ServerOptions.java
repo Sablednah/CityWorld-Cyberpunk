@@ -1,0 +1,42 @@
+package com.sablednah.cityworldcyberpunk;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/** The world's choices (config/cityworld_cyberpunk-common.toml), named for what they do. */
+public final class ServerOptions {
+
+    private ServerOptions() {
+    }
+
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue PLAYER_STATUES;
+    public static final ModConfigSpec.DoubleValue STATUE_SIZE;
+    static {
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        PLAYER_STATUES = builder
+                .comment("Player statues: a statue plinth in the city carries a giant figure of someone who has played in this world,",
+                        "wearing their skin and named for them. Off: plinths stand empty.")
+                .translation("cityworld_cyberpunk.configuration.playerStatues")
+                .define("playerStatues", true);
+        STATUE_SIZE = builder.comment("How many times life size a statue stands.")
+                .translation("cityworld_cyberpunk.configuration.statueSize")
+                .defineInRange("statueSize", 6.0, 1.0, 16.0);
+        SPEC = builder.build();
+    }
+
+    public static boolean playerStatues() {
+        try {
+            return PLAYER_STATUES.get();
+        } catch (IllegalStateException notYet) {
+            return true;
+        }
+    }
+
+    public static double statueSize() {
+        try {
+            return STATUE_SIZE.get();
+        } catch (IllegalStateException notYet) {
+            return 6.0;
+        }
+    }
+}

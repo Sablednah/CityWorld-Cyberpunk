@@ -112,6 +112,16 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   sanity check for facing there" (obstacle 66: counted, 71 of 204 screens had something within eight blocks in
   front; CityWorld's spawn files got `view`, every billboard file asks for 8, and it is 8 of 173).
 
+- **Overnight 2026-11-26/27:** "Ok bed time. Plow through that list of cyberpunk tasks over night". Built, in
+  this order (each seen in the dev client unless it says otherwise): furniture in two tiers with its machines
+  (6d below); CityWorld's pools by district, so the towers get the sleek set and the sprawl the worn; the
+  hologram block, the plate and its crafting rule; CityWorld's schematic `wrap`, and its statue schematics stood
+  as holograms six times in ten; the cable spool (compiled, its two clicks not driven by me); CityWorld's kinds of
+  shop and eight of them here (signs read "Cyberdecks", "Street Doc", "Noodle Bar" in a probe); CityWorld's
+  square as a building kind and a market square here (14 stalls and 3 kiosks on the first one probed); the
+  megabuilding as a building kind (generated, not looked at); rats in the alleys; statues of the people who have
+  played, on a plinth; a hover car, parked through CityWorld's vehicle registry (which now takes any mod's entity).
+
 ## 3. What the research says (the short version)
 
 The full report is `docs/research/REPORT.md` (107 sources), with the five sets of notes beside it.
@@ -247,23 +257,28 @@ naming; the structure switches; the find/lot API.
   panels is never a strip of three). And a wall is not a post: a crane's mast no longer takes wall dressing.
 - **5.25 A view** (built 2026-11-27): spawn `view`: n cells of open air in front of what is placed, or it is not
   placed; a `structure` stood where there is no heading (a roof) turns to a side that has the view.
+- **5.26 Pools by district** (built 2026-11-27): any block pool has a copy for a district, read while a chunk
+  there is drawn: `look/<look>/district/<district>/<pool>`, then `district/<district>/<pool>`. Furniture by tier.
+- **5.27 A schematic stood as a pack's block** (built 2026-11-27): a fit-out file's `wrap`: every block from a
+  layer up placed as the pack's block, which is told the block it stands in for (`cityworld_wrapped`). Holograms.
+- **5.28 Kinds of shop** (built 2026-11-27): `cityworld:shop_kind`: a trade under another name, with its own
+  counter, mat, wares, stock and keeper, by share, look, style and district.
+- **5.29 A square** (built 2026-11-27): a building kind of `"type": "cityworld:square"` is an open paved lot beside
+  a road, which every `market` spawn file dresses.
+- **5.30 Any mod's own vehicle** (built 2026-11-27): a `cityworld:vehicle` file whose `vehicle` is an entity type
+  parks that entity wherever that kind is parked.
 
-**Still needed, in the order I would build them:**
+**Still needed:**
 
-- **5.5 Condition by district:** decay and overgrowth are one setting for the whole world. "Run down, but the
-  corporate core is clean" needs them per district. Looked at, not built: a building's decay is already rolled
-  per building (`oddsOfPristineBuilding`), so the hook is that chance by district, but decay is tied to whether
-  the whole world counts as ruined (lights, mobs, the Nether twin), and that knot needs untying first.
-- **5.12 A market roundabout or square:** market streets are built; a market in a roundabout's middle or on a
-  square of its own is a lot of its own.
-- **5.7 Things that span lots, the rest:** cables cross streets now (5.15); a banner or a sign hung on a span, and
-  a girder beam that reaches past its chunk, still need the far chunk to draw its half.
-- **5.9 Furniture by look and district:** the three tiers in the right districts.
-- **5.10 Shop kinds as data:** new trades with a name, a sign, stock and fittings.
-- **5.11 Building kinds as data** (megabuilding, corporate pyramid): CityWorld's `BUILDING-DATAPACKS-PLAN.md`.
-- **5.13 A wrapper block for schematics** (for holograms, section 6b): paste a schematic with every block
-  replaced by a given block that remembers the original. CityWorld need not know what a hologram is.
-- **5.14 More palette parts:** `sign/board`, `street/lamp`, `skybridge/deck`.
+- **5.7 Things that span lots, the rest:** cables cross streets (5.15); a banner or a sign hung on a span, and a
+  girder beam that reaches past its chunk, still need the far chunk to draw its half.
+- **5.12, the rest:** a market in a roundabout's middle. (A square of its own is 5.29.)
+- **5.11, the rest:** kinds are towers and squares; a stepped pyramid is still a schematic (its inside bare).
+
+**Done since this list was written, or not needed after all:** 5.5 condition by district is
+`cities.districtRuin` (built 2026-11-25, in use here); 5.9 furniture by look and district is 5.26; 5.10 shop kinds
+is 5.28; 5.13 the wrapper is 5.27; 5.14's parts are reached through the look's pools (`light/street_lamp`,
+`fittings/sign`, `fittings/skybridge`).
 
 ## 6. The mod
 
@@ -376,6 +391,33 @@ names and skins. A holographic one is the same statue through the hologram block
   GPL-compatible. It says a dependant must not bundle it (we do not) and must be non-commercial. This mod only
   names its API in one optional class. If that is not acceptable for a GPL-3 mod, delete
   `client/WaterMediaVideo.java` and the `compileOnly` line; nothing else depends on it.
+
+### 6d. Furniture, holograms, shops, rats, statues and a car (built 2026-11-27)
+
+- **Furniture** (`scripts/furniture.py`, fourteen CLUTTER rows): worn (plastic chair, folding table, patched sofa,
+  steel desk with a tube terminal, dented locker, old television) and sleek (swivel chair, glass table, leather
+  sofa, black desk with two screens, composite cabinet, wall screen, server rack, laptop). Each is one block with
+  a front; a desk carries its own screen so the two never part. No one sits on anything yet. Listed in CityWorld's
+  `furniture/*` and `decor/*` pools for the look and, by tier, for each district (`FURNITURE_TIERS`). One highrise
+  district: 5,233 executive desks, 7,208 office chairs, 463 server racks, and not one worn piece.
+- **Holograms** (`HoloBlocks`, `block/Hologram*`, `client/HologramRenderer`): one block whose block entity
+  remembers a block state; drawn as that block's model, faint and blue, under bright level scan lines laid by
+  position so they run unbroken through a statue. Slow breath, a three-tick glitch every eight seconds, neither
+  with Steady lights on. A holographic plate (quartz, redstone) and any block make one; the block comes back.
+- **Cable spool**: use on a bracket, then on another within 32 blocks; sneak-use cuts a bracket's wires.
+- **Shops** (`SHOP_KINDS`): street doc, noodle bar, cyberdecks, datashards, arms dealer, body armour, synth
+  threads, screens and sets; three stock tables.
+- **Market square** and **megabuilding** (`KINDS`).
+- **Rats** (`entity/RatEntity`): harmless, bolt from players and cats; stood in alleys and gaps by two spawn files.
+- **Statues** (`block/StatuePlinth*`): a plinth's block entity stands one of Minecraft's own mannequins, six times
+  life size, with the profile of someone who has a player file in the save or is on now, picked by the plinth's
+  position. The client finds the skin from the profile, as for a player's head: nothing is fetched by the mod.
+  `playerStatues` and `statueSize` in the mod's common config. Plinths stand in plazas and parks, one chunk in five.
+  Not built: a statue made of blocks from the skin's pixels (that needs the server to fetch the image), and a
+  holographic one (a mannequin is an entity, not blocks).
+- **Hover car** (`entity/HoverCarEntity`): ridden the way a saddled horse is (it goes where the driver looks), two
+  seats, climbs a block, no fuel, takes no harm; hit it to pick it up. Five paints. **Not driven by me**: the
+  dev client's script cannot hold a key down.
 
 ## 7. The world, as generated tonight
 
@@ -491,6 +533,11 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 64 | A pack could change what a tower is made of but not its shape: floors, floor heights, window rhythm, taper, roof were the district's dice | CityWorld: building kinds (`cityworld:building`): a file per kind of building, sited or as a share of a district's picks; the fire and police stations are two |
 | 65 | The clean highrise tower still wore ducts and cables on a district seam: a street chunk of the next district judged the wall by its own district, and hung them on the tower's floor-line ledges | CityWorld: a wall in the next chunk is skipped when that chunk is another district's; a kind with `flat` walls draws no ledges |
 | 66 | A screen was hung wherever there was wall, so one in three faced the next building across a gap, and a board stood on a roof was turned at random, often to the roof's own stair box | CityWorld: spawn `view` (cells of open air in front; a standing piece with no heading turns to a side that has it) |
+| 67 | Furniture pools were one per role for the whole world (and, since 7.4, per look): no way to put a steel desk in the sprawl and a glass one in the towers | CityWorld: a pool's copy for a district, read while a chunk there is drawn |
+| 68 | Nothing let a pack have a schematic pasted as its own block, block for block (a hologram of a statue) | CityWorld: a fit-out file's `wrap`; the wrapper's block entity is told the block it stands in for |
+| 69 | Shop trades are an enum in CityWorld's API: a street doc or a cyberdeck dealer could not exist | CityWorld: `cityworld:shop_kind`, a trade under another name with its own counter, stock and keeper; the trade stays the API's |
+| 70 | A market could only be a street: nothing claimed a lot for an open square | CityWorld: a building kind of type `cityworld:square`, which market spawn files dress |
+| 71 | The vehicle registry parked Immersive Vehicles' and Ultimate Car Mod's only, by their own save formats | CityWorld: a vehicle file whose `vehicle` is an entity type parks that entity with its `data` |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

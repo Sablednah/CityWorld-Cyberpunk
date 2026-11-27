@@ -40,11 +40,15 @@ public class CyberpunkMod {
                         output.accept(HoloBlocks.PLATE.get());
                         output.accept(HoloBlocks.CABLE_SPOOL.get());
                         output.accept(CyberEntities.RAT_EGG.get());
+                        output.accept(CyberEntities.HOVER_CAR_ITEM.get());
+                        output.accept(HoloBlocks.PLINTH_ITEM.get());
+                        output.accept(HoloBlocks.HOLOGRAM_ITEM.get());
                         com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> output.accept(item.get()));
                     })
                     .build());
 
-    public CyberpunkMod(IEventBus modEventBus) {
+    public CyberpunkMod(IEventBus modEventBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, ServerOptions.SPEC);
         LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         FireEscapeBlocks.init();

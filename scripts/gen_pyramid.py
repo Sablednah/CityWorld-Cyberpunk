@@ -97,6 +97,56 @@ def build():
             for z in (mid_lo, mid_hi):
                 put(x, y, z, CORE)
         put(mid_lo, y, mid_lo - 1, LADDER)
+    # the inside (it was bare floors): a lobby at the bottom, floors of desks above it, the directors' at the top.
+    # Furniture is the mod's sleek set; a desk's front (and its screens) faces north, to a chair that looks south.
+    def piece(name, facing):
+        return f"{mod(name)}[facing={facing}]"
+
+    for tier in range(TIERS - 1):
+        m = 2 + 2 * tier
+        lo, hi = m + 1, W - 2 - m  # the floor inside the walls
+        y = 1 + tier * TIER_H
+
+        def free(x, z):
+            if not (lo <= x <= hi and lo <= z <= hi) or (x, y, z) in cells:
+                return False
+            if abs(x - 23.5) < 4 and abs(z - 23.5) < 4:
+                return False  # round the core and its ladder
+            return not (tier == 0 and abs(x - 23.5) < 4 and z > 23)  # the way in from the door
+
+        def stand(x, z, block):
+            if free(x, z):
+                put(x, y, z, block)
+
+        if tier == 0:
+            # the lobby: sofas down both sides with a low table before each pair, a reception desk facing the door
+            for z in range(lo + 2, hi - 1, 4):
+                for x, face, inward in ((lo, "east", 1), (hi, "west", -1)):
+                    stand(x, z, piece("leather_sofa", face))
+                    stand(x, z + 1, piece("leather_sofa", face))
+                    stand(x + 2 * inward, z, mod("glass_table") + "[facing=north]")
+            for x in range(20, 28):
+                stand(x, 17, piece("executive_desk", "north"))  # the receptionists sit behind it, facing the door
+                if x % 2 == 0:
+                    stand(x, 16, piece("office_chair", "south"))
+        elif tier < TIERS - 2:
+            # offices: rows of desks in fours, each with its chair; a wall of server racks at the back
+            for z in range(lo + 3, hi - 1, 4):
+                for x in range(lo + 1, hi):
+                    if (x - lo) % 5 != 0:
+                        stand(x, z, piece("executive_desk", "north"))
+                        stand(x, z - 1, piece("office_chair", "south"))
+            for x in range(lo + 1, hi, 2):
+                stand(x, lo, piece("server_rack", "south"))
+        else:
+            # the directors: one long glass table, chairs down both sides, sofas at the windows, a screen wall
+            for x in range(lo + 2, hi - 1):
+                stand(x, 20, mod("glass_table") + "[facing=north]")
+                stand(x, 19, piece("office_chair", "south"))
+                stand(x, 21, piece("office_chair", "north"))
+            for z in range(lo + 1, hi, 3):
+                stand(lo, z, piece("leather_sofa", "east"))
+                stand(hi, z, piece("leather_sofa", "west"))
     # the top: a pad edged in amber and a mast with a steady red beacon
     m = 2 + 2 * (TIERS - 1)
     lo, hi = m, W - 1 - m

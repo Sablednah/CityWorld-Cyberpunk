@@ -627,6 +627,11 @@ for _at, _odds in (("alley", 0.35), ("gap:6", 0.3)):
     SPAWNS["rat_" + _at.split(":")[0]] = {"entity": f"{MODID}:rat", "styles": [SET], "districts": SPRAWL + SHOPPING,
                                            "at": _at, "odds": _odds, "count": 1, "count_max": 3}
 
+# Statues of the people who have played here (owner, 2026-11-24): a plinth in a plaza or a park, one chunk in five
+# of them; the plinth's block entity stands the figure (block/StatuePlinthBlockEntity).
+SPAWNS["statue_plinth"] = {"block": f"{MODID}:statue_plinth", "styles": [SET], "lots": ["ConcreteLot", "ParkLot"],
+                           "at": "outdoors", "odds": 0.2, "count": 1, "count_max": 0}
+
 # One sign in six has a failing tube: it stutters two or three times and holds (owner, 2026-11-26: "can we make 1 in
 # 6 signs blinkers"). Every sign file has a twin, the same but for that state, and the file's odds are shared
 # between them, so the count of signs is what it was and the share holds in every district, colour and shape of
@@ -700,6 +705,25 @@ KINDS = {
                     "roof": m("obsidian_panel", "chrome_plating")},
         "interior": {"ground": ["cityworld:lounges"], "floors": ["cityworld:cubicles", "cityworld:offices"],
                      "top": ["cityworld:lounges"], "layout": "columns"},
+    },
+    # the megabuilding: a whole block of the sprawl under one roof, forty floors of flats over shops, the colour of
+    # wet concrete (the research's "megastructure"; owner's brief: "sun-down urban apartment sprawl")
+    "megabuilding": {
+        "title": "Megabuilding",
+        "districts": ["midrise"],
+        "looks": [SET],
+        "placement": {"kind": "infill", "odds": 0.1, "floods": True, "beside_road": False},
+        "floors": {"above": [30, 46], "height": 4, "ground_height": 7},
+        "walls": {"inset": 1, "flat": False, "rounded": False, "corners": ["filled"], "taper": ["straight"],
+                  "pattern": ["same"], "across": ["wwgg", "wgwg", "wwg"], "up": ["sill", "band"]},
+        "roof": {"styles": ["flat", "edged"], "features": ["conditioners", "plain", "antennas"]},
+        "palette": {"wall": m("dark_concrete", "grimy_concrete", "stained_concrete"),
+                    "window": m("amber_glass", "smoked_glass"),
+                    "trim": m("pink_neon", "amber_neon", "grimy_tiles", "vent_grille"),
+                    "floor": m("grimy_tiles"),
+                    "roof": m("dark_concrete")},
+        "interior": {"ground": ["cityworld:shop", "cityworld:cafe"], "floors": ["cityworld:flats"],
+                     "top": ["cityworld:storage"], "layout": "walls"},
     },
     "executive_apartments": {
         "title": "Executive apartments",

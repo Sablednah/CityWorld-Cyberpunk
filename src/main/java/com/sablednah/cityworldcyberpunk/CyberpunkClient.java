@@ -46,6 +46,7 @@ public class CyberpunkClient {
             event.registerBlockEntityRenderer(CyberBlockEntities.CABLE.get(), context -> new CableRenderer());
             event.registerBlockEntityRenderer(CyberBlockEntities.BILLBOARD.get(), context -> new BillboardRenderer());
             event.registerEntityRenderer(CyberEntities.RAT.get(), com.sablednah.cityworldcyberpunk.client.RatRenderer::new);
+            event.registerEntityRenderer(CyberEntities.HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::new);
             event.registerBlockEntityRenderer(HoloBlocks.ENTITY.get(),
                     context -> new com.sablednah.cityworldcyberpunk.client.HologramRenderer());
             event.registerBlockEntityRenderer(NeonSigns.SIGN_ENTITY.get(), NeonSignRenderers.Standing::new);
@@ -53,6 +54,9 @@ public class CyberpunkClient {
         });
         modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
                 com.sablednah.cityworldcyberpunk.client.RatModel.LAYER, com.sablednah.cityworldcyberpunk.client.RatModel::createBodyLayer));
+        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
+                com.sablednah.cityworldcyberpunk.client.HoverCarModel.LAYER,
+                com.sablednah.cityworldcyberpunk.client.HoverCarModel::createBodyLayer));
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)

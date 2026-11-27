@@ -545,10 +545,14 @@ def kiosks(lang, write, assets, data):
     part("lower_counter_right", [wall((10, 0, 6, 12, 12, 16)), top((9, 12, 7, 15, 13, 16))])
     # the upper half: the roof, the canopy out over the customers, the light and the board; its back with the shelves
     canopy = lambda box: el(box, {f: ("#canopy", (0, 0, 16, 9) if f in ("up", "down") else (0, 0, 16, 1)) for f in S6})
-    def upper(x0, x1):
+    # A canopy that hangs out to the world's east or west is a hair lower than one that hangs out north or south
+    # (the stalls' rule): where two booths' canopies cross at an inside corner, one is plainly on top.
+    DIP = 0.06
+
+    def upper(x0, x1, dip=0):
         """The roof from x0 to x1 (it stops four in from a side that has a counter, as it does from the front), the
         front canopy, the light and the board."""
-        return [steel6((x0, 12, 4, x1, 14, 16)), canopy((0, 12.5, -5, 16, 13.5, 4)),
+        return [steel6((x0, 12, 4, x1, 14, 16)), canopy((0, 12.5 - dip, -5, 16, 13.5 - dip, 4)),
                 el((x0 + 1, 11.9, 5, x1 - 1, 12, 14), {"down": "#light"}, glow=True),
                 el((1, 14, 5, 15, 22, 6.5), {"north": ("#board", (0, 3, 16, 11)), "south": ("#board", (0, 3, 16, 11)),
                                              "up": "#steel", "west": "#steel", "east": "#steel"}, glow=True)]
@@ -556,6 +560,9 @@ def kiosks(lang, write, assets, data):
     part("upper", upper(0, 16))
     part("upper_cl", upper(4, 16))
     part("upper_cr", upper(0, 12))
+    part("upper_low", upper(0, 16, DIP))
+    part("upper_cl_low", upper(4, 16, DIP))
+    part("upper_cr_low", upper(0, 12, DIP))
     part("upper_back", [el((0, 0, 15, 16, 12, 16), {"south": "#wall", "west": "#wall", "east": "#wall"}),
                         el((0, 0, 14.9, 16, 12, 15), {"north": "#inside"}, glow=True)])
     part("upper_left", [wall((0, 8, 6, 1, 12, 15)), wall((0, 0, 12, 1, 8, 15))])
@@ -574,9 +581,12 @@ def kiosks(lang, write, assets, data):
 
     part("upper_canopy_left", side_canopy([(-5, 12.5, -5, 0, 13.5, 16), (0, 12.5, 4, 4, 13.5, 16)]))
     part("upper_canopy_right", side_canopy([(16, 12.5, -5, 21, 13.5, 16), (12, 12.5, 4, 16, 13.5, 16)]))
+    part("upper_canopy_left_low", side_canopy([(-5, 12.5 - DIP, -5, 0, 13.5 - DIP, 16), (0, 12.5 - DIP, 4, 4, 13.5 - DIP, 16)]))
+    part("upper_canopy_right_low", side_canopy([(16, 12.5 - DIP, -5, 21, 13.5 - DIP, 16), (12, 12.5 - DIP, 4, 16, 13.5 - DIP, 16)]))
     parts = ("lower", "lower_cl", "lower_cr", "lower_back", "lower_left", "lower_right", "lower_counter_left",
              "lower_counter_right", "upper", "upper_cl", "upper_cr", "upper_back", "upper_left", "upper_right",
-             "upper_canopy_left", "upper_canopy_right")
+             "upper_canopy_left", "upper_canopy_right", "upper_low", "upper_cl_low", "upper_cr_low",
+             "upper_canopy_left_low", "upper_canopy_right_low")
     for kind in KIOSKS:
         colour = {"noodle": "red", "news": "blue", "parts": "green", "tea": "yellow"}[kind]
         for name in parts:
@@ -592,19 +602,22 @@ def kiosks(lang, write, assets, data):
                 if rot:
                     a["y"] = rot
                 return {"when": dict({"facing": facing, "kind": kind}, **when), "apply": a}
+            # which of this booth's canopies hang out east or west in the world: its front one, or its side ones
+            front = "_low" if facing in ("east", "west") else ""
+            side_low = "" if front else "_low"
             multipart += [
                 one("lower_cl", half="lower", left="counter"),
                 one("lower_cr", half="lower", left="wall|open", right="counter"),
                 one("lower", half="lower", left="wall|open", right="wall|open"),
-                one("upper_cl", half="upper", left="counter"),
-                one("upper_cr", half="upper", left="wall|open", right="counter"),
-                one("upper", half="upper", left="wall|open", right="wall|open")]
+                one("upper_cl" + front, half="upper", left="counter"),
+                one("upper_cr" + front, half="upper", left="wall|open", right="counter"),
+                one("upper" + front, half="upper", left="wall|open", right="wall|open")]
             for half in ("lower", "upper"):
                 multipart += [one(half + "_back", half=half, back="false"),
                               one(half + "_left", half=half, left="wall"), one(half + "_right", half=half, right="wall")]
             for side in ("left", "right"):
                 multipart += [one("lower_counter_" + side, half="lower", **{side: "counter"}),
-                              one("upper_canopy_" + side, half="upper", **{side: "counter"})]
+                              one("upper_canopy_" + side + side_low, half="upper", **{side: "counter"})]
     write(os.path.join(assets, "blockstates", "kiosk.json"), {"multipart": multipart})
     for kind in KIOSKS:
         iid = "kiosk" if kind == "noodle" else f"kiosk_{kind}"

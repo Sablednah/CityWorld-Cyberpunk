@@ -11,7 +11,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The mod's creatures: the rat. */
+/** The mod's creatures and vehicles: the rat, the hover car. */
 public final class CyberEntities {
 
     private CyberEntities() {
@@ -25,9 +25,18 @@ public final class CyberEntities {
     public static final DeferredItem<SpawnEggItem> RAT_EGG = CyberBlocks.ITEMS.registerItem("rat_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(RAT.get())));
 
+    /** A hover car: two seats, no fuel (entity/HoverCarEntity). Its item stands one where it is used. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.HoverCarEntity>> HOVER_CAR =
+            TYPES.registerEntityType("hover_car", com.sablednah.cityworldcyberpunk.entity.HoverCarEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(1.9F, 1.2F).eyeHeight(0.9F).clientTrackingRange(10));
+    public static final DeferredItem<SpawnEggItem> HOVER_CAR_ITEM = CyberBlocks.ITEMS.registerItem("hover_car",
+            p -> new SpawnEggItem(p.spawnEgg(HOVER_CAR.get()).stacksTo(1)));
+
     public static void init(IEventBus modEventBus) {
         TYPES.register(modEventBus);
-        modEventBus.addListener(EntityAttributeCreationEvent.class,
-                event -> event.put(RAT.get(), RatEntity.createAttributes().build()));
+        modEventBus.addListener(EntityAttributeCreationEvent.class, event -> {
+            event.put(RAT.get(), RatEntity.createAttributes().build());
+            event.put(HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.entity.HoverCarEntity.createAttributes().build());
+        });
     }
 }

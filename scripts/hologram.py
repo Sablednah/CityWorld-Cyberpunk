@@ -72,7 +72,34 @@ def hologram(lang, write, assets, data):
     lang[f"item.{MODID}.cable_spool.cut"] = "This bracket's cables are cut"
     lang[f"item.{MODID}.cable_spool.too_far"] = "Too far: a spool runs 32 blocks"
     lang[f"item.{MODID}.cable_spool.lost"] = "The first bracket is gone, or is another kind"
+    # a statue's plinth (block/StatuePlinthBlock): the figure is an entity its block entity stands on it
+    b = lambda k: f"{MODID}:block/{k}"
+    def box(x0, y0, z0, x1, y1, z1, tex, glow=False):
+        e = {"from": [x0, y0, z0], "to": [x1, y1, z1],
+             "faces": {f: {"texture": tex} for f in ("north", "south", "west", "east", "up", "down")}}
+        if glow:
+            e["light_emission"] = 15
+            e["shade"] = False
+        return e
+    write(os.path.join(assets, "models/block/statue_plinth.json"), {
+        "parent": "minecraft:block/block",
+        "textures": {"stone": b("obsidian_panel"), "metal": b("chrome_plating"), "light": b("cyan_neon"),
+                     "particle": b("obsidian_panel")},
+        "elements": [box(0, 0, 0, 16, 3, 16, "#stone"), box(2, 3, 2, 14, 13, 14, "#stone"),
+                     box(1.5, 6, 1.5, 14.5, 7, 14.5, "#light", True), box(0, 13, 0, 16, 16, 16, "#stone"),
+                     box(5, 8, 1.9, 11, 11, 2, "#metal")]})
+    write(os.path.join(assets, "blockstates/statue_plinth.json"), {"variants": {"": {"model": b("statue_plinth")}}})
+    write(os.path.join(assets, "items/statue_plinth.json"), {"model": {"type": "minecraft:model", "model": b("statue_plinth")}})
+    write(os.path.join(data, MODID, "loot_table/blocks/statue_plinth.json"), {
+        "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:statue_plinth"}],
+                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    lang[f"block.{MODID}.statue_plinth"] = "Statue Plinth"
+    lang[f"{MODID}.configuration.playerStatues"] = "Player statues"
+    lang[f"{MODID}.configuration.playerStatues.tooltip"] = ("A statue plinth carries a giant figure of someone who has "
+                                                            "played in this world, in their skin. Off: plinths stand empty.")
+    lang[f"{MODID}.configuration.statueSize"] = "Statue size"
+    lang[f"{MODID}.configuration.statueSize.tooltip"] = "How many times life size a statue stands."
     lang[f"block.{MODID}.hologram"] = "Hologram"
     lang[f"block.{MODID}.hologram.of"] = "Holographic %s"
     lang[f"item.{MODID}.holographic_plate"] = "Holographic Plate"
-    return ["hologram"]
+    return ["hologram", "statue_plinth"]

@@ -1,0 +1,12 @@
+{
+  "vehicle": "cityworld_cyberpunk:hover_car",
+  "kind": "car",
+  "paints": [
+    "red",
+    "white",
+    "black",
+    "blue",
+    "yellow"
+  ],
+  "data": "{Paint:\"{paint}\",PersistenceRequired:1b}"
+}
