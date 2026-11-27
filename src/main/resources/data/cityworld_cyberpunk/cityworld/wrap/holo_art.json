@@ -1,0 +1,8 @@
+{
+  "target": "art",
+  "block": "cityworld_cyberpunk:hologram",
+  "odds": 0.4,
+  "looks": [
+    "cyberpunk"
+  ]
+}

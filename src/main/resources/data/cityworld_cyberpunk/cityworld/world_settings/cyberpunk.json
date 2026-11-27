@@ -23,6 +23,7 @@
   },
   "cities": {
     "rivers": true,
+    "boulevards": 0.15,
     "districtMix": {
       "highrise": {
         "highrise": 5,

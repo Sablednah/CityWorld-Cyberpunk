@@ -220,6 +220,8 @@ SETTINGS = {
     "shops": {"enabled": True},
     "cities": {
         "rivers": True,
+        # one street in seven a boulevard (CityWorld 7.4): most of them of holographic trees (WRAPS)
+        "boulevards": 0.15,
         # CityWorld's own rule reads flat land as downtown, and with no mountains nearly all of it is flat, so
         # "highrise" is re-dealt: mostly sprawl, the odd corporate core. Farm and outland become industry and
         # run-down lowrise; houses at the edge stay (the failed suburb). cities.districtMix, CityWorld 7.4.
@@ -639,10 +641,19 @@ for _at, _odds in (("alley", 0.35), ("gap:6", 0.3)):
 
 # Holographic trees (scripts/hologram.py): a projector and a tree of light, in the plazas and parks of the towers
 # and the shops, and on a pavement where there is room for the crown.
-for _tree, _odds in (("tree", 0.2), ("blossom", 0.2), ("palm", 0.12)):
-    SPAWNS[f"holo_{_tree}_plaza"] = dict(standing(f"holo/{_tree}", "outdoors", ["highrise", "shopping", "municipal", "midrise"],
-                                                  _odds, 1, 2), lots=["ConcreteLot", "ParkLot"])
-    SPAWNS[f"holo_{_tree}_street"] = standing(f"holo/{_tree}", "sidewalk", ["highrise", "shopping"], _odds / 2, 1)
+# (They stood by spawn files, here and there in plazas and on pavements: "a bit everywhere. It's not looking right",
+# owner 2026-11-27. Now they are CityWorld's own trees, some of them: WRAPS below.)
+
+# Things CityWorld draws, stood as holograms (CityWorld 7.4's cityworld:wrap): some of the trees it plants in
+# parks ("intercept some of the trees in parks and redraw them"), most boulevards whole ("if a road section 'rolls'
+# it - it gets holotrees all along it"), and some of the sculpture in its plazas and on its monuments ("these
+# municipal decorations and concrete lot statues and ornaments - can sometimes be holographic").
+WRAPS = {
+    "holo_tree": {"target": "tree", "block": f"{MODID}:hologram", "odds": 0.3, "under": f"{MODID}:cyan_neon", "looks": [SET]},
+    "holo_street_tree": {"target": "street_tree", "block": f"{MODID}:hologram", "odds": 0.75,
+                         "under": f"{MODID}:cyan_neon", "looks": [SET]},
+    "holo_art": {"target": "art", "block": f"{MODID}:hologram", "odds": 0.4, "looks": [SET]},
+}
 
 # One sign in six has a failing tube: it stutters two or three times and holds (owner, 2026-11-26: "can we make 1 in
 # 6 signs blinkers"). Every sign file has a twin, the same but for that state, and the file's odds are shared
@@ -814,6 +825,8 @@ def main():
     for statue in STATUES:
         write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", f"hologram_{statue}.json"),
               {"schematic": statue, "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET]}})
+    for name, wrap in WRAPS.items():
+        write(os.path.join(DATA, MODID, "cityworld/wrap", name + ".json"), wrap)
     # ...and every statue CityWorld builds from a skin (7.4: statue_<name>), from the feet up: its plinth stays stone
     write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", "hologram_skin_statues.json"),
           {"schematic": "statue_*", "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET], "from_layer": 3}})

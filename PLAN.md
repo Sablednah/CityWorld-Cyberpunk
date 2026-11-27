@@ -268,6 +268,24 @@ naming; the structure switches; the find/lot API.
 - **5.30 Any mod's own vehicle** (built 2026-11-27): a `cityworld:vehicle` file whose `vehicle` is an entity type
   parks that entity wherever that kind is parked.
 
+### 5.31 to 5.37, from the owner's look of 2026-11-27 (hooks-7.4 `bdd2ceb1` and after)
+
+- **5.31 A building kind's `placement.group`:** kinds that share a group take one roll a district between them
+  (CityWorld's own church, synagogue, mosque and temple). Not used by this mod yet.
+- **5.32 A building kind's `walls.dressed: false`:** a district's spawn files leave the kind alone. CityWorld's
+  places of worship use it, which is what keeps this look's fire escapes and signs off them.
+- **5.33 Walls under an overhang:** a `facade` spot may lie up to three cells in under the floors above, where the
+  eight cells below it are clear. His megabuilding widens as it rises and was bare below the step.
+- **5.34 Statues from skins:** a skin PNG in CityWorld's own list or `config/cityworld/statues/` becomes a
+  `statue_<name>` schematic of the Roundabout and Park families; a fit-out's `schematic` may end in `*`
+  (`statue_*`), which is how this look stands them as holograms.
+- **5.35 Wraps (`cityworld:wrap`):** a tree, a boulevard's trees or a piece of plaza art stood as a pack's block
+  that is told what it stands for. This look's holographic trees are now CityWorld's own trees, some of them.
+- **5.36 Boulevards (`cities.boulevards`):** a street lined with small trees; all of a street's trees go to the
+  `street_tree` wrap together.
+- **5.37 Fixed in CityWorld, found here:** no vehicle ever parked at a kerb with a road kit that has a kerb piece
+  (ours has); a multi-storey car park's top deck counted as a roof.
+
 **Still needed:**
 
 - **5.7 Things that span lots, the rest:** cables cross streets (5.15); a banner or a sign hung on a span, and a
@@ -429,6 +447,41 @@ names and skins. A holographic one is the same statue through the hologram block
   parks them: the world's settings raise `roads.vehicles` to three a car-park chunk and three a district's kerbs
   (its default of one each was set for Immersive Vehicles' heavy ones); two seen in their bays in a car park.
 
+### 6e. After his look of 2026-11-27 (mod `4ba369f`, `750c366` and after)
+
+His notes, in his words, and what was done:
+
+- "laptop ... is floating off the table", "folding table has an unconnected bar", "tv on the floor", "instead of
+  building the terminal and computers into the desks - can they be a separate block ... Keyboard buttons are
+  chunky": every table's and desk's top is the top of its cell; the folding table is braced; computers are their
+  own blocks (`crt_terminal`, `desktop_computer`, `workstation`, and the laptop) through CityWorld's
+  `furniture/computer` and `decor/desk` pools; the old television stands on tables, a `tv_stack` on floors;
+  keyboards are drawn 64 to the block.
+- "cars: little small ... your head pokes out - you're not 'inside' it. might need windows ... more glidey (think
+  f-zero drifting)": 2.25 x 1.9 x 4.25, a hollow cabin with seats and a dash, glass as a see-through layer of its
+  own (a see-through model is drawn after every solid one, so riders show through it), and gliding: five
+  constants in `HoverCarEntity`. He will remodel it in Blockbench.
+- "holographic trees ... too blue - i can't see any of its original colour ... thinner, more sparse scan lines":
+  the block's own colours, one thin line every quarter block. The figure of light is more see-through.
+- "shopping zones loads of signs ... maybe 75% of what's there now": every `per` in the square files is 4/3.
+- "they are all me ... it's showing them all as one of the preset default player skins": a profile with an id AND
+  a name counts as complete and is never looked up. The plinth sends the id alone.
+- "they turn up stood on the corner of a park wall ... need to be used like a statue or monument": the plinth is
+  a schematic of the Roundabout and Park families (`player_statue`), a stone plinth with the emitter set in its
+  top; the spawn file is gone. Six in ten are figures of light.
+- "can we make a block generator pixel=1 block nearest colour match": CityWorld 5.34. This look wraps them.
+- "The holographic trees are also a bit everywhere ... intercept some of the trees in parks ... for the road side
+  ones do it like a boulevard": CityWorld 5.35 and 5.36; the six spawn files are gone, three wrap files replace
+  them (`WRAPS` in `scripts/gen_data.py`: three park trees in ten, three boulevards in four, four pieces of plaza
+  art in ten), and `cities.boulevards` is 0.15 here.
+- Rats ("so cute!! ... Can they run away from villagers too"): they do, and now and then one makes for the
+  nearest rubbish and noses about beside it. He may ask for taming, beds and cages.
+- Decided on the task list: WATERMeDIA stays optional and is listed as an optional dependency on CurseForge; the
+  name and id stand.
+
+**Waiting on him:** the Minecraft names (or skin files) of the old statue players, so CityWorld can carry their
+skins and the hand-built schematics can retire (Carasamara's stays).
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
@@ -548,6 +601,10 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 69 | Shop trades are an enum in CityWorld's API: a street doc or a cyberdeck dealer could not exist | CityWorld: `cityworld:shop_kind`, a trade under another name with its own counter, stock and keeper; the trade stays the API's |
 | 70 | A market could only be a street: nothing claimed a lot for an open square | CityWorld: a building kind of type `cityworld:square`, which market spawn files dress |
 | 71 | The vehicle registry parked Immersive Vehicles' and Ultimate Car Mod's only, by their own save formats | CityWorld: a vehicle file whose `vehicle` is an entity type parks that entity with its `data` |
+| 72 | A sidewalk tree, a park tree or a plaza sculpture as a hologram meant standing a template beside the real thing, anywhere there was room | CityWorld: wraps (`cityworld:wrap`), and boulevards for the street trees |
+| 73 | A statue of a player in blocks needs the player's skin where the world is generated, and a download there would make a seed's world depend on the network | CityWorld: skins are files (its own list and a config folder); nothing is fetched |
+| 74 | A statue's figure wore a default skin whenever its player was online | The mod's own bug: a profile with an id and a name is complete to the game and is never looked up |
+| 75 | A tower that widens as it rises went undressed below each step | CityWorld: a wall under an overhang is an outside wall (5.33) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

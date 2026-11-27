@@ -1,0 +1,9 @@
+{
+  "target": "street_tree",
+  "block": "cityworld_cyberpunk:hologram",
+  "odds": 0.75,
+  "under": "cityworld_cyberpunk:cyan_neon",
+  "looks": [
+    "cyberpunk"
+  ]
+}
