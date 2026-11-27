@@ -148,6 +148,8 @@
   "cityworld_cyberpunk.configuration.holographicStatues.tooltip": "The share of statues that are figures of blue light rather than solid.",
   "cityworld_cyberpunk.configuration.playerStatues": "Player statues",
   "cityworld_cyberpunk.configuration.playerStatues.tooltip": "A statue plinth carries a giant figure of someone who has played in this world, in their skin. Off: plinths stand empty.",
+  "cityworld_cyberpunk.configuration.statuePlayers": "Statue players",
+  "cityworld_cyberpunk.configuration.statuePlayers.tooltip": "Players with statues here besides those who have played in this world, by Minecraft name.",
   "cityworld_cyberpunk.configuration.statueSize": "Statue size",
   "cityworld_cyberpunk.configuration.statueSize.tooltip": "How many times life size a statue stands.",
   "cityworld_cyberpunk.configuration.steadyLights": "Steady lights",

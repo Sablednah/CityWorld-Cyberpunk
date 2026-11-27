@@ -12,6 +12,9 @@ public final class ServerOptions {
     public static final ModConfigSpec.BooleanValue PLAYER_STATUES;
     public static final ModConfigSpec.DoubleValue STATUE_SIZE;
     public static final ModConfigSpec.DoubleValue HOLOGRAPHIC_STATUES;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> STATUE_PLAYERS;
+    /** The mod's own two: who ported CityWorld and who wrote it. */
+    private static final java.util.List<String> FOUNDERS = java.util.List.of("Sablednah", "echurchill");
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         PLAYER_STATUES = builder
@@ -25,6 +28,12 @@ public final class ServerOptions {
         HOLOGRAPHIC_STATUES = builder.comment("The share of statues that are holograms (a figure of blue light) rather than solid.")
                 .translation("cityworld_cyberpunk.configuration.holographicStatues")
                 .defineInRange("holographicStatues", 0.6, 0.0, 1.0);
+        STATUE_PLAYERS = builder
+                .comment("Players who have statues here besides those who have played in this world, by Minecraft name.",
+                        "(So a new world's statues are not all of its one player.)")
+                .translation("cityworld_cyberpunk.configuration.statuePlayers")
+                .defineListAllowEmpty("statuePlayers", FOUNDERS, () -> "", name -> name instanceof String s
+                        && s.matches("[A-Za-z0-9_]{1,16}"));
         SPEC = builder.build();
     }
 
@@ -41,6 +50,14 @@ public final class ServerOptions {
             return HOLOGRAPHIC_STATUES.get();
         } catch (IllegalStateException notYet) {
             return 0.6;
+        }
+    }
+
+    public static java.util.List<String> statuePlayers() {
+        try {
+            return java.util.List.copyOf(STATUE_PLAYERS.get());
+        } catch (IllegalStateException notYet) {
+            return FOUNDERS;
         }
     }
 

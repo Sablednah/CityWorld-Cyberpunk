@@ -51,12 +51,17 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         plinth.wait = 100; // not yet: look again in five seconds
         if (!ServerOptions.playerStatues() || !level.getBlockState(pos.above()).isAir())
             return;
+        // everyone who has played here, and the names the world's options list (so a new world's statues are not
+        // all of its one player: "they are all me", owner 2026-11-27)
         List<UUID> known = players(server.getServer());
-        if (known.isEmpty())
+        List<String> named = ServerOptions.statuePlayers();
+        if (known.isEmpty() && named.isEmpty())
             return;
         long h = pos.asLong() * 0x9E3779B97F4A7C15L;
-        UUID who = known.get((int) Math.floorMod(h ^ (h >>> 29), (long) known.size()));
-        ServerPlayer online = server.getServer().getPlayerList().getPlayer(who);
+        int pick = (int) Math.floorMod(h ^ (h >>> 29), (long) (known.size() + named.size()));
+        UUID who = pick < known.size() ? known.get(pick) : null;
+        String name = who == null ? named.get(pick - known.size()) : null;
+        ServerPlayer online = who == null ? null : server.getServer().getPlayerList().getPlayer(who);
 
         // some statues are holograms: the mod's own figure of light in place of the mannequin, by the plinth's position
         boolean hologram = Math.floorMod(h >>> 20, 1000) < ServerOptions.holographicStatues() * 1000;
@@ -67,7 +72,11 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         CompoundTag profile = new CompoundTag();
         // the id and nothing else: a profile with an id AND a name counts as complete, is never looked up, and
         // wears a default skin (every statue of the owner while he was in the game, 2026-11-27)
-        profile.putIntArray("id", UUIDUtil.uuidToIntArray(who));
+        // (...or the name and nothing else, for someone the options name)
+        if (who != null)
+            profile.putIntArray("id", UUIDUtil.uuidToIntArray(who));
+        else
+            profile.putString("name", name);
         tag.put("profile", profile);
         tag.putBoolean("immovable", true);
         tag.putBoolean("hide_description", true);

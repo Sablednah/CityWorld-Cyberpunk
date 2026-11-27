@@ -100,6 +100,9 @@ def hologram(lang, write, assets, data):
     lang[f"{MODID}.configuration.holographicStatues"] = "Holographic statues"
     lang[f"{MODID}.configuration.holographicStatues.tooltip"] = "The share of statues that are figures of blue light rather than solid."
     lang[f"entity.{MODID}.holo_figure"] = "Holographic Figure"
+    lang[f"{MODID}.configuration.statuePlayers"] = "Statue players"
+    lang[f"{MODID}.configuration.statuePlayers.tooltip"] = ("Players with statues here besides those who have played "
+                                                             "in this world, by Minecraft name.")
     lang[f"{MODID}.configuration.statueSize"] = "Statue size"
     lang[f"{MODID}.configuration.statueSize.tooltip"] = "How many times life size a statue stands."
     # A holographic tree, for a plaza or a wide pavement: a projector (a lit block) and, above it, a tree of light.
