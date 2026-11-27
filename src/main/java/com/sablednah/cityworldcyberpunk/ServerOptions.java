@@ -11,6 +11,7 @@ public final class ServerOptions {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue PLAYER_STATUES;
     public static final ModConfigSpec.DoubleValue STATUE_SIZE;
+    public static final ModConfigSpec.DoubleValue HOLOGRAPHIC_STATUES;
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         PLAYER_STATUES = builder
@@ -21,6 +22,9 @@ public final class ServerOptions {
         STATUE_SIZE = builder.comment("How many times life size a statue stands.")
                 .translation("cityworld_cyberpunk.configuration.statueSize")
                 .defineInRange("statueSize", 6.0, 1.0, 16.0);
+        HOLOGRAPHIC_STATUES = builder.comment("The share of statues that are holograms (a figure of blue light) rather than solid.")
+                .translation("cityworld_cyberpunk.configuration.holographicStatues")
+                .defineInRange("holographicStatues", 0.4, 0.0, 1.0);
         SPEC = builder.build();
     }
 
@@ -29,6 +33,14 @@ public final class ServerOptions {
             return PLAYER_STATUES.get();
         } catch (IllegalStateException notYet) {
             return true;
+        }
+    }
+
+    public static double holographicStatues() {
+        try {
+            return HOLOGRAPHIC_STATUES.get();
+        } catch (IllegalStateException notYet) {
+            return 0.4;
         }
     }
 

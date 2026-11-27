@@ -58,8 +58,12 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         UUID who = known.get((int) Math.floorMod(h ^ (h >>> 29), (long) known.size()));
         ServerPlayer online = server.getServer().getPlayerList().getPlayer(who);
 
+        // some statues are holograms: the mod's own figure of light in place of the mannequin, by the plinth's position
+        boolean hologram = Math.floorMod(h >>> 20, 1000) < ServerOptions.holographicStatues() * 1000;
         CompoundTag tag = new CompoundTag();
-        tag.putString("id", "minecraft:mannequin");
+        tag.putString("id", hologram ? "cityworld_cyberpunk:holo_figure" : "minecraft:mannequin");
+        if (hologram)
+            tag.putBoolean("NoAI", true);
         CompoundTag profile = new CompoundTag();
         profile.putIntArray("id", UUIDUtil.uuidToIntArray(who));
         if (online != null)

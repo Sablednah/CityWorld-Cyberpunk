@@ -88,6 +88,7 @@ def creatures(lang, write, assets, data):
     write(os.path.join(assets, "items/hover_car.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:item/hover_car"}})
     write(os.path.join(data, MODID, "loot_table/entities/hover_car.json"), {"type": "minecraft:entity", "pools": []})
+    write(os.path.join(data, MODID, "loot_table/entities/holo_figure.json"), {"type": "minecraft:entity", "pools": []})
     write(os.path.join(data, MODID, "recipe/hover_car.json"), {
         "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["GGG", "IRI", "CCC"],
         "key": {"G": "minecraft:glass", "I": "minecraft:iron_block", "R": "minecraft:redstone_block",

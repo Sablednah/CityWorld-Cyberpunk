@@ -32,11 +32,17 @@ public final class CyberEntities {
     public static final DeferredItem<SpawnEggItem> HOVER_CAR_ITEM = CyberBlocks.ITEMS.registerItem("hover_car",
             p -> new SpawnEggItem(p.spawnEgg(HOVER_CAR.get()).stacksTo(1)));
 
+    /** A player's figure in light (entity/HoloFigureEntity): what a statue plinth stands when its statue is a hologram. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity>> HOLO_FIGURE =
+            TYPES.registerEntityType("holo_figure", com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(16).updateInterval(20));
+
     public static void init(IEventBus modEventBus) {
         TYPES.register(modEventBus);
         modEventBus.addListener(EntityAttributeCreationEvent.class, event -> {
             event.put(RAT.get(), RatEntity.createAttributes().build());
             event.put(HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.entity.HoverCarEntity.createAttributes().build());
+            event.put(HOLO_FIGURE.get(), com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity.createAttributes().build());
         });
     }
 }

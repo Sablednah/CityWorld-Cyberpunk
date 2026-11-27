@@ -416,8 +416,13 @@ names and skins. A holographic one is the same statue through the hologram block
   life size, with the profile of someone who has a player file in the save or is on now, picked by the plinth's
   position. The client finds the skin from the profile, as for a player's head: nothing is fetched by the mod.
   `playerStatues` and `statueSize` in the mod's common config. Plinths stand in plazas and parks, one chunk in five.
-  Not built: a statue made of blocks from the skin's pixels (that needs the server to fetch the image), and a
-  holographic one (a mannequin is an entity, not blocks).
+  **Holographic ones** (owner, 2026-11-27: "no way to override or replicate mannequins to make a holographic one?"):
+  four statues in ten (`holographicStatues`) are the mod's own `holo_figure` entity, which carries the same
+  profile and is drawn as the player model in that skin, blue, see-through and lit from within
+  (`client/HoloFigureRenderer`). The mannequin itself cannot be restyled: its renderer is chosen by its class.
+  Trap met: a render state that IS an `AvatarRenderState` is handed to the game's own player renderer whatever
+  renderer made it, so the figure's state only carries one. Not built: a statue made of blocks from the skin's
+  pixels (that needs the server to fetch the image).
 - **Hover car** (`entity/HoverCarEntity`): ridden the way a saddled horse is (it goes where the driver looks), two
   seats, climbs a block, no fuel, takes no harm; hit it to pick it up. Five paints. Mounted by command in the dev
   client (the view from the seat is right); **not driven by me**: its script cannot hold a key down. CityWorld
