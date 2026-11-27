@@ -27,23 +27,39 @@
     "districtMix": {
       "highrise": {
         "highrise": 5,
-        "midrise": 6,
+        "midrise": 9,
         "lowrise": 6,
-        "industrial": 2,
+        "industrial": 3,
         "municipal": 1,
-        "neighborhood": 2,
-        "construction": 1,
-        "shopping": 2
+        "neighborhood": 1,
+        "shopping": 3,
+        "farm": 2
       },
       "farm": {
-        "industrial": 2,
-        "lowrise": 2,
-        "midrise": 1
+        "farm": 3,
+        "industrial": 2
       },
       "outland": {
         "lowrise": 2,
         "industrial": 1
+      },
+      "neighborhood": {
+        "neighborhood": 1,
+        "midrise": 1
+      },
+      "construction": {
+        "construction": 1,
+        "industrial": 1
+      },
+      "park": {
+        "park": 2,
+        "midrise": 1
       }
+    },
+    "lots": {
+      "greenhouses": 1.0,
+      "zenGardens": 0.33,
+      "verticalFarms": 0.5
     },
     "districtGrain": 2,
     "districtRuin": {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "IBI"
+  ],
+  "key": {
+    "R": "minecraft:hanging_roots",
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:bucket"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:wet_roots",
+    "count": 6
+  }
+}

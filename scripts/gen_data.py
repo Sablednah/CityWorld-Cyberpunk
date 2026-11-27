@@ -57,6 +57,12 @@ GENERAL = {
     "house/ceiling": m("stained_concrete", "patched_sheet_metal"),
     "house/roof": m("rusted_ribbed_steel", "ribbed_steel", "patched_sheet_metal"),
     "house/window": m("amber_glass", "smoked_glass") + v("brown_stained_glass"),
+    # a hydroponics house: steel frames, clear glass, grow lamps in purple and pink
+    # ...and no soil in it: every bed is the mod's wet roots, a tray of water crops grow on (CityWorld 7.4 farm/soil)
+    "farm/soil": m("wet_roots"),
+    "farm/greenhouse_frame": m("gunmetal_plating", "ribbed_steel"),
+    "farm/greenhouse_glass": v("glass"),
+    "farm/greenhouse_light": m("purple_neon", "pink_neon"),
     "shack/wall": m("patched_sheet_metal", "rusted_panel", "rusted_ribbed_steel"),
     "shack/floor": m("stained_concrete"),
     "shack/roof": m("rusted_ribbed_steel"),
@@ -227,12 +233,24 @@ SETTINGS = {
         # run-down lowrise; houses at the edge stay (the failed suburb). cities.districtMix, CityWorld 7.4.
         # ...and now and then a shopping district (CityWorld 7.4's "shopping": three buildings in four are stores),
         # which this look dresses as a square of screens
+        # (owner, 2026-11-27: "more tall building - but not more rich - so if we can raise midrise, and lower
+        # Neighborhood. bit less construction in favour of bit more industrial - and less park - and farms back BUT
+        # with an overhaul": farm land is hydroponics now, fields under glass among the works that process them;
+        # CityWorld's own neighborhood, construction and park districts are thinned the same way)
         "districtMix": {
-            "highrise": {"highrise": 5, "midrise": 6, "lowrise": 6, "industrial": 2, "municipal": 1,
-                         "neighborhood": 2, "construction": 1, "shopping": 2},
-            "farm": {"industrial": 2, "lowrise": 2, "midrise": 1},
+            # (flat land hardly ever deals a farm of its own, so it is given a share here: farm came to 1% without)
+            "highrise": {"highrise": 5, "midrise": 9, "lowrise": 6, "industrial": 3, "municipal": 1,
+                         "neighborhood": 1, "shopping": 3, "farm": 2},
+            "farm": {"farm": 3, "industrial": 2},
             "outland": {"lowrise": 2, "industrial": 1},
+            "neighborhood": {"neighborhood": 1, "midrise": 1},
+            "construction": {"construction": 1, "industrial": 1},
+            "park": {"park": 2, "midrise": 1},
         },
+        # hydroponics: every crop field under glass (frames, grow lamps: the farm/greenhouse_* palettes); and one
+        # park chunk in three a zen garden ("can we have some 'zen garden' style parks"). CityWorld 7.4.
+        # half the glasshouses of low crops are vertical farms: racks three to five beds high
+        "lots": {"greenhouses": 1.0, "zenGardens": 0.33, "verticalFarms": 0.5},
         # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
         "districtGrain": 2,
         # neglected, not ruined: in the worst of the sprawl the odd building has fallen in (cities.districtRuin)

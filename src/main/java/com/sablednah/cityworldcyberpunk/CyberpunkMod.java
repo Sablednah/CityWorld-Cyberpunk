@@ -42,6 +42,7 @@ public class CyberpunkMod {
                         output.accept(CyberEntities.RAT_EGG.get());
                         output.accept(CyberEntities.HOVER_CAR_ITEM.get());
                         output.accept(HoloBlocks.PLINTH_ITEM.get());
+                        output.accept(HoloBlocks.WET_ROOTS_ITEM.get());
                         output.accept(HoloBlocks.HOLOGRAM_ITEM.get());
                         com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> output.accept(item.get()));
                     })

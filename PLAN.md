@@ -283,6 +283,10 @@ naming; the structure switches; the find/lot API.
   that is told what it stands for. This look's holographic trees are now CityWorld's own trees, some of them.
 - **5.36 Boulevards (`cities.boulevards`):** a street lined with small trees; all of a street's trees go to the
   `street_tree` wrap together.
+- **5.38 Lots by share (`cities.lots`):** `greenhouses` (a crop field under glass, the whole field one house;
+  palette parts `farm/greenhouse_frame|glass|light`), `verticalFarms` (the bed stacked three to five high on lit
+  decks), `zenGardens` (a park chunk as raked sand, rocks, bamboo, a blossom tree, a pond, a lantern; parts
+  `park/zen_ground|rake|rock`), and palette part `farm/soil` (a field's bed in place of farmland).
 - **5.37 Fixed in CityWorld, found here:** no vehicle ever parked at a kerb with a road kit that has a kerb piece
   (ours has); a multi-storey car park's top deck counted as a roof.
 
@@ -478,6 +482,22 @@ His notes, in his words, and what was done:
   nearest rubbish and noses about beside it. He may ask for taming, beds and cages.
 - Decided on the task list: WATERMeDIA stays optional and is listed as an optional dependency on CurseForge; the
   name and id stand.
+
+- (evening) "i'd like more tall building - but not more rich - so if we can raise midrise, and lower
+  Neighborhood. bit less construction in favour of bit more industrial - and less park - and farms back BUT with
+  an overhaul. Can we have some 'zen garden' style parks - and for farms - hydroponics - people got to eat - but
+  have it big industrial complexes with rows of factory processed crops in glass greenhouse": the re-deal in
+  `scripts/gen_data.py` (flat land: midrise 9, lowrise 6, highrise 5, industrial 3, shopping 3, farm 2,
+  municipal 1, neighborhood 1; CityWorld's own neighborhood, construction and park districts halved or cut by a
+  third toward midrise and industry; farm land three parts farm to two of industry), `cities.lots`
+  (greenhouses 1.0, zenGardens 0.33, verticalFarms 0.5) and the `farm/greenhouse_*` palettes (steel frames,
+  clear glass, purple and pink grow lamps). CityWorld hooks 5.38.
+- "as well as odd just big industrial green house, i'm thinking like stacked vertical farming units ... a custom
+  'wet roots' block that's actually accepted as growing crops on and can be waterlogged .. full sci fi soilless
+  crop farm": `block/WetRootsBlock` (soil to any plant through NeoForge's `canSustainPlant`, wet farmland to a
+  crop while waterlogged through `isFertile`, wet by default so worldgen lays it full; a tray with a cut-out
+  mat of roots; recipe: three hanging roots over iron, bucket, iron makes six), laid as every field's bed by
+  the `farm/soil` palette; half the glasshouses of low crops are racks three to five beds high.
 
 **Waiting on him:** the Minecraft names (or skin files) of the old statue players, so CityWorld can carry their
 skins and the hand-built schematics can retire (Carasamara's stays).

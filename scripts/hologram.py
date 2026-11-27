@@ -94,6 +94,50 @@ def hologram(lang, write, assets, data):
         "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:statue_plinth"}],
                                               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     lang[f"block.{MODID}.statue_plinth"] = "Statue Plinth"
+    # Wet roots (block/WetRootsBlock): a steel tray with a mat of roots across its top, cut through so the water
+    # it holds shows between them.
+    import random as _random
+    rnd = _random.Random("wet-roots")
+    mat = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for strand in range(11):  # pale roots wandering across, each a walk one way or the other
+        x, y, down = rnd.randrange(16), rnd.randrange(16), rnd.random() < 0.5
+        tone = rnd.choice(((214, 208, 170), (190, 196, 150), (168, 180, 128), (226, 222, 196)))
+        for _ in range(rnd.randint(9, 16)):
+            mat.putpixel((x % 16, y % 16), tone + (255,))
+            if down:
+                y += 1
+                x += rnd.choice((-1, 0, 0, 1))
+            else:
+                x += 1
+                y += rnd.choice((-1, 0, 0, 1))
+    for _ in range(10):  # a few shoots of green
+        mat.putpixel((rnd.randrange(16), rnd.randrange(16)), (96, 168, 84, 255))
+    for i in range(16):  # the tray's lip all round
+        for xy in ((i, 0), (i, 15), (0, i), (15, i)):
+            mat.putpixel(xy, (70, 76, 84, 255))
+    mat.save(os.path.join(assets, "textures/block/wet_roots_mat.png"))
+    write(os.path.join(assets, "models/block/wet_roots.json"), {
+        "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+        "textures": {"tray": b("gunmetal_plating"), "mat": b("wet_roots_mat"), "particle": b("wet_roots_mat")},
+        "elements": [
+            {"from": [0, 0, 0], "to": [16, 2, 16], "faces": {f: {"texture": "#tray"} for f in ("north", "south", "west", "east", "up", "down")}},
+            {"from": [0, 2, 0], "to": [16, 16, 1], "faces": {"north": {"texture": "#tray"}, "south": {"texture": "#tray"}}},
+            {"from": [0, 2, 15], "to": [16, 16, 16], "faces": {"north": {"texture": "#tray"}, "south": {"texture": "#tray"}}},
+            {"from": [0, 2, 1], "to": [1, 16, 15], "faces": {"west": {"texture": "#tray"}, "east": {"texture": "#tray"}}},
+            {"from": [15, 2, 1], "to": [16, 16, 15], "faces": {"west": {"texture": "#tray"}, "east": {"texture": "#tray"}}},
+            {"from": [0, 15.9, 0], "to": [16, 16, 16], "faces": {"up": {"texture": "#mat"}, "down": {"texture": "#mat"}}},
+            {"from": [0, 12, 0], "to": [16, 12.1, 16], "faces": {"up": {"texture": "#mat", "rotation": 90}}},
+        ]})
+    write(os.path.join(assets, "blockstates/wet_roots.json"), {"variants": {"": {"model": b("wet_roots")}}})
+    write(os.path.join(assets, "items/wet_roots.json"), {"model": {"type": "minecraft:model", "model": b("wet_roots")}})
+    write(os.path.join(data, MODID, "loot_table/blocks/wet_roots.json"), {
+        "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:wet_roots"}],
+                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    write(os.path.join(data, MODID, "recipe/wet_roots.json"), {
+        "type": "minecraft:crafting_shaped", "category": "building", "pattern": ["RRR", "IBI"],
+        "key": {"R": "minecraft:hanging_roots", "I": "minecraft:iron_ingot", "B": "minecraft:bucket"},
+        "result": {"id": f"{MODID}:wet_roots", "count": 6}})
+    lang[f"block.{MODID}.wet_roots"] = "Wet Roots"
     lang[f"{MODID}.configuration.playerStatues"] = "Player statues"
     lang[f"{MODID}.configuration.playerStatues.tooltip"] = ("A statue plinth carries a giant figure of someone who has "
                                                             "played in this world, in their skin. Off: plinths stand empty.")

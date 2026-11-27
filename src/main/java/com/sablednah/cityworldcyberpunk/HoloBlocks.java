@@ -71,6 +71,14 @@ public final class HoloBlocks {
             CyberBlockEntities.TYPES.register("statue_plinth", () -> new BlockEntityType<>(
                     com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity::new, PLINTH.get()));
 
+    /** A hydroponic bed (block/WetRootsBlock): crops grow on it, and it holds water. Here for want of a class of its own. */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.WetRootsBlock> WET_ROOTS = CyberBlocks.BLOCKS
+            .registerBlock("wet_roots", com.sablednah.cityworldcyberpunk.block.WetRootsBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_GREEN).strength(1.0F, 3.0F).sound(SoundType.MANGROVE_ROOTS).noOcclusion()
+                            .isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> WET_ROOTS_ITEM = CyberBlocks.ITEMS
+            .registerSimpleBlockItem("wet_roots", WET_ROOTS);
+
     public static void init() {
         // the fields above register on class load
     }
