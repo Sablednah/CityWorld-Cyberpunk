@@ -712,7 +712,9 @@ KINDS = {
         "title": "Megabuilding",
         "districts": ["midrise"],
         "looks": [SET],
-        "placement": {"kind": "infill", "odds": 0.1, "floods": True, "beside_road": False},
+        # a site three or four chunks along its road: one slab of a building, a block long (as infill it came out
+        # a slim tower one chunk square: a district's picks flood by luck)
+        "placement": {"kind": "site", "odds": 0.3, "count": 1, "width": [3, 4]},
         "floors": {"above": [30, 46], "height": 4, "ground_height": 7},
         "walls": {"inset": 1, "flat": False, "rounded": False, "corners": ["filled"], "taper": ["straight"],
                   "pattern": ["same"], "across": ["wwgg", "wgwg", "wwg"], "up": ["sill", "band"]},

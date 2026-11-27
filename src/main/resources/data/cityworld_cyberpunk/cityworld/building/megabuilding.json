@@ -7,10 +7,13 @@
     "cyberpunk"
   ],
   "placement": {
-    "kind": "infill",
-    "odds": 0.1,
-    "floods": true,
-    "beside_road": false
+    "kind": "site",
+    "odds": 0.3,
+    "count": 1,
+    "width": [
+      3,
+      4
+    ]
   },
   "floors": {
     "above": [

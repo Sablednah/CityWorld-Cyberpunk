@@ -407,7 +407,7 @@ names and skins. A holographic one is the same statue through the hologram block
 - **Cable spool**: use on a bracket, then on another within 32 blocks; sneak-use cuts a bracket's wires.
 - **Shops** (`SHOP_KINDS`): street doc, noodle bar, cyberdecks, datashards, arms dealer, body armour, synth
   threads, screens and sets; three stock tables.
-- **Market square** and **megabuilding** (`KINDS`).
+- **Market square** and **megabuilding** (`KINDS`): the megabuilding is a site three or four chunks along its road where they are free (two chunks and 38 floors in the one probed), amber-banded wet concrete, flats over shops.
 - **Rats** (`entity/RatEntity`): harmless, bolt from players and cats; stood in alleys and gaps by two spawn files.
 - **Statues** (`block/StatuePlinth*`): a plinth's block entity stands one of Minecraft's own mannequins, six times
   life size, with the profile of someone who has a player file in the save or is on now, picked by the plinth's
