@@ -1,0 +1,14 @@
+{
+  "structure": "cityworld_cyberpunk:holo/palm",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "highrise",
+    "shopping"
+  ],
+  "at": "sidewalk",
+  "odds": 0.06,
+  "count": 1,
+  "count_max": 0
+}

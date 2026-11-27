@@ -404,6 +404,9 @@ names and skins. A holographic one is the same statue through the hologram block
   remembers a block state; drawn as that block's model, faint and blue, under bright level scan lines laid by
   position so they run unbroken through a statue. Slow breath, a three-tick glitch every eight seconds, neither
   with Steady lights on. A holographic plate (quartz, redstone) and any block make one; the block comes back.
+- **Holographic trees** (`scripts/hologram.py`, three templates whose hologram cells carry the block each shows):
+  a lit projector and an oak, a blossom or a palm of light above it, stood by spawn files in the plazas and parks
+  of the towers and shops and on a pavement with room for the crown. 246 hologram blocks in one highrise district.
 - **Cable spool**: use on a bracket, then on another within 32 blocks; sneak-use cuts a bracket's wires.
 - **Shops** (`SHOP_KINDS`): street doc, noodle bar, cyberdecks, datashards, arms dealer, body armour, synth
   threads, screens and sets; three stock tables.

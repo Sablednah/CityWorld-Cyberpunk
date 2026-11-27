@@ -636,6 +636,13 @@ for _at, _odds in (("alley", 0.35), ("gap:6", 0.3)):
 SPAWNS["statue_plinth"] = {"block": f"{MODID}:statue_plinth", "styles": [SET], "lots": ["ConcreteLot", "ParkLot"],
                            "at": "outdoors", "odds": 0.2, "count": 1, "count_max": 0}
 
+# Holographic trees (scripts/hologram.py): a projector and a tree of light, in the plazas and parks of the towers
+# and the shops, and on a pavement where there is room for the crown.
+for _tree, _odds in (("tree", 0.2), ("blossom", 0.2), ("palm", 0.12)):
+    SPAWNS[f"holo_{_tree}_plaza"] = dict(standing(f"holo/{_tree}", "outdoors", ["highrise", "shopping", "municipal", "midrise"],
+                                                  _odds, 1, 2), lots=["ConcreteLot", "ParkLot"])
+    SPAWNS[f"holo_{_tree}_street"] = standing(f"holo/{_tree}", "sidewalk", ["highrise", "shopping"], _odds / 2, 1)
+
 # One sign in six has a failing tube: it stutters two or three times and holds (owner, 2026-11-26: "can we make 1 in
 # 6 signs blinkers"). Every sign file has a twin, the same but for that state, and the file's odds are shared
 # between them, so the count of signs is what it was and the share holds in every district, colour and shape of

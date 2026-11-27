@@ -1,0 +1,20 @@
+{
+  "structure": "cityworld_cyberpunk:holo/tree",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "highrise",
+    "shopping",
+    "municipal",
+    "midrise"
+  ],
+  "at": "outdoors",
+  "odds": 0.2,
+  "count": 1,
+  "count_max": 2,
+  "lots": [
+    "ConcreteLot",
+    "ParkLot"
+  ]
+}

@@ -99,6 +99,42 @@ def hologram(lang, write, assets, data):
                                                             "played in this world, in their skin. Off: plinths stand empty.")
     lang[f"{MODID}.configuration.statueSize"] = "Statue size"
     lang[f"{MODID}.configuration.statueSize.tooltip"] = "How many times life size a statue stands."
+    # A holographic tree, for a plaza or a wide pavement: a projector (a lit block) and, above it, a tree of light.
+    # A structure template whose hologram cells carry the block each shows; CityWorld stands it through a spawn
+    # file (7.4), where every cell of it finds open air.
+    import gzip
+    import fire_escape
+    shows = lambda name: fire_escape._compound([fire_escape._tag(10, "shown", fire_escape._compound(
+        [fire_escape._tag(8, "Name", fire_escape._s(name))]))])
+    holo = f"{MODID}:hologram"
+    for name, trunk, leaves, tall in (("tree", "minecraft:oak_log", "minecraft:oak_leaves", 4),
+                                      ("blossom", "minecraft:cherry_log", "minecraft:cherry_leaves", 3),
+                                      ("palm", "minecraft:jungle_log", "minecraft:jungle_leaves", 6)):
+        cells, told = {(2, 0, 2): f"{MODID}:cyan_neon"}, {}
+        def light(x, y, z, block):
+            cells[(x, y, z)] = holo
+            told[(x, y, z)] = shows(block)
+        for y in range(1, tall + 1):
+            light(2, y, 2, trunk)
+        top = tall + 1
+        if name == "palm":  # a tuft: four fronds drooping from the top
+            light(2, top, 2, leaves)
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                light(2 + dx, top, 2 + dz, leaves)
+                light(2 + 2 * dx, top - 1, 2 + 2 * dz, leaves)
+        else:  # a round crown: two wide layers without their corners, a small one, a cap
+            for dy, r in ((0, 2), (1, 2), (2, 1)):
+                for dx in range(-r, r + 1):
+                    for dz in range(-r, r + 1):
+                        if abs(dx) == r and abs(dz) == r and r == 2:
+                            continue
+                        if (dx, dz) != (0, 0) or dy > 0:
+                            light(2 + dx, top - 1 + dy, 2 + dz, leaves)
+            light(2, top + 2, 2, leaves)
+        size = (5, max(p[1] for p in cells) + 1, 5)
+        os.makedirs(os.path.join(data, MODID, "structure/holo"), exist_ok=True)
+        with gzip.GzipFile(os.path.join(data, MODID, "structure/holo", name + ".nbt"), "wb", mtime=0) as f:
+            f.write(fire_escape.template(cells, size, told))
     lang[f"block.{MODID}.hologram"] = "Hologram"
     lang[f"block.{MODID}.hologram.of"] = "Holographic %s"
     lang[f"item.{MODID}.holographic_plate"] = "Holographic Plate"

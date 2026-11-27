@@ -126,8 +126,8 @@ def _compound(items):
     return b"".join(items) + b"\x00"
 
 
-def template(cells, size):
-    """cells: {(x, y, z): "id[prop=value,...]"}."""
+def template(cells, size, data=None):
+    """cells: {(x, y, z): "id[prop=value,...]"}. data: {(x, y, z): a block entity's NBT, as a compound's payload}."""
     palette, blocks = [], []
     for pos in sorted(cells):
         state = cells[pos]
@@ -142,7 +142,8 @@ def template(cells, size):
             kv = [p.split("=") for p in props.rstrip("]").split(",")]
             items.append(_tag(10, "Properties", _compound([_tag(8, k, _s(v)) for k, v in kv])))
         pal.append(_compound(items))
-    blk = [_compound([_tag(9, "pos", _int_list(list(pos))), _tag(3, "state", struct.pack(">i", i))])
+    blk = [_compound([_tag(9, "pos", _int_list(list(pos))), _tag(3, "state", struct.pack(">i", i))]
+                     + ([_tag(10, "nbt", data[pos])] if data and pos in data else []))
            for pos, i in blocks]
     body = _compound([
         _tag(3, "DataVersion", struct.pack(">i", 3465)),  # 1.20.1: the oldest line; newer ones upgrade it on load
