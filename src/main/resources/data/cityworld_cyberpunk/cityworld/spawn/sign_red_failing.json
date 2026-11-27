@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_cyberpunk:red_neon_sign[design=*,failing=true]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "industrial"
+  ],
+  "at": "facade:4",
+  "odds": 0.06,
+  "count": 1,
+  "count_max": 2
+}

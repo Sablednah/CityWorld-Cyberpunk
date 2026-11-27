@@ -4,12 +4,12 @@
     "cyberpunk"
   ],
   "districts": [
-    "midrise",
-    "lowrise",
-    "neighborhood"
+    "shopping"
   ],
-  "at": "facade:8",
-  "odds": 0.15,
+  "at": "facade:5-250",
+  "odds": 0.12,
   "count": 1,
-  "count_max": 1
+  "count_max": 2,
+  "stack": 5,
+  "per": 20
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_cyberpunk:block/stall/front_low",
+  "textures": {
+    "canopy": "cityworld_cyberpunk:block/clutter/stall_canopy_blue",
+    "banner": "cityworld_cyberpunk:block/clutter/stall_banner_blue"
+  }
+}

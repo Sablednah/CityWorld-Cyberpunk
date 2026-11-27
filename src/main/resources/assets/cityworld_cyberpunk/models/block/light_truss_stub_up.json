@@ -22,36 +22,36 @@
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
+            5
           ]
         },
         "south": {
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
+            5
           ]
         },
         "west": {
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
+            5
           ]
         },
         "east": {
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
+            5
           ]
         }
       }

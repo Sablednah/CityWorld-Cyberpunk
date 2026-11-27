@@ -14,5 +14,6 @@
   "stack": 3,
   "per": 12,
   "whole": true,
-  "windows": true
+  "windows": true,
+  "view": 8
 }

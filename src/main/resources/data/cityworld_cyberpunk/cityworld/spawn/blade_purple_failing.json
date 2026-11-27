@@ -5,10 +5,11 @@
   ],
   "districts": [
     "midrise",
-    "shopping"
+    "highrise"
   ],
-  "at": "facade:8",
-  "odds": 0.15,
+  "at": "facade:9",
+  "odds": 0.05,
   "count": 1,
-  "count_max": 1
+  "count_max": 0,
+  "stack": 5
 }

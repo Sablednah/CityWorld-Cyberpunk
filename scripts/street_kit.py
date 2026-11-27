@@ -152,10 +152,19 @@ def stalls(lang, write, assets, data):
                "back_left": corner(-out, 16, 16 - out), "front_left": corner(-out, -out, 16 - out)}
     for name, e in {**strips, **corners}.items():
         write(os.path.join(models, name + ".json"), dict(base, textures={"particle": "#canopy"}, elements=[e]))
+    # Inside the elbow of an L two overhangs cross: the strip behind one arm and the strip behind the other share a
+    # square three pixels each way, at one height, and flickered (owner, 2026-11-26: "little bit of z-fighting on
+    # the canopies"). A strip that hangs out to the world's east or west is a hair lower than one that hangs out
+    # north or south, so wherever two cross one is plainly on top.
+    dip = 0.06
+    for name, e in strips.items():
+        low = dict(e, **{"from": [e["from"][0], e["from"][1] - dip, e["from"][2]],
+                         "to": [e["to"][0], e["to"][1] - dip, e["to"][2]]})
+        write(os.path.join(models, name + "_low.json"), dict(base, textures={"particle": "#canopy"}, elements=[low]))
     write(os.path.join(models, "banners.json"), dict(base, textures={"particle": "#banner"}, elements=[
         el((x, 18, -out + 0.4, x + 4, 26, -out + 0.4), {"north": ("#banner", (0, 0, 16, 16)), "south": ("#banner", (0, 0, 16, 16))})
         for x in (1, 6, 11)]))
-    parts = ["frame", "banners"] + list(strips) + list(corners)
+    parts = ["frame", "banners"] + list(strips) + [n + "_low" for n in strips] + list(corners)
     for colour in STALL_COLOURS:
         for part in parts:
             write(os.path.join(models, f"{colour}_{part}.json"), {
@@ -233,7 +242,8 @@ def stalls(lang, write, assets, data):
             multipart.append(dict(when(), apply=apply(f"stall/{colour}_frame")))
             for j, side in enumerate(sides):
                 world = DIRS[(i + j) % 4]  # the world's side that this local side is, for this facing
-                multipart.append(dict(when(**{world: "false"}), apply=apply(f"stall/{colour}_{side}")))
+                low = "_low" if world in ("east", "west") else ""
+                multipart.append(dict(when(**{world: "false"}), apply=apply(f"stall/{colour}_{side}{low}")))
                 nxt = DIRS[(i + j + 1) % 4]
                 multipart.append(dict(when(**{world: "false", nxt: "false"}),
                                       apply=apply(f"stall/{colour}_{side}_{sides[(j + 1) % 4]}"

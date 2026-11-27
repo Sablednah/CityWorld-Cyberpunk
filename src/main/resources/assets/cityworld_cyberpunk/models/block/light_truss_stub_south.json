@@ -22,36 +22,38 @@
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
-          ]
+            5
+          ],
+          "rotation": 90
         },
         "east": {
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
-          ]
+            5
+          ],
+          "rotation": 90
         },
         "up": {
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
+            5
           ]
         },
         "down": {
           "texture": "#side",
           "uv": [
             4,
-            0,
+            1,
             12,
-            4
+            5
           ]
         }
       }

@@ -1,0 +1,16 @@
+{
+  "block": "cityworld_cyberpunk:pink_neon_sign[design=*,failing=true]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise"
+  ],
+  "at": "facade:4",
+  "odds": 0.07,
+  "count": 1,
+  "count_max": 0,
+  "row": 3,
+  "stack": 2
+}

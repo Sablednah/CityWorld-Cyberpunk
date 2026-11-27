@@ -98,6 +98,20 @@ obstacles they would hit. Every obstacle goes in section 8 with how it was resol
   that's a bug to check and fix before we allow occasional back in" (it was a bug, obstacle 65; fixed, then a
   rare unit, grille, dish or aerial allowed on highrise: 3 units, 1 grille and 4 dishes in one whole district).
 
+- **Late evening, his look at that build:** "little bit of z-fighting on the canopies, but almost there" (the
+  market stall's L: the overhang behind one arm and the overhang behind the other crossed in a square three
+  pixels each way inside the elbow; east and west overhangs now sit a hair lower); "fire engines looked good.
+  And I can see the corp spire looking sleek"; "truss connects, but looks a bit weird/squished/incomplete" (every
+  stub face wore one patch of the texture unturned; each now carries the member's own bracing on, turned to run
+  with the stub); "can we make 1 in 6 signs blinkers" (measured first: one in fifty-six, not the "one in eight"
+  written down, which had never been counted; now every sign file has a failing twin taking a fifth of its odds: one sign in 5.7, 142 of 810);
+  "slightly up the vents/ducts on corp building, tho some should remain clean" (three times the odds, and a
+  short riser of duct: 15 units and 14 grilles in one highrise district, most tower faces still bare). The
+  police station's two faults ("no back to the cells", "no way upstairs") were CityWorld's.
+  Then: "a lot of billboards face towards a wall. Another building or the 'box' walls on top. Might need a
+  sanity check for facing there" (obstacle 66: counted, 71 of 204 screens had something within eight blocks in
+  front; CityWorld's spawn files got `view`, every billboard file asks for 8, and it is 8 of 173).
+
 ## 3. What the research says (the short version)
 
 The full report is `docs/research/REPORT.md` (107 sources), with the five sets of notes beside it.
@@ -231,6 +245,8 @@ naming; the structure switches; the find/lot API.
   with a corner, a billboard on legs); a `sidewalk` spot faces its road.
 - **5.24 Whole or nothing** (built 2026-11-26): spawn `whole`: all of a `row` and `stack` or none (a screen of
   panels is never a strip of three). And a wall is not a post: a crane's mast no longer takes wall dressing.
+- **5.25 A view** (built 2026-11-27): spawn `view`: n cells of open air in front of what is placed, or it is not
+  placed; a `structure` stood where there is no heading (a roof) turns to a side that has the view.
 
 **Still needed, in the order I would build them:**
 
@@ -474,6 +490,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 63 | Wall files dressed the inside of a factory chimney: open to the sky and against a wall | CityWorld: a cell walled in on all four sides within four cells is a shaft, not a facade |
 | 64 | A pack could change what a tower is made of but not its shape: floors, floor heights, window rhythm, taper, roof were the district's dice | CityWorld: building kinds (`cityworld:building`): a file per kind of building, sited or as a share of a district's picks; the fire and police stations are two |
 | 65 | The clean highrise tower still wore ducts and cables on a district seam: a street chunk of the next district judged the wall by its own district, and hung them on the tower's floor-line ledges | CityWorld: a wall in the next chunk is skipped when that chunk is another district's; a kind with `flat` walls draws no ledges |
+| 66 | A screen was hung wherever there was wall, so one in three faced the next building across a gap, and a board stood on a roof was turned at random, often to the roof's own stair box | CityWorld: spawn `view` (cells of open air in front; a standing piece with no heading turns to a side that has it) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

@@ -545,15 +545,25 @@ def billboards(lang, write, assets, data):
              "east": (12, 4, 4, 16, 12, 12), "down": (4, 0, 4, 12, 4, 12), "up": (4, 12, 4, 12, 16, 12)}
     multipart = [{"when": {"axis": "y"}, "apply": {"model": t}}, {"when": {"axis": "z"}, "apply": {"model": t, "x": 90}},
                  {"when": {"axis": "x"}, "apply": {"model": t, "x": 90, "y": 90}}]
+    # Each stub wears the next four rows of the member's own bracing, turned to run the way the stub does (the
+    # texture's eight across the stub, its rows along it): a face whose own "u" runs along the stub is turned a
+    # quarter. (Owner, 2026-11-26: "connects, but looks a bit weird/squished": every stub face wore the same
+    # eight-by-four patch unturned, so the ones four wide and eight tall showed it squashed and on its side.)
+    turned = {"north": ("west", "east"), "south": ("west", "east"), "west": ("north", "south", "up", "down"),
+              "east": ("north", "south", "up", "down"), "up": (), "down": ()}
+    opposite = {"north": "south", "south": "north", "west": "east", "east": "west", "up": "down", "down": "up"}
     for way, (x0, y0, z0, x1, y1, z1) in stubs.items():
+        faces = {}
+        for f in ("north", "south", "west", "east", "up", "down"):
+            if f in (way, opposite[way]):
+                continue
+            faces[f] = {"texture": "#side", "uv": [4, 1, 12, 5]}
+            if f in turned[way]:
+                faces[f]["rotation"] = 90
         write(os.path.join(assets, "models/block", f"light_truss_stub_{way}.json"), {
             "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
             "textures": {"side": t, "particle": t},
-            "elements": [{"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": {
-                f: {"texture": "#side", "uv": [4, 0, 12, 4] if way not in ("up", "down") or f in ("north", "south", "west", "east")
-                    else [4, 4, 12, 12]}
-                for f in ("north", "south", "west", "east", "up", "down") if f != way and f != {
-                    "north": "south", "south": "north", "west": "east", "east": "west", "up": "down", "down": "up"}[way]}}]})
+            "elements": [{"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}]})
         multipart.append({"when": {way: "true"}, "apply": {"model": f"{t}_stub_{way}"}})
     write(os.path.join(assets, "blockstates", "light_truss.json"), {"multipart": multipart})
     write(os.path.join(assets, "items", "light_truss.json"), {"model": {"type": "minecraft:model", "model": t}})

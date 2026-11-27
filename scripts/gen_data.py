@@ -414,13 +414,6 @@ SPAWNS = {
                           lots=["RoadLot"]),
     # boards: several signs of one colour joined into one (CityWorld 7.4's row and stack), and blades, a column
     # of them down a corner as on a Hong Kong street
-    # signs whose tube is failing (they stutter two or three times and hold): about one sign in eight
-    **{f"sign_failing_{c}": spawn(f"{MODID}:{c}_neon_sign[design=*,failing=true]", f"facade:{h}", d, 0.15, 1, 1)
-       for c, h, d in (("pink", 4, ["midrise", "lowrise"]), ("cyan", 4, ["midrise", "lowrise"]),
-                       ("amber", 4, ["lowrise", "neighborhood", "industrial"]), ("green", 8, ["midrise", "lowrise", "neighborhood"]),
-                       ("purple", 8, ["midrise", "shopping"]), ("blue", 12, ["midrise", "shopping"]))},
-    "board_failing_pink": spawn(f"{MODID}:pink_neon_sign[design=*,failing=true]", "facade:4", ["midrise", "lowrise", "shopping"],
-                                0.12, 1, 0, row=3, stack=2),
     "board_pink": spawn(sign("pink"), "facade:4", ["midrise", "lowrise"], 0.35, 1, 0, row=3, stack=2),
     "board_cyan": spawn(sign("cyan"), "facade:8", ["midrise", "highrise"], 0.3, 1, 0, row=4),
     "board_amber": spawn(sign("amber"), "facade:4", ["lowrise", "neighborhood", "industrial"], 0.3, 1, 0, row=2, stack=2),
@@ -438,8 +431,12 @@ SPAWNS = {
     # vent plates: one, or a grille of them three wide and two high, joined into one panel
     # the wealthy core is mostly clean, with now and then a unit or a grille on a tower (owner, 2026-11-26:
     # "occasional decor ... just rare and some clean buildings would be fine")
-    "wall_ac_highrise": spawn(f"{MODID}:air_conditioner", f"facade:10-{TOP}", ["highrise"], 0.02, 1, 2, per=40),
-    "wall_vent_plate_highrise": spawn(f"{MODID}:vent_plate", f"facade:6-{TOP}", ["highrise"], 0.015, 1, 2, per=40),
+    # (the same day, after a look: "slightly up the vents/ducts on corp building, tho some should remain clean":
+    # three times as many, and a short riser of duct now and then)
+    "wall_ac_highrise": spawn(f"{MODID}:air_conditioner", f"facade:10-{TOP}", ["highrise"], 0.06, 1, 2, per=40),
+    "wall_vent_plate_highrise": spawn(f"{MODID}:vent_plate", f"facade:6-{TOP}", ["highrise"], 0.045, 1, 2, per=40),
+    "wall_duct_riser_highrise": spawn(f"{MODID}:wall_duct", f"facade:8-{TOP}", ["highrise"], 0.05, 1, 1, stack=4, per=40,
+                                      whole=True),  # all four on solid wall or none: one block of duct is a stub
     "roof_dish_highrise": spawn(f"{MODID}:satellite_dish[facing=*]", "roof", ["highrise"], 0.08, 1),
     "roof_aerial_highrise": spawn("minecraft:lightning_rod", "roof", ["highrise"], 0.15, 1),
     "wall_vent_plate": spawn(f"{MODID}:vent_plate", f"facade:3-{TOP}", SPRAWL, 0.35, 1, 2, per=24),
@@ -577,6 +574,26 @@ SPAWNS = {
     # a slow red lamp on any roof forty blocks up (CityWorld 7.4's roof:n), as on a crane's head
     "roof_warning_light": spawn(f"{MODID}:warning_light", "roof:40", SPRAWL + ["highrise", "municipal", "shopping"], 0.7, 1, 2),
 }
+
+# A screen is for looking at (owner, 2026-11-26: "a lot of billboards face towards a wall. Another building or the
+# 'box' walls on top. Might need a sanity check for facing there"): every billboard file asks for eight cells of
+# open air in front of it (CityWorld 7.4's "view"). On a wall one is not hung in a gap to face the next building;
+# on a roof the board turns to a side that has the view, and is left out where none has.
+for _name, _data in SPAWNS.items():
+    if _data.get("block", "").startswith(f"{MODID}:billboard") or _data.get("structure", "").startswith(f"{MODID}:billboard/"):
+        _data["view"] = 8
+
+# One sign in six has a failing tube: it stutters two or three times and holds (owner, 2026-11-26: "can we make 1 in
+# 6 signs blinkers"). Every sign file has a twin, the same but for that state, and the file's odds are shared
+# between them, so the count of signs is what it was and the share holds in every district, colour and shape of
+# sign. The twin takes a fifth, not a sixth: its file is read after the steady one, which has the first pick of
+# the spots (a sixth came to one sign in seven when counted, 117 of 818). Seven files of their own at odds of
+# 0.15 had come to one sign in fifty-six.
+for _name, _data in list(SPAWNS.items()):
+    _block = _data.get("block", "")
+    if _block.endswith("_neon_sign[design=*]"):
+        SPAWNS[_name + "_failing"] = dict(_data, block=_block[:-1] + ",failing=true]", odds=round(_data["odds"] / 5, 4))
+        _data["odds"] = round(_data["odds"] * 4 / 5, 4)
 
 PRESET = {
     "dimensions": {
