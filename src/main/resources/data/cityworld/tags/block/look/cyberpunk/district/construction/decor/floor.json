@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#cityworld:decor/floor",
+    "cityworld_cyberpunk:old_tv",
+    "cityworld_cyberpunk:crate_stack"
+  ]
+}

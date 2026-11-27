@@ -1,0 +1,10 @@
+{
+  "schematic": "knife",
+  "wrap": {
+    "block": "cityworld_cyberpunk:hologram",
+    "odds": 0.6,
+    "looks": [
+      "cyberpunk"
+    ]
+  }
+}

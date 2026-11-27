@@ -1,0 +1,100 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "black_gloss": "cityworld_cyberpunk:block/furniture/black_gloss",
+    "keyboard": "cityworld_cyberpunk:block/furniture/keyboard",
+    "screen_ui": "cityworld_cyberpunk:block/furniture/screen_ui",
+    "particle": "cityworld_cyberpunk:block/furniture/black_gloss"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        5
+      ],
+      "to": [
+        13,
+        0.8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black_gloss"
+        },
+        "south": {
+          "texture": "#black_gloss"
+        },
+        "west": {
+          "texture": "#black_gloss"
+        },
+        "east": {
+          "texture": "#black_gloss"
+        },
+        "up": {
+          "texture": "#keyboard"
+        },
+        "down": {
+          "texture": "#black_gloss"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0.8,
+        11.5
+      ],
+      "to": [
+        13,
+        8,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black_gloss"
+        },
+        "south": {
+          "texture": "#black_gloss"
+        },
+        "west": {
+          "texture": "#black_gloss"
+        },
+        "east": {
+          "texture": "#black_gloss"
+        },
+        "up": {
+          "texture": "#black_gloss"
+        },
+        "down": {
+          "texture": "#black_gloss"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        1.3,
+        11.4
+      ],
+      "to": [
+        12.5,
+        7.5,
+        11.5
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#screen_ui",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

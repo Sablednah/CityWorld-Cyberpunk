@@ -37,6 +37,9 @@ public class CyberpunkMod {
                     .displayItems((parameters, output) -> {
                         CyberBlocks.ALL.forEach(block -> output.accept(block.get()));
                         StreetKitBlocks.EXTRA_ITEMS.forEach(item -> output.accept(item.get()));
+                        output.accept(HoloBlocks.PLATE.get());
+                        output.accept(HoloBlocks.CABLE_SPOOL.get());
+                        output.accept(CyberEntities.RAT_EGG.get());
                         com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> output.accept(item.get()));
                     })
                     .build());
@@ -46,6 +49,10 @@ public class CyberpunkMod {
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         FireEscapeBlocks.init();
         StreetKitBlocks.init();
+        HoloBlocks.init();
+        CyberEntities.init(modEventBus);
+        HoloBlocks.COMPONENTS.register(modEventBus);
+        HoloBlocks.RECIPES.register(modEventBus);
         CyberBlocks.BLOCKS.register(modEventBus);
         CyberBlocks.ITEMS.register(modEventBus);
         CyberBlockEntities.TYPES.register(modEventBus);

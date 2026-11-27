@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#cityworld:decor/wall",
+    "cityworld_cyberpunk:wall_screen"
+  ]
+}

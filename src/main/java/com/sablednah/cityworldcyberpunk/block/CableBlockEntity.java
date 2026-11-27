@@ -46,6 +46,36 @@ public class CableBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    /** One more wire from this bracket to the bracket at that offset (a player's spool: block/CableSpoolItem). */
+    public void addSpan(int dx, int dy, int dz) {
+        int[] have = spans();
+        int[] all = have == null ? new int[3] : java.util.Arrays.copyOf(have, have.length + 3);
+        all[all.length - 3] = dx;
+        all[all.length - 2] = dy;
+        all[all.length - 1] = dz;
+        if (all.length == 3) {
+            span = all;
+            spans = null;
+        } else {
+            span = null;
+            spans = all;
+        }
+        changed();
+    }
+
+    /** No wires from this bracket any more. */
+    public void clearSpans() {
+        span = null;
+        spans = null;
+        changed();
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null)
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+    }
+
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);

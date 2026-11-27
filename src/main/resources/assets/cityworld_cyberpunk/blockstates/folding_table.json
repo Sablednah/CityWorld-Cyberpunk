@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/folding_table"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/folding_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/folding_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/folding_table",
+      "y": 270
+    }
+  }
+}

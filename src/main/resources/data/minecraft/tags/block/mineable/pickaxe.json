@@ -66,6 +66,20 @@
     "cityworld_cyberpunk:crane_grab",
     "cityworld_cyberpunk:warning_light",
     "cityworld_cyberpunk:kiosk_stool",
+    "cityworld_cyberpunk:plastic_chair",
+    "cityworld_cyberpunk:folding_table",
+    "cityworld_cyberpunk:worn_sofa",
+    "cityworld_cyberpunk:metal_desk",
+    "cityworld_cyberpunk:metal_locker",
+    "cityworld_cyberpunk:old_tv",
+    "cityworld_cyberpunk:office_chair",
+    "cityworld_cyberpunk:glass_table",
+    "cityworld_cyberpunk:leather_sofa",
+    "cityworld_cyberpunk:executive_desk",
+    "cityworld_cyberpunk:sleek_cabinet",
+    "cityworld_cyberpunk:wall_screen",
+    "cityworld_cyberpunk:server_rack",
+    "cityworld_cyberpunk:laptop",
     "cityworld_cyberpunk:dumpster",
     "cityworld_cyberpunk:garbage_can",
     "cityworld_cyberpunk:vending_machine",
@@ -124,6 +138,7 @@
     "cityworld_cyberpunk:failing_green_neon",
     "cityworld_cyberpunk:failing_amber_neon",
     "cityworld_cyberpunk:failing_blue_neon",
-    "cityworld_cyberpunk:failing_white_neon"
+    "cityworld_cyberpunk:failing_white_neon",
+    "cityworld_cyberpunk:hologram"
   ]
 }

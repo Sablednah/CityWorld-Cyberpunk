@@ -1,0 +1,67 @@
+package com.sablednah.cityworldcyberpunk;
+
+import java.util.function.Supplier;
+
+import com.sablednah.cityworldcyberpunk.block.HologramBlock;
+import com.sablednah.cityworldcyberpunk.block.HologramBlockEntity;
+import com.sablednah.cityworldcyberpunk.block.HologramItem;
+import com.sablednah.cityworldcyberpunk.block.HologramRecipe;
+
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Holograms: the block, its item, the plate that makes one, and the crafting rule (block/Hologram*.java); and the
+ * cable spool, which shares the data-component register. */
+public final class HoloBlocks {
+
+    private HoloBlocks() {
+    }
+
+    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister
+            .createDataComponents(Registries.DATA_COMPONENT_TYPE, CyberpunkMod.MODID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER,
+            CyberpunkMod.MODID);
+
+    /** The block a hologram item shows (and its block entity, once placed). */
+    public static final Supplier<DataComponentType<BlockState>> SHOWN = COMPONENTS.registerComponentType("shown",
+            builder -> builder.persistent(BlockState.CODEC).networkSynchronized(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY)));
+
+    public static final DeferredBlock<HologramBlock> HOLOGRAM = CyberBlocks.BLOCKS.registerBlock("hologram",
+            HologramBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.1F).sound(SoundType.GLASS).noCollision()
+                    .noOcclusion().lightLevel(s -> 7).isViewBlocking((s, l, pos) -> false)
+                    .isSuffocating((s, l, pos) -> false).pushReaction(PushReaction.DESTROY));
+    public static final DeferredItem<HologramItem> HOLOGRAM_ITEM = CyberBlocks.ITEMS.registerItem("hologram",
+            p -> new HologramItem(HOLOGRAM.get(), p.useBlockDescriptionPrefix()));
+    /** Quartz and redstone: one plate makes one hologram and is used up. */
+    public static final DeferredItem<Item> PLATE = CyberBlocks.ITEMS.registerSimpleItem("holographic_plate");
+
+    public static final Supplier<BlockEntityType<HologramBlockEntity>> ENTITY = CyberBlockEntities.TYPES.register("hologram",
+            () -> new BlockEntityType<>(HologramBlockEntity::new, HOLOGRAM.get()));
+
+    public static final Supplier<RecipeSerializer<HologramRecipe>> RECIPE = RECIPES.register("hologram",
+            () -> new CustomRecipe.Serializer<>(HologramRecipe::new));
+
+    /** Where a cable spool's cable started: the first bracket it was used on (block/CableSpoolItem). */
+    public static final Supplier<DataComponentType<net.minecraft.core.BlockPos>> CABLE_START = COMPONENTS
+            .registerComponentType("cable_start", builder -> builder.persistent(net.minecraft.core.BlockPos.CODEC)
+                    .networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC));
+    public static final DeferredItem<com.sablednah.cityworldcyberpunk.block.CableSpoolItem> CABLE_SPOOL = CyberBlocks.ITEMS
+            .registerItem("cable_spool", com.sablednah.cityworldcyberpunk.block.CableSpoolItem::new);
+
+    public static void init() {
+        // the fields above register on class load
+    }
+}

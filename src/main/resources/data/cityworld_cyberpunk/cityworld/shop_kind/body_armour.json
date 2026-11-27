@@ -1,0 +1,11 @@
+{
+  "trade": "armourer",
+  "name": "Body Armour",
+  "share": 0.7,
+  "wares": [
+    "cityworld_cyberpunk:metal_locker"
+  ],
+  "looks": [
+    "cyberpunk"
+  ]
+}

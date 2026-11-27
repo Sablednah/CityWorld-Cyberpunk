@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/sleek_cabinet"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/sleek_cabinet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/sleek_cabinet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/sleek_cabinet",
+      "y": 270
+    }
+  }
+}

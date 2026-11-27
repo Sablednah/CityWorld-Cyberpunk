@@ -1,0 +1,18 @@
+{
+  "entity": "cityworld_cyberpunk:rat",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "shopping"
+  ],
+  "at": "alley",
+  "odds": 0.35,
+  "count": 1,
+  "count_max": 3
+}

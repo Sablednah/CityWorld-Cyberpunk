@@ -1,0 +1,12 @@
+{
+  "trade": "bookshop",
+  "name": "Datashards",
+  "share": 0.6,
+  "counter": "cityworld_cyberpunk:metal_desk",
+  "wares": [
+    "cityworld_cyberpunk:server_rack"
+  ],
+  "looks": [
+    "cyberpunk"
+  ]
+}

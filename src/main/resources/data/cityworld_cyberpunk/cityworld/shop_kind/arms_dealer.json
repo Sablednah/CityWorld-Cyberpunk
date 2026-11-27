@@ -1,0 +1,10 @@
+{
+  "trade": "weaponsmith",
+  "name": "Arms Dealer",
+  "wares": [
+    "cityworld_cyberpunk:metal_locker"
+  ],
+  "looks": [
+    "cyberpunk"
+  ]
+}

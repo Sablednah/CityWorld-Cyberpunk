@@ -1,0 +1,130 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "rack_front": "cityworld_cyberpunk:block/furniture/rack_front",
+    "rack_side": "cityworld_cyberpunk:block/furniture/rack_side",
+    "particle": "cityworld_cyberpunk:block/furniture/rack_front"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#rack_side"
+        },
+        "west": {
+          "texture": "#rack_side"
+        },
+        "east": {
+          "texture": "#rack_side"
+        },
+        "down": {
+          "texture": "#rack_side"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        16,
+        2
+      ],
+      "to": [
+        15,
+        26,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#rack_side",
+          "uv": [
+            1,
+            0,
+            15,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#rack_side",
+          "uv": [
+            2,
+            0,
+            16,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#rack_side",
+          "uv": [
+            0,
+            0,
+            14,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#rack_side"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        16,
+        2
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#rack_front",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        16,
+        2
+      ],
+      "to": [
+        15,
+        26,
+        2
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#rack_front",
+          "uv": [
+            1,
+            0,
+            15,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

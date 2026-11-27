@@ -457,6 +457,12 @@ CLUTTER = [
 ]
 
 
+import furniture
+import hologram
+import creatures
+CLUTTER += furniture.FURNITURE
+
+
 def clutter_texture(kind):
     rnd = random.Random("clutter-" + kind)
     px = [[(0, 0, 0)] * 16 for _ in range(16)]
@@ -1362,7 +1368,9 @@ def main():
     sign_ids = (signs(lang) + clutter(lang) + shaped(lang) + road_marks(lang) + ducts(lang) + fences(lang) + lamp(lang)
                 + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA) + fire_escape.fire_escape(lang, write, ASSETS, DATA)
                 + wall_kit.wall_kit(lang, write, ASSETS, DATA) + street_kit.street_kit(lang, write, ASSETS, DATA)
-                + billboards.billboards(lang, write, ASSETS, DATA) + flicker(lang))
+                + billboards.billboards(lang, write, ASSETS, DATA) + flicker(lang)
+                + furniture.furniture(lang, write, ASSETS, DATA) + hologram.hologram(lang, write, ASSETS, DATA)
+                + creatures.creatures(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))

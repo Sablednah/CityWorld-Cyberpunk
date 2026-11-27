@@ -16,6 +16,8 @@ No base stones in a palette (stone, andesite, diorite, tuff, deepslate): vanilla
 import json
 import os
 
+import furniture
+
 MODID = "cityworld_cyberpunk"
 SET = "cyberpunk"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -314,7 +316,7 @@ def junk(entries, rolls):
     """A rubbish loot table: (item, weight, min, max)."""
     return {"type": "minecraft:chest", "pools": [{
         "rolls": {"type": "minecraft:uniform", "min": rolls[0], "max": rolls[1]},
-        "entries": [dict({"type": "minecraft:item", "name": f"minecraft:{item}", "weight": w},
+        "entries": [dict({"type": "minecraft:item", "name": item if ":" in item else f"minecraft:{item}", "weight": w},
                          **({"functions": [{"function": "minecraft:set_count",
                                             "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
                             if hi > 1 else {}))
@@ -327,6 +329,41 @@ RUBBISH = [("rotten_flesh", 20, 1, 3), ("paper", 16, 1, 5), ("glass_bottle", 12,
            ("book", 2, 1, 1), ("gold_nugget", 2, 1, 3), ("leather_boots", 1, 1, 1), ("clock", 1, 1, 1),
            ("compass", 1, 1, 1), ("emerald", 1, 1, 1)]
 LOOT = {"dumpster": junk(RUBBISH, (3, 8)), "garbage_can": junk(RUBBISH, (1, 4))}
+
+# Kinds of shop (CityWorld 7.4's cityworld:shop_kind): a trade under another name, with its own counter, wares and
+# stock. Owner's brief: "shops include street docs and the like, cyberdeck retailers and so on". Each is still
+# its trade to CityWorld's API and the Compass.
+SHOP_KINDS = {
+    "street_doc": dict(trade="apothecary", name="Street Doc", wares=[f"{MODID}:metal_locker"],
+                       mat="minecraft:red_carpet", loot=f"{MODID}:chests/shop_street_doc"),
+    "noodle_bar": dict(trade="butcher", name="Noodle Bar", share=0.7, loot=f"{MODID}:chests/shop_noodle_bar",
+                       wares=[f"{MODID}:folding_table"]),
+    "cyberdecks": dict(trade="toolsmith", name="Cyberdecks", counter=f"{MODID}:metal_desk",
+                       wares=[f"{MODID}:server_rack"], mat="minecraft:cyan_carpet",
+                       loot=f"{MODID}:chests/shop_cyberdecks"),
+    "datashards": dict(trade="bookshop", name="Datashards", share=0.6, counter=f"{MODID}:metal_desk",
+                       wares=[f"{MODID}:server_rack"]),
+    "arms_dealer": dict(trade="weaponsmith", name="Arms Dealer", wares=[f"{MODID}:metal_locker"]),
+    "body_armour": dict(trade="armourer", name="Body Armour", share=0.7, wares=[f"{MODID}:metal_locker"]),
+    "synth_threads": dict(trade="draper", name="Synth Threads", share=0.7),
+    "screens": dict(trade="cartographer", name="Screens & Sets", share=0.7, counter=f"{MODID}:old_tv",
+                    wares=[f"{MODID}:old_tv"], loot=f"{MODID}:chests/shop_cyberdecks"),
+}
+LOOT.update({
+    "shop_street_doc": junk([("glass_bottle", 14, 1, 4), ("golden_carrot", 8, 1, 3), ("glistering_melon_slice", 8, 1, 3),
+                             ("honey_bottle", 8, 1, 2), ("spider_eye", 6, 1, 3), ("fermented_spider_eye", 4, 1, 2),
+                             ("paper", 8, 1, 4), ("shears", 3, 1, 1), ("golden_apple", 2, 1, 1), ("ghast_tear", 1, 1, 1),
+                             ("string", 6, 1, 4), ("iron_nugget", 6, 2, 6)], (4, 8)),
+    "shop_noodle_bar": junk([("bowl", 14, 1, 4), ("mushroom_stew", 8, 1, 1), ("rabbit_stew", 5, 1, 1),
+                             ("beetroot_soup", 6, 1, 1), ("dried_kelp", 12, 2, 6), ("bread", 8, 1, 3),
+                             ("cooked_chicken", 6, 1, 3), ("cooked_cod", 6, 1, 3), ("egg", 8, 1, 6),
+                             ("brown_mushroom", 6, 1, 4), ("wheat", 6, 2, 6)], (4, 8)),
+    "shop_cyberdecks": junk([("redstone", 14, 2, 8), ("repeater", 8, 1, 3), ("comparator", 6, 1, 2),
+                             ("copper_ingot", 10, 2, 6), ("quartz", 8, 1, 5), ("amethyst_shard", 5, 1, 3),
+                             ("observer", 3, 1, 1), ("redstone_torch", 8, 1, 4), ("iron_nugget", 8, 2, 8),
+                             (f"{MODID}:holographic_plate", 5, 1, 2), (f"{MODID}:cable_spool", 8, 1, 6),
+                             (f"{MODID}:laptop", 2, 1, 1), ("daylight_detector", 2, 1, 1)], (4, 8)),
+})
 
 SPRAWL = ["midrise", "lowrise", "neighborhood", "industrial", "construction"]
 MARKET = ["midrise", "lowrise", "neighborhood", "shopping"]
@@ -583,6 +620,13 @@ for _name, _data in SPAWNS.items():
     if _data.get("block", "").startswith(f"{MODID}:billboard") or _data.get("structure", "").startswith(f"{MODID}:billboard/"):
         _data["view"] = 8
 
+# Rats (owner's brief: "alleys with dumpsters and garbage piles (rat mobs?)"): one to three in an alley or a gap
+# between buildings, in the sprawl and behind the shops. They are placed here and nowhere else: none spawns by
+# itself.
+for _at, _odds in (("alley", 0.35), ("gap:6", 0.3)):
+    SPAWNS["rat_" + _at.split(":")[0]] = {"entity": f"{MODID}:rat", "styles": [SET], "districts": SPRAWL + SHOPPING,
+                                           "at": _at, "odds": _odds, "count": 1, "count_max": 3}
+
 # One sign in six has a failing tube: it stutters two or three times and holds (owner, 2026-11-26: "can we make 1 in
 # 6 signs blinkers"). Every sign file has a twin, the same but for that state, and the file's odds are shared
 # between them, so the count of signs is what it was and the share holds in every district, colour and shape of
@@ -629,6 +673,16 @@ PRESET = {
 # zoning reads from the skyline as well as the walls (owner, 2026-11-26: "more sleek building designs for the
 # wealthy apartments and offices"). Infill: each takes a share of the highrise district's building picks.
 KINDS = {
+    # a market square (CityWorld 7.4's "cityworld:square"): an open paved lot beside a road, which every market
+    # file above dresses as it does a market street: stalls, kiosks and trucks in two rows across it
+    "market_square": {
+        "type": "cityworld:square",
+        "title": "Market square",
+        "districts": ["midrise", "lowrise", "shopping", "neighborhood"],
+        "looks": [SET],
+        "placement": {"kind": "site", "odds": 0.4, "width": [1, 2]},
+        "palette": {"floor": m("market_paving_slab")},
+    },
     "corporate_spire": {
         "title": "Corporate spire",
         "districts": ["highrise"],
@@ -665,6 +719,12 @@ KINDS = {
 }
 
 
+STATUES = ["carasamara", "joster", "judgement", "knife", "l88t", "richard", "sablednah", "spiritwind", "dragon"]
+FURNITURE_TIERS = {"highrise": ["sleek"], "municipal": ["sleek", "worn"], "shopping": ["sleek", "worn"],
+                   "midrise": ["worn", "sleek"], "lowrise": ["worn"], "neighborhood": ["worn"],
+                   "industrial": ["worn"], "construction": ["worn"]}
+
+
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -691,11 +751,38 @@ def main():
         n += 1
     for pool, values in POOLS.items():
         write(os.path.join(DATA, "cityworld/tags/block/look", SET, pool + ".json"), {"replace": False, "values": values})
+    # Furniture and what stands on it, by district (CityWorld 7.4: a pool's copy for a district of the look). Worn
+    # in the sprawl, sleek in the towers, both where the two meet; the look's own copy (both) is what a room
+    # gets anywhere else.
+    def pooled(tiers):
+        out = {}
+        for tier in tiers:
+            for pool, ids in furniture.FURNITURE_POOLS[tier].items():
+                for i in ids:
+                    value = i if i.startswith("#") else f"{MODID}:{i}"
+                    if value not in out.setdefault(pool, []):
+                        out[pool].append(value)
+        return out
+
+    for pool, values in pooled(["worn", "sleek"]).items():
+        write(os.path.join(DATA, "cityworld/tags/block/look", SET, pool + ".json"), {"replace": False, "values": values})
+    for district, tiers in FURNITURE_TIERS.items():
+        for pool, values in pooled(tiers).items():
+            write(os.path.join(DATA, "cityworld/tags/block/look", SET, "district", district, pool + ".json"),
+                  {"replace": False, "values": values})
+    # Holographic statues (owner, 2026-11-24: "statues, monuments and the 'player' schematics ... sometimes/often be
+    # holographic versions"): CityWorld's own statue schematics, in this look, stood as holograms six times in
+    # ten (CityWorld 7.4's fit-out "wrap"; the hologram block reads the block it was told it stands in for).
+    for statue in STATUES:
+        write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", f"hologram_{statue}.json"),
+              {"schematic": statue, "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET]}})
     write(os.path.join(DATA, MODID, "cityworld/look_swap/no_wood.json"), SWAPS)
     for name, table in LOOT.items():
         write(os.path.join(DATA, MODID, "loot_table/chests", name + ".json"), table)
     for name, data in SPAWNS.items():
         write(os.path.join(DATA, MODID, "cityworld/spawn", name + ".json"), data)
+    for name, kind in SHOP_KINDS.items():
+        write(os.path.join(DATA, MODID, "cityworld/shop_kind", name + ".json"), dict(kind, looks=[SET]))
     for name, kind in KINDS.items():
         write(os.path.join(DATA, MODID, "cityworld/building", name + ".json"), kind)
     write(os.path.join(DATA, MODID, "cityworld/world_settings", SET + ".json"), SETTINGS)

@@ -1,0 +1,12 @@
+{
+  "trade": "butcher",
+  "name": "Noodle Bar",
+  "share": 0.7,
+  "loot": "cityworld_cyberpunk:chests/shop_noodle_bar",
+  "wares": [
+    "cityworld_cyberpunk:folding_table"
+  ],
+  "looks": [
+    "cyberpunk"
+  ]
+}

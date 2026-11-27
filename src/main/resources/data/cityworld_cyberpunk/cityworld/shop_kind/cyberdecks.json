@@ -1,0 +1,13 @@
+{
+  "trade": "toolsmith",
+  "name": "Cyberdecks",
+  "counter": "cityworld_cyberpunk:metal_desk",
+  "wares": [
+    "cityworld_cyberpunk:server_rack"
+  ],
+  "mat": "minecraft:cyan_carpet",
+  "loot": "cityworld_cyberpunk:chests/shop_cyberdecks",
+  "looks": [
+    "cyberpunk"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "trade": "apothecary",
+  "name": "Street Doc",
+  "wares": [
+    "cityworld_cyberpunk:metal_locker"
+  ],
+  "mat": "minecraft:red_carpet",
+  "loot": "cityworld_cyberpunk:chests/shop_street_doc",
+  "looks": [
+    "cyberpunk"
+  ]
+}

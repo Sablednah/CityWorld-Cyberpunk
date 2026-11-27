@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#cityworld:decor/floor",
+    "cityworld_cyberpunk:server_rack"
+  ]
+}

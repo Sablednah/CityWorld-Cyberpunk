@@ -1,0 +1,26 @@
+{
+  "type": "cityworld:square",
+  "title": "Market square",
+  "districts": [
+    "midrise",
+    "lowrise",
+    "shopping",
+    "neighborhood"
+  ],
+  "looks": [
+    "cyberpunk"
+  ],
+  "placement": {
+    "kind": "site",
+    "odds": 0.4,
+    "width": [
+      1,
+      2
+    ]
+  },
+  "palette": {
+    "floor": [
+      "cityworld_cyberpunk:market_paving_slab"
+    ]
+  }
+}
