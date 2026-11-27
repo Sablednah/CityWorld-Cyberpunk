@@ -24,7 +24,7 @@ public final class ServerOptions {
                 .defineInRange("statueSize", 6.0, 1.0, 16.0);
         HOLOGRAPHIC_STATUES = builder.comment("The share of statues that are holograms (a figure of blue light) rather than solid.")
                 .translation("cityworld_cyberpunk.configuration.holographicStatues")
-                .defineInRange("holographicStatues", 0.4, 0.0, 1.0);
+                .defineInRange("holographicStatues", 0.6, 0.0, 1.0);
         SPEC = builder.build();
     }
 
@@ -40,7 +40,7 @@ public final class ServerOptions {
         try {
             return HOLOGRAPHIC_STATUES.get();
         } catch (IllegalStateException notYet) {
-            return 0.4;
+            return 0.6;
         }
     }
 

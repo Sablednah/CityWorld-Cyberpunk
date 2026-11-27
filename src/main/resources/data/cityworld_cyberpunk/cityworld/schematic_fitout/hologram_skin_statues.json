@@ -1,0 +1,11 @@
+{
+  "schematic": "statue_*",
+  "wrap": {
+    "block": "cityworld_cyberpunk:hologram",
+    "odds": 0.6,
+    "looks": [
+      "cyberpunk"
+    ],
+    "from_layer": 3
+  }
+}

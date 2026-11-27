@@ -633,10 +633,9 @@ for _at, _odds in (("alley", 0.35), ("gap:6", 0.3)):
     SPAWNS["rat_" + _at.split(":")[0]] = {"entity": f"{MODID}:rat", "styles": [SET], "districts": SPRAWL + SHOPPING,
                                            "at": _at, "odds": _odds, "count": 1, "count_max": 3}
 
-# Statues of the people who have played here (owner, 2026-11-24): a plinth in a plaza or a park, one chunk in five
-# of them; the plinth's block entity stands the figure (block/StatuePlinthBlockEntity).
-SPAWNS["statue_plinth"] = {"block": f"{MODID}:statue_plinth", "styles": [SET], "lots": ["ConcreteLot", "ParkLot"],
-                           "at": "outdoors", "odds": 0.2, "count": 1, "count_max": 0}
+# Statues of the people who have played here stand as monuments now: a schematic of the Roundabout and Park families
+# (scripts/hologram.py: player_statue), not a spawn (they stood "scattered (everywhere!) like decoration ... on the
+# corner of a park wall", owner 2026-11-27).
 
 # Holographic trees (scripts/hologram.py): a projector and a tree of light, in the plazas and parks of the towers
 # and the shops, and on a pavement where there is room for the crown.
@@ -815,6 +814,9 @@ def main():
     for statue in STATUES:
         write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", f"hologram_{statue}.json"),
               {"schematic": statue, "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET]}})
+    # ...and every statue CityWorld builds from a skin (7.4: statue_<name>), from the feet up: its plinth stays stone
+    write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", "hologram_skin_statues.json"),
+          {"schematic": "statue_*", "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET], "from_layer": 3}})
     write(os.path.join(DATA, MODID, "cityworld/look_swap/no_wood.json"), SWAPS)
     for name, table in LOOT.items():
         write(os.path.join(DATA, MODID, "loot_table/chests", name + ".json"), table)

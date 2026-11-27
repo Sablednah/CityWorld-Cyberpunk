@@ -138,6 +138,33 @@ def hologram(lang, write, assets, data):
         os.makedirs(os.path.join(data, MODID, "structure/holo"), exist_ok=True)
         with gzip.GzipFile(os.path.join(data, MODID, "structure/holo", name + ".nbt"), "wb", mtime=0) as f:
             f.write(fire_escape.template(cells, size, told))
+    # A statue of someone who has played here, as a monument: a round stone plinth in the middle of a paved lot with
+    # the emitter set in its top, where the figure stands (block/StatuePlinthBlockEntity). A schematic of the
+    # Roundabout and Park families, as CityWorld's own statues are, so it is the featured thing in the middle of a
+    # lot and not a prop on the corner of a wall (owner, 2026-11-27: "both of them need to be used like a statue or
+    # monument - like the current player schematics", "a stone plinth with the emitter bit in the middle").
+    cells = {}
+    for x in range(16):
+        for z in range(16):
+            cells[(x, 0, z)] = "minecraft:smooth_stone"
+            far = (x - 7) ** 2 + (z - 7) ** 2
+            if far <= 5.3 ** 2:
+                cells[(x, 1, z)] = "minecraft:stone_bricks"
+            if far <= 4.3 ** 2:
+                cells[(x, 2, z)] = "minecraft:stone_bricks"
+            if far <= 3.3 ** 2:
+                cells[(x, 3, z)] = "minecraft:polished_andesite"
+            if 5.3 ** 2 < far <= 6.3 ** 2 and (x + z) % 2 == 0:
+                cells[(x, 1, z)] = f"{MODID}:cyan_neon"  # a broken ring of light round its foot
+    cells[(7, 3, 7)] = f"{MODID}:statue_plinth"
+    for family, odds in (("roundabout", 0.12), ("park", 0.04)):
+        folder = os.path.join(data, MODID, "cityworld/schematics", family)
+        os.makedirs(folder, exist_ok=True)
+        with gzip.GzipFile(os.path.join(folder, "player_statue.nbt"), "wb", mtime=0) as f:
+            f.write(fire_escape.template(cells, (16, 4, 16)))
+        with open(os.path.join(folder, "player_statue.nbt.yml"), "w") as f:
+            f.write("# a statue of one of the world's players, on a plinth (scripts/hologram.py)\n"
+                    f"GroundLevelY: 0\nOddsOfAppearance: {odds}\nDecayable: false\nTitle: \"Player Statue\"\nLook: cyberpunk\n")
     lang[f"block.{MODID}.hologram"] = "Hologram"
     lang[f"block.{MODID}.hologram.of"] = "Holographic %s"
     lang[f"item.{MODID}.holographic_plate"] = "Holographic Plate"

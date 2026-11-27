@@ -1,0 +1,6 @@
+# a statue of one of the world's players, on a plinth (scripts/hologram.py)
+GroundLevelY: 0
+OddsOfAppearance: 0.04
+Decayable: false
+Title: "Player Statue"
+Look: cyberpunk
