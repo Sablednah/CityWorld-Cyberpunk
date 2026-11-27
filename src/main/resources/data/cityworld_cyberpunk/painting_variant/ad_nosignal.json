@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:ad_nosignal",
+  "width": 1,
+  "height": 1,
+  "title": {
+    "text": "Nosignal",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

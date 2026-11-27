@@ -37,8 +37,20 @@ public final class CyberEntities {
             TYPES.registerEntityType("holo_figure", com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity::new, MobCategory.MISC,
                     builder -> builder.sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(16).updateInterval(20));
 
+    /** The rat's voice: sound events of the mod's own (assets sounds.json points them at the game's bat). */
+    public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister
+            .create(net.minecraft.core.registries.Registries.SOUND_EVENT, CyberpunkMod.MODID);
+    public static final DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> RAT_SQUEAK = sound("entity.rat.squeak"),
+            RAT_HURT = sound("entity.rat.hurt"), RAT_DEATH = sound("entity.rat.death");
+
+    private static DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, name)));
+    }
+
     public static void init(IEventBus modEventBus) {
         TYPES.register(modEventBus);
+        SOUNDS.register(modEventBus);
         modEventBus.addListener(EntityAttributeCreationEvent.class, event -> {
             event.put(RAT.get(), RatEntity.createAttributes().build());
             event.put(HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.entity.HoverCarEntity.createAttributes().build());

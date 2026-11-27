@@ -458,6 +458,7 @@ CLUTTER = [
 
 
 import furniture
+import paintings
 import hologram
 import creatures
 CLUTTER += furniture.FURNITURE
@@ -1369,7 +1370,7 @@ def main():
                 + posts(lang) + text_signs.text_signs(lang, write, ASSETS, DATA) + fire_escape.fire_escape(lang, write, ASSETS, DATA)
                 + wall_kit.wall_kit(lang, write, ASSETS, DATA) + street_kit.street_kit(lang, write, ASSETS, DATA)
                 + billboards.billboards(lang, write, ASSETS, DATA) + flicker(lang)
-                + furniture.furniture(lang, write, ASSETS, DATA) + hologram.hologram(lang, write, ASSETS, DATA)
+                + furniture.furniture(lang, write, ASSETS, DATA) + paintings.paintings(lang, write, ASSETS, DATA) + hologram.hologram(lang, write, ASSETS, DATA)
                 + creatures.creatures(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote

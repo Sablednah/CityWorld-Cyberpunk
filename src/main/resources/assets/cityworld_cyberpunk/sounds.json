@@ -1,0 +1,35 @@
+{
+  "entity.rat.squeak": {
+    "subtitle": "subtitles.cityworld_cyberpunk.rat.squeak",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.ambient",
+        "type": "event",
+        "pitch": 1.75,
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.rat.hurt": {
+    "subtitle": "subtitles.cityworld_cyberpunk.rat.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.hurt",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.rat.death": {
+    "subtitle": "subtitles.cityworld_cyberpunk.rat.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.death",
+        "type": "event",
+        "pitch": 1.25,
+        "volume": 1.0
+      }
+    ]
+  }
+}

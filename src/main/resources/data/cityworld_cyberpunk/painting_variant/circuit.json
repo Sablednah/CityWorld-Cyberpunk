@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:circuit",
+  "width": 1,
+  "height": 1,
+  "title": {
+    "text": "Board",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

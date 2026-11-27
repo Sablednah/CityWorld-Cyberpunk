@@ -552,6 +552,16 @@ SPAWNS = {
     # slung on the one building: bracket to bracket along a wall, level, sloping or near straight down
     "wall_cable_drape": spawn(f"{MODID}:cable_bracket[size=*]", f"facade:7-{TOP}", SPRAWL, 0.5, 1, 3,
                               row=8, run="drape", fan=2, spread=6, per=24),
+    # more of it round the works (owner, 2026-11-27: "few more cables in the industrial districts"): the sprawl's
+    # share and these besides, across its streets and yards and slung along its walls
+    "industrial_cable_span": spawn(f"{MODID}:cable_bracket[size=*]", "facade:8-24", ["industrial"], 0.8, 2, 5,
+                                   run="span", lots=["RoadLot"]),
+    "industrial_cable_gap": spawn(f"{MODID}:cable_bracket[size=*]", "gap:8", ["industrial"], 0.8, 2, 4, lift=8,
+                                  run="span"),
+    "industrial_cable_bundle": spawn(f"{MODID}:cable_bracket[size=*]", "facade:9-20", ["industrial"], 0.6, 1, 3,
+                                     run="span", lots=["RoadLot"], fan=4, spread=3),
+    "industrial_cable_drape": spawn(f"{MODID}:cable_bracket[size=*]", f"facade:7-{TOP}", ["industrial"], 0.6, 1, 3,
+                                    row=8, run="drape", fan=2, spread=6, per=20),
     "street_cable_span_low": spawn(f"{MODID}:cable_bracket[size=0]", "facade:7-10", ["lowrise", "neighborhood", "midrise"],
                                    0.5, 1, 3, run="span", lots=["RoadLot"]),
     # strings of lights (the same span, bulbs on the wire): across the alleys and the poorer streets, overhead
@@ -580,6 +590,14 @@ SPAWNS = {
     "gap_ac_riser": wall_piece("ac_riser", "alley", 0.3),
     "gap_fan_run": wall_piece("fan_run", "alley", 0.2),
     "gap_vent_box": spawn(f"{MODID}:vent_box", "facade:2-10", SPRAWL, 0.3, 1, 2),
+    # ...and more of them over the works (owner, 2026-11-27, of an industrial street under three girders and a
+    # sheaf of cables: "more truss as well as cable in industrial too - this looks great")
+    "industrial_beam": spawn(f"{MODID}:rusty_truss", "facade:8-16", ["industrial"], 0.7, 1, 3, row=20,
+                             run="across", lots=["RoadLot"]),
+    "industrial_beam_steel": spawn(f"{MODID}:steel_truss", "facade:11-22", ["industrial"], 0.55, 1, 2, row=20,
+                                   run="across", lots=["RoadLot"]),
+    "industrial_gap_beam": spawn(f"{MODID}:rusty_truss", "gap:8", ["industrial"], 0.7, 1, 3, row=16, lift=7,
+                                 run="across"),
     # slums: pipes run along the walls, girders braced up the corners of the poorest blocks
     "slum_pipes": spawn(f"{MODID}:wall_pipe", "facade:2-10", ["lowrise", "industrial", "neighborhood"], 0.5, 1, 2,
                         row=6),

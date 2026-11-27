@@ -40,6 +40,20 @@ def creatures(lang, write, assets, data):
     write(os.path.join(assets, "items/rat_spawn_egg.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:item/rat_spawn_egg"}})
     write(os.path.join(data, MODID, "loot_table/entities/rat.json"), {"type": "minecraft:entity", "pools": []})
+    # the rat's voice (owner, 2026-11-27: "lill squeeks and big ones when hit/killed"): the game's own bat, pitched
+    # up and quiet for a squeak, full and lower when it is hurt; sound events of the mod's own, so a resource pack
+    # can give the rat a voice without touching the bat's
+    write(os.path.join(assets, "sounds.json"), {
+        "entity.rat.squeak": {"subtitle": f"subtitles.{MODID}.rat.squeak", "sounds": [
+            {"name": "minecraft:entity.bat.ambient", "type": "event", "pitch": 1.75, "volume": 0.3}]},
+        "entity.rat.hurt": {"subtitle": f"subtitles.{MODID}.rat.hurt", "sounds": [
+            {"name": "minecraft:entity.bat.hurt", "type": "event", "pitch": 1.35, "volume": 1.0}]},
+        "entity.rat.death": {"subtitle": f"subtitles.{MODID}.rat.death", "sounds": [
+            {"name": "minecraft:entity.bat.death", "type": "event", "pitch": 1.25, "volume": 1.0}]},
+    })
+    lang[f"subtitles.{MODID}.rat.squeak"] = "Rat squeaks"
+    lang[f"subtitles.{MODID}.rat.hurt"] = "Rat squeals"
+    lang[f"subtitles.{MODID}.rat.death"] = "Rat dies"
     # the hover car's skins, laid out for client/HoverCarModel's boxes (a box's faces: top at (u+d, v), bottom
     # beside it, then west, north, east, south in a row below)
     paints = {"red": (190, 40, 44), "white": (224, 226, 230), "black": (34, 34, 40), "blue": (40, 80, 180),

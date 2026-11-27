@@ -1,0 +1,18 @@
+{
+  "block": "cityworld_cyberpunk:steel_truss",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "facade:11-22",
+  "odds": 0.55,
+  "count": 1,
+  "count_max": 2,
+  "lots": [
+    "RoadLot"
+  ],
+  "row": 20,
+  "run": "across"
+}

@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:ad_weather",
+    "cityworld_cyberpunk:ad_orbital",
+    "cityworld_cyberpunk:ad_sushi",
+    "cityworld_cyberpunk:ad_nosignal",
+    "cityworld_cyberpunk:ad_noodles",
+    "cityworld_cyberpunk:ad_ticker",
+    "cityworld_cyberpunk:ad_glitch",
+    "cityworld_cyberpunk:ad_wire",
+    "cityworld_cyberpunk:ad_sale",
+    "cityworld_cyberpunk:ad_eye",
+    "cityworld_cyberpunk:ad_equaliser",
+    "cityworld_cyberpunk:ad_rain",
+    "cityworld_cyberpunk:ad_soda",
+    "cityworld_cyberpunk:ad_transit",
+    "cityworld_cyberpunk:skyline",
+    "cityworld_cyberpunk:grid",
+    "cityworld_cyberpunk:circuit",
+    "cityworld_cyberpunk:glyph_pink",
+    "cityworld_cyberpunk:glyph_cyan",
+    "cityworld_cyberpunk:visor"
+  ]
+}

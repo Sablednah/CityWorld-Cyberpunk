@@ -177,5 +177,8 @@
   "item.cityworld_cyberpunk.market_stall_green": "Green Market Stall",
   "item.cityworld_cyberpunk.market_stall_yellow": "Yellow Market Stall",
   "item.cityworld_cyberpunk.rat_spawn_egg": "Rat Spawn Egg",
-  "itemGroup.cityworld_cyberpunk": "CityWorld: Cyberpunk"
+  "itemGroup.cityworld_cyberpunk": "CityWorld: Cyberpunk",
+  "subtitles.cityworld_cyberpunk.rat.death": "Rat dies",
+  "subtitles.cityworld_cyberpunk.rat.hurt": "Rat squeals",
+  "subtitles.cityworld_cyberpunk.rat.squeak": "Rat squeaks"
 }

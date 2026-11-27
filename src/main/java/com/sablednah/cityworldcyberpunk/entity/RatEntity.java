@@ -88,18 +88,24 @@ public class RatEntity extends PathfinderMob {
         }
     }
 
+    // little squeaks as it goes about, and a big one when it is hit or killed (owner, 2026-11-27)
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return com.sablednah.cityworldcyberpunk.CyberEntities.RAT_SQUEAK.get();
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 240;
+    }
+
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.SILVERFISH_HURT;
+        return com.sablednah.cityworldcyberpunk.CyberEntities.RAT_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SILVERFISH_DEATH;
-    }
-
-    @Override
-    protected float getSoundVolume() {
-        return 0.4F;
+        return com.sablednah.cityworldcyberpunk.CyberEntities.RAT_DEATH.get();
     }
 }
