@@ -32,6 +32,53 @@ public class Shots {
     }
 
     private boolean keepScreen;
+    private int menuStep, menuWait;
+
+    /**
+     * A script whose first line is "customize <world type path> <shots> <scroll>": from the title screen, opens
+     * Create New World, picks the world type whose id ends in that path, opens its Customize screen and takes that
+     * many screenshots, scrolling by so much between them. No world is made.
+     */
+    private void menu(Minecraft mc) {
+        String[] args = script.get(0).trim().split(" ");
+        String type = args.length > 1 ? args[1] : "city";
+        int shots = args.length > 2 ? Integer.parseInt(args[2]) : 6;
+        double scroll = args.length > 3 ? Double.parseDouble(args[3]) : 6;
+        if (menuWait-- > 0)
+            return;
+        var create = net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.class;
+        if (menuStep == 0 && mc.screen instanceof net.minecraft.client.gui.screens.TitleScreen title) {
+            net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(mc, () -> mc.setScreen(title));
+            menuStep = 1;
+            menuWait = 40;
+        } else if (menuStep == 1 && create.isInstance(mc.screen)) {
+            var screen = (net.minecraft.client.gui.screens.worldselection.CreateWorldScreen) mc.screen;
+            var state = screen.getUiState();
+            var all = new java.util.ArrayList<>(state.getNormalPresetList());
+            all.addAll(state.getAltPresetList());
+            for (var entry : all)
+                if (entry.preset() != null && entry.preset().unwrapKey().map(k -> k.identifier().getPath().equals(type)).orElse(false)) {
+                    state.setWorldType(entry);
+                    var editor = state.getPresetEditor();
+                    System.out.println("CWSHOTS: world type " + entry.preset().unwrapKey().get().identifier() + " editor " + editor);
+                    if (editor != null)
+                        mc.setScreen(editor.createEditScreen(screen, state.getSettings()));
+                }
+            menuStep = 2;
+            menuWait = 30;
+        } else if (menuStep >= 2 && menuStep < 2 + shots) {
+            int n = menuStep - 2;
+            System.out.println("CWSHOTS: customize shot " + n + " of " + (mc.screen == null ? null : mc.screen.getClass().getSimpleName()));
+            Screenshot.grab(mc.gameDirectory, "customize_" + n + ".png", mc.getMainRenderTarget(), 1, m -> {});
+            if (mc.screen != null)
+                mc.screen.mouseScrolled(mc.getWindow().getGuiScaledWidth() / 2.0, mc.getWindow().getGuiScaledHeight() / 2.0, 0, -scroll);
+            menuStep++;
+            menuWait = 12;
+        } else if (menuStep >= 2 + shots) {
+            done = true;
+            System.out.println("CWSHOTS: complete");
+        }
+    }
 
     private void tick() {
         Minecraft mc = Minecraft.getInstance();
@@ -45,6 +92,10 @@ public class Shots {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+            return;
+        }
+        if (!done && !script.isEmpty() && script.get(0).trim().startsWith("customize") && mc.level == null) {
+            menu(mc);
             return;
         }
         if (done || script.isEmpty() || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null)
