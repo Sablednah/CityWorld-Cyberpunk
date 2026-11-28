@@ -36,6 +36,14 @@ ${mod_description}
     ordering="AFTER"
     side="BOTH"
 
+# Optional, client only: with Jade installed a statue shows no hearts in its tooltip. Never needed, never bundled.
+[[dependencies.${mod_id}]]
+    modId="jade"
+    type="optional"
+    versionRange="${jade_version_range}"
+    ordering="NONE"
+    side="CLIENT"
+
 # Optional, client only: with WATERMeDIA installed a billboard can play video. Never needed, never bundled.
 [[dependencies.${mod_id}]]
     modId="watermedia"

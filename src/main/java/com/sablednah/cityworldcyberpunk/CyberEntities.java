@@ -64,7 +64,10 @@ public final class CyberEntities {
      * {@code /setblock} over the plinth skips a block's leave-taking) is an ordinary thing again, and can be killed.
      */
     public static boolean onPlinth(net.minecraft.world.entity.Entity figure) {
-        return figure.level().getBlockState(figure.blockPosition().below())
+        // (half a block up from its feet: a client's copy of the figure stands a hair under the block's top, in the
+        // plinth's own cell, and read from there the block "below" was the ground under the plinth)
+        var feet = net.minecraft.core.BlockPos.containing(figure.getX(), figure.getY() + 0.5, figure.getZ());
+        return figure.level().getBlockState(feet.below())
                 .getBlock() instanceof com.sablednah.cityworldcyberpunk.block.StatuePlinthBlock;
     }
 

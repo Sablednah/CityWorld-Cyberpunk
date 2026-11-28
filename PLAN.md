@@ -526,7 +526,10 @@ skins and the hand-built schematics can retire (Carasamara's stays).
   loot table as it does any furniture mod's storage.
 - **Statues are not creatures:** a plinth's figure carries the tag `cityworld_cyberpunk.statue`, and nothing
   hurts or `/kill`s it while it stands on its plinth (a figure whose plinth went without it can be killed).
-  Jade still shows its health: that needs Jade's own plugin API (not done).
+  With Jade installed its tooltip shows no hearts either (`client/JadeStatues`, owner's yes 2026-11-28: an
+  optional, compile-only dependency like WATERMeDIA; Jade hides health only for an armour stand and the
+  Creaking, so the mod's own provider runs after Jade's and takes the line out. Jade is CC BY-NC-SA: never
+  bundled). Seen in the dev client with and without Jade.
 - **Seamless glass**, a block and a pane (no edge, no corner shading), craftable; a diamond of it round the
   emitter in the player statue's top course.
 - **Banner lines** (`banner_bracket`): a cable bracket whose wire carries cloth banners, drawn by the cable's
