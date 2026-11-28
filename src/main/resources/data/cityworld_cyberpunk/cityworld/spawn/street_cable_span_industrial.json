@@ -4,16 +4,12 @@
     "cyberpunk"
   ],
   "districts": [
-    "midrise",
-    "lowrise",
-    "neighborhood",
-    "industrial",
-    "construction"
+    "industrial"
   ],
   "at": "overstreet:8-20",
-  "odds": 0.9,
+  "odds": 0.7303,
   "count": 2,
-  "count_max": 6,
+  "count_max": 5,
   "lots": [
     "RoadLot"
   ],

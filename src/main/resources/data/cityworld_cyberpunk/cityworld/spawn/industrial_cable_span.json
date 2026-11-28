@@ -7,9 +7,9 @@
     "industrial"
   ],
   "at": "overstreet:8-24",
-  "odds": 0.8,
+  "odds": 0.6627,
   "count": 2,
-  "count_max": 5,
+  "count_max": 4,
   "lots": [
     "RoadLot"
   ],

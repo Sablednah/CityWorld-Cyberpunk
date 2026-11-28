@@ -7,9 +7,9 @@
     "industrial"
   ],
   "at": "facade:7-250",
-  "odds": 0.6,
-  "count": 1,
-  "count_max": 3,
+  "odds": 0.5486,
+  "count": 2,
+  "count_max": 5,
   "row": 8,
   "run": "drape",
   "fan": 2,

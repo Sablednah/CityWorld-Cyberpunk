@@ -542,6 +542,27 @@ skins and the hand-built schematics can retire (Carasamara's stays).
 - `devtools/shotmod` gained `use` (a right click), `hold <key> on|off`, `camera first|back|front`, `where` and
   `screen keep|close`: sitting, a cabinet's doors and DRIVING the hover car were tested with it.
 
+### 6g. Cable levels by district (2026-11-28, his first look at `overstreet`)
+
+"Immediately obvious too many cables - so need to reduce so it's similar to what it was before. But then raise
+cables (not festoons or banners) in industrial by 50% over the baseline ... about half as many banners - but same
+level in shopping areas (so we'll need per-district cable levels)". `scripts/gen_data.py` now splits each cable and
+banner file by district (`STREET_CABLES`, `OTHER_CABLES`, `STREET_BANNERS`; a district left at full strength keeps
+the file's own name, so its dice do not move), and takes away spawn files the table no longer names. Wires counted
+over 51 by 51 chunks of the test seed (`devtools/measure/spans.py` on a probe's region; a wire 15 blocks or longer
+is a street's; `mkvariant.py` makes the "before" jar, `respawn.py` a jar with the spawn folder swapped in):
+
+| District | Street cables before | at full strength | now | Other cables before | now | Banners at full strength | now |
+|---|---|---|---|---|---|---|---|
+| midrise | 102 | 730 | 107 | 2,474 | 2,488 | 150 | 69 |
+| industrial | 229 | 484 | 365 | 979 | 1,420 | 0 | 0 |
+| construction | 48 | 222 | 50 | 801 | 799 | 0 | 0 |
+| lowrise | 1 | 19 | 0 | 119 | 119 | 7 | 3 |
+| shopping | 0 | 16 | 5 | 0 | 0 | 14 | 14 |
+
+Industry's cables are 1.48 times what they were in all (1,785 against 1,208). String lights were left at full
+strength (midrise 38 before, 268 now): he named cables and banners only.
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own

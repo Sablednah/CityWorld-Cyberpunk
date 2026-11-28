@@ -1,0 +1,16 @@
+{
+  "block": "cityworld_cyberpunk:power_cable",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "gap:6",
+  "odds": 0.288,
+  "count": 2,
+  "count_max": 3,
+  "row": 16,
+  "lift": 8,
+  "run": "across"
+}

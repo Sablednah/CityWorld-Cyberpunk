@@ -1,0 +1,17 @@
+{
+  "block": "cityworld_cyberpunk:cable_bracket[size=*]",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "gap:6",
+  "odds": 0.5486,
+  "count": 2,
+  "count_max": 5,
+  "lift": 7,
+  "run": "span",
+  "fan": 3,
+  "spread": 2
+}

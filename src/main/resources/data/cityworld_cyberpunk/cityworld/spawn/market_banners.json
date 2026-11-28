@@ -4,9 +4,6 @@
     "cyberpunk"
   ],
   "districts": [
-    "midrise",
-    "lowrise",
-    "neighborhood",
     "shopping"
   ],
   "at": "overstreet:6-9",

@@ -683,6 +683,62 @@ for _name, _data in SPAWNS.items():
     if _data.get("run") == "span" and _data.get("lots") == ["RoadLot"] and _data.get("at", "").startswith("facade:"):
         _data["at"] = "overstreet:" + _data["at"][len("facade:"):]
 
+# How much is strung, district by district (owner, 2026-11-28, of the first night with "overstreet": "immediately
+# obvious too many cables - so need to reduce so it's similar to what it was before. But then raise cables (not
+# festoons or banners) in industrial by 50% over the baseline", and "about half as many banners - but same level in
+# shopping areas ... so we'll need per-district cable levels"). Each level is a share of what the file above would
+# place at full strength, and each was set by counting wires over 51 by 51 chunks of the test seed, before the
+# change and after it (CityWorld's probe; wires 15 blocks or longer are a street's). At full strength a street's
+# cables came to about six and a half times what they had been: 151 wires before, 987 after, outside industry.
+STREET_CABLES = {"midrise": 0.16, "construction": 0.22, "lowrise": 0.15, "neighborhood": 0.15, "shopping": 0.15,
+                 # industry: half as many again as before, across its streets (229 wires before, 484 at full strength)
+                 "industrial": 0.71}
+# ...and along its walls and across its gaps, which the change never touched (1.6 asked for places 1.5 times
+# as many: a wall has only so many places for a bracket)
+OTHER_CABLES = {"industrial": 1.6}
+STREET_BANNERS = {"shopping": 1.0}  # half everywhere else
+BANNERS_ELSEWHERE = 0.5
+
+
+def _level(data, f):
+    """The file at a share f of its strength: fewer at a time first, then less often (a share of 0.14 as one or
+    two wires on a street in three reads better than five wires on one street in eight)."""
+    lo, hi = data["count"], max(data["count"], data.get("count_max", 0))
+    mean = (lo + hi) / 2 or 1
+    root = f ** 0.5 if f < 1 else f
+    new_lo, new_hi = max(1 if lo else 0, round(lo * root)), max(1, round(hi * root))
+    new_hi = max(new_lo, new_hi)
+    odds = data["odds"] * f * mean / ((new_lo + new_hi) / 2)
+    return dict(data, odds=round(min(1.0, odds), 4), count=new_lo, count_max=new_hi)
+
+
+def _by_district(name, data, levels, otherwise):
+    """One file for each level its districts are strung at (districts at the same level share a file)."""
+    groups = {}
+    for d in data["districts"]:
+        groups.setdefault(levels.get(d, otherwise), []).append(d)
+    if len(groups) == 1:  # every district at the one level: the file keeps its name
+        f = next(iter(groups))
+        return {name: data if f == 1.0 else _level(data, f)}
+    # (the districts left at full strength keep the file's own name, and with it its dice: nothing moves there)
+    return {(name if f == 1.0 else name + "_" + "_".join(ds)):
+            (data if f == 1.0 else _level(dict(data, districts=ds), f)) | {"districts": ds} for f, ds in groups.items()}
+
+
+for _name, _data in list(SPAWNS.items()):
+    _block = _data.get("block", "")
+    _street = _data.get("lots") == ["RoadLot"] and _data.get("run") == "span"
+    if _block.startswith(f"{MODID}:banner_bracket"):
+        _split = _by_district(_name, _data, STREET_BANNERS, BANNERS_ELSEWHERE)
+    elif _block.startswith(f"{MODID}:cable_bracket") and _street:
+        _split = _by_district(_name, _data, STREET_CABLES, 0.15)
+    elif _block.startswith(f"{MODID}:cable_bracket") or _block.startswith(f"{MODID}:power_cable"):
+        _split = _by_district(_name, _data, OTHER_CABLES, 1.0)
+    else:
+        continue
+    del SPAWNS[_name]
+    SPAWNS.update(_split)
+
 # A roundabout's market (cities.lots.marketRoundabouts) stands wherever the roundabout does: the market files that
 # keep to the market districts get a twin for every other district, for that island alone ("RoundaboutMarket").
 _CITY = ["highrise", "midrise", "lowrise", "neighborhood", "municipal", "industrial", "construction", "park", "shopping",
@@ -920,6 +976,14 @@ def main():
     write(os.path.join(DATA, MODID, "cityworld/look_swap/no_wood.json"), SWAPS)
     for name, table in LOOT.items():
         write(os.path.join(DATA, MODID, "loot_table/chests", name + ".json"), table)
+    # the spawn folder is this table's alone: a file the table no longer names is taken away (a renamed or
+    # split file left behind would go on placing its things beside the new ones)
+    spawn_dir = os.path.join(DATA, MODID, "cityworld/spawn")
+    if os.path.isdir(spawn_dir):
+        for stale in sorted(os.listdir(spawn_dir)):
+            if stale.endswith(".json") and stale[:-5] not in SPAWNS:
+                os.remove(os.path.join(spawn_dir, stale))
+                print("removed stale spawn file", stale)
     for name, data in SPAWNS.items():
         write(os.path.join(DATA, MODID, "cityworld/spawn", name + ".json"), data)
     for name, kind in SHOP_KINDS.items():

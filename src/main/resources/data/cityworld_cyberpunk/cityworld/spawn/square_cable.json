@@ -7,9 +7,9 @@
     "shopping"
   ],
   "at": "overstreet:8-20",
-  "odds": 0.6,
+  "odds": 0.15,
   "count": 1,
-  "count_max": 4,
+  "count_max": 2,
   "lots": [
     "RoadLot"
   ],
