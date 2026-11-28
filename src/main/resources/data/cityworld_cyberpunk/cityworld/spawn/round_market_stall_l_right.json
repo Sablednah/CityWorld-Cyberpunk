@@ -1,0 +1,22 @@
+{
+  "structure": "cityworld_cyberpunk:stall/red_l_right_1",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "highrise",
+    "municipal",
+    "industrial",
+    "construction",
+    "park",
+    "farm",
+    "outland"
+  ],
+  "at": "market",
+  "odds": 0.2,
+  "count": 0,
+  "count_max": 1,
+  "lots": [
+    "RoundaboutMarket"
+  ]
+}

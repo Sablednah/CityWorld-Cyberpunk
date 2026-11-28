@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "white": "cityworld_cyberpunk:block/furniture/white",
-    "cabinet_front": "cityworld_cyberpunk:block/furniture/cabinet_front",
+    "front_white": "cityworld_cyberpunk:block/furniture/front_white",
     "chrome": "cityworld_cyberpunk:block/furniture/chrome",
     "particle": "cityworld_cyberpunk:block/furniture/white"
   },
@@ -20,7 +20,7 @@
       ],
       "faces": {
         "north": {
-          "texture": "#cabinet_front"
+          "texture": "#front_white"
         },
         "south": {
           "texture": "#white"

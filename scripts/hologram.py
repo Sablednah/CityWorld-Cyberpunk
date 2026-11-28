@@ -138,6 +138,71 @@ def hologram(lang, write, assets, data):
         "key": {"R": "minecraft:hanging_roots", "I": "minecraft:iron_ingot", "B": "minecraft:bucket"},
         "result": {"id": f"{MODID}:wet_roots", "count": 6}})
     lang[f"block.{MODID}.wet_roots"] = "Wet Roots"
+    # Seamless glass as a pane: vanilla's pane models with the block's own edgeless texture
+    glass = b("seamless_glass")
+    for part in ("post", "side", "side_alt", "noside", "noside_alt"):
+        write(os.path.join(assets, "models/block", f"seamless_glass_pane_{part}.json"),
+              {"parent": f"minecraft:block/template_glass_pane_{part}", "render_type": "minecraft:translucent",
+               "ambientocclusion": False,
+               "textures": {"pane": glass, "edge": glass}})
+    pm = lambda part: b(f"seamless_glass_pane_{part}")
+    write(os.path.join(assets, "blockstates/seamless_glass_pane.json"), {"multipart": [
+        {"apply": {"model": pm("post")}},
+        {"when": {"north": "true"}, "apply": {"model": pm("side")}},
+        {"when": {"east": "true"}, "apply": {"model": pm("side"), "y": 90}},
+        {"when": {"south": "true"}, "apply": {"model": pm("side_alt")}},
+        {"when": {"west": "true"}, "apply": {"model": pm("side_alt"), "y": 90}},
+        {"when": {"north": "false"}, "apply": {"model": pm("noside")}},
+        {"when": {"east": "false"}, "apply": {"model": pm("noside_alt")}},
+        {"when": {"south": "false"}, "apply": {"model": pm("noside_alt"), "y": 90}},
+        {"when": {"west": "false"}, "apply": {"model": pm("noside"), "y": 270}}]})
+    write(os.path.join(assets, "models/item/seamless_glass_pane.json"),
+          {"parent": "minecraft:item/generated", "textures": {"layer0": glass}})
+    write(os.path.join(assets, "items/seamless_glass_pane.json"),
+          {"model": {"type": "minecraft:model", "model": f"{MODID}:item/seamless_glass_pane"}})
+    drops = lambda name: {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
+        {"type": "minecraft:item", "name": f"{MODID}:{name}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
+    write(os.path.join(data, MODID, "loot_table/blocks/seamless_glass_pane.json"), drops("seamless_glass_pane"))
+    write(os.path.join(data, MODID, "recipe/seamless_glass.json"), {
+        "type": "minecraft:crafting_shaped", "category": "building", "pattern": ["GG", "GG"],
+        "key": {"G": "minecraft:glass"}, "result": {"id": f"{MODID}:seamless_glass", "count": 4}})
+    write(os.path.join(data, MODID, "recipe/seamless_glass_pane.json"), {
+        "type": "minecraft:crafting_shaped", "category": "building", "pattern": ["GGG", "GGG"],
+        "key": {"G": f"{MODID}:seamless_glass"}, "result": {"id": f"{MODID}:seamless_glass_pane", "count": 16}})
+    lang[f"block.{MODID}.seamless_glass_pane"] = "Seamless Glass Pane"
+    # A metal park bench (block/BenchBlock, a stair block): slats on a frame, a slatted back. Its three models are
+    # laid out as vanilla's stairs, stairs_inner and stairs_outer are (the high side to the east), so the game's
+    # own stairs blockstate table turns them.
+    slat = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            tone = (58, 78, 70) if y % 4 != 3 else (30, 40, 38)
+            slat.putpixel((x, y), tuple(min(255, v + (8 if (x * 7 + y * 3) % 11 == 0 else 0)) for v in tone) + (255,))
+    slat.save(os.path.join(assets, "textures/block/bench_slats.png"))
+    import fire_escape as _fe
+    part = lambda x0, y0, z0, x1, y1, z1, tex="#slats": {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": {
+        f: {"texture": tex} for f in ("north", "south", "west", "east", "up", "down")}}
+    feet = lambda spots: [part(x, 0, z, x + 1, 7, z + 1, "#frame") for x, z in spots]
+    shapes = {
+        "": feet([(1, 1), (10, 1), (1, 14), (10, 14)]) + [part(0.5, 7, 0, 11, 8, 16), part(11, 8, 0, 12, 16, 16),
+                                                             part(11, 0, 1, 12, 8, 2, "#frame"), part(11, 0, 14, 12, 8, 15, "#frame")],
+        "_inner": feet([(1, 1), (10, 1), (1, 9)]) + [part(0.5, 7, 0, 11, 8, 11), part(11, 8, 0, 12, 16, 12),
+                                                      part(0, 8, 11, 12, 16, 12), part(11, 0, 11, 12, 8, 12, "#frame")],
+        "_outer": feet([(1, 1), (14, 1), (1, 14)]) + [part(0.5, 7, 0.5, 15.5, 8, 11), part(0.5, 7, 11, 11, 8, 15.5),
+                                                       part(11, 8, 11, 16, 16, 12), part(11, 8, 12, 12, 16, 16),
+                                                       part(11, 0, 11, 12, 8, 12, "#frame")],
+    }
+    for kind, elements in shapes.items():
+        write(os.path.join(assets, "models/block", f"metal_bench{kind}.json"), {
+            "parent": "minecraft:block/block", "textures": {"slats": b("bench_slats"), "frame": b("gunmetal_plating"),
+                                                              "particle": b("bench_slats")}, "elements": elements})
+    write(os.path.join(assets, "blockstates/metal_bench.json"), {"variants": _fe.stairs_variants(b("metal_bench"))})
+    write(os.path.join(assets, "items/metal_bench.json"), {"model": {"type": "minecraft:model", "model": b("metal_bench")}})
+    write(os.path.join(data, MODID, "loot_table/blocks/metal_bench.json"), drops("metal_bench"))
+    write(os.path.join(data, MODID, "recipe/metal_bench.json"), {
+        "type": "minecraft:crafting_shaped", "category": "building", "pattern": ["BBB", "I I"],
+        "key": {"B": "minecraft:iron_bars", "I": "minecraft:iron_ingot"}, "result": {"id": f"{MODID}:metal_bench", "count": 4}})
+    lang[f"block.{MODID}.metal_bench"] = "Metal Bench"
     lang[f"{MODID}.configuration.playerStatues"] = "Player statues"
     lang[f"{MODID}.configuration.playerStatues.tooltip"] = ("A statue plinth carries a giant figure of someone who has "
                                                             "played in this world, in their skin. Off: plinths stand empty.")
@@ -203,6 +268,12 @@ def hologram(lang, write, assets, data):
                 cells[(x, 3, z)] = "minecraft:polished_andesite"
             if 5.3 ** 2 < far <= 6.3 ** 2 and (x + z) % 2 == 0:
                 cells[(x, 1, z)] = f"{MODID}:cyan_neon"  # a broken ring of light round its foot
+    # ...and the top course round the emitter in seamless glass, as the owner cut it (2026-11-27: "i put glass
+    # around base - can you copy that so the emitter can be seen")
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            if 0 < abs(dx) + abs(dz) <= 2:
+                cells[(7 + dx, 3, 7 + dz)] = f"{MODID}:seamless_glass"
     cells[(7, 3, 7)] = f"{MODID}:statue_plinth"
     for family, odds in (("roundabout", 0.12), ("park", 0.04)):
         folder = os.path.join(data, MODID, "cityworld/schematics", family)

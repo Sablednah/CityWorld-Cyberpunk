@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside",
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "pane": "cityworld_cyberpunk:block/seamless_glass",
+    "edge": "cityworld_cyberpunk:block/seamless_glass"
+  }
+}

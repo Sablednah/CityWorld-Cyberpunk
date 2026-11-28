@@ -48,7 +48,34 @@ public final class CyberEntities {
                 net.minecraft.resources.Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, name)));
     }
 
+    /**
+     * What a sitter sits on (entity/SeatEntity): never summoned, nothing to see. It has to be a type that saves: the
+     * game refuses to mount one that does not ({@code Entity.startRiding}); an empty one removes itself.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.SeatEntity>> SEAT =
+            TYPES.registerEntityType("seat", com.sablednah.cityworldcyberpunk.entity.SeatEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.01F, 0.01F).noSummon().clientTrackingRange(8).updateInterval(20));
+
+    /** The tag a statue's figure carries: nothing hurts or kills it (the plinth takes it down with itself). */
+    public static final String STATUE_TAG = "cityworld_cyberpunk.statue";
+
+    /**
+     * Whether a statue's figure still stands on its plinth. One whose plinth went without taking it (a
+     * {@code /setblock} over the plinth skips a block's leave-taking) is an ordinary thing again, and can be killed.
+     */
+    public static boolean onPlinth(net.minecraft.world.entity.Entity figure) {
+        return figure.level().getBlockState(figure.blockPosition().below())
+                .getBlock() instanceof com.sablednah.cityworldcyberpunk.block.StatuePlinthBlock;
+    }
+
     public static void init(IEventBus modEventBus) {
+        // a statue is not a creature: no blow, no fire and no /kill touches it (owner, 2026-11-27: "I can kill the
+        // statues lol. Holograms are unhurtable but still die to kill commands")
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) -> {
+                    if (event.getEntity().getTags().contains(STATUE_TAG) && onPlinth(event.getEntity()))
+                        event.setCanceled(true);
+                });
         TYPES.register(modEventBus);
         SOUNDS.register(modEventBus);
         modEventBus.addListener(EntityAttributeCreationEvent.class, event -> {

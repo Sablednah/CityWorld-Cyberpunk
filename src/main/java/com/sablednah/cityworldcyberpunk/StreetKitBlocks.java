@@ -105,6 +105,11 @@ public final class StreetKitBlocks {
             com.sablednah.cityworldcyberpunk.block.CableBracketBlock::new,
             p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 9));
 
+    /** A line of banners: a cable bracket whose wire carries cloth banners across a street (the cable's renderer). */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.CableBracketBlock> BANNER = add("banner_bracket",
+            com.sablednah.cityworldcyberpunk.block.CableBracketBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
+
     /** A light lattice member, for the frame behind a billboard. */
     public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.LatticeBlock> LIGHT_TRUSS = add("light_truss",
             com.sablednah.cityworldcyberpunk.block.LatticeBlock::new,

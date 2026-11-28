@@ -290,12 +290,22 @@ naming; the structure switches; the find/lot API.
 - **5.37 Fixed in CityWorld, found here:** no vehicle ever parked at a kerb with a road kit that has a kerb piece
   (ours has); a multi-storey car park's top deck counted as a roof.
 
-**Still needed:**
+- **5.39 A park's seats (`#cityworld:fittings/park_bench`, built 2026-11-28):** a stairs-like block in place of
+  the wooden stairs a park stands for benches. This mod's `metal_bench` is a stair block, so it turns the corners.
+- **5.40 A market in a roundabout's middle (`cities.lots.marketRoundabouts`, built 2026-11-28):** the island
+  paved flat, `market` spots round its edge facing in, every market file dresses it (the street's roll answers
+  0), and a file can name it (`"lots": ["RoundaboutMarket"]`). Off as CityWorld ships; half of ours.
+- **5.41 Across a street (`at: overstreet[:a-b]`, built 2026-11-28):** the road's chunk sees the walls on both
+  sides of a street, each up to four cells back from its edge, and draws what crosses: a girder (`run: across`)
+  or a wire (`run: span`). A span's bracket and a row's block entities may stand just past the chunk that draws
+  them. Measured on the test seed, 21 by 21 chunks: banner brackets 2 to 44, festoon brackets 10 to 96, cable
+  brackets 1,380 to 1,961.
+- **5.42 A pyramid as a building kind (`"type": "cityworld:pyramid"`, built 2026-11-28):** a stepped pyramid over
+  a square of chunks (`placement.width`, 2 to 4; three or nothing where the kind says 3), tiers from the kind's
+  palette, stairs up the middle, every tier furnished, lit and looted. `Plats/Urban/PyramidLot`.
+- **5.43 `NoLoot` in a schematic's sidecar (built 2026-11-28):** containers that stay as built.
 
-- **5.7 Things that span lots, the rest:** cables cross streets (5.15); a banner or a sign hung on a span, and a
-  girder beam that reaches past its chunk, still need the far chunk to draw its half.
-- **5.12, the rest:** a market in a roundabout's middle. (A square of its own is 5.29.)
-- **5.11, the rest:** kinds are towers and squares; a stepped pyramid is still a schematic (its inside bare).
+**Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
 **Done since this list was written, or not needed after all:** 5.5 condition by district is
 `cities.districtRuin` (built 2026-11-25, in use here); 5.9 furniture by look and district is 5.26; 5.10 shop kinds
@@ -502,6 +512,33 @@ His notes, in his words, and what was done:
 **Waiting on him:** the Minecraft names (or skin files) of the old statue players, so CityWorld can carry their
 skins and the hand-built schematics can retire (Carasamara's stays).
 
+### 6f. Overnight 2026-11-27/28 (his notes on the task list, and four parked items)
+
+- **Sitting.** Chairs, stools, sofas and benches are sat on by using them (`entity/SeatEntity`: nothing to see,
+  ridden, gone when nobody is on it). The seat's entity type has to save: the game refuses to mount one that
+  does not.
+- **Sofas turn corners** (`block/SofaBlock`, a stair's `shape`): an inner corner where the sofa in front faces
+  across, an outer where the one behind does.
+- **Metal benches** (`metal_bench`, `block/BenchBlock`): a stair block that looks like a slatted bench, so it
+  goes wherever CityWorld stands a stair for a seat and turns corners as stairs do (5.39).
+- **Cabinets and lockers hold things** (`block/StorageBlock`: the bin's block entity, three rows) and stand
+  open while anyone looks in; the composite cabinet comes in white, mid grey and dark. CityWorld gives each a
+  loot table as it does any furniture mod's storage.
+- **Statues are not creatures:** a plinth's figure carries the tag `cityworld_cyberpunk.statue`, and nothing
+  hurts or `/kill`s it while it stands on its plinth (a figure whose plinth went without it can be killed).
+  Jade still shows its health: that needs Jade's own plugin API (not done).
+- **Seamless glass**, a block and a pane (no edge, no corner shading), craftable; a diamond of it round the
+  emitter in the player statue's top course.
+- **Banner lines** (`banner_bracket`): a cable bracket whose wire carries cloth banners, drawn by the cable's
+  renderer, strung across streets by `overstreet` spans.
+- **The pyramid is a kind** (`corporate_pyramid`, 5.42); `scripts/gen_pyramid.py` is retired
+  (`scripts/retired_gen_pyramid.py`) and its schematic removed.
+- **Half the roundabouts hold a market** (5.40); the market files that keep to the market districts have a
+  twin for every other district, for that island alone.
+- The dragon is no longer one of the statue schematics that may stand as a hologram.
+- `devtools/shotmod` gained `use` (a right click), `hold <key> on|off`, `camera first|back|front`, `where` and
+  `screen keep|close`: sitting, a cabinet's doors and DRIVING the hover car were tested with it.
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
@@ -625,6 +662,10 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 73 | A statue of a player in blocks needs the player's skin where the world is generated, and a download there would make a seed's world depend on the network | CityWorld: skins are files (its own list and a config folder); nothing is fetched |
 | 74 | A statue's figure wore a default skin whenever its player was online | The mod's own bug: a profile with an id and a name is complete to the game and is never looked up |
 | 75 | A tower that widens as it rises went undressed below each step | CityWorld: a wall under an overhang is an outside wall (5.33) |
+| 76 | A street's cables, lights and banners were strung only where a building stood flush with its chunk's edge: a building's own chunk cannot see the far side of the street, and from the road's chunk a wall set back a cell was no `facade` | CityWorld: `overstreet` spots, drawn by the road's chunk (5.41) |
+| 77 | Nothing stood on a roundabout's middle whatever a spawn file said: a guard kept every placed spot off a monument | CityWorld: a market island is let through for `market` files (5.40) |
+| 78 | A seat that is an entity could not be sat on: an entity type that does not save cannot be mounted | The mod's own: the seat's type saves, and an empty seat removes itself |
+| 79 | A pyramid three chunks square fitted in half the districts that rolled one, and the rest got one two chunks square, a third the height | CityWorld: the width rolled is tried everywhere before a narrower one, and never under the kind's least |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

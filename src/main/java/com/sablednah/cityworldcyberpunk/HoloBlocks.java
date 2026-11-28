@@ -79,6 +79,21 @@ public final class HoloBlocks {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> WET_ROOTS_ITEM = CyberBlocks.ITEMS
             .registerSimpleBlockItem("wet_roots", WET_ROOTS);
 
+    /** Seamless glass as a pane (its block is one of CyberBlocks' table): it joins as any pane does. */
+    public static final DeferredBlock<net.minecraft.world.level.block.IronBarsBlock> GLASS_PANE = CyberBlocks.BLOCKS
+            .registerBlock("seamless_glass_pane", net.minecraft.world.level.block.IronBarsBlock::new,
+                    p -> p.mapColor(MapColor.NONE).strength(0.3F).sound(SoundType.GLASS).noOcclusion());
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> GLASS_PANE_ITEM = CyberBlocks.ITEMS
+            .registerSimpleBlockItem("seamless_glass_pane", GLASS_PANE);
+
+    /** A metal park bench (block/BenchBlock): a stair block by another look, sat on by using it. */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.BenchBlock> BENCH = CyberBlocks.BLOCKS
+            .registerBlock("metal_bench", p -> new com.sablednah.cityworldcyberpunk.block.BenchBlock(
+                    net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState(), p),
+                    p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> BENCH_ITEM = CyberBlocks.ITEMS
+            .registerSimpleBlockItem("metal_bench", BENCH);
+
     public static void init() {
         // the fields above register on class load
     }

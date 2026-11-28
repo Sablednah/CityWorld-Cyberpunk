@@ -25,17 +25,21 @@ S6 = ("north", "south", "west", "east", "up", "down")
 
 # id, name, the tier, the box (collision and outline), light
 FURNITURE = [
-    dict(id="plastic_chair", name="Plastic Chair", box=(3, 0, 3, 13, 9.5, 13), light=0, own_model=True),
+    # kind: "seat" and "sofa" are sat on by using them (seat: how high, in sixteenths); a sofa turns corners;
+    # "storage" opens and holds three rows (owner, 2026-11-27)
+    dict(id="plastic_chair", name="Plastic Chair", box=(3, 0, 3, 13, 9.5, 13), light=0, own_model=True, kind="seat", seat=9.5),
     dict(id="folding_table", name="Folding Table", box=(0, 0, 0, 16, 16, 16), light=0, own_model=True),
-    dict(id="worn_sofa", name="Worn Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True),
+    dict(id="worn_sofa", name="Worn Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True, kind="sofa", seat=8),
     dict(id="metal_desk", name="Steel Desk", box=(0, 0, 1, 16, 16, 15), light=0, own_model=True),
-    dict(id="metal_locker", name="Dented Locker", box=(1, 0, 4, 15, 16, 16), light=0, own_model=True),
+    dict(id="metal_locker", name="Dented Locker", box=(1, 0, 4, 15, 16, 16), light=0, own_model=True, kind="storage"),
     dict(id="old_tv", name="Old Television", box=(2.5, 0, 4, 13.5, 9, 13), light=6, own_model=True),
-    dict(id="office_chair", name="Office Chair", box=(3.5, 0, 3.5, 12.5, 9, 12.5), light=0, own_model=True),
+    dict(id="office_chair", name="Office Chair", box=(3.5, 0, 3.5, 12.5, 9, 12.5), light=0, own_model=True, kind="seat", seat=9),
     dict(id="glass_table", name="Glass Table", box=(0, 0, 0, 16, 16, 16), light=0, own_model=True),
-    dict(id="leather_sofa", name="Leather Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True),
+    dict(id="leather_sofa", name="Leather Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True, kind="sofa", seat=8),
     dict(id="executive_desk", name="Executive Desk", box=(0, 0, 1, 16, 16, 15), light=0, own_model=True),
-    dict(id="sleek_cabinet", name="Composite Cabinet", box=(0, 0, 3, 16, 16, 16), light=0, own_model=True),
+    dict(id="sleek_cabinet", name="Composite Cabinet", box=(0, 0, 3, 16, 16, 16), light=0, own_model=True, kind="storage"),
+    dict(id="grey_cabinet", name="Grey Composite Cabinet", box=(0, 0, 3, 16, 16, 16), light=0, own_model=True, kind="storage"),
+    dict(id="dark_cabinet", name="Dark Composite Cabinet", box=(0, 0, 3, 16, 16, 16), light=0, own_model=True, kind="storage"),
     dict(id="wall_screen", name="Wall Screen", box=(0, 2, 14, 16, 13, 16), light=9, own_model=True),
     dict(id="server_rack", name="Server Rack", box=(1, 0, 2, 15, 24, 16), light=4, own_model=True),
     dict(id="laptop", name="Laptop", box=(3, 0, 5, 13, 1, 12), light=5, own_model=True),
@@ -68,9 +72,9 @@ FURNITURE_POOLS = {
         "furniture/table": ["glass_table"],
         "furniture/sofa": ["leather_sofa"],
         "furniture/desk": ["executive_desk"],
-        "furniture/cabinet": ["sleek_cabinet"],
-        "furniture/drawer": ["sleek_cabinet"],
-        "furniture/wardrobe": ["sleek_cabinet"],
+        "furniture/cabinet": ["sleek_cabinet", "grey_cabinet", "dark_cabinet"],
+        "furniture/drawer": ["sleek_cabinet", "grey_cabinet", "dark_cabinet"],
+        "furniture/wardrobe": ["sleek_cabinet", "grey_cabinet", "dark_cabinet"],
         "furniture/computer": ["workstation", "laptop"],
         "decor/desk": ["#cityworld:decor/desk", "workstation", "laptop"],
         "decor/floor": ["#cityworld:decor/floor", "server_rack"],
@@ -78,6 +82,12 @@ FURNITURE_POOLS = {
         "decor/wall": ["#cityworld:decor/wall", "wall_screen"],
     },
 }
+
+
+# a composite cabinet's colours: its panel, the line between its panels, its door pulls
+CABINET_TONES = {"white": ((224, 226, 228), (176, 180, 186), (120, 126, 134)),
+                 "grey": ((128, 132, 138), (96, 100, 106), (200, 204, 210)),
+                 "dark": ((40, 42, 48), (22, 23, 27), (150, 156, 164))}
 
 
 def shade(c, d):
@@ -225,14 +235,21 @@ def texture(kind):
     elif kind == "white":
         fill((224, 226, 228), 2)
         frame((176, 180, 186))
-    elif kind == "cabinet_front":  # two flush doors, a chrome pull on each
-        fill((224, 226, 228), 2)
-        frame((176, 180, 186))
-        for y in range(16):
-            put(8, y, (176, 180, 186))
-        for y in range(5, 11):
-            put(6, y, (120, 126, 134))
-            put(10, y, (120, 126, 134))
+    elif kind in CABINET_TONES or (kind.startswith("front_") and kind[6:] in CABINET_TONES):
+        # a composite cabinet's panel in one of its colours; "front_<colour>": two flush doors, a pull on each
+        front = kind.startswith("front_")
+        base, line, pull = CABINET_TONES[kind[6:] if front else kind]
+        fill(base, 2)
+        frame(line)
+        if front:
+            for y in range(16):
+                put(8, y, line)
+            for y in range(5, 11):
+                put(6, y, pull)
+                put(10, y, pull)
+    elif kind == "inside":  # the dark of an open cupboard
+        fill((26, 27, 31), 2)
+        frame((14, 14, 17))
     elif kind == "screen_ui":  # a desktop: windows, a graph, a bar
         for y in range(16):
             for x in range(16):
@@ -322,9 +339,26 @@ def models():
                                                        box((14, 6, 2, 15, 7, 14), "#steel_worn"),
                                                        box((2, 6, 7.5, 14, 7, 8.5), "#steel_worn"),
                                                        box((0, 14.5, 0, 16, 16, 16), "#laminate")])
-    m["worn_sofa"] = (["fabric_worn", "crate_dark"], None,
-                      [box((0, 0, 2, 16, 2, 15), "#crate_dark"), box((0, 2, 2, 16, 6, 15), "#fabric_worn"),
-                       box((0.5, 6, 2, 15.5, 8, 12), "#fabric_worn"), box((0, 6, 12, 16, 15, 15), "#fabric_worn")])
+    for bid, cloth, under, feet, high in (("worn_sofa", "fabric_worn", "crate_dark", None, 15),
+                                           ("leather_sofa", "leather", "chrome", [(1, 3), (14, 3), (1, 13), (14, 13)], 14)):
+        # straight, and turning a corner (block/SofaBlock): "left" is the side the front turns to clockwise (east,
+        # for this model's north-facing front): an inner corner has a second back along that side, an outer corner
+        # no back but a post at the far one
+        for shape in ("", "_inner_left", "_inner_right", "_outer_left", "_outer_right"):
+            base = ([box((x, 0, z, x + 1, 2, z + 1), "#" + under) for x, z in feet] if feet
+                    else [box((0, 0, 2, 16, 2, 15), "#" + under)])
+            parts = base + [box((0, 2, 2, 16, 6, 15), "#" + cloth)]
+            east = shape.endswith("left")
+            if shape.startswith("_inner"):
+                parts += [box((0, 6, 12, 16, high, 15), "#" + cloth),
+                          box((13, 6, 2, 16, high, 12), "#" + cloth) if east else box((0, 6, 2, 3, high, 12), "#" + cloth),
+                          box((0.5, 6, 2, 13, 8, 12), "#" + cloth) if east else box((3, 6, 2, 15.5, 8, 12), "#" + cloth)]
+            elif shape.startswith("_outer"):
+                parts += [box((0, 6, 12, 3, high, 15), "#" + cloth) if east else box((13, 6, 12, 16, high, 15), "#" + cloth),
+                          box((0.5, 6, 2, 15.5, 8, 15), "#" + cloth)]
+            else:
+                parts += [box((0.5, 6, 2, 15.5, 8, 12), "#" + cloth), box((0, 6, 12, 16, high, 15), "#" + cloth)]
+            m[bid + shape] = ([cloth, under], None, parts)
     # a desk's top is the top of its cell, so what stands on it (in the cell above) stands ON it
     m["metal_desk"] = (["steel_worn"], None,
                        [box((0, 14.5, 1, 16, 16, 15), "#steel_worn"), box((0, 0, 2, 1.5, 14.5, 14), "#steel_worn"),
@@ -340,6 +374,16 @@ def models():
                               box((3, 0, 1.5, 13, 0.7, 4.5), "#beige", up="#keyboard")])
     m["metal_locker"] = (["locker_front", "locker_side"], None,
                          [box((1, 0, 4, 15, 16, 16), "#locker_side", north="#locker_front")])
+    # open: the carcass, a shelf, the dark inside, and its two doors swung out to the sides
+    m["metal_locker_open"] = (["locker_side", "locker_front", "inside"], None,
+                              [box((1, 0, 15, 15, 16, 16), "#locker_side", north="#inside"),
+                               box((1, 0, 4, 2, 16, 15), "#locker_side", east="#inside"),
+                               box((14, 0, 4, 15, 16, 15), "#locker_side", west="#inside"),
+                               box((1, 15, 4, 15, 16, 15), "#locker_side", down="#inside"),
+                               box((1, 0, 4, 15, 1, 15), "#locker_side", up="#inside"),
+                               box((2, 8, 5, 14, 8.5, 15), "#locker_side"), box((7.5, 1, 5, 8.5, 15, 15), "#locker_side"),
+                               box((1, 0, -3, 1.5, 16, 4), "#locker_front", uv={"east": (2, 0, 8, 16), "west": (2, 0, 8, 16)}),
+                               box((14.5, 0, -3, 15, 16, 4), "#locker_front", uv={"east": (8, 0, 14, 16), "west": (8, 0, 14, 16)})])
     m["old_tv"] = (["crate_dark", "beige", "tv_static", "steel_worn"], None,
                    [box((2.5, 0, 4, 13.5, 9, 13), "#beige"),
                     screen((3.5, 1, 3.9, 11.5, 8, 4), "#tv_static", (2, 2, 14, 14)),
@@ -362,10 +406,6 @@ def models():
                         legs("#chrome", 15) + [box((1, 14, 1.2, 15, 15, 1.8), "#chrome"),
                                                box((1, 14, 14.2, 15, 15, 14.8), "#chrome"),
                                                box((0, 15, 0, 16, 16, 16), "#glass_top")])
-    m["leather_sofa"] = (["leather", "chrome"], None,
-                         [box((x, 0, z, x + 1, 2, z + 1), "#chrome") for x in (1, 14) for z in (3, 13)]
-                         + [box((0, 2, 2, 16, 6, 15), "#leather"), box((0.5, 6, 2, 15.5, 8, 12), "#leather"),
-                            box((0, 6, 12, 16, 14, 15), "#leather")])
     m["executive_desk"] = (["black_gloss", "chrome"], None,
                            [box((0, 14.5, 1, 16, 16, 15), "#black_gloss"), box((0, 0, 2, 1, 14.5, 14), "#black_gloss"),
                             box((15, 0, 2, 16, 14.5, 14), "#black_gloss"), box((1, 4, 13, 15, 14.5, 13.5), "#black_gloss"),
@@ -377,9 +417,20 @@ def models():
                          screen((1.3, 1.3, 10.6, 7.5, 6.2, 10.7), "#screen_ui", (0, 0, 9, 8)),
                          screen((8.5, 1.3, 10.6, 14.7, 6.2, 10.7), "#screen_ui", (7, 8, 16, 16)),
                          box((5, 0, 3, 11, 0.4, 5.5), "#black_gloss", up="#keyboard")])
-    m["sleek_cabinet"] = (["white", "cabinet_front", "chrome"], None,
-                          [box((0, 1, 3, 16, 16, 16), "#white", north="#cabinet_front"),
-                           box((1, 0, 4, 15, 1, 15), "#chrome")])
+    for bid, tone in (("sleek_cabinet", "white"), ("grey_cabinet", "grey"), ("dark_cabinet", "dark")):
+        skin, front = "#" + tone, "#front_" + tone
+        m[bid] = ([tone, "front_" + tone, "chrome"], None,
+                  [box((0, 1, 3, 16, 16, 16), skin, north=front), box((1, 0, 4, 15, 1, 15), "#chrome")])
+        m[bid + "_open"] = ([tone, "front_" + tone, "chrome", "inside"], None,
+                            [box((1, 0, 4, 15, 1, 15), "#chrome"),
+                             box((0, 1, 15, 16, 16, 16), skin, north="#inside"),
+                             box((0, 1, 3, 1, 16, 15), skin, east="#inside"),
+                             box((15, 1, 3, 16, 16, 15), skin, west="#inside"),
+                             box((0, 15, 3, 16, 16, 15), skin, down="#inside"),
+                             box((0, 1, 3, 16, 2, 15), skin, up="#inside"),
+                             box((1, 6, 4, 15, 6.5, 15), skin), box((1, 10.5, 4, 15, 11, 15), skin),
+                             box((0, 1, -4.5, 0.5, 16, 3), front, uv={"east": (0, 0, 8, 16), "west": (0, 0, 8, 16)}),
+                             box((15.5, 1, -4.5, 16, 16, 3), front, uv={"east": (8, 0, 16, 16), "west": (8, 0, 16, 16)})])
     m["wall_screen"] = (["black_gloss", "screen_tv"], None,
                         [box((0, 2, 14.8, 16, 13, 16), "#black_gloss"),
                          screen((0.5, 2.5, 14.7, 15.5, 12.5, 14.8), "#screen_tv", (0, 2, 16, 14))])

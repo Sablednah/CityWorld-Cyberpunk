@@ -1,0 +1,23 @@
+{
+  "block": "minecraft:smoker",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "highrise",
+    "municipal",
+    "industrial",
+    "construction",
+    "park",
+    "shopping",
+    "farm",
+    "outland"
+  ],
+  "at": "market",
+  "odds": 0.2,
+  "count": 1,
+  "count_max": 2,
+  "lots": [
+    "RoundaboutMarket"
+  ]
+}

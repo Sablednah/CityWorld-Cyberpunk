@@ -35,6 +35,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         Direction facing = Direction.NORTH;
         /** A string of lights: a thin wire with a bulb every block or so. */
         boolean festoon;
+        /** A line of banners: a thin wire with cloth hung from it, a banner every three blocks or so. */
+        boolean banner;
         /** The world's clock in ticks, and a number of this bracket's own: which strings stutter, which bulbs are dead. */
         long ticks, seed;
     }
@@ -58,6 +60,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         }
         state.size = state.blockState.hasProperty(CableBracketBlock.SIZE) ? state.blockState.getValue(CableBracketBlock.SIZE) : 0;
         state.festoon = state.blockState.is(com.sablednah.cityworldcyberpunk.StreetKitBlocks.FESTOON.get());
+        state.banner = state.blockState.is(com.sablednah.cityworldcyberpunk.StreetKitBlocks.BANNER.get());
         state.ticks = cable.getLevel() == null || ClientOptions.steady() ? -1 : cable.getLevel().getGameTime();
         state.seed = cable.getBlockPos().asLong();
         state.facing = state.blockState.hasProperty(HorizontalDirectionalBlock.FACING)
@@ -111,7 +114,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
                 // a wire sags with its length, less as it hangs steeper
                 float sag = (0.15F + length * 0.055F) * (length == 0 ? 1 : run / length);
                 // each wire its own thickness round the bracket's: a bundle of thick and thin
-                int size = state.festoon ? 0
+                int size = state.festoon || state.banner ? 0
                         : Mth.clamp(state.size + (Math.floorMod(dx * 31 + dy * 17 + dz * 7 + i, 3) - 1), 0, 2);
                 float w = WIDTH[size] / 2;
                 // across the cable: a horizontal normal to its run, or along the wall where it hangs straight down
@@ -143,6 +146,35 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
                 }
                 if (!farBracket)
                     cube(vc, p, ex, ey, ez, 0.09F, far);
+                if (state.banner && run >= 3) {
+                    // cloth hung from the wire: a banner every three blocks or so, each a colour of the line's few,
+                    // a band of another across it and a tongue at its foot; they stir a little unless lights are steady
+                    int banners = Math.max(1, Math.round(run / 3.2F));
+                    long h = (state.seed + i * 7919L) * 0x9E3779B97F4A7C15L;
+                    h ^= h >>> 29;
+                    float ux = (ex - sx) / run, uz = (ez - sz) / run; // along the wire, level
+                    float wx = -uz, wz = ux; // across it: the way the cloth swings
+                    for (int b = 0; b < banners; b++) {
+                        long hb = (h + b * 131L) * 0xD6E8FEB86659FD93L;
+                        hb ^= hb >>> 32;
+                        float t = (b + 0.5F) / banners;
+                        float half = 0.42F + Math.floorMod(hb >>> 8, 3) * 0.06F, drop = 1.5F + Math.floorMod(hb >>> 12, 4) * 0.22F;
+                        float cx = Mth.lerp(t, sx, ex), cz = Mth.lerp(t, sz, ez);
+                        float top = Mth.lerp(t, sy, ey) - sag * 4 * t * (1 - t) - 0.03F;
+                        float swing = state.ticks < 0 ? 0
+                                : 0.07F * Mth.sin((state.ticks + Math.floorMod(hb, 97L)) * (Mth.TWO_PI / (70F + Math.floorMod(hb >>> 4, 40))));
+                        float[] main = CLOTH[(int) Math.floorMod((h >>> 16) + b, CLOTH.length)];
+                        float[] band = CLOTH[(int) Math.floorMod((h >>> 16) + b + 1 + Math.floorMod(hb >>> 20, CLOTH.length - 1), CLOTH.length)];
+                        int light = t < 0.5F ? near : far;
+                        // the cloth, then its tongue; the band a hair proud of it on both faces
+                        cloth(vc, p, cx, cz, ux, uz, wx, wz, -half, half, top, top - drop * 0.74F, 0, swing * 0.74F, 0, main, light);
+                        cloth(vc, p, cx, cz, ux, uz, wx, wz, -half * 0.5F, half * 0.5F, top - drop * 0.74F, top - drop,
+                                swing * 0.74F, swing, 0, main, light);
+                        for (float side2 : new float[] { -0.006F, 0.006F })
+                            cloth(vc, p, cx, cz, ux, uz, wx, wz, -half, half, top - drop * 0.22F, top - drop * 0.40F,
+                                    swing * 0.22F, swing * 0.40F, side2, band, light);
+                    }
+                }
                 if (state.festoon) {
                     // bulbs hung under the wire, one a block or so: all warm on one string in three, mixed on the rest
                     int bulbs = Math.max(2, Math.round(length / 0.9F));
@@ -180,6 +212,28 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
         for (int k = 3; k >= 0; k--)
             vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
+    }
+
+    /** A banner's cloth: the colours a line of them is drawn from. */
+    private static final float[][] CLOTH = { { 0.74F, 0.10F, 0.16F }, { 0.93F, 0.72F, 0.12F }, { 0.10F, 0.52F, 0.62F },
+            { 0.78F, 0.20F, 0.58F }, { 0.90F, 0.88F, 0.82F }, { 0.16F, 0.20F, 0.42F }, { 0.92F, 0.42F, 0.12F } };
+
+    /**
+     * One piece of hung cloth: from a to b along the wire (about the point cx, cz), from one height down to another,
+     * swung out across the wire by so much at its top and at its foot, and stood off its own plane by "proud". Both
+     * ways round.
+     */
+    private static void cloth(VertexConsumer vc, PoseStack.Pose p, float cx, float cz, float ux, float uz, float wx, float wz,
+            float a, float b, float y0, float y1, float swing0, float swing1, float proud, float[] colour, int light) {
+        float[][] c = { { cx + ux * a + wx * (swing0 + proud), y0, cz + uz * a + wz * (swing0 + proud) },
+                { cx + ux * b + wx * (swing0 + proud), y0, cz + uz * b + wz * (swing0 + proud) },
+                { cx + ux * b + wx * (swing1 + proud), y1, cz + uz * b + wz * (swing1 + proud) },
+                { cx + ux * a + wx * (swing1 + proud), y1, cz + uz * a + wz * (swing1 + proud) } };
+        for (int k = 0; k < 4; k++)
+            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(colour[0], colour[1], colour[2], 1.0F).setLight(light);
+        for (int k = 3; k >= 0; k--)
+            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(colour[0] * 0.82F, colour[1] * 0.82F, colour[2] * 0.82F, 1.0F)
+                    .setLight(light);
     }
 
     /** A festoon's bulbs: warm white first, then the colours a mixed string runs through. */

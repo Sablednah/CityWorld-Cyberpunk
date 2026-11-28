@@ -57,6 +57,34 @@ public final class CyberBlocks {
         ALL.add(block);
     }
 
+    /** Storage pieces (cabinets, lockers): the bin's block entity takes them as its own (CyberpunkMod). */
+    public static final List<DeferredBlock<? extends Block>> STORAGE = new ArrayList<>();
+
+    private static void seat(String id, int light, double seat, double x0, double y0, double z0, double x1, double y1, double z1) {
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.SeatBlock(p, x0, y0, z0, x1, y1, z1, seat),
+                p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }
+
+    private static void sofa(String id, int light, double seat, double x0, double y0, double z0, double x1, double y1, double z1) {
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.SofaBlock(p, x0, y0, z0, x1, y1, z1, seat),
+                p -> p.mapColor(MapColor.WOOL).strength(1.0F, 2.0F).sound(SoundType.WOOL).noOcclusion());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }
+
+    private static void storage(String id, int light, double x0, double y0, double z0, double x1, double y1, double z1) {
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.StorageBlock(p, x0, y0, z0, x1, y1, z1),
+                p -> p.mapColor(MapColor.METAL).strength(2.0F, 5.0F).sound(SoundType.METAL).noOcclusion());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+        STORAGE.add(block);
+    }
+
     private static void fence(String id) {
         DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, com.sablednah.cityworldcyberpunk.block.MetalFenceBlock::new,
                 p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
@@ -149,6 +177,7 @@ public final class CyberBlocks {
         add("smoked_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
         add("corporate_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
         add("amber_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
+        add("seamless_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
         add("white_composite_panel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("chrome_plating", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("obsidian_panel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
@@ -198,18 +227,20 @@ public final class CyberBlocks {
         clutter("crane_magnet", 0, 1, 2, 1, 15, 16, 15);
         clutter("crane_grab", 0, 1, 1, 1, 15, 16, 15);
         clutter("warning_light", 7, 5, 0, 5, 11, 10, 11);
-        clutter("kiosk_stool", 0, 4, 0, 4, 12, 10, 12);
-        clutter("plastic_chair", 0, 3, 0, 3, 13, 9.5, 13);
+        seat("kiosk_stool", 0, 10, 4, 0, 4, 12, 10, 12);
+        seat("plastic_chair", 0, 9.5, 3, 0, 3, 13, 9.5, 13);
         clutter("folding_table", 0, 0, 0, 0, 16, 16, 16);
-        clutter("worn_sofa", 0, 0, 0, 2, 16, 8, 15);
+        sofa("worn_sofa", 0, 8, 0, 0, 2, 16, 8, 15);
         clutter("metal_desk", 0, 0, 0, 1, 16, 16, 15);
-        clutter("metal_locker", 0, 1, 0, 4, 15, 16, 16);
+        storage("metal_locker", 0, 1, 0, 4, 15, 16, 16);
         clutter("old_tv", 6, 2.5, 0, 4, 13.5, 9, 13);
-        clutter("office_chair", 0, 3.5, 0, 3.5, 12.5, 9, 12.5);
+        seat("office_chair", 0, 9, 3.5, 0, 3.5, 12.5, 9, 12.5);
         clutter("glass_table", 0, 0, 0, 0, 16, 16, 16);
-        clutter("leather_sofa", 0, 0, 0, 2, 16, 8, 15);
+        sofa("leather_sofa", 0, 8, 0, 0, 2, 16, 8, 15);
         clutter("executive_desk", 0, 0, 0, 1, 16, 16, 15);
-        clutter("sleek_cabinet", 0, 0, 0, 3, 16, 16, 16);
+        storage("sleek_cabinet", 0, 0, 0, 3, 16, 16, 16);
+        storage("grey_cabinet", 0, 0, 0, 3, 16, 16, 16);
+        storage("dark_cabinet", 0, 0, 0, 3, 16, 16, 16);
         clutter("wall_screen", 9, 0, 2, 14, 16, 13, 16);
         clutter("server_rack", 4, 1, 0, 2, 15, 24, 16);
         clutter("laptop", 5, 3, 0, 5, 13, 1, 12);

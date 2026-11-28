@@ -1,0 +1,20 @@
+{
+  "block": "cityworld_cyberpunk:banner_bracket",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "shopping"
+  ],
+  "at": "overstreet:6-9",
+  "odds": 0.2,
+  "count": 2,
+  "count_max": 4,
+  "lots": [
+    "RoadLot"
+  ],
+  "run": "span"
+}

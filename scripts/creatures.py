@@ -137,5 +137,6 @@ def creatures(lang, write, assets, data):
     lang[f"entity.{MODID}.hover_car"] = "Hover Car"
     lang[f"item.{MODID}.hover_car"] = "Hover Car"
     lang[f"entity.{MODID}.rat"] = "Rat"
+    lang[f"entity.{MODID}.seat"] = "Seat"
     lang[f"item.{MODID}.rat_spawn_egg"] = "Rat Spawn Egg"
     return []

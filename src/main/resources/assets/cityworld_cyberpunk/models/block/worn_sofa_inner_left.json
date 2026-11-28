@@ -1,0 +1,170 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "fabric_worn": "cityworld_cyberpunk:block/furniture/fabric_worn",
+    "crate_dark": "cityworld_cyberpunk:block/furniture/crate_dark",
+    "particle": "cityworld_cyberpunk:block/furniture/fabric_worn"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crate_dark"
+        },
+        "south": {
+          "texture": "#crate_dark"
+        },
+        "west": {
+          "texture": "#crate_dark"
+        },
+        "east": {
+          "texture": "#crate_dark"
+        },
+        "up": {
+          "texture": "#crate_dark"
+        },
+        "down": {
+          "texture": "#crate_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        2
+      ],
+      "to": [
+        16,
+        6,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fabric_worn"
+        },
+        "south": {
+          "texture": "#fabric_worn"
+        },
+        "west": {
+          "texture": "#fabric_worn"
+        },
+        "east": {
+          "texture": "#fabric_worn"
+        },
+        "up": {
+          "texture": "#fabric_worn"
+        },
+        "down": {
+          "texture": "#fabric_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        12
+      ],
+      "to": [
+        16,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fabric_worn"
+        },
+        "south": {
+          "texture": "#fabric_worn"
+        },
+        "west": {
+          "texture": "#fabric_worn"
+        },
+        "east": {
+          "texture": "#fabric_worn"
+        },
+        "up": {
+          "texture": "#fabric_worn"
+        },
+        "down": {
+          "texture": "#fabric_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        6,
+        2
+      ],
+      "to": [
+        16,
+        15,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fabric_worn"
+        },
+        "south": {
+          "texture": "#fabric_worn"
+        },
+        "west": {
+          "texture": "#fabric_worn"
+        },
+        "east": {
+          "texture": "#fabric_worn"
+        },
+        "up": {
+          "texture": "#fabric_worn"
+        },
+        "down": {
+          "texture": "#fabric_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        6,
+        2
+      ],
+      "to": [
+        13,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fabric_worn"
+        },
+        "south": {
+          "texture": "#fabric_worn"
+        },
+        "west": {
+          "texture": "#fabric_worn"
+        },
+        "east": {
+          "texture": "#fabric_worn"
+        },
+        "up": {
+          "texture": "#fabric_worn"
+        },
+        "down": {
+          "texture": "#fabric_worn"
+        }
+      }
+    }
+  ]
+}

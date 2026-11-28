@@ -6,7 +6,7 @@
   "districts": [
     "shopping"
   ],
-  "at": "facade:8-20",
+  "at": "overstreet:8-20",
   "odds": 0.6,
   "count": 1,
   "count_max": 4,

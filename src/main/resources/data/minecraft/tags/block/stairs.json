@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "cityworld_cyberpunk:fire_escape_stairs"
+    "cityworld_cyberpunk:fire_escape_stairs",
+    "cityworld_cyberpunk:metal_bench"
   ]
 }

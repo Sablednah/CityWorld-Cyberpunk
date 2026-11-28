@@ -35,6 +35,9 @@ BLOCKS = [
     dict(id="smoked_glass", name="Smoked Glass", kind="glass", draw="glass", base=(18, 20, 26), alpha=150),
     dict(id="corporate_glass", name="Corporate Glass", kind="glass", draw="glass", base=(14, 28, 46), alpha=165),
     dict(id="amber_glass", name="Amber Glass", kind="glass", draw="glass", base=(92, 54, 14), alpha=150),
+    # clear, and no edge to a pane of it: blocks of it side by side are one sheet (owner, 2026-11-27: "make up a
+    # seamless glass ... a pane and a block version for building use"; its pane is scripts/hologram.py's)
+    dict(id="seamless_glass", name="Seamless Glass", kind="glass", draw="seamless", base=(176, 214, 232), alpha=36),
     # -- the wealthy districts: clean, bright, seamless (owner, 2026-11-26: "more sleek ... so the zoning is clearer")
     dict(id="white_composite_panel", name="White Composite Panel", kind="metal", draw="sleek", base=(224, 228, 232)),
     dict(id="chrome_plating", name="Chrome Plating", kind="metal", draw="sleek", base=(170, 180, 192)),
@@ -253,6 +256,12 @@ def texture(block):
                 px[y][x] = shade(base, -10)
         for i in range(3, 7):  # one glint
             px[i][12 - i + 3] = shade(base, 40)
+    elif draw == "seamless":  # one even tint, a glint, nothing at the edges
+        for y in range(16):
+            for x in range(16):
+                px[y][x] = base
+        for i in range(4, 8):
+            px[i][15 - i] = shade(base, 30)
     elif draw == "neon":
         glow = mix(base, (255, 255, 255), 0.55)
         for y in range(16):
@@ -453,7 +462,7 @@ CLUTTER = [
     dict(id="crane_magnet", name="Lifting Magnet", box=(1, 2, 1, 15, 16, 15), light=0, own_model=True),
     dict(id="crane_grab", name="Crane Grab", box=(1, 1, 1, 15, 16, 15), light=0, own_model=True),
     dict(id="warning_light", name="Warning Light", box=(5, 0, 5, 11, 10, 11), light=7, own_model=True),
-    dict(id="kiosk_stool", name="Stool", box=(4, 0, 4, 12, 10, 12), light=0, own_model=True),
+    dict(id="kiosk_stool", name="Stool", box=(4, 0, 4, 12, 10, 12), light=0, own_model=True, kind="seat", seat=10),
 ]
 
 
@@ -695,7 +704,7 @@ def clutter(lang):
         bid = c["id"]
         ids.append(bid)
         if c.get("own_model"):
-            write_clutter_state(lang, bid, c["name"])
+            write_clutter_state(lang, bid, c["name"], c.get("kind"))
             continue
         for kind in (c["front"], c["side"], c["top"]):
             if kind not in drawn:
@@ -724,13 +733,29 @@ def clutter(lang):
     return ids
 
 
-def write_clutter_state(lang, bid, name):
+def clutter_line(c):
+    """The registration of one clutter row: a plain piece, or by its kind a seat, a sofa or a storage piece."""
+    box = ", ".join(str(n) for n in c["box"])
+    kind = c.get("kind")
+    if kind in ("seat", "sofa"):
+        return '        %s("%s", %d, %s, %s);' % (kind, c["id"], c["light"], c["seat"], box)
+    if kind == "storage":
+        return '        storage("%s", %d, %s);' % (c["id"], c["light"], box)
+    return '        clutter("%s", %d, %s);' % (c["id"], c["light"], box)
+
+
+def write_clutter_state(lang, bid, name, kind=None):
     variants = {}
+    # a storage piece has an open and a shut model; a sofa one for each way it turns a corner
+    extra = {"storage": [("open=false", ""), ("open=true", "_open")],
+             "sofa": [("shape=" + s, "" if s == "straight" else "_" + s)
+                      for s in ("straight", "inner_left", "inner_right", "outer_left", "outer_right")]}.get(kind, [("", "")])
     for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-        v = {"model": f"{MODID}:block/{bid}"}
-        if rot:
-            v["y"] = rot
-        variants[f"facing={facing}"] = v
+        for state, suffix in extra:
+            v = {"model": f"{MODID}:block/{bid}{suffix}"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing}" + ("," + state if state else "")] = v
     write(os.path.join(ASSETS, "blockstates", bid + ".json"), {"variants": variants})
     write(os.path.join(ASSETS, "items", bid + ".json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{bid}"}})
@@ -1344,6 +1369,8 @@ def main():
         model = {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MODID}:block/{bid}"}}
         if b["kind"] == "glass":
             model["render_type"] = "minecraft:translucent"
+            if b.get("draw") == "seamless":  # no shading into corners either: that drew every block's outline
+                model["ambientocclusion"] = False
         if b["kind"] == "truss":
             model["render_type"] = "minecraft:cutout"
         if b["kind"] == "neon":
@@ -1459,6 +1486,34 @@ public final class CyberBlocks {{
         ALL.add(block);
     }}
 
+    /** Storage pieces (cabinets, lockers): the bin's block entity takes them as its own (CyberpunkMod). */
+    public static final List<DeferredBlock<? extends Block>> STORAGE = new ArrayList<>();
+
+    private static void seat(String id, int light, double seat, double x0, double y0, double z0, double x1, double y1, double z1) {{
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.SeatBlock(p, x0, y0, z0, x1, y1, z1, seat),
+                p -> p.mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }}
+
+    private static void sofa(String id, int light, double seat, double x0, double y0, double z0, double x1, double y1, double z1) {{
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.SofaBlock(p, x0, y0, z0, x1, y1, z1, seat),
+                p -> p.mapColor(MapColor.WOOL).strength(1.0F, 2.0F).sound(SoundType.WOOL).noOcclusion());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+    }}
+
+    private static void storage(String id, int light, double x0, double y0, double z0, double x1, double y1, double z1) {{
+        DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id,
+                p -> new com.sablednah.cityworldcyberpunk.block.StorageBlock(p, x0, y0, z0, x1, y1, z1),
+                p -> p.mapColor(MapColor.METAL).strength(2.0F, 5.0F).sound(SoundType.METAL).noOcclusion());
+        ITEMS.registerSimpleBlockItem(id, block);
+        ALL.add(block);
+        STORAGE.add(block);
+    }}
+
     private static void fence(String id) {{
         DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, com.sablednah.cityworldcyberpunk.block.MetalFenceBlock::new,
                 p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
@@ -1537,7 +1592,7 @@ public final class CyberBlocks {{
             ALL.add(block);
         }}
 {chr(10).join(lines)}
-{chr(10).join('        clutter("%s", %d, %s);' % (c["id"], c["light"], ", ".join(str(n) for n in c["box"])) for c in CLUTTER)}
+{chr(10).join(clutter_line(c) for c in CLUTTER)}
 {chr(10).join(f'        sign("{name}_neon_sign");' for name, _ in SIGN_COLOURS)}
 {chr(10).join(f'        add("failing_{colour}_neon", Block::new, {props["neon"] % 13});' for colour, _ in FAILING)}
     }}

@@ -59,7 +59,8 @@
     "lots": {
       "greenhouses": 1.0,
       "zenGardens": 0.33,
-      "verticalFarms": 0.5
+      "verticalFarms": 0.5,
+      "marketRoundabouts": 0.5
     },
     "districtGrain": 2,
     "districtRuin": {

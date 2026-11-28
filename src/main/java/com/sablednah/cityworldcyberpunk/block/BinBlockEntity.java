@@ -65,7 +65,7 @@ public class BinBlockEntity extends RandomizableContainerBlockEntity {
     }
 
     private boolean big() {
-        return getBlockState().getBlock() instanceof DumpsterBlock;
+        return getBlockState().getBlock() instanceof DumpsterBlock || getBlockState().getBlock() instanceof StorageBlock;
     }
 
     @Override

@@ -6,7 +6,7 @@
   "districts": [
     "industrial"
   ],
-  "at": "facade:9-20",
+  "at": "overstreet:9-20",
   "odds": 0.6,
   "count": 1,
   "count_max": 3,

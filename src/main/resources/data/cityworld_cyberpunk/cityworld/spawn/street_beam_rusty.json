@@ -8,13 +8,13 @@
     "industrial",
     "neighborhood"
   ],
-  "at": "facade:8-14",
+  "at": "overstreet:8-14",
   "odds": 0.45,
   "count": 1,
   "count_max": 2,
   "lots": [
     "RoadLot"
   ],
-  "row": 20,
+  "row": 24,
   "run": "across"
 }

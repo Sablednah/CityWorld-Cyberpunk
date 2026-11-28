@@ -6,13 +6,13 @@
   "districts": [
     "industrial"
   ],
-  "at": "facade:11-22",
+  "at": "overstreet:11-22",
   "odds": 0.55,
   "count": 1,
   "count_max": 2,
   "lots": [
     "RoadLot"
   ],
-  "row": 20,
+  "row": 24,
   "run": "across"
 }

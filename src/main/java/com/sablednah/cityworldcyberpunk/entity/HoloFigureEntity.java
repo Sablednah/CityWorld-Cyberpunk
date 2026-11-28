@@ -56,9 +56,19 @@ public class HoloFigureEntity extends Mob {
         input.read("profile", ResolvableProfile.CODEC).ifPresent(profile -> entityData.set(PROFILE, profile));
     }
 
+    /** Light takes no harm, whatever the source: only its plinth takes it away (which discards it). */
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurtServer(level, source, amount);
+        // (but a figure whose plinth has gone from under it is put out by anything that bypasses invulnerability)
+        return !com.sablednah.cityworldcyberpunk.CyberEntities.onPlinth(this)
+                && source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurtServer(level, source, amount);
+    }
+
+    /** ...and {@code /kill} does nothing to it (owner, 2026-11-27: "still die to kill commands"). */
+    @Override
+    public void kill(ServerLevel level) {
+        if (!com.sablednah.cityworldcyberpunk.CyberEntities.onPlinth(this))
+            discard();
     }
 
     @Override

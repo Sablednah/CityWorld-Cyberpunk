@@ -19,7 +19,7 @@ public final class CyberBlockEntities {
 
     public static final Supplier<BlockEntityType<CableBlockEntity>> CABLE = TYPES.register("cable",
             () -> new BlockEntityType<>(CableBlockEntity::new, CyberBlocks.CABLE_BRACKET.get(),
-                    StreetKitBlocks.FESTOON.get()));
+                    StreetKitBlocks.FESTOON.get(), StreetKitBlocks.BANNER.get()));
 
     /** A garbage can's or a dumpster's contents (one type: the block says how big). */
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.BinBlockEntity>> BIN =

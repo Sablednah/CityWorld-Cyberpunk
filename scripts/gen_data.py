@@ -161,6 +161,8 @@ POOLS = {
     # the road kit: CityWorld finds asphalt_half_broken_line, asphalt_crosswalk, asphalt_manhole and the namespace's
     # sidewalk_step (the kerb) from this one block by name
     "fittings/road": m("asphalt"),
+    # a park's seats: metal benches, which turn corners as the stairs they stand in for do (CityWorld 7.4)
+    "fittings/park_bench": m("metal_bench"),
     "light/street_lamp": m("street_light"),
     # every sign CityWorld writes (street names, plaques, station boards, shop boards) as a neon sign (CityWorld 7.4)
     "fittings/sign": m("neon_sign"),
@@ -250,7 +252,9 @@ SETTINGS = {
         # hydroponics: every crop field under glass (frames, grow lamps: the farm/greenhouse_* palettes); and one
         # park chunk in three a zen garden ("can we have some 'zen garden' style parks"). CityWorld 7.4.
         # half the glasshouses of low crops are vertical farms: racks three to five beds high
-        "lots": {"greenhouses": 1.0, "zenGardens": 0.33, "verticalFarms": 0.5},
+        # ...and half the roundabouts hold a market in their middle, no statue (owner, 2026-11-27: "a market in a
+        # roundabout's middle"): stalls round the island's edge, facing in (cities.lots.marketRoundabouts)
+        "lots": {"greenhouses": 1.0, "zenGardens": 0.33, "verticalFarms": 0.5, "marketRoundabouts": 0.5},
         # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
         "districtGrain": 2,
         # neglected, not ruined: in the worst of the sprawl the odd building has fallen in (cities.districtRuin)
@@ -582,19 +586,27 @@ SPAWNS = {
     "gap_beam_steel": spawn(f"{MODID}:steel_truss", "gap:6", ["midrise", "highrise", "lowrise"], 0.5, 1, 2, row=16,
                             lift=12, run="across"),
     "gap_beam_low": spawn(f"{MODID}:rusty_truss", "gap:6", SPRAWL, 0.35, 1, 1, row=16, lift=4, run="across"),
-    "street_beam": spawn(f"{MODID}:steel_truss", "facade:10-18", SPRAWL, 0.45, 1, 2, row=20,
+    # "overstreet" (CityWorld 7.4): a street with a wall either side of it, each up to four cells back from the
+    # road's chunk; the road's chunk draws the beam from wall to wall. ("facade" from a road lot found only a
+    # wall flush with its chunk's edge: most buildings stand a cell or two in, and went without.)
+    "street_beam": spawn(f"{MODID}:steel_truss", "overstreet:10-18", SPRAWL, 0.45, 1, 2, row=24,
                          run="across", lots=["RoadLot"]),
-    "street_beam_rusty": spawn(f"{MODID}:rusty_truss", "facade:8-14", ["lowrise", "industrial", "neighborhood"], 0.45, 1,
-                               2, row=20, run="across", lots=["RoadLot"]),
+    "street_beam_rusty": spawn(f"{MODID}:rusty_truss", "overstreet:8-14", ["lowrise", "industrial", "neighborhood"], 0.45, 1,
+                               2, row=24, run="across", lots=["RoadLot"]),
+    # lines of banners over the streets (owner, 2026-11-27: "banners and beams that cross into the next chunk"):
+    # a bracket on one wall, its wire to the wall across the street, cloth hung from it (the mod's renderer)
+    "street_banners": spawn(f"{MODID}:banner_bracket", "facade:7-11", ["lowrise", "neighborhood", "midrise", "shopping"],
+                            0.5, 1, 3, run="span", lots=["RoadLot"]),
+    "market_banners": spawn(f"{MODID}:banner_bracket", "facade:6-9", MARKET, 0.2, 2, 4, run="span", lots=["RoadLot"]),
     "gap_ac": spawn(f"{MODID}:air_conditioner", "facade:2-14", SPRAWL, 0.25, 1, 2),
     "gap_ac_riser": wall_piece("ac_riser", "alley", 0.3),
     "gap_fan_run": wall_piece("fan_run", "alley", 0.2),
     "gap_vent_box": spawn(f"{MODID}:vent_box", "facade:2-10", SPRAWL, 0.3, 1, 2),
     # ...and more of them over the works (owner, 2026-11-27, of an industrial street under three girders and a
     # sheaf of cables: "more truss as well as cable in industrial too - this looks great")
-    "industrial_beam": spawn(f"{MODID}:rusty_truss", "facade:8-16", ["industrial"], 0.7, 1, 3, row=20,
+    "industrial_beam": spawn(f"{MODID}:rusty_truss", "overstreet:8-16", ["industrial"], 0.7, 1, 3, row=24,
                              run="across", lots=["RoadLot"]),
-    "industrial_beam_steel": spawn(f"{MODID}:steel_truss", "facade:11-22", ["industrial"], 0.55, 1, 2, row=20,
+    "industrial_beam_steel": spawn(f"{MODID}:steel_truss", "overstreet:11-22", ["industrial"], 0.55, 1, 2, row=24,
                                    run="across", lots=["RoadLot"]),
     "industrial_gap_beam": spawn(f"{MODID}:rusty_truss", "gap:8", ["industrial"], 0.7, 1, 3, row=16, lift=7,
                                  run="across"),
@@ -663,6 +675,23 @@ SPAWNS = {
 for _name, _data in SPAWNS.items():
     if _data.get("block", "").startswith(f"{MODID}:billboard") or _data.get("structure", "").startswith(f"{MODID}:billboard/"):
         _data["view"] = 8
+
+# A wire across a street is strung by the street (CityWorld 7.4's "overstreet": the road's chunk sees the walls on
+# both sides, each up to four cells back from its edge; "facade" from a road lot found only a wall flush with the
+# chunk's edge, so most streets went without their cables, lights and banners).
+for _name, _data in SPAWNS.items():
+    if _data.get("run") == "span" and _data.get("lots") == ["RoadLot"] and _data.get("at", "").startswith("facade:"):
+        _data["at"] = "overstreet:" + _data["at"][len("facade:"):]
+
+# A roundabout's market (cities.lots.marketRoundabouts) stands wherever the roundabout does: the market files that
+# keep to the market districts get a twin for every other district, for that island alone ("RoundaboutMarket").
+_CITY = ["highrise", "midrise", "lowrise", "neighborhood", "municipal", "industrial", "construction", "park", "shopping",
+         "farm", "outland"]
+for _name, _data in list(SPAWNS.items()):
+    if _data.get("at") == "market" and not _data.get("lots"):
+        _rest = [d for d in _CITY if d not in _data["districts"]]
+        if _rest:
+            SPAWNS["round_" + _name] = dict(_data, districts=_rest, lots=["RoundaboutMarket"])
 
 # Rats (owner's brief: "alleys with dumpsters and garbage piles (rat mobs?)"): one to three in an alley or a gap
 # between buildings, in the sprawl and behind the shops. They are placed here and nowhere else: none spawns by
@@ -747,6 +776,27 @@ KINDS = {
         "placement": {"kind": "site", "odds": 0.4, "width": [1, 2]},
         "palette": {"floor": m("market_paving_slab")},
     },
+    # the corporate pyramid, as a kind (CityWorld 7.4's "cityworld:pyramid"; it was a schematic drawn by
+    # scripts/gen_pyramid.py, its inside put there block by block): a stepped pyramid three chunks square, dark
+    # panel and glass, a lit slit up each face; CityWorld furnishes, lights and names it (owner, 2026-11-27: "the
+    # pyramid as a data kind rather than a schematic"). Nothing of the street is hung on it (walls.dressed).
+    "corporate_pyramid": {
+        "type": "cityworld:pyramid",
+        "title": "Corporate pyramid",
+        "name": "{place} Arcology",
+        "districts": ["highrise"],
+        "looks": [SET],
+        "placement": {"kind": "site", "odds": 0.25, "count": 1, "width": 3},
+        "floors": {"height": 5},
+        "walls": {"inset": 2, "dressed": False},
+        "palette": {"wall": m("carbon_panel"), "window": m("corporate_glass"), "floor": m("dark_concrete"),
+                    "foundation": m("polished_black_marble"), "roof": m("gunmetal_plating"), "trim": m("cyan_neon"),
+                    "post": m("ribbed_steel"), "door": ["minecraft:dark_oak_door"],
+                    "stairs": ["minecraft:polished_deepslate_stairs"]},
+        "interior": {"ground": ["cityworld:lounges"], "floors": ["cityworld:cubicles", "cityworld:offices"],
+                     "top": ["cityworld:lounges"]},
+        "ruins": False,
+    },
     "corporate_spire": {
         "title": "Corporate spire",
         "districts": ["highrise"],
@@ -804,7 +854,8 @@ KINDS = {
 }
 
 
-STATUES = ["carasamara", "joster", "judgement", "knife", "l88t", "richard", "sablednah", "spiritwind", "dragon"]
+# (not the dragon: its lot's walls and grass went holographic with it, owner 2026-11-27)
+STATUES = ["carasamara", "joster", "judgement", "knife", "l88t", "richard", "sablednah", "spiritwind"]
 FURNITURE_TIERS = {"highrise": ["sleek"], "municipal": ["sleek", "worn"], "shopping": ["sleek", "worn"],
                    "midrise": ["worn", "sleek"], "lowrise": ["worn"], "neighborhood": ["worn"],
                    "industrial": ["worn"], "construction": ["worn"]}

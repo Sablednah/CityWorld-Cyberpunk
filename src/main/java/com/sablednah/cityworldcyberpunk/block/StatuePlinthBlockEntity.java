@@ -84,6 +84,9 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         tag.putBoolean("Invulnerable", true);
         tag.putBoolean("PersistenceRequired", true);
         tag.putBoolean("Silent", true);
+        ListTag marks = new ListTag();
+        marks.add(net.minecraft.nbt.StringTag.valueOf(com.sablednah.cityworldcyberpunk.CyberEntities.STATUE_TAG));
+        tag.put("Tags", marks);
         CompoundTag scale = new CompoundTag();
         scale.putString("id", "minecraft:scale");
         scale.putDouble("base", ServerOptions.statueSize());

@@ -1,0 +1,66 @@
+{
+  "type": "cityworld:pyramid",
+  "title": "Corporate pyramid",
+  "name": "{place} Arcology",
+  "districts": [
+    "highrise"
+  ],
+  "looks": [
+    "cyberpunk"
+  ],
+  "placement": {
+    "kind": "site",
+    "odds": 0.25,
+    "count": 1,
+    "width": 3
+  },
+  "floors": {
+    "height": 5
+  },
+  "walls": {
+    "inset": 2,
+    "dressed": false
+  },
+  "palette": {
+    "wall": [
+      "cityworld_cyberpunk:carbon_panel"
+    ],
+    "window": [
+      "cityworld_cyberpunk:corporate_glass"
+    ],
+    "floor": [
+      "cityworld_cyberpunk:dark_concrete"
+    ],
+    "foundation": [
+      "cityworld_cyberpunk:polished_black_marble"
+    ],
+    "roof": [
+      "cityworld_cyberpunk:gunmetal_plating"
+    ],
+    "trim": [
+      "cityworld_cyberpunk:cyan_neon"
+    ],
+    "post": [
+      "cityworld_cyberpunk:ribbed_steel"
+    ],
+    "door": [
+      "minecraft:dark_oak_door"
+    ],
+    "stairs": [
+      "minecraft:polished_deepslate_stairs"
+    ]
+  },
+  "interior": {
+    "ground": [
+      "cityworld:lounges"
+    ],
+    "floors": [
+      "cityworld:cubicles",
+      "cityworld:offices"
+    ],
+    "top": [
+      "cityworld:lounges"
+    ]
+  },
+  "ruins": false
+}

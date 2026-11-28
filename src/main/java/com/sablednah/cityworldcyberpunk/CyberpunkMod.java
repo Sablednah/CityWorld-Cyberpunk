@@ -43,6 +43,8 @@ public class CyberpunkMod {
                         output.accept(CyberEntities.HOVER_CAR_ITEM.get());
                         output.accept(HoloBlocks.PLINTH_ITEM.get());
                         output.accept(HoloBlocks.WET_ROOTS_ITEM.get());
+                        output.accept(HoloBlocks.GLASS_PANE_ITEM.get());
+                        output.accept(HoloBlocks.BENCH_ITEM.get());
                         output.accept(HoloBlocks.HOLOGRAM_ITEM.get());
                         com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> output.accept(item.get()));
                     })
@@ -55,6 +57,9 @@ public class CyberpunkMod {
         FireEscapeBlocks.init();
         StreetKitBlocks.init();
         HoloBlocks.init();
+        // cabinets and lockers are bins by another shape: the bin's block entity takes them as its own
+        modEventBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, event -> CyberBlocks.STORAGE
+                .forEach(block -> event.modify(CyberBlockEntities.BIN.get(), block.get())));
         CyberEntities.init(modEventBus);
         HoloBlocks.COMPONENTS.register(modEventBus);
         HoloBlocks.RECIPES.register(modEventBus);
