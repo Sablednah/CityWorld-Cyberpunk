@@ -605,7 +605,7 @@ client (`devtools/shotmod`; its `cmd` lines run as the server, so `@p`, never `@
 - **Zen gardens** ("irregular rounded - but not round - stepping stones and more defined raked sand blocks
   (tagged to count as sand in recipes). not seen any holo trees in zen"): `raked_sand` (an axis; sand by its
   tags, smelts to glass; does not fall) and `stepping_stone` (three outlines, four turns, picked by position);
-  hook 5.47. Holo trees stand in some gardens (three of fourteen in the probed district).
+  hook 5.47. Holo trees stand in some gardens (four of the fourteen garden chunks probed).
 - **Sitting** ("click and I'm sat facing back"): the sitter is turned to the seat's front.
 - **Pyramid** ("the open lobby and rows of working desks - I liked that layout inside"): hook 5.49.
 - **Paintings** ("only appearing in 1x1"): hook 5.48 and twenty bigger pictures (two by one up to four by two and
