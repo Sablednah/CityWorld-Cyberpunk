@@ -323,6 +323,8 @@ naming; the structure switches; the find/lot API.
   has one, level with the pavement; it was full blocks half a step proud.
 - **5.51 Roof extras `cityworld:turrets` and `cityworld:tablets`, hall option `rose` (built 2026-11-29):** for the
   synagogue; and a hall under a gable, a dome or a tiered roof is open to it.
+- **5.52 A zoo's fence (`#cityworld:fittings/zoo_fence`, built 2026-11-29):** the fence round every pen in place of
+  the habitat's own, with the fence's own gate by name; the pen's sign stands outside the fence line.
 
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
@@ -749,6 +751,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 83 | A pyramid's tiers could only be rooms in slots: no open floor | CityWorld: open plans as furnisher names (5.49) |
 | 84 | A drive across the pavement was full blocks of road, half a step proud of a slab pavement | CityWorld: the road's own slab where it has one (5.50) |
 | 85 | Water held by a waterlogged block drips under it | The mod's own: wet roots are wet by state alone, with no fluid in the cell |
+| 86 | The look's swap of every wooden fence for a steel post reached the zoo: a habitat names its fence as a block, so pens were rings of posts and the animals walked out | CityWorld: a pool for a zoo's fence (5.52); ours is chain link. A swap is for posts; anything that must close needs a pool |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

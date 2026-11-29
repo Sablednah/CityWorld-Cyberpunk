@@ -181,6 +181,10 @@ POOLS = {
     "fittings/fence": m("sheet_fence", "chainlink_fence", "corrugated_fence", "worn_sheet_fence",
                         "worn_chainlink_fence"),
     "fittings/farm_fence": m("worn_chainlink_fence", "rusty_chainlink_fence", "rusty_corrugated_fence"),
+    # a zoo's pens (CityWorld 7.4's fittings/zoo_fence): chain link, which joins and is seen through. The look's
+    # swap below turns every wooden fence into a free-standing post, and a pen of posts let the animals out
+    # (owner, 2026-11-29); the pen's gate is the fence's own (<fence>_gate)
+    "fittings/zoo_fence": m("chainlink_fence", "worn_chainlink_fence"),
     # the gate in a paddock, a pen or a yard: a metal fence's own gate
     "fittings/gate": m("chainlink_fence_gate", "worn_chainlink_fence_gate", "rusty_chainlink_fence_gate",
                        "rusty_corrugated_fence_gate", "worn_sheet_fence_gate"),
