@@ -9,9 +9,9 @@
     "neighborhood"
   ],
   "at": "overstreet:6-9",
-  "odds": 0.15,
+  "odds": 0.06,
   "count": 1,
-  "count_max": 3,
+  "count_max": 1,
   "lots": [
     "RoadLot"
   ],

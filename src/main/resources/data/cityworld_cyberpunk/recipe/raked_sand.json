@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:sand"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:raked_sand",
+    "count": 3
+  }
+}

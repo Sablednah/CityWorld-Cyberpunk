@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "bottom": "cityworld_cyberpunk:block/glass_door_bottom",
+    "top": "cityworld_cyberpunk:block/glass_door_top"
+  }
+}

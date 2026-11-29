@@ -44,7 +44,7 @@
       "cityworld_cyberpunk:ribbed_steel"
     ],
     "door": [
-      "minecraft:dark_oak_door"
+      "cityworld_cyberpunk:glass_door"
     ],
     "stairs": [
       "minecraft:polished_deepslate_stairs"
@@ -52,14 +52,13 @@
   },
   "interior": {
     "ground": [
-      "cityworld:lounges"
+      "cityworld:lobby"
     ],
     "floors": [
-      "cityworld:cubicles",
-      "cityworld:offices"
+      "cityworld:desk_rows"
     ],
     "top": [
-      "cityworld:lounges"
+      "cityworld:boardroom"
     ]
   },
   "ruins": false

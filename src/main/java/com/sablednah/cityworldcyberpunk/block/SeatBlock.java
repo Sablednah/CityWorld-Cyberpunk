@@ -37,6 +37,6 @@ public class SeatBlock extends ClutterBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return SeatEntity.sit(level, pos, player, seat / 16.0);
+        return SeatEntity.sit(level, pos, player, seat / 16.0, state.getValue(FACING));
     }
 }

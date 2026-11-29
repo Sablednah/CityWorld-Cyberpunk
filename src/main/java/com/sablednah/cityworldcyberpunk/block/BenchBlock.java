@@ -25,6 +25,8 @@ public class BenchBlock extends StairBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return state.getValue(HALF) == Half.BOTTOM ? SeatEntity.sit(level, pos, player, 0.5) : InteractionResult.PASS;
+        // (a stair faces the way it climbs, which is the bench's back: the sitter looks the other way)
+        return state.getValue(HALF) == Half.BOTTOM
+                ? SeatEntity.sit(level, pos, player, 0.5, state.getValue(FACING).getOpposite()) : InteractionResult.PASS;
     }
 }

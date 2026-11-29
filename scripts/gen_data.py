@@ -63,6 +63,16 @@ GENERAL = {
     "farm/greenhouse_frame": m("gunmetal_plating", "ribbed_steel"),
     "farm/greenhouse_glass": v("glass"),
     "farm/greenhouse_light": m("purple_neon", "pink_neon"),
+    # doors a player can walk through (owner, 2026-11-28): the mod's glass door, a pair toward each road
+    "farm/greenhouse_door": m("glass_door"),
+    # the hay barns (cities.lots.barns): sheds of ribbed steel, sheet walls, a rusted roof
+    "farm/barn_frame": m("ribbed_steel", "gunmetal_plating"),
+    "farm/barn_wall": m("patched_sheet_metal", "rusted_ribbed_steel"),
+    "farm/barn_roof": m("rusted_panel", "rusted_ribbed_steel"),
+    # the zen gardens: raked sand all over (CityWorld turns it the way the rake ran), stones laid on it
+    "park/zen_ground": m("raked_sand"),
+    "park/zen_rake": m("raked_sand"),
+    "park/zen_step": m("stepping_stone"),
     "shack/wall": m("patched_sheet_metal", "rusted_panel", "rusted_ribbed_steel"),
     "shack/floor": m("stained_concrete"),
     "shack/roof": m("rusted_ribbed_steel"),
@@ -241,20 +251,25 @@ SETTINGS = {
         # CityWorld's own neighborhood, construction and park districts are thinned the same way)
         "districtMix": {
             # (flat land hardly ever deals a farm of its own, so it is given a share here: farm came to 1% without)
-            "highrise": {"highrise": 5, "midrise": 9, "lowrise": 6, "industrial": 3, "municipal": 1,
-                         "neighborhood": 1, "shopping": 3, "farm": 2},
-            "farm": {"farm": 3, "industrial": 2},
+            # (owner, 2026-11-28, of a view of glasshouses to the horizon: "i think we may have overdone farm!! drop it
+            # down to 1.5 and split the rest between industrial, lowrise and highrise. Also too many parks - drop
+            # that to 2% and move its allocation to the midrise": farm was 5.6% of districts and park 5.7%)
+            "highrise": {"highrise": 11, "midrise": 18, "lowrise": 13, "industrial": 7, "municipal": 2,
+                         "neighborhood": 2, "shopping": 6, "farm": 1},
+            "farm": {"farm": 1, "industrial": 3, "lowrise": 3, "highrise": 2},
             "outland": {"lowrise": 2, "industrial": 1},
             "neighborhood": {"neighborhood": 1, "midrise": 1},
             "construction": {"construction": 1, "industrial": 1},
-            "park": {"park": 2, "midrise": 1},
+            "park": {"park": 2, "midrise": 5},
         },
         # hydroponics: every crop field under glass (frames, grow lamps: the farm/greenhouse_* palettes); and one
         # park chunk in three a zen garden ("can we have some 'zen garden' style parks"). CityWorld 7.4.
         # half the glasshouses of low crops are vertical farms: racks three to five beds high
         # ...and half the roundabouts hold a market in their middle, no statue (owner, 2026-11-27: "a market in a
         # roundabout's middle"): stalls round the island's edge, facing in (cities.lots.marketRoundabouts)
-        "lots": {"greenhouses": 1.0, "zenGardens": 0.33, "verticalFarms": 0.5, "marketRoundabouts": 0.5},
+        "lots": {"greenhouses": 1.0, "zenGardens": 0.33, "verticalFarms": 0.5, "marketRoundabouts": 0.25,
+                 # racks up to nine beds high (owner, 2026-11-28: "can they go even taller"), and the hay in barns
+                 "verticalFarmTiers": 9, "barns": 1.0},
         # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
         "districtGrain": 2,
         # neglected, not ruined: in the worst of the sprawl the odd building has fallen in (cities.districtRuin)
@@ -690,14 +705,25 @@ for _name, _data in SPAWNS.items():
 # place at full strength, and each was set by counting wires over 51 by 51 chunks of the test seed, before the
 # change and after it (CityWorld's probe; wires 15 blocks or longer are a street's). At full strength a street's
 # cables came to about six and a half times what they had been: 151 wires before, 987 after, outside industry.
-STREET_CABLES = {"midrise": 0.16, "construction": 0.22, "lowrise": 0.15, "neighborhood": 0.15, "shopping": 0.15,
+# (shopping: a quarter of what crosses its streets is cable, a quarter banners, half lights: his second look)
+STREET_CABLES = {"midrise": 0.16, "construction": 0.22, "lowrise": 0.15, "neighborhood": 0.15, "shopping": 1.0,
                  # industry: half as many again as before, across its streets (229 wires before, 484 at full strength)
                  "industrial": 0.71}
 # ...and along its walls and across its gaps, which the change never touched (1.6 asked for places 1.5 times
 # as many: a wall has only so many places for a bracket)
 OTHER_CABLES = {"industrial": 1.6}
-STREET_BANNERS = {"shopping": 1.0}  # half everywhere else
-BANNERS_ELSEWHERE = 0.5
+# His second look (2026-11-28 late, pictures on the task list): "just festoons in most places - and a lot of
+# banners. i think like 1 in 5 cables with lights on - and 1 in 10 banners. except in shops where like 25% banners
+# and 50% festoons". So of the wires across a street: seven in ten plain cable, two strings of lights, one line of
+# banners; in a shopping district a quarter, a half and a quarter. Counted at full strength on the same ground:
+# midrise 730 cables, 268 strings of lights, 150 banner lines; shopping 16, 43 and 14.
+# Counted again with these levels (2026-11-29, the district mix changed under it): midrise 46 cables, 12 strings
+# of lights, 6 banner lines (72%, 19%, 9%); shopping at 1.1 and 0.72 gave 84, 111 and 113, so its lights went up
+# by half and its banners down by a quarter.
+STREET_BANNERS = {"shopping": 0.83}
+BANNERS_ELSEWHERE = 0.1
+STREET_FESTOONS = {"shopping": 1.08}
+FESTOONS_ELSEWHERE = 0.115
 
 
 def _level(data, f):
@@ -730,6 +756,8 @@ for _name, _data in list(SPAWNS.items()):
     _street = _data.get("lots") == ["RoadLot"] and _data.get("run") == "span"
     if _block.startswith(f"{MODID}:banner_bracket"):
         _split = _by_district(_name, _data, STREET_BANNERS, BANNERS_ELSEWHERE)
+    elif _block.startswith(f"{MODID}:festoon_bracket") and _street:
+        _split = _by_district(_name, _data, STREET_FESTOONS, FESTOONS_ELSEWHERE)
     elif _block.startswith(f"{MODID}:cable_bracket") and _street:
         _split = _by_district(_name, _data, STREET_CABLES, 0.15)
     elif _block.startswith(f"{MODID}:cable_bracket") or _block.startswith(f"{MODID}:power_cable"):
@@ -847,10 +875,12 @@ KINDS = {
         "walls": {"inset": 2, "dressed": False},
         "palette": {"wall": m("carbon_panel"), "window": m("corporate_glass"), "floor": m("dark_concrete"),
                     "foundation": m("polished_black_marble"), "roof": m("gunmetal_plating"), "trim": m("cyan_neon"),
-                    "post": m("ribbed_steel"), "door": ["minecraft:dark_oak_door"],
+                    "post": m("ribbed_steel"), "door": m("glass_door"),
                     "stairs": ["minecraft:polished_deepslate_stairs"]},
-        "interior": {"ground": ["cityworld:lounges"], "floors": ["cityworld:cubicles", "cityworld:offices"],
-                     "top": ["cityworld:lounges"]},
+        # as the schematic it replaced was laid out (owner, 2026-11-28: "the open lobby and rows of working desks -
+        # I liked that layout inside"): CityWorld 7.4's open plans for a pyramid, the stairs kept
+        "interior": {"ground": ["cityworld:lobby"], "floors": ["cityworld:desk_rows"],
+                     "top": ["cityworld:boardroom"]},
         "ruins": False,
     },
     "corporate_spire": {
@@ -902,7 +932,8 @@ KINDS = {
                   "pattern": ["same"], "across": ["wgg", "wwgg"], "up": ["glass"]},
         "roof": {"styles": ["flat", "edged"], "features": ["skylight", "plain", "tile"]},
         "palette": {"wall": m("white_composite_panel", "polished_white_marble"),
-                    "window": m("corporate_glass"),
+                    # (seamless glass in one of three: a tower of unbroken sheets; owner, 2026-11-28, "not seen in a building yet")
+                    "window": m("corporate_glass", "corporate_glass", "seamless_glass"),
                     "trim": m("blue_neon", "white_neon"),
                     "floor": m("polished_white_marble")},
         "interior": {"ground": ["cityworld:lounges"], "floors": ["cityworld:flats"], "layout": "walls"},

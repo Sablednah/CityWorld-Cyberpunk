@@ -48,17 +48,14 @@ public class WetRootsBlock extends Block implements SimpleWaterloggedBlock {
                 context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
     }
 
+    /**
+     * The water is the tray's own, not the world's: wet is a state of the block, and there is no fluid in the
+     * cell. (It was a real water source, and the game drips from under whatever a fluid stands on: a rack of beds
+     * rained on every deck below it. Owner, 2026-11-28: "can we stop leaking".) A bucket still fills and empties it.
+     */
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-    }
-
-    @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
-        if (state.getValue(WATERLOGGED))
-            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        return super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbour, random);
+        return Fluids.EMPTY.defaultFluidState();
     }
 
     /** Soil to anything that grows upward out of soil. */

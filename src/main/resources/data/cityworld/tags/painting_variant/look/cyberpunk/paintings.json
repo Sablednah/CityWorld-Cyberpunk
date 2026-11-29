@@ -20,6 +20,26 @@
     "cityworld_cyberpunk:circuit",
     "cityworld_cyberpunk:glyph_pink",
     "cityworld_cyberpunk:glyph_cyan",
-    "cityworld_cyberpunk:visor"
+    "cityworld_cyberpunk:visor",
+    "cityworld_cyberpunk:ad_weather_4x2",
+    "cityworld_cyberpunk:ad_orbital_2x1",
+    "cityworld_cyberpunk:ad_sushi_2x1",
+    "cityworld_cyberpunk:ad_nosignal_4x2",
+    "cityworld_cyberpunk:ad_noodles_2x1",
+    "cityworld_cyberpunk:ad_ticker_4x2",
+    "cityworld_cyberpunk:ad_glitch_2x1",
+    "cityworld_cyberpunk:ad_wire_4x2",
+    "cityworld_cyberpunk:ad_sale_2x1",
+    "cityworld_cyberpunk:ad_eye_3x3",
+    "cityworld_cyberpunk:ad_equaliser_2x2",
+    "cityworld_cyberpunk:ad_rain_1x2",
+    "cityworld_cyberpunk:ad_soda_2x3",
+    "cityworld_cyberpunk:ad_transit_1x2",
+    "cityworld_cyberpunk:skyline_4x2",
+    "cityworld_cyberpunk:grid_2x2",
+    "cityworld_cyberpunk:circuit_2x2",
+    "cityworld_cyberpunk:visor_2x2",
+    "cityworld_cyberpunk:glyphs_1x2",
+    "cityworld_cyberpunk:glyphs_2x1"
   ]
 }

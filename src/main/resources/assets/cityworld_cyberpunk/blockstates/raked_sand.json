@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "cityworld_cyberpunk:block/raked_sand"
+    },
+    "axis=z": {
+      "model": "cityworld_cyberpunk:block/raked_sand",
+      "y": 90
+    }
+  }
+}

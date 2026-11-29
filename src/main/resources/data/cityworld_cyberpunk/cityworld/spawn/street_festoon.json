@@ -9,9 +9,9 @@
     "midrise"
   ],
   "at": "overstreet:7-12",
-  "odds": 0.65,
-  "count": 2,
-  "count_max": 5,
+  "odds": 0.1744,
+  "count": 1,
+  "count_max": 2,
   "lots": [
     "RoadLot"
   ],

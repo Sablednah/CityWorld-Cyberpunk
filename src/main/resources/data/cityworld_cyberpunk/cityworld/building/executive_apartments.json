@@ -61,7 +61,9 @@
       "cityworld_cyberpunk:polished_white_marble"
     ],
     "window": [
-      "cityworld_cyberpunk:corporate_glass"
+      "cityworld_cyberpunk:corporate_glass",
+      "cityworld_cyberpunk:corporate_glass",
+      "cityworld_cyberpunk:seamless_glass"
     ],
     "trim": [
       "cityworld_cyberpunk:blue_neon",

@@ -1,5 +1,5 @@
 """Paintings for the city's walls (owner, 2026-11-27: "custom cyberstyle painting are replacements"): twenty one-block
-pictures, 32 pixels square. Fourteen are stills of the billboards' own advertisements, cut square; six are drawn
+pictures, 32 pixels square, and twenty bigger ones (up to four blocks square). Fourteen are stills of the billboards' own advertisements, cut square; six are drawn
 here. CityWorld 7.4 hangs a look's own paintings in place of the game's (painting-variant tag
 cityworld:look/<look>/paintings); players may place them like any other (minecraft:placeable).
 """
@@ -129,10 +129,61 @@ def paintings(lang, write, assets, data):
     made["glyph_pink"] = (_frame(glyph(rnd, (255, 70, 170))), "Sign, Pink")
     made["glyph_cyan"] = (_frame(glyph(rnd, (60, 230, 255))), "Sign, Cyan")
     made["visor"] = (_frame(face(rnd)), "Visor")
+    sizes = {name: (1, 1) for name in made}
+    # Bigger pictures (owner, 2026-11-28: "only appearing in 1x1 paintings"; CityWorld 7.4 hangs whatever size fits
+    # the wall): the advertisements again at the shapes they were drawn for, and the drawn ones redrawn wide and tall.
+    def still(name, wide, high):
+        w, h, _ms, frames = billboards.ADS[name]()
+        fr = frames[len(frames) // 3]
+        # the largest piece of the frame with the picture's proportions, from its middle
+        cw, ch = (w, w * high // wide) if w * high <= h * wide else (h * wide // high, h)
+        x0, y0 = (w - cw) // 2, (h - ch) // 2
+        img = Image.new("RGBA", (cw, ch))
+        for y in range(ch):
+            for x in range(cw):
+                img.putpixel((x, y), tuple(fr.px[y0 + y][x0 + x]) + (255,))
+        return _edge(img.resize((wide * S, high * S), Image.NEAREST))
+
+    def _edge(img):
+        w, h = img.size
+        for i in range(w):
+            img.putpixel((i, 0), (16, 16, 22, 255))
+            img.putpixel((i, h - 1), (16, 16, 22, 255))
+        for i in range(h):
+            img.putpixel((0, i), (16, 16, 22, 255))
+            img.putpixel((w - 1, i), (16, 16, 22, 255))
+        return img
+
+    def tiled(draw, wide, high, seed):
+        # a drawn picture at a bigger size: the one-block drawing at double scale, as many across as it takes
+        big = Image.new("RGBA", (wide * S, high * S))
+        r = random.Random(seed)
+        scale = min(wide, high)
+        for ty in range(0, high, scale):
+            for tx in range(0, wide, scale):
+                big.paste(draw(r).resize((scale * S, scale * S), Image.NEAREST), (tx * S, ty * S))
+        return _edge(big)
+
+    # each at the shape it was drawn for: the wide screens two by one or four by two, the square and the tall ones so
+    shapes = {"weather": (4, 2), "orbital": (2, 1), "sushi": (2, 1), "nosignal": (4, 2), "noodles": (2, 1),
+              "ticker": (4, 2), "glitch": (2, 1), "wire": (4, 2), "sale": (2, 1), "eye": (3, 3), "equaliser": (2, 2),
+              "rain": (1, 2), "soda": (2, 3), "transit": (1, 2)}
+    for name in billboards.ADS:
+        wide, high = shapes.get(name, (2, 2))
+        key = f"ad_{name}_{wide}x{high}"
+        made[key] = (still(name, wide, high), name.capitalize())
+        sizes[key] = (wide, high)
+    for key, draw, wide, high, title in (
+            ("skyline_4x2", skyline, 4, 2, "Sunset Over the Stacks, Twice"), ("grid_2x2", grid, 2, 2, "Horizon, Large"),
+            ("circuit_2x2", circuit, 2, 2, "Board, Large"), ("visor_2x2", face, 2, 2, "Visor, Large"),
+            ("glyphs_1x2", lambda r: glyph(r, (255, 70, 170)), 1, 2, "Signs, Pink"),
+            ("glyphs_2x1", lambda r: glyph(r, (60, 230, 255)), 2, 1, "Signs, Cyan")):
+        made[key] = (tiled(draw, wide, high, key), title)
+        sizes[key] = (wide, high)
     for name, (img, title) in made.items():
         img.save(os.path.join(tex, name + ".png"))
         write(os.path.join(data, MODID, "painting_variant", name + ".json"),
-              {"asset_id": f"{MODID}:{name}", "width": 1, "height": 1,
+              {"asset_id": f"{MODID}:{name}", "width": sizes[name][0], "height": sizes[name][1],
                "title": {"text": title, "color": "yellow"}, "author": {"text": "CityWorld: Cyberpunk", "color": "gray"}})
     ids = [f"{MODID}:{n}" for n in made]
     write(os.path.join(data, "cityworld/tags/painting_variant/look/cyberpunk/paintings.json"), {"replace": False, "values": ids})

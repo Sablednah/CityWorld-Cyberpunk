@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GG",
+    "GG",
+    "II"
+  ],
+  "key": {
+    "G": "cityworld_cyberpunk:seamless_glass",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:glass_door",
+    "count": 3
+  }
+}

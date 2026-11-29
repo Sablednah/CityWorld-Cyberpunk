@@ -304,6 +304,25 @@ naming; the structure switches; the find/lot API.
   a square of chunks (`placement.width`, 2 to 4; three or nothing where the kind says 3), tiers from the kind's
   palette, stairs up the middle, every tier furnished, lit and looted. `Plats/Urban/PyramidLot`.
 - **5.43 `NoLoot` in a schematic's sidecar (built 2026-11-28):** containers that stay as built.
+- **5.44 The farm's bed, whole (built 2026-11-29):** with a `farm/soil` palette the bed is that block all over:
+  no earth between the rows, no water channels, and what a crop tilled under itself is swept back to the bed.
+- **5.45 A glasshouse a player can use (built 2026-11-29):** its walls stand a cell in from the lot's edge with the
+  pavement run up to them; a doorway only toward a road; palette part `farm/greenhouse_door` hangs a pack's doors
+  in it as a pair; `cities.lots.verticalFarmTiers` (3 to 12) for taller racks.
+- **5.46 Hay barns (`cities.lots.barns`, built 2026-11-29):** a field of stacked hay as a barn, hay to the rafters
+  and one bay in six barrels of farm produce; palette parts `farm/barn_frame`, `barn_wall`, `barn_roof`,
+  `barn_crate`.
+- **5.47 Zen garden parts (built 2026-11-29):** `park/zen_step` (a thin piece is laid on the sand), a raked block
+  with an `axis` is turned the way the rake ran (along the garden, round each rock), and the garden's tree goes
+  through the `tree` wrap like any park tree.
+- **5.48 Paintings of every size (built 2026-11-29):** CityWorld hung only one-block paintings; it hangs whatever
+  fits the wall it found (every cell clear and backed), bigger ones likelier.
+- **5.49 A pyramid's open floors (built 2026-11-29):** furnisher names `cityworld:lobby`, `cityworld:desk_rows`,
+  `cityworld:boardroom`: a whole tier as one plan across its chunks, from the furniture pools.
+- **5.50 A drive across a slab pavement (built 2026-11-29):** laid in `<surface>_slab` where the road's surface
+  has one, level with the pavement; it was full blocks half a step proud.
+- **5.51 Roof extras `cityworld:turrets` and `cityworld:tablets`, hall option `rose` (built 2026-11-29):** for the
+  synagogue; and a hall under a gable, a dome or a tiered roof is open to it.
 
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
@@ -563,6 +582,40 @@ is a street's; `mkvariant.py` makes the "before" jar, `respawn.py` a jar with th
 Industry's cables are 1.48 times what they were in all (1,785 against 1,208). String lights were left at full
 strength (midrise 38 before, 268 now): he named cables and banners only.
 
+### 6h. His notes of 2026-11-28, worked through overnight (2026-11-29)
+
+From the task list, each read from his words and his pictures, then measured by probe or looked at in the dev
+client (`devtools/shotmod`; its `cmd` lines run as the server, so `@p`, never `@s`):
+
+- **District mix** ("we may have overdone farm ... drop it down to 1.5 and split the rest between industrial,
+  lowrise and highrise. Also too many parks - drop that to 2% and move its allocation to the midrise"): farm keeps
+  one in nine of its districts, park two in seven. Over 1,521 districts: farm 1.6%, park 2.2% (they were 5.6% and
+  5.7%); midrise 33%, lowrise 17%, industrial 13%, highrise 11%.
+- **Wires across streets** ("1 in 5 cables with lights on - and 1 in 10 banners. except in shops where like 25%
+  banners and 50% festoons"): `STREET_FESTOONS` and `BANNERS_ELSEWHERE` beside the cable levels. Counted over 51
+  by 51 chunks: midrise 46 cables, 12 strings of lights, 6 banner lines (72%, 19%, 9%); shopping 84, 200 and 87
+  (23%, 54%, 23%). Industry: 203 street cables and 982 others over 310 chunks, 1.33 times its old rate by the
+  chunk (the districts moved under the count: it was 1.48 on the old ground).
+- **Hydroponics** ("still some soil ... no longer need the water channels", "can we stop leaking", "doors can't be
+  walked through - can we have new double-door glass", "move walls in one", "can they go even taller", "can
+  haystacks become tall mega barns"): hooks 5.44 to 5.46; `wet_roots` holds its water as a state with no fluid in
+  the cell (the game drips under any block a fluid stands in); `glass_door` (a copper door's set, opened by
+  hand); racks to nine beds; every field of hay a barn of sheet steel with a lamp let into the floor where its
+  aisles cross.
+- **Zen gardens** ("irregular rounded - but not round - stepping stones and more defined raked sand blocks
+  (tagged to count as sand in recipes). not seen any holo trees in zen"): `raked_sand` (an axis; sand by its
+  tags, smelts to glass; does not fall) and `stepping_stone` (three outlines, four turns, picked by position);
+  hook 5.47. Holo trees stand in some gardens (three of fourteen in the probed district).
+- **Sitting** ("click and I'm sat facing back"): the sitter is turned to the seat's front.
+- **Pyramid** ("the open lobby and rows of working desks - I liked that layout inside"): hook 5.49.
+- **Paintings** ("only appearing in 1x1"): hook 5.48 and twenty bigger pictures (two by one up to four by two and
+  three by three). 4,395 hung in the test area, 1,013 of them bigger than a block.
+- **Roundabout markets** one in four; seamless glass in the executive apartments (he had seen it only in a statue).
+- CityWorld's own from the same list: cell bars run up to their doors, the shop line of F3 names the shop kind, a
+  drive across a slab pavement lies flush (5.50), the places of worship (5.51).
+
+Not seen on a screen: the F3 shop line (the rig cannot open F3), and the hay barn's doors in use.
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
@@ -690,6 +743,12 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 77 | Nothing stood on a roundabout's middle whatever a spawn file said: a guard kept every placed spot off a monument | CityWorld: a market island is let through for `market` files (5.40) |
 | 78 | A seat that is an entity could not be sat on: an entity type that does not save cannot be mounted | The mod's own: the seat's type saves, and an empty seat removes itself |
 | 79 | A pyramid three chunks square fitted in half the districts that rolled one, and the rest got one two chunks square, a third the height | CityWorld: the width rolled is tried everywhere before a narrower one, and never under the kind's least |
+| 80 | A pack's bed for a field was laid in rows with earth between and water down the furrows, and crops tilled farmland under themselves through it | CityWorld: with a `farm/soil` palette the bed is whole (5.44) |
+| 81 | A glasshouse had a doorway in every wall, most of them on to the next building, and stood to the lot's edge so the pavement stopped short of it | CityWorld: walls a cell in, a doorway only toward a road, a door part (5.45) |
+| 82 | CityWorld hung one-block paintings only: a pack's big pictures were never seen | CityWorld: any size that fits the wall (5.48) |
+| 83 | A pyramid's tiers could only be rooms in slots: no open floor | CityWorld: open plans as furnisher names (5.49) |
+| 84 | A drive across the pavement was full blocks of road, half a step proud of a slab pavement | CityWorld: the road's own slab where it has one (5.50) |
+| 85 | Water held by a waterlogged block drips under it | The mod's own: wet roots are wet by state alone, with no fluid in the cell |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

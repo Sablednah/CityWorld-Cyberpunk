@@ -26,18 +26,20 @@
     "boulevards": 0.15,
     "districtMix": {
       "highrise": {
-        "highrise": 5,
-        "midrise": 9,
-        "lowrise": 6,
-        "industrial": 3,
-        "municipal": 1,
-        "neighborhood": 1,
-        "shopping": 3,
-        "farm": 2
+        "highrise": 11,
+        "midrise": 18,
+        "lowrise": 13,
+        "industrial": 7,
+        "municipal": 2,
+        "neighborhood": 2,
+        "shopping": 6,
+        "farm": 1
       },
       "farm": {
-        "farm": 3,
-        "industrial": 2
+        "farm": 1,
+        "industrial": 3,
+        "lowrise": 3,
+        "highrise": 2
       },
       "outland": {
         "lowrise": 2,
@@ -53,14 +55,16 @@
       },
       "park": {
         "park": 2,
-        "midrise": 1
+        "midrise": 5
       }
     },
     "lots": {
       "greenhouses": 1.0,
       "zenGardens": 0.33,
       "verticalFarms": 0.5,
-      "marketRoundabouts": 0.5
+      "marketRoundabouts": 0.25,
+      "verticalFarmTiers": 9,
+      "barns": 1.0
     },
     "districtGrain": 2,
     "districtRuin": {

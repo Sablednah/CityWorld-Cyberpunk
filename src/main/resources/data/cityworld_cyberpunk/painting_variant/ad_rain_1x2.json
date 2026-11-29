@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:ad_rain_1x2",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "text": "Rain",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

@@ -470,6 +470,7 @@ import furniture
 import paintings
 import hologram
 import creatures
+import garden
 CLUTTER += furniture.FURNITURE
 
 
@@ -1398,7 +1399,7 @@ def main():
                 + wall_kit.wall_kit(lang, write, ASSETS, DATA) + street_kit.street_kit(lang, write, ASSETS, DATA)
                 + billboards.billboards(lang, write, ASSETS, DATA) + flicker(lang)
                 + furniture.furniture(lang, write, ASSETS, DATA) + paintings.paintings(lang, write, ASSETS, DATA) + hologram.hologram(lang, write, ASSETS, DATA)
-                + creatures.creatures(lang, write, ASSETS, DATA))
+                + creatures.creatures(lang, write, ASSETS, DATA) + garden.garden(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))

@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:skyline_4x2",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "text": "Sunset Over the Stacks, Twice",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

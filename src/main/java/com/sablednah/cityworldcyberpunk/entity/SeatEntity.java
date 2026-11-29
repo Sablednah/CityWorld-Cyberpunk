@@ -34,6 +34,15 @@ public class SeatEntity extends Entity {
      * block against the seat), and so is a seat somebody is on.
      */
     public static InteractionResult sit(Level level, BlockPos pos, Player player, double height) {
+        return sit(level, pos, player, height, null);
+    }
+
+    /**
+     * As above, and the sitter is turned to look the way the seat faces (owner, 2026-11-28: "i approach chair,
+     * click and im sat facing back lol"): walking up to a chair you face its back.
+     */
+    public static InteractionResult sit(Level level, BlockPos pos, Player player, double height,
+            net.minecraft.core.Direction front) {
         if (player.isSecondaryUseActive() || player.isPassenger())
             return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
@@ -41,8 +50,11 @@ public class SeatEntity extends Entity {
                 return InteractionResult.CONSUME;
             SeatEntity seat = new SeatEntity(CyberEntities.SEAT.get(), level);
             seat.setPos(pos.getX() + 0.5, pos.getY() + height, pos.getZ() + 0.5);
-            if (server.addFreshEntity(seat))
-                player.startRiding(seat);
+            if (front != null)
+                seat.setYRot(front.toYRot());
+            if (server.addFreshEntity(seat) && player.startRiding(seat) && front != null
+                    && player instanceof net.minecraft.server.level.ServerPlayer sitter)
+                sitter.forceSetRotation(front.toYRot(), false, 0.0F, true); // the yaw set, the pitch as it is
         }
         return InteractionResult.SUCCESS;
     }
