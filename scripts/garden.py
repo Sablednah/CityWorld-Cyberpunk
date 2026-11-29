@@ -91,15 +91,23 @@ def _sand(lang, write, assets, data):
     tex = os.path.join(assets, "textures/block")
     rnd = random.Random("raked-sand")
     base = (226, 214, 170)
-    top, side = Image.new("RGBA", (16, 16)), Image.new("RGBA", (16, 16))
+    import math
+    # Thirty-two pixels to the block, so a groove can curve: four grooves across it, each a shadow three pixels
+    # deep with a paler lip under it, wandering two and a half pixels either way as it crosses (one wave a block,
+    # so blocks meet). (They were ruled lines in hard contrast. Owner, 2026-11-29: "can we have curves in the
+    # texture - the current lines are too straight and stark".)
+    N = 32
+    top, side = Image.new("RGBA", (N, N)), Image.new("RGBA", (16, 16))
+    profile = {0: -7, 1: -15, 2: -9, 3: 7, 4: 3}
+    for y in range(N):
+        for x in range(N):
+            wave = round(2.5 * math.sin((x + 0.5) * math.tau / N))
+            tone = profile.get((y - wave) % 8, 0)
+            n = rnd.randint(-3, 3)
+            top.putpixel((x, y), tuple(max(0, min(255, c + tone + n)) for c in base) + (255,))
     for y in range(16):
         for x in range(16):
-            # four grooves across the block, each a dark line with a lit lip under it: the rake's teeth
-            row = y % 4
-            tone = -34 if row == 1 else 14 if row == 2 else 0
-            n = rnd.randint(-4, 4)
-            top.putpixel((x, y), tuple(max(0, min(255, c + tone + n)) for c in base) + (255,))
-            notch = -30 if (y == 0 and x % 4 == 1) else 0
+            notch = -12 if (y == 0 and x % 4 == 1) else 0
             side.putpixel((x, y), tuple(max(0, min(255, c + notch + rnd.randint(-6, 6) - y // 3)) for c in base) + (255,))
     top.save(os.path.join(tex, "raked_sand_top.png"))
     side.save(os.path.join(tex, "raked_sand_side.png"))

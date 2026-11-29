@@ -166,6 +166,21 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
                         float[] main = CLOTH[(int) Math.floorMod((h >>> 16) + b, CLOTH.length)];
                         float[] band = CLOTH[(int) Math.floorMod((h >>> 16) + b + 1 + Math.floorMod(hb >>> 20, CLOTH.length - 1), CLOTH.length)];
                         int light = t < 0.5F ? near : far;
+                        // One banner in ten is a pride flag, its stripes from the top down (owner, 2026-11-29: "can
+                        // we slip some lgbtq flags in there ... the ones that can be done with stripes. just like 1
+                        // in 10"): the cloth in stripes, the tongue in the last of them, no band across it.
+                        if (Math.floorMod(hb >>> 24, 10) == 0) {
+                            float[][] stripes = FLAGS[(int) Math.floorMod(hb >>> 30, FLAGS.length)];
+                            float body = drop * 0.74F;
+                            for (int s = 0; s < stripes.length; s++) {
+                                float f0 = (float) s / stripes.length, f1 = (float) (s + 1) / stripes.length;
+                                cloth(vc, p, cx, cz, ux, uz, wx, wz, -half, half, top - body * f0, top - body * f1,
+                                        swing * 0.74F * f0, swing * 0.74F * f1, 0, stripes[s], light);
+                            }
+                            cloth(vc, p, cx, cz, ux, uz, wx, wz, -half * 0.5F, half * 0.5F, top - body, top - drop,
+                                    swing * 0.74F, swing, 0, stripes[stripes.length - 1], light);
+                            continue;
+                        }
                         // the cloth, then its tongue; the band a hair proud of it on both faces
                         cloth(vc, p, cx, cz, ux, uz, wx, wz, -half, half, top, top - drop * 0.74F, 0, swing * 0.74F, 0, main, light);
                         cloth(vc, p, cx, cz, ux, uz, wx, wz, -half * 0.5F, half * 0.5F, top - drop * 0.74F, top - drop,
@@ -213,6 +228,33 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         for (int k = 3; k >= 0; k--)
             vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
     }
+
+    private static float[] rgb(int hex) {
+        return new float[] { ((hex >> 16) & 255) / 255F, ((hex >> 8) & 255) / 255F, (hex & 255) / 255F };
+    }
+
+    private static float[][] flag(int... stripes) {
+        float[][] out = new float[stripes.length][];
+        for (int i = 0; i < stripes.length; i++)
+            out[i] = rgb(stripes[i]);
+        return out;
+    }
+
+    /**
+     * Pride flags that are stripes alone, each from its top stripe down (a stripe twice as deep is given twice):
+     * rainbow, bisexual, pansexual, transgender, lesbian, gay men's, non-binary, asexual, genderqueer, aromantic.
+     */
+    private static final float[][][] FLAGS = {
+            flag(0xE40303, 0xFF8C00, 0xFFED00, 0x008026, 0x004DFF, 0x750787),
+            flag(0xD60270, 0xD60270, 0x9B4F96, 0x0038A8, 0x0038A8),
+            flag(0xFF218C, 0xFFD800, 0x21B1FF),
+            flag(0x5BCEFA, 0xF5A9B8, 0xFFFFFF, 0xF5A9B8, 0x5BCEFA),
+            flag(0xD52D00, 0xFF9A56, 0xFFFFFF, 0xD362A4, 0xA30262),
+            flag(0x078D70, 0x98E8C1, 0xFFFFFF, 0x7BADE2, 0x3D1A78),
+            flag(0xFCF434, 0xFFFFFF, 0x9C59D1, 0x2C2C2C),
+            flag(0x000000, 0xA3A3A3, 0xFFFFFF, 0x800080),
+            flag(0xB57EDC, 0xFFFFFF, 0x4A8123),
+            flag(0x3DA542, 0xA7D379, 0xFFFFFF, 0xA9A9A9, 0x000000) };
 
     /** A banner's cloth: the colours a line of them is drawn from. */
     private static final float[][] CLOTH = { { 0.74F, 0.10F, 0.16F }, { 0.93F, 0.72F, 0.12F }, { 0.10F, 0.52F, 0.62F },

@@ -137,8 +137,12 @@ public class HoverCarEntity extends Mob {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player.isSecondaryUseActive() || getPassengers().size() >= 2)
             return InteractionResult.PASS;
-        if (!level().isClientSide())
-            player.startRiding(this);
+        // Whoever gets in is turned to face the way the car does. The car steers to where its driver looks, so
+        // boarding from the side swung it a quarter turn at once (owner, 2026-11-29: "the same view pivot when
+        // entering a car so it doesn't spin 90deg on entering it").
+        if (!level().isClientSide() && player.startRiding(this)
+                && player instanceof net.minecraft.server.level.ServerPlayer rider)
+            rider.forceSetRotation(getYRot(), false, 0.0F, true); // the yaw set, the pitch as it is
         return InteractionResult.SUCCESS;
     }
 

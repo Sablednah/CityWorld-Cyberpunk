@@ -618,6 +618,12 @@ client (`devtools/shotmod`; its `cmd` lines run as the server, so `@p`, never `@
 
 Not seen on a screen: the F3 shop line (the rig cannot open F3), and the hay barn's doors in use.
 
+**His notes on those rows, 2026-11-29 evening:** whoever boards the hover car is turned to face the way it does
+(it steers to where its driver looks, so boarding from the side spun it a quarter turn); one banner in ten is a
+pride flag in stripes (ten of them, `client/CableRenderer.FLAGS`); raked sand redrawn at 32 pixels with soft,
+curving grooves ("the current lines are too straight and stark"); and the zoo's pens (5.52). All four seen in the
+dev client or read from a probe.
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
