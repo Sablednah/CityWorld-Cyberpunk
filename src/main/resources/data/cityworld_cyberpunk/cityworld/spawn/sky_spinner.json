@@ -1,0 +1,21 @@
+{
+  "structure": "cityworld_cyberpunk:sky/spinner",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise",
+    "municipal",
+    "shopping"
+  ],
+  "at": "roof:8",
+  "odds": 0.012,
+  "count": 1,
+  "count_max": 0,
+  "lift": 14
+}

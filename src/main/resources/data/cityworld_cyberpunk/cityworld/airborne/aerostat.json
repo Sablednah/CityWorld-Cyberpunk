@@ -1,0 +1,14 @@
+{
+  "stands_for": "balloon",
+  "structure": "cityworld_cyberpunk:sky/aerostat",
+  "height": [
+    26,
+    44
+  ],
+  "base": "cityworld_cyberpunk:sky/aerostat_station",
+  "tether": "cityworld_cyberpunk:crane_cable",
+  "title": "Aerostat",
+  "looks": [
+    "cyberpunk"
+  ]
+}

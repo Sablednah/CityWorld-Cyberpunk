@@ -185,6 +185,9 @@ POOLS = {
     # swap below turns every wooden fence into a free-standing post, and a pen of posts let the animals out
     # (owner, 2026-11-29); the pen's gate is the fence's own (<fence>_gate)
     "fittings/zoo_fence": m("chainlink_fence", "worn_chainlink_fence"),
+    # an airship's dress (CityWorld 7.4): a screen down each flank, a strip of neon either side of its belly
+    "fittings/airship_screen": m("billboard"),
+    "light/airship": m("cyan_neon", "pink_neon", "white_neon", "amber_neon"),
     # the gate in a paddock, a pen or a yard: a metal fence's own gate
     "fittings/gate": m("chainlink_fence_gate", "worn_chainlink_fence_gate", "rusty_chainlink_fence_gate",
                        "rusty_corrugated_fence_gate", "worn_sheet_fence_gate"),
@@ -684,6 +687,16 @@ SPAWNS = {
     "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["midrise", "lowrise", "industrial"], 0.5, 1,
                          3),
     # a slow red lamp on any roof forty blocks up (CityWorld 7.4's roof:n), as on a crane's head
+    # In the sky (owner, 2026-11-29; templates: scripts/sky.py). A giant hologram on its emitter, stood on a roof:
+    # mostly over the shops and the towers, the odd one over industry ("the odd 3 over industry would be cool too").
+    **{f"sky_{name}": standing(f"sky/{name}", "roof:12", ["shopping", "highrise"], 0.02, 1)
+       for name in ("holo_koi", "holo_cat", "holo_planet")},
+    **{f"sky_{name}_industry": standing(f"sky/{name}", "roof:8", ["industrial"], 0.008, 1)
+       for name in ("holo_koi", "holo_cat", "holo_planet")},
+    # ...and a patrol craft hovering over a roof with its searchlight going round (a standing piece with a lift
+    # hovers: CityWorld 7.4)
+    "sky_spinner": dict(standing("sky/spinner", "roof:8", SPRAWL + ["highrise", "municipal", "shopping"], 0.012, 1),
+                        lift=14),
     "roof_warning_light": spawn(f"{MODID}:warning_light", "roof:40", SPRAWL + ["highrise", "municipal", "shopping"], 0.7, 1, 2),
 }
 
@@ -1005,6 +1018,13 @@ def main():
               {"schematic": statue, "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET]}})
     for name, wrap in WRAPS.items():
         write(os.path.join(DATA, MODID, "cityworld/wrap", name + ".json"), wrap)
+    # In place of CityWorld's hot-air balloon (registry cityworld:airborne, 7.4): a sensor blimp on a cable from
+    # its winch on the ground (owner, 2026-11-29: "balloons. any ideas what we can replace with that's a bit
+    # cyberpunk?" - the tethered aerostat).
+    write(os.path.join(DATA, MODID, "cityworld/airborne/aerostat.json"), {
+        "stands_for": "balloon", "structure": f"{MODID}:sky/aerostat", "height": [26, 44],
+        "base": f"{MODID}:sky/aerostat_station", "tether": f"{MODID}:crane_cable", "title": "Aerostat",
+        "looks": [SET]})
     # ...and every statue CityWorld builds from a skin (7.4: statue_<name>), from the feet up: its plinth stays stone
     write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", "hologram_skin_statues.json"),
           {"schematic": "statue_*", "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET], "from_layer": 3}})

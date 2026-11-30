@@ -10,21 +10,21 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /** A rat: a body, a head with two ears, four feet and a tail that sways as it runs. */
-public class RatModel extends EntityModel<LivingEntityRenderState> {
+public class RatModel extends EntityModel<RatRenderer.State> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
             Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "rat"), "main");
 
-    private final ModelPart head, tail;
+    private final ModelPart body, head, tail;
     private final ModelPart[] feet = new ModelPart[4];
 
     public RatModel(ModelPart root) {
         super(root);
+        body = root.getChild("body");
         head = root.getChild("head");
         tail = root.getChild("tail");
         for (int i = 0; i < 4; i++)
@@ -51,8 +51,35 @@ public class RatModel extends EntityModel<LivingEntityRenderState> {
     }
 
     @Override
-    public void setupAnim(LivingEntityRenderState state) {
+    public void setupAnim(RatRenderer.State state) {
         super.setupAnim(state);
+        for (ModelPart foot : feet)
+            foot.visible = !state.curled;
+        if (state.curled) {
+            // curled up asleep: its nose tucked round to one side, its tail wrapped round to meet it, its feet under it
+            head.yRot = 1.35F;
+            head.xRot = 0.25F;
+            head.x = 1.2F;
+            head.z = -2.2F;
+            head.y = 21.8F;
+            tail.yRot = 2.5F;
+            tail.x = 1.0F;
+            return;
+        }
+        if (state.standing) {
+            // up on its hind legs: the body tipped up about its haunches, the head on top of it, the front paws held up
+            body.xRot = -1.2F;
+            body.y = 19.3F;
+            head.y = 15.4F;
+            head.z = 0.4F;
+            head.yRot = state.yRot * Mth.DEG_TO_RAD * 0.8F;
+            head.xRot = state.xRot * Mth.DEG_TO_RAD * 0.6F + 0.15F;
+            tail.yRot = Mth.cos(state.ageInTicks * 0.08F) * 0.15F;
+            feet[0].y = feet[1].y = 17.6F;
+            feet[0].z = feet[1].z = -1.4F;
+            feet[0].xRot = feet[1].xRot = -0.6F + Mth.cos(state.ageInTicks * 0.2F) * 0.1F;
+            return;
+        }
         head.yRot = state.yRot * Mth.DEG_TO_RAD * 0.6F;
         head.xRot = state.xRot * Mth.DEG_TO_RAD * 0.6F;
         float run = state.walkAnimationPos * 1.6F, speed = Math.min(1.0F, state.walkAnimationSpeed);

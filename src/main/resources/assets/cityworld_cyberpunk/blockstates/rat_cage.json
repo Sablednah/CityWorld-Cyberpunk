@@ -1,0 +1,71 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_side"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_top"
+      }
+    },
+    {
+      "when": {
+        "down": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_tray"
+      }
+    },
+    {
+      "when": {
+        "bed": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_bed"
+      }
+    },
+    {
+      "when": {
+        "tube": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rat_cage_tube"
+      }
+    }
+  ]
+}

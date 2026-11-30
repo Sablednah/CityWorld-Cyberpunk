@@ -126,6 +126,13 @@ public class Shots {
                 Screenshot.grab(mc.gameDirectory, s.substring(5).trim() + ".png", mc.getMainRenderTarget(), 1, m -> {});
                 wait = 5;
                 return;
+            } else if (s.equals("attack")) {
+                // a left click on the block looked at (a punch: what starts breaking it)
+                if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit
+                        && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK)
+                    mc.gameMode.startDestroyBlock(hit.getBlockPos(), hit.getDirection());
+                else
+                    System.out.println("CWSHOTS: nothing to punch: " + mc.hitResult);
             } else if (s.equals("use")) {
                 // a right click on the block looked at (survival or creative: a spectator uses nothing)
                 if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit

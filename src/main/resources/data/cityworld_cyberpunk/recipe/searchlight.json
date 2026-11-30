@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "III",
+    "IGI",
+    " S "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glowstone",
+    "S": "cityworld_cyberpunk:seamless_glass"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:searchlight",
+    "count": 1
+  }
+}

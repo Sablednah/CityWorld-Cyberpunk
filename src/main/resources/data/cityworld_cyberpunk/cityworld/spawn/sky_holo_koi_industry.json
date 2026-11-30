@@ -1,0 +1,13 @@
+{
+  "structure": "cityworld_cyberpunk:sky/holo_koi",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "roof:8",
+  "odds": 0.008,
+  "count": 1,
+  "count_max": 0
+}

@@ -8,7 +8,12 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
-public class RatRenderer extends MobRenderer<RatEntity, LivingEntityRenderState, RatModel> {
+public class RatRenderer extends MobRenderer<RatEntity, RatRenderer.State, RatModel> {
+
+    /** A rat as drawn: up on its hind legs, or curled up asleep, or neither. */
+    public static class State extends LivingEntityRenderState {
+        public boolean standing, curled;
+    }
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "textures/entity/rat.png");
 
@@ -17,12 +22,19 @@ public class RatRenderer extends MobRenderer<RatEntity, LivingEntityRenderState,
     }
 
     @Override
-    public Identifier getTextureLocation(LivingEntityRenderState state) {
+    public Identifier getTextureLocation(State state) {
         return TEXTURE;
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
-        return new LivingEntityRenderState();
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(RatEntity rat, State state, float partialTick) {
+        super.extractRenderState(rat, state, partialTick);
+        state.standing = rat.isStanding();
+        state.curled = rat.isCurled();
     }
 }

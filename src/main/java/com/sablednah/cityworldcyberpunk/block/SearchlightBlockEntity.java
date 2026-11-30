@@ -1,0 +1,15 @@
+package com.sablednah.cityworldcyberpunk.block;
+
+import com.sablednah.cityworldcyberpunk.SkyBlocks;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** A searchlight's place in the world: it holds nothing, and is there for its renderer to draw the beam from. */
+public class SearchlightBlockEntity extends BlockEntity {
+
+    public SearchlightBlockEntity(BlockPos pos, BlockState state) {
+        super(SkyBlocks.SEARCHLIGHT_ENTITY.get(), pos, state);
+    }
+}

@@ -325,6 +325,12 @@ naming; the structure switches; the find/lot API.
   synagogue; and a hall under a gable, a dome or a tiered roof is open to it.
 - **5.52 A zoo's fence (`#cityworld:fittings/zoo_fence`, built 2026-11-29):** the fence round every pen in place of
   the habitat's own, with the fence's own gate by name; the pen's sign stands outside the fence line.
+- **5.53 What flies (registry `cityworld:airborne`, built 2026-11-29):** a structure template in place of CityWorld's
+  hot-air balloon or flying saucer, over a base on the ground and on a tether where the file names them.
+- **5.54 A hovering spawn structure (built 2026-11-29):** a `structure` at a spot that is no wall's, with a `lift`,
+  hangs that far above the spot wherever its cells are open air, and needs no floor.
+- **5.55 An airship's dress (built 2026-11-29):** pools `fittings/airship_screen` (a rectangle fourteen by four down
+  each flank) and `light/airship` (a strip along each side of the belly), with `light/warning` on nose and tail.
 
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
@@ -624,6 +630,52 @@ pride flag in stripes (ten of them, `client/CableRenderer.FLAGS`); raked sand re
 curving grooves ("the current lines are too straight and stark"); and the zoo's pens (5.52). All four seen in the
 dev client or read from a probe.
 
+### 6i. The sky, and pet rats (2026-11-29/30)
+
+**The sky** ("balloons. any ideas what we can replace with that's a bit cyberpunk?"; he picked the tethered
+aerostat, the giant hologram and the police spinner, "the odd [hologram] over industry", and "all your suggestions
+for blimps"). `scripts/sky.py` writes the templates from shapes worked out in code:
+
+- **Aerostat** (`sky/aerostat`, `sky/aerostat_station`): a white sensor blimp nineteen long with a glazed pod, on a
+  `crane_cable` tether from a winch pad with a dish and a warning light. It stands for CityWorld's hot-air balloon
+  (5.53, `cityworld/airborne/aerostat.json`).
+- **Giant holograms** (`sky/holo_koi`, `holo_cat`, `holo_planet`): a carp twenty long, a beckoning cat seventeen
+  high, a ringed planet thirteen across, each of hologram cells over a lit emitter, stood on roofs by spawn files
+  (`at: roof:12` over shopping and highrise, `roof:8` and a smaller chance over industry).
+- **Patrol craft** (`sky/spinner`): a dark hull with a glazed cabin, a red and blue bar, cyan lift lamps and a
+  **searchlight** (new block, `SkyBlocks`; `client/SearchlightRenderer` draws a cone of light that leans out and
+  goes round once in fourteen seconds, still with steady lights on). Hovered fourteen above a roof (5.54).
+- **Airships** take a billboard screen down each flank, neon along the belly and warning lights (5.55).
+
+**⚠ A complete airship is all but absent from this world.** CityWorld sites one over two wild chunks in its nature
+pass, and where a city is later laid over that ground a road or a quay takes one half and neither is drawn. On
+the test seed none has both halves within fifty districts of spawn (8 km). The dress was verified on a Modern
+world, where they do fly (112 screen panels, 44 strip lights, 2 warning lights on one ship). Making airships fly
+over this city is a CityWorld job not yet asked for or built.
+
+**Pet rats** ("can we mockup some of the rat stuff": a multiblock cage, bed and tubes, shift click to add a rat,
+shift right click to remove, tame with grains and fruits, shoulders, standing on hind legs, curling up, following).
+`entity/RatEntity` is a `TamableAnimal` now:
+
+- **Taming:** a wild rat no longer runs from someone holding its food (item tag `cityworld_cyberpunk:rat_food`:
+  wheat, seeds, bread, apple, melon, berries, carrot, beetroot, and the common fruit, berry, seed and grain tags);
+  fed, one time in three it is theirs. A tame rat follows its owner; used with an empty hand it sits, curled up.
+- **Shoulder:** sneak and use it. The game lets nothing ride a player and draws only parrots from its shoulder
+  data, so the rat stays an entity and puts itself beside its owner's head every tick on both sides. It gets
+  down when they stay crouched two seconds, get wet or leave.
+- **Cage** (`block/RatCageBlock`, `RatThings`): cage blocks side by side are one cage, with bars only on the
+  outside faces and a tray under the lowest. Use a Rat Bed or a Rat Tube on a cell to fit it. Sneak and punch a
+  cell to put your rat in (the one on your shoulder, else your nearest); sneak and use with an empty hand to take
+  one out. A caged rat wanders the cells, naps curled in a bed, hops about where there is a tube, and stands up
+  to look out.
+- **Standing up:** any idle rat, now and then, for a few seconds.
+
+Seen in the dev client (`devtools/shotmod`, which gained `attack`): taming by wheat (the log says so), the
+shoulder from both sides, the cage as one cage with bed and tube, the rat put in and taken out, the curled and the
+standing poses. **Met there and fixed before it shipped:** a tamable rat with a plain mob's attributes stopped the
+game the first tick it was tempted (`minecraft:tempt_range`); it would have done so in any world with rats in it.
+A mock-up: no breeding, no shoulder across a log-out, tubes are for show (rats stay on the cage's floor).
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
@@ -758,6 +810,9 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 84 | A drive across the pavement was full blocks of road, half a step proud of a slab pavement | CityWorld: the road's own slab where it has one (5.50) |
 | 85 | Water held by a waterlogged block drips under it | The mod's own: wet roots are wet by state alone, with no fluid in the cell |
 | 86 | The look's swap of every wooden fence for a steel post reached the zoo: a habitat names its fence as a block, so pens were rings of posts and the animals walked out | CityWorld: a pool for a zoo's fence (5.52); ours is chain link. A swap is for posts; anything that must close needs a pool |
+| 87 | Nothing let a pack change what flies: the balloon, the saucer and the airship were CityWorld's own drawings | CityWorld: `cityworld:airborne` (5.53), and pools for an airship's dress (5.55) |
+| 88 | A spawn file's standing structure needed a floor under every cell, so nothing could hover | CityWorld: with a `lift` it hovers (5.54) |
+| 89 | Nothing can ride a player: `startRiding` refuses a vehicle whose type does not save (the seat's lesson again, from the other side) | The mod's own: a rat on a shoulder holds itself there each tick |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)
