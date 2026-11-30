@@ -276,7 +276,10 @@ SETTINGS = {
         # roundabout's middle"): stalls round the island's edge, facing in (cities.lots.marketRoundabouts)
         "lots": {"greenhouses": 1.0, "zenGardens": 0.33, "verticalFarms": 0.5, "marketRoundabouts": 0.25,
                  # racks up to nine beds high (owner, 2026-11-28: "can they go even taller"), and the hay in barns
-                 "verticalFarmTiers": 9, "barns": 1.0},
+                 "verticalFarmTiers": 9, "barns": 1.0,
+                 # a rare airship along a street between the towers (owner, 2026-11-30: "rare airships over city
+                 # too please"): one district in twenty-five
+                 "streetAirships": 0.04},
         # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
         "districtGrain": 2,
         # neglected, not ruined: in the worst of the sprawl the odd building has fallen in (cities.districtRuin)

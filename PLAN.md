@@ -331,6 +331,8 @@ naming; the structure switches; the find/lot API.
   hangs that far above the spot wherever its cells are open air, and needs no floor.
 - **5.55 An airship's dress (built 2026-11-29):** pools `fittings/airship_screen` (a rectangle fourteen by four down
   each flank) and `light/airship` (a strip along each side of the belly), with `light/warning` on nose and tail.
+- **5.56 Airships along streets (`cities.lots.streetAirships`, built 2026-11-30):** a share of districts fly one
+  over two road chunks end to end, between the buildings; it needs no wild land.
 
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
@@ -647,11 +649,12 @@ for blimps"). `scripts/sky.py` writes the templates from shapes worked out in co
   goes round once in fourteen seconds, still with steady lights on). Hovered fourteen above a roof (5.54).
 - **Airships** take a billboard screen down each flank, neon along the belly and warning lights (5.55).
 
-**⚠ A complete airship is all but absent from this world.** CityWorld sites one over two wild chunks in its nature
-pass, and where a city is later laid over that ground a road or a quay takes one half and neither is drawn. On
-the test seed none has both halves within fifty districts of spawn (8 km). The dress was verified on a Modern
-world, where they do fly (112 screen panels, 44 strip lights, 2 warning lights on one ship). Making airships fly
-over this city is a CityWorld job not yet asked for or built.
+**Airships over the city (2026-11-30, "rare airships over city too please").** A complete airship was all but
+absent from this world: CityWorld sites one over two wild chunks in its nature pass, and where a city is later laid
+over that ground a road or a quay takes one half and neither is drawn (none whole within fifty districts of spawn
+on the test seed). CityWorld 7.4 now flies them along city streets as well (`cities.lots.streetAirships`, hook
+5.56): one district in twenty-five here. Counted: 42 in 1,521 districts. Seen in the dev client broadside, nose-on
+down the street and from the pavement, by day and night: the screen plays, the strips glow.
 
 **Pet rats** ("can we mockup some of the rat stuff": a multiblock cage, bed and tubes, shift click to add a rat,
 shift right click to remove, tame with grains and fruits, shoulders, standing on hind legs, curling up, following).
@@ -813,6 +816,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 87 | Nothing let a pack change what flies: the balloon, the saucer and the airship were CityWorld's own drawings | CityWorld: `cityworld:airborne` (5.53), and pools for an airship's dress (5.55) |
 | 88 | A spawn file's standing structure needed a floor under every cell, so nothing could hover | CityWorld: with a `lift` it hovers (5.54) |
 | 89 | Nothing can ride a player: `startRiding` refuses a vehicle whose type does not save (the seat's lesson again, from the other side) | The mod's own: a rat on a shoulder holds itself there each tick |
+| 90 | An airship needed two wild chunks side by side that stayed wild: in a world this built-up a road or a quay took one half, and none flew | CityWorld: airships along city streets (5.56) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)
