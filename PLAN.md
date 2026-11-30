@@ -333,6 +333,8 @@ naming; the structure switches; the find/lot API.
   each flank) and `light/airship` (a strip along each side of the belly), with `light/warning` on nose and tail.
 - **5.56 Airships along streets (`cities.lots.streetAirships`, built 2026-11-30):** a share of districts fly one
   over two road chunks end to end, between the buildings; it needs no wild land.
+- **5.57 A look's `joined` swaps (built 2026-11-30):** a second map in a `look_swap` file for a block that stands in
+  a run (placed joined, or a schematic's fence with another beside it); `swaps` is then for the lone ones.
 
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
@@ -817,6 +819,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 88 | A spawn file's standing structure needed a floor under every cell, so nothing could hover | CityWorld: with a `lift` it hovers (5.54) |
 | 89 | Nothing can ride a player: `startRiding` refuses a vehicle whose type does not save (the seat's lesson again, from the other side) | The mod's own: a rat on a shoulder holds itself there each tick |
 | 90 | An airship needed two wild chunks side by side that stayed wild: in a world this built-up a road or a quay took one half, and none flew | CityWorld: airships along city streets (5.56) |
+| 91 | The swap of every wooden fence for a post reached the bundled schematics too: a park's railing came out as a row of posts | CityWorld: a look's `joined` swaps (5.57); ours make a run of fence chain link and a wooden gate a chain-link gate |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

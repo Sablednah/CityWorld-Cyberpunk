@@ -210,7 +210,13 @@ SWAPS = {
                                                 {"block": f"{MODID}:rusty_post", "weight": 1}] for wood in WOODS},
                   # every ladder CityWorld draws (mine shafts, towers, roofs, the vault) is metal
                   **{"minecraft:ladder": [{"block": f"{MODID}:metal_ladder", "weight": 3},
-                                          {"block": f"{MODID}:rusty_metal_ladder", "weight": 1}]}),
+                                          {"block": f"{MODID}:rusty_metal_ladder", "weight": 1}]},
+                  # ...and a wooden gate is a chain-link one
+                  **{f"minecraft:{wood}_fence_gate": f"{MODID}:chainlink_fence_gate" for wood in WOODS}),
+    # A fence in a run is no post (CityWorld 7.4's "joined"): a railing, a pen, a schematic's fenced yard is chain
+    # link, which joins. The posts above stand alone. (Owner, 2026-11-30, of a schematic park: "getting posts
+    # breaking its railing like zoo had".)
+    "joined": {f"minecraft:{wood}_fence": f"{MODID}:chainlink_fence" for wood in WOODS},
 }
 
 # The street: one pick per world. The roadway is the mod's asphalt, through CityWorld's road kit (the look's

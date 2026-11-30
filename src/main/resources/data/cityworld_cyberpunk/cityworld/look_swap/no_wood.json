@@ -120,6 +120,30 @@
         "block": "cityworld_cyberpunk:rusty_metal_ladder",
         "weight": 1
       }
-    ]
+    ],
+    "minecraft:oak_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:spruce_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:birch_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:jungle_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:acacia_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:dark_oak_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:mangrove_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:cherry_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:bamboo_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:crimson_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate",
+    "minecraft:warped_fence_gate": "cityworld_cyberpunk:chainlink_fence_gate"
+  },
+  "joined": {
+    "minecraft:oak_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:spruce_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:birch_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:jungle_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:acacia_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:dark_oak_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:mangrove_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:cherry_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:bamboo_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:crimson_fence": "cityworld_cyberpunk:chainlink_fence",
+    "minecraft:warped_fence": "cityworld_cyberpunk:chainlink_fence"
   }
 }
