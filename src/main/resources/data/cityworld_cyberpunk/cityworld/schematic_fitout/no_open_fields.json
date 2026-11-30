@@ -1,0 +1,6 @@
+{
+  "schematic": "crops_*",
+  "leave_out": [
+    "cyberpunk"
+  ]
+}

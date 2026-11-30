@@ -11,5 +11,6 @@
   "odds": 0.15,
   "count": 1,
   "count_max": 0,
-  "view": 8
+  "view": 8,
+  "grounded": true
 }

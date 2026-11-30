@@ -32,6 +32,8 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         Direction facing = Direction.NORTH;
         Identifier texture;
         float u0, v0, u1, v1;
+        /** The part of the panel's face the picture covers: left and right, top and bottom, each 0 to 1. */
+        float x0, x1 = 1, top = 1, bottom;
         /** The glitch, if one is on: red, green and blue (1 is whole), and how far each of four bands is torn sideways. */
         float red = 1, green = 1, blue = 1;
         final float[] tear = new float[4];
@@ -48,6 +50,8 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
             ModelFeatureRenderer.CrumblingOverlay crumbling) {
         BlockEntityRenderState.extractBase(panel, state, crumbling);
         state.texture = null;
+        state.x0 = state.bottom = 0;
+        state.x1 = state.top = 1;
         var level = panel.getLevel();
         if (level == null || !state.blockState.hasProperty(HorizontalDirectionalBlock.FACING))
             return;
@@ -65,10 +69,26 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         boolean steady = ClientOptions.steady();
         long ms = (long) ((level.getGameTime() + partialTick) * 50.0);
         int frame = steady ? 0 : (int) ((ms / ad.frameMs()) % ad.frames());
-        // the middle of the picture, as much as the screen's shape shows
-        float shape = wide / (float) high, cu = Math.min(1, shape / ad.aspect()), cv = Math.min(1, ad.aspect() / shape);
-        float fu0 = 0.5F - cu / 2 + cu * left / wide, fu1 = 0.5F - cu / 2 + cu * (left + 1) / wide;
-        float fv0 = 0.5F - cv / 2 + cv * (high - 1 - down) / high, fv1 = 0.5F - cv / 2 + cv * (high - down) / high;
+        // The WHOLE picture, always (owner, 2026-11-30: "the billboard on the side shows part adverts. This happens
+        // a lot"; it showed the middle of the picture, as much as the screen's shape had room for). A long screen
+        // shows it several times over; what is left of the misfit is taken up by stretching it by up to a fifth,
+        // and past that by leaving the screen dark at two edges.
+        int[] copies = BillboardAds.copies(ad, wide, high);
+        int tileWide = wide / copies[0], tileHigh = high / copies[1];
+        int cellX = left % tileWide, cellY = (high - 1 - down) % tileHigh; // this panel in its copy, from the top left
+        float misfit = tileWide / (float) tileHigh / ad.aspect(); // over 1: the screen is wider than the picture
+        float litWide = tileWide * Math.min(1, STRETCH / misfit), litHigh = tileHigh * Math.min(1, STRETCH * misfit);
+        float litX = (tileWide - litWide) / 2, litY = (tileHigh - litHigh) / 2;
+        float xa = Math.max(cellX, litX), xb = Math.min(cellX + 1, litX + litWide);
+        float ya = Math.max(cellY, litY), yb = Math.min(cellY + 1, litY + litHigh);
+        if (xa >= xb || ya >= yb)
+            return; // a panel wholly in the dark edge
+        state.x0 = xa - cellX;
+        state.x1 = xb - cellX;
+        state.top = 1 - (ya - cellY);
+        state.bottom = 1 - (yb - cellY);
+        float fu0 = (xa - litX) / litWide, fu1 = (xb - litX) / litWide;
+        float fv0 = (ya - litY) / litHigh, fv1 = (yb - litY) / litHigh;
         int col = frame % ad.columns(), row = frame / ad.columns();
         state.texture = ad.texture();
         state.u0 = (col + fu0) / ad.columns();
@@ -80,6 +100,9 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         if (!steady)
             glitch(state, seed, ms, high - 1 - down, (col + 0F) / ad.columns() - state.u0, (col + 1F) / ad.columns() - state.u1);
     }
+
+    /** How far a picture may be pulled out of shape to fill its screen: a fifth, either way. */
+    private static final float STRETCH = 1.2F;
 
     /**
      * A faulty screen's glitch at this moment, written into the state: for 800 ms in every five to nine seconds,
@@ -139,11 +162,12 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
             // in four bands from the top when the picture is torn
             int bands = state.torn ? 4 : 1;
             for (int band = 0; band < bands; band++) {
-                float top = 1 - band / (float) bands, bottom = 1 - (band + 1) / (float) bands;
+                float tall = state.top - state.bottom;
+                float top = state.top - tall * band / bands, bottom = state.top - tall * (band + 1) / bands;
                 float vt = state.v0 + (state.v1 - state.v0) * band / bands, vb = state.v0 + (state.v1 - state.v0) * (band + 1) / bands;
                 float du = state.torn ? state.tear[band] : 0;
-                float[][] v = { { 0, top, state.u0 + du, vt }, { 0, bottom, state.u0 + du, vb }, { 1, bottom, state.u1 + du, vb },
-                        { 1, top, state.u1 + du, vt } };
+                float[][] v = { { state.x0, top, state.u0 + du, vt }, { state.x0, bottom, state.u0 + du, vb },
+                        { state.x1, bottom, state.u1 + du, vb }, { state.x1, top, state.u1 + du, vt } };
                 for (int pass = 0; pass < 2; pass++) // both ways round: whichever the pipeline keeps
                     for (int k = 0; k < 4; k++) {
                         float[] q = v[pass == 0 ? k : 3 - k];

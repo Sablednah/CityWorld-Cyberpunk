@@ -156,7 +156,49 @@ public class HoverCarEntity extends Mob {
         // two seats abreast, the driver on the left
         // (on the seats, inside: the model's are half a block either side of its middle and half a block back)
         float side = getPassengers().indexOf(passenger) <= 0 ? 0.5F : -0.5F;
-        return new Vec3(side, 0.5, -0.5).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        return new Vec3(side, 0.5 + hover(0), -0.5).yRot(-getYRot() * Mth.DEG_TO_RAD);
+    }
+
+    // ---- hovering ----------------------------------------------------------------------------------------------
+    // With someone aboard it lifts off the ground and bobs, and its nose dips as it gathers speed and lifts as it
+    // loses it (owner, 2026-11-30: "when a hover car is occupied can it hover, like 4 or 5 pixels off the ground,
+    // a very gentle bob ... pitch forward when accelerating and back when slowing"). Only how it is drawn and where
+    // its riders sit: the box it collides with stays on the ground. Worked out each tick on both sides from where
+    // the car is, so every player sees the same.
+
+    /** How high it rides when manned (4.5 pixels), how far the bob goes each way, and a tick's share of the rest. */
+    private static final float HOVER = 4.5F / 16, BOB = 0.6F / 16, RISE = 0.12F;
+    /** Degrees of pitch for a block a tick of speed gained in a tick, the most it pitches, and how fast it follows. */
+    private static final float PITCH = 200.0F, PITCH_MOST = 6.0F, PITCH_EASE = 0.2F;
+
+    private float lift, liftO, tilt, tiltO;
+    private double alongO;
+
+    @Override
+    public void tick() {
+        super.tick();
+        liftO = lift;
+        tiltO = tilt;
+        boolean manned = isVehicle();
+        lift += ((manned ? HOVER : 0) - lift) * RISE;
+        if (lift < 0.001F)
+            lift = 0;
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        double along = (getX() - xo) * -Mth.sin(yaw) + (getZ() - zo) * Mth.cos(yaw);
+        float want = manned ? Mth.clamp((float) ((along - alongO) * PITCH), -PITCH_MOST, PITCH_MOST) : 0;
+        alongO = along;
+        tilt += (want - tilt) * PITCH_EASE;
+    }
+
+    /** How far off the ground it is drawn, bob and all. */
+    public float hover(float partialTick) {
+        float up = Mth.lerp(partialTick, liftO, lift);
+        return up + Mth.sin((tickCount + partialTick) * 0.09F) * BOB * (up / HOVER);
+    }
+
+    /** Its pitch in degrees, nose down as it speeds up. */
+    public float tilt(float partialTick) {
+        return Mth.lerp(partialTick, tiltO, tilt);
     }
 
     // ---- a thing, not a creature -------------------------------------------------------------------------------

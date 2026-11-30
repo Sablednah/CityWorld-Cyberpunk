@@ -335,6 +335,13 @@ naming; the structure switches; the find/lot API.
   over two road chunks end to end, between the buildings; it needs no wild land.
 - **5.57 A look's `joined` swaps (built 2026-11-30):** a second map in a `look_swap` file for a block that stands in
   a run (placed joined, or a schematic's fence with another beside it); `swaps` is then for the lone ones.
+- **5.58 Spawn `grounded` (built 2026-11-30):** a file keeps to what stands on the ground: no sign or screen on a
+  patrol craft, an airship or an aerostat. Ours: every neon sign and billboard file. Cables, ducts and vents may
+  still hang there (owner: "kinda cool").
+- **5.59 Fit-out `leave_out` (built 2026-11-30):** a schematic kept out of a style or look. Ours: `crops_*`.
+- **5.60 `cities.lots.fallowFields` (built 2026-11-30):** off for us; a `farm/soil` palette is the bed of crops
+  only; glasshouse and barn doorways in every wall, on a sill over a slab pavement; a ladder up a vertical farm;
+  the district's small barn in `farm/barn_wall|roof`.
 
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
@@ -820,6 +827,10 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 89 | Nothing can ride a player: `startRiding` refuses a vehicle whose type does not save (the seat's lesson again, from the other side) | The mod's own: a rat on a shoulder holds itself there each tick |
 | 90 | An airship needed two wild chunks side by side that stayed wild: in a world this built-up a road or a quay took one half, and none flew | CityWorld: airships along city streets (5.56) |
 | 91 | The swap of every wooden fence for a post reached the bundled schematics too: a park's railing came out as a row of posts | CityWorld: a look's `joined` swaps (5.57); ours make a run of fence chain link and a wooden gate a chain-link gate |
+| 92 | A patrol craft hovering over a roof wore neon signs: to a spawn file it is blocks, two high, with more beside them | CityWorld: spawn `grounded` (5.58), on our sign and screen files only |
+| 93 | A rat on the shoulder walked its owner about: every living thing shoves what its box touches, and a rat held at the shoulder touches its owner | Ours: a perched rat pushes nobody (one named Remy still does, on the owner's word) |
+| 94 | A screen showed the middle of its advert, as much as its shape had room for: an airship's 14 by 4 flank showed half a logo | Ours: the whole picture always: copies on a long screen, a stretch of up to a fifth, dark edges past that |
+| 95 | Farm districts had bare road (no line, no kerb) each side of some crossroads | CityWorld's own, since 5.16: a farm district removes a roundabout but left its arms marked as a ring's. Fixed there for worlds made with 7.4 |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

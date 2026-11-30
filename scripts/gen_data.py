@@ -285,7 +285,9 @@ SETTINGS = {
                  "verticalFarmTiers": 9, "barns": 1.0,
                  # a rare airship along a street between the towers (owner, 2026-11-30: "rare airships over city
                  # too please"): one district in twenty-five
-                 "streetAirships": 0.04},
+                 "streetAirships": 0.04,
+                 # no field left fallow: an empty glasshouse (owner, 2026-11-30: "skip fallow for cyberpunk")
+                 "fallowFields": False},
         # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
         "districtGrain": 2,
         # neglected, not ruined: in the worst of the sprawl the odd building has fallen in (cities.districtRuin)
@@ -706,8 +708,11 @@ SPAWNS = {
        for name in ("holo_koi", "holo_cat", "holo_planet")},
     # ...and a patrol craft hovering over a roof with its searchlight going round (a standing piece with a lift
     # hovers: CityWorld 7.4)
-    "sky_spinner": dict(standing("sky/spinner", "roof:8", SPRAWL + ["highrise", "municipal", "shopping"], 0.012, 1),
+    # (two designs, each at half the odds the one had: owner, 2026-11-30, "a second design to randomly pick from")
+    "sky_spinner": dict(standing("sky/spinner", "roof:8", SPRAWL + ["highrise", "municipal", "shopping"], 0.006, 1),
                         lift=14),
+    "sky_spinner_twin": dict(standing("sky/spinner_twin", "roof:8", SPRAWL + ["highrise", "municipal", "shopping"],
+                                      0.006, 1), lift=14),
     "roof_warning_light": spawn(f"{MODID}:warning_light", "roof:40", SPRAWL + ["highrise", "municipal", "shopping"], 0.7, 1, 2),
 }
 
@@ -718,6 +723,14 @@ SPAWNS = {
 for _name, _data in SPAWNS.items():
     if _data.get("block", "").startswith(f"{MODID}:billboard") or _data.get("structure", "").startswith(f"{MODID}:billboard/"):
         _data["view"] = 8
+
+# ...and for a building: no sign or screen on what flies (CityWorld 7.4's "grounded"; owner, 2026-11-30: "the police
+# spinners get signs on them lol ... the odd bit of cable, ducting, vent on spinners and blimps was actually kinda
+# cool. So just signs/billboards that needed to hold off them").
+for _name, _data in SPAWNS.items():
+    if ("_neon_sign" in _data.get("block", "") or _data.get("block", "").startswith(f"{MODID}:billboard")
+            or _data.get("structure", "").startswith(f"{MODID}:billboard/")):
+        _data["grounded"] = True
 
 # A wire across a street is strung by the street (CityWorld 7.4's "overstreet": the road's chunk sees the walls on
 # both sides, each up to four cells back from its edge; "facade" from a road lot found only a wall flush with the
@@ -1039,6 +1052,10 @@ def main():
     # ...and every statue CityWorld builds from a skin (7.4: statue_<name>), from the feet up: its plinth stays stone
     write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", "hologram_skin_statues.json"),
           {"schematic": "statue_*", "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET], "from_layer": 3}})
+    # CityWorld's bundled fields of crops are open earth: not in a city that farms under glass (7.4's "leave_out";
+    # owner, 2026-11-30: "there's some crop schematics as well, those can be switched off for cyberpunk")
+    write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", "no_open_fields.json"),
+          {"schematic": "crops_*", "leave_out": [SET]})
     write(os.path.join(DATA, MODID, "cityworld/look_swap/no_wood.json"), SWAPS)
     for name, table in LOOT.items():
         write(os.path.join(DATA, MODID, "loot_table/chests", name + ".json"), table)

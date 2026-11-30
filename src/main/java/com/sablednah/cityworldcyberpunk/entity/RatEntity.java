@@ -240,6 +240,22 @@ public class RatEntity extends TamableAnimal {
         return !isPerched() && super.isPushable();
     }
 
+    /**
+     * A rat on a shoulder pushes nobody. Every living thing shoves whatever its box touches, each tick, and the box of
+     * a rat held at its owner's shoulder touches its owner: they were walked about while trying to stand still
+     * (owner, 2026-11-30). One rat is let off: a rat named Remy steers whoever carries it, as that rat would.
+     */
+    @Override
+    protected void pushEntities() {
+        if (isPerched() && !isRemy())
+            return;
+        super.pushEntities();
+    }
+
+    private boolean isRemy() {
+        return hasCustomName() && "remy".equalsIgnoreCase(getCustomName().getString().trim());
+    }
+
     @Override
     public boolean isPickable() {
         return !isPerched() && super.isPickable(); // or it would be in the way of everything its owner clicks on

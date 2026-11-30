@@ -18,6 +18,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
 
     public static class State extends LivingEntityRenderState {
         int paint;
+        float hover, tilt;
     }
 
     private static final Identifier[] TEXTURES = HoverCarEntity.PAINTS.stream()
@@ -61,6 +62,20 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
     public void extractRenderState(HoverCarEntity car, State state, float partialTick) {
         super.extractRenderState(car, state, partialTick);
         state.paint = car.paint();
+        state.hover = car.hover(partialTick);
+        state.tilt = car.tilt(partialTick);
+    }
+
+    /** Manned, it rides off the ground and pitches about its middle (HoverCarEntity, "hovering"). */
+    @Override
+    protected void setupRotations(State state, PoseStack pose, float bodyRot, float scale) {
+        super.setupRotations(state, pose, bodyRot, scale);
+        if (state.hover == 0 && state.tilt == 0)
+            return;
+        // here the car's nose is toward -z and up is +y: a turn about +x lifts the nose, so a dip is a turn back
+        pose.translate(0, state.hover + 0.6F, 0);
+        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-state.tilt));
+        pose.translate(0, -0.6F, 0);
     }
 
     @Override

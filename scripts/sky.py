@@ -233,6 +233,48 @@ def spinner():
     return _shift(cells)[0]
 
 
+def spinner_twin():
+    """A second patrol craft, thirteen long (owner, 2026-11-30: "a second design to randomly pick from ... the split
+    front wheels"): two booms run forward of the cabin to a wheel pod each, open air between them; the same dark hull
+    and pale panels as the first, so the two are one fleet."""
+    cells = {}
+    hull, pale, glass, metal = m("obsidian_panel"), m("white_composite_panel"), m("smoked_glass"), m("gunmetal_plating")
+    for side in (-1, 1):
+        for z in (0, 1, 2):  # a wheel pod at the tip of each boom, its wheel's housing under it
+            for x in (2, 3):
+                cells[(side * x, 1, z)] = hull if z != 1 else pale
+        cells[(side * 2, 0, 1)] = metal
+        cells[(side * 3, 0, 1)] = metal
+        cells[(side * 3, 0, 0)] = m("cyan_neon")  # a lift lamp under each pod's nose
+        for z in (3, 4):  # the boom
+            cells[(side * 2, 1, z)] = pale
+    for z in range(4, 10):  # the body
+        for x in range(-2, 3):
+            cells[(x, 1, z)] = pale if abs(x) == 2 else hull
+    for x in (-1, 0, 1):  # the cabin: a raked screen, a glazed front, a solid back
+        cells[(x, 2, 4)] = glass
+        for z in range(5, 9):
+            cells[(x, 2, z)] = glass if z == 5 or abs(x) == 1 else hull
+        cells[(x, 3, 6)] = glass
+        cells[(x, 3, 7)] = hull
+        cells[(x, 3, 8)] = hull
+    cells[(-1, 4, 7)] = m("red_neon")  # the light bar
+    cells[(0, 4, 7)] = pale
+    cells[(1, 4, 7)] = m("blue_neon")
+    for z in (10, 11):  # the tail, narrower, and a fin on it
+        for x in (-1, 0, 1):
+            cells[(x, 1, z)] = hull
+    cells[(0, 1, 12)] = m("red_neon")
+    for y in (2, 3):
+        cells[(0, y, 11)] = pale if y == 3 else hull
+    cells[(0, 2, 10)] = hull
+    for side in (-1, 1):  # a thruster each side aft, a lift lamp under it
+        cells[(side * 2, 1, 10)] = metal
+        cells[(side * 2, 0, 10)] = m("cyan_neon")
+    cells[(0, 0, 6)] = m("searchlight")
+    return _shift(cells)[0]
+
+
 def sky(lang, write, assets, data):
     # the searchlight: a housing under the block above, a lens in its foot
     tex = os.path.join(assets, "textures/block")
@@ -267,7 +309,7 @@ def sky(lang, write, assets, data):
         "result": {"id": m("searchlight"), "count": 1}})
     lang[f"block.{MODID}.searchlight"] = "Searchlight"
     sizes = {"aerostat": _save(data, "aerostat", aerostat()), "aerostat_station": _save(data, "aerostat_station", station()),
-             "spinner": _save(data, "spinner", spinner())}
+             "spinner": _save(data, "spinner", spinner()), "spinner_twin": _save(data, "spinner_twin", spinner_twin())}
     for name, make in (("holo_koi", koi), ("holo_cat", cat), ("holo_planet", planet)):
         cells, told = make()
         sizes[name] = _save(data, name, cells, told)

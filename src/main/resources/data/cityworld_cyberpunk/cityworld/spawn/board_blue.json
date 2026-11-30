@@ -11,5 +11,6 @@
   "count": 1,
   "count_max": 0,
   "row": 3,
-  "stack": 3
+  "stack": 3,
+  "grounded": true
 }

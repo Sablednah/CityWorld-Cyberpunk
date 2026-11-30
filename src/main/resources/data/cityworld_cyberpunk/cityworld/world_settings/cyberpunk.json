@@ -65,7 +65,8 @@
       "marketRoundabouts": 0.25,
       "verticalFarmTiers": 9,
       "barns": 1.0,
-      "streetAirships": 0.04
+      "streetAirships": 0.04,
+      "fallowFields": false
     },
     "districtGrain": 2,
     "districtRuin": {

@@ -11,5 +11,6 @@
   "count": 1,
   "count_max": 2,
   "stack": 5,
-  "per": 27
+  "per": 27,
+  "grounded": true
 }

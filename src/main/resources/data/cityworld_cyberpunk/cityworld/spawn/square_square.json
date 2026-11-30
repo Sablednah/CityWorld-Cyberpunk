@@ -15,5 +15,6 @@
   "per": 16,
   "whole": true,
   "windows": true,
-  "view": 8
+  "view": 8,
+  "grounded": true
 }

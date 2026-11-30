@@ -11,5 +11,6 @@
   "odds": 0.24,
   "count": 1,
   "count_max": 0,
-  "row": 4
+  "row": 4,
+  "grounded": true
 }

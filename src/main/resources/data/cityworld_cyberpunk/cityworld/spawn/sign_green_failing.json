@@ -11,5 +11,6 @@
   "at": "facade:8",
   "odds": 0.08,
   "count": 1,
-  "count_max": 2
+  "count_max": 2,
+  "grounded": true
 }

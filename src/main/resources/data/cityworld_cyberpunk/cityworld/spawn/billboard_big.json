@@ -15,5 +15,6 @@
   "stack": 3,
   "per": 40,
   "whole": true,
-  "view": 8
+  "view": 8,
+  "grounded": true
 }

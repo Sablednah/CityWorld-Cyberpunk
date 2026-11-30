@@ -69,20 +69,49 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
     }
 
     /**
-     * The picture for a screen {@code wide} by {@code high}: one of those nearest its shape, chosen by
-     * {@code seed} (the screen's place) and stepped on by {@code step}. Null when there are none.
+     * How many times a picture is shown on a screen {@code wide} by {@code high}: so many side by side, so many one
+     * above another (one of the two is 1). A long screen shows its advert twice over rather than a strip out of
+     * the middle of it: whole copies of whole cells, as near the picture's own shape as the screen divides.
+     */
+    public static int[] copies(Ad ad, int wide, int high) {
+        double shape = wide / (double) high;
+        boolean across = shape > ad.aspect();
+        int length = across ? wide : high, best = 1;
+        double least = Double.MAX_VALUE;
+        for (int n = 1; n <= length; n++) {
+            if (length % n != 0)
+                continue;
+            double off = Math.abs(Math.log((across ? shape / n : shape * n) / ad.aspect()));
+            if (off < least - 1e-9) {
+                least = off;
+                best = n;
+            }
+        }
+        return across ? new int[] { best, 1 } : new int[] { 1, best };
+    }
+
+    /** How far a picture's shape is from the part of the screen one copy of it gets (0: the same shape). */
+    private static double misfit(Ad ad, int wide, int high) {
+        int[] n = copies(ad, wide, high);
+        return Math.abs(Math.log((wide / (double) n[0]) / (high / (double) n[1]) / ad.aspect()));
+    }
+
+    /**
+     * The picture for a screen {@code wide} by {@code high}: one of those nearest its shape (shown once, or
+     * several times over on a long screen: {@link #copies}), chosen by {@code seed} (the screen's place) and
+     * stepped on by {@code step}. Null when there are none.
      */
     public static Ad pick(int wide, int high, long seed, int step) {
         List<Ad> all = ads;
         if (all.isEmpty())
             return null;
-        double want = Math.log(wide / (double) high), best = Double.MAX_VALUE;
+        double best = Double.MAX_VALUE;
         for (Ad ad : all)
-            best = Math.min(best, Math.abs(Math.log(ad.aspect()) - want));
-        // everything within a third of the nearest's fit: a 4x2 board takes any wide picture, not one alone
+            best = Math.min(best, misfit(ad, wide, high));
+        // everything within a fifth of the nearest's fit: a 4x2 board takes any wide picture, not one alone
         List<Ad> fits = new ArrayList<>();
         for (Ad ad : all)
-            if (Math.abs(Math.log(ad.aspect()) - want) <= best + 0.3)
+            if (misfit(ad, wide, high) <= best + 0.2)
                 fits.add(ad);
         long h = seed * 0x9E3779B97F4A7C15L;
         h ^= h >>> 29;
