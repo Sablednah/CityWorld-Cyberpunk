@@ -640,7 +640,7 @@ for blimps"). `scripts/sky.py` writes the templates from shapes worked out in co
   `crane_cable` tether from a winch pad with a dish and a warning light. It stands for CityWorld's hot-air balloon
   (5.53, `cityworld/airborne/aerostat.json`).
 - **Giant holograms** (`sky/holo_koi`, `holo_cat`, `holo_planet`): a carp twenty long, a beckoning cat seventeen
-  high, a ringed planet thirteen across, each of hologram cells over a lit emitter, stood on roofs by spawn files
+  high, a ringed planet thirteen across, each of hologram cells over a lit emitter, stood on roofs by spawn files: about one to a district of shops or towers (6 in 720 such chunks before the planet was made small enough to fit a roof)
   (`at: roof:12` over shopping and highrise, `roof:8` and a smaller chance over industry).
 - **Patrol craft** (`sky/spinner`): a dark hull with a glazed cabin, a red and blue bar, cyan lift lamps and a
   **searchlight** (new block, `SkyBlocks`; `client/SearchlightRenderer` draws a cone of light that leans out and

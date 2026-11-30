@@ -687,9 +687,11 @@ SPAWNS = {
     "roof_aerial": spawn("minecraft:lightning_rod", "roof", ["midrise", "lowrise", "industrial"], 0.5, 1,
                          3),
     # a slow red lamp on any roof forty blocks up (CityWorld 7.4's roof:n), as on a crane's head
+    # (Counted over 51 by 51 chunks, 720 of them shops and towers: 6 figures at 0.012 before the planet fitted a
+    # roof, about 14 at 0.02 with it. Kept at 0.012: about one to a district of shops or towers.)
     # In the sky (owner, 2026-11-29; templates: scripts/sky.py). A giant hologram on its emitter, stood on a roof:
     # mostly over the shops and the towers, the odd one over industry ("the odd 3 over industry would be cool too").
-    **{f"sky_{name}": standing(f"sky/{name}", "roof:12", ["shopping", "highrise"], 0.02, 1)
+    **{f"sky_{name}": standing(f"sky/{name}", "roof:12", ["shopping", "highrise"], 0.012, 1)
        for name in ("holo_koi", "holo_cat", "holo_planet")},
     **{f"sky_{name}_industry": standing(f"sky/{name}", "roof:8", ["industrial"], 0.008, 1)
        for name in ("holo_koi", "holo_cat", "holo_planet")},
