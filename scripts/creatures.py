@@ -8,7 +8,42 @@ from PIL import Image
 MODID = "cityworld_cyberpunk"
 
 
+def villagers(lang, write, assets, data):
+    """The kiosks' four professions (CyberVillagers.java): their names, the tag that lets a villager take the job,
+    and an outfit each: a cap and an apron in the kiosk's colour, laid over the villager as a profession's is
+    (64 x 64, the villager model's own layout; the same again for a zombie villager)."""
+    trades = {"noodle_vendor": ("Noodle Vendor", (196, 44, 40), "noodle"), "tea_seller": ("Tea Seller", (58, 150, 96), "tea"),
+              "newsagent": ("Newsagent", (70, 104, 168), "news"), "parts_dealer": ("Parts Dealer", (224, 150, 36), "parts")}
+    for name, (title, colour, kind) in trades.items():
+        lang[f"entity.{MODID}.villager.{name}"] = title
+        img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        dark = tuple(int(c * 0.7) for c in colour)
+        pale = tuple(min(255, int(c * 1.25)) for c in colour)
+
+        def box(x0, y0, x1, y1, c):
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    img.putpixel((x, y), c + (255,))
+        box(8, 0, 16, 8, colour)                      # the cap: the top of the head
+        for x0 in (0, 8, 16, 24):                     # ...and a band round it
+            box(x0, 8, x0 + 8, 10, colour)
+        box(8, 10, 16, 11, dark)                      # its peak, over the brow
+        box(22, 26, 30, 38, pale)                     # the apron: the body's front
+        box(22, 26, 30, 27, dark)
+        box(24, 32, 28, 35, dark)                     # a pocket
+        box(6, 44, 14, 62, pale)                      # ...and the coat's front under it
+        box(6, 44, 14, 45, dark)
+        box(8, 52, 12, 56, dark)
+        for folder in ("villager", "zombie_villager"):
+            out = os.path.join(assets, f"textures/entity/{folder}/profession")
+            os.makedirs(out, exist_ok=True)
+            img.save(os.path.join(out, name + ".png"))
+    write(os.path.join(data, "minecraft/tags/point_of_interest_type/acquirable_job_site.json"),
+          {"replace": False, "values": [f"{MODID}:kiosk_{kind}" for _t, _c, kind in trades.values()]})
+
+
 def creatures(lang, write, assets, data):
+    villagers(lang, write, assets, data)
     rnd = random.Random("rat")
     img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     fur, pink = (92, 82, 74), (214, 150, 150)

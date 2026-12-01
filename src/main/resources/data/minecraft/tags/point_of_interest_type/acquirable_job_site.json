@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:kiosk_noodle",
+    "cityworld_cyberpunk:kiosk_tea",
+    "cityworld_cyberpunk:kiosk_news",
+    "cityworld_cyberpunk:kiosk_parts"
+  ]
+}

@@ -712,6 +712,18 @@ be ambitious to have them use car parks and multi-storey car parks too."
   API); settings for the numbers above. Unmeasured: how much traffic a real city gets (it needs a villager near
   a parked car; of 23 looks by cars already in the test world, 2 found one).
 
+### 6k. Kiosks are jobs (2026-12-01)
+
+Owner: "is there a way to make kiosks job blocks for villagers? so they pick them up and hang around - and offer
+relevant trades?" `CyberVillagers`: a point of interest per kiosk trade (the booth's lower half in that `kind`),
+a profession that takes it (Noodle Vendor, Tea Seller, Newsagent, Parts Dealer), trades by level through NeoForge's
+`VillagerTradesEvent` (food; drinks and potions; paper, books, maps and name tags; redstone and the mod's own
+screens, signs and searchlights), the four in `#minecraft:acquirable_job_site`, and an outfit each (a cap and an
+apron, drawn by `creatures.py`: placeholders for the texture review). Seen in the dev client: four jobless
+villagers beside four kiosks each took the right job within seconds and stood by it. Not opened: the trading
+screen. A kiosk generated before this build has no job record and is not taken (the game notes a workstation when
+its block is placed).
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own

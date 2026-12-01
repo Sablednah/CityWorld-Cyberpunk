@@ -78,5 +78,8 @@ public class CyberpunkMod {
         CyberBlockEntities.TYPES.register(modEventBus);
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.TYPES.register(modEventBus);
         TABS.register(modEventBus);
+        CyberVillagers.POIS.register(modEventBus);
+        CyberVillagers.PROFESSIONS.register(modEventBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(CyberVillagers::onTrades);
     }
 }
