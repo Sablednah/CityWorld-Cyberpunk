@@ -746,6 +746,14 @@ easy gains on tweaks go ahead"; the clips "will need cropping").
   with WATERMeDIA in `run/mods` for the test: each square clip whole on a three-by-three screen (chosen by the
   shape rule, not by address), the 16:9 sample on a four-by-two, and the noodle clip by address on a
   four-by-two, in the middle with a dark panel each side.
+- **Four more clips the same night** (`koi`, `nyx_cola`, `orbital`, `ward_eye`). The cola clip was a film of a
+  billboard in a street: cut to the panel, a tall clip (`2:3`). Orbital: cut to the hologram and its caption,
+  which leaves out the street's own gibberish signs. The eye: its caption read "we are aweke", so the 3.2
+  seconds before any text were played forward then backward (a blink that loops with no jump) and a caption
+  drawn on (`drawtext`, DejaVu Sans). **A screen of six panels or more, two at least each way, may play a
+  video** (it was three wide or more), so a two-by-three plays the tall clip. Seen in the dev client: the cola
+  on a two-by-three by the rule, Orbital and the eye by address. `WaterMediaVideo.MOST` is 3: a fourth screen
+  in view shows an advert (the koi did, on the first try).
 - **One more advert the same evening** (`ad_wrong_universe_wide`): a skyline with a line of Aurebesh over it,
   "I'm in the wrong universe" (the font, Aurebesh Pixel, is licensed for commercial use; no font file is kept).
 - **A weakness seen, not changed:** which screen plays a video is one multiply and a shift of the screen's packed

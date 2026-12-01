@@ -17,8 +17,10 @@ import net.neoforged.fml.ModList;
  * media mod's classes (client/WaterMediaVideo does, and is only loaded when the mod is there).
  *
  * <p>What a screen plays: the address its bottom-left panel holds (a player sets it by using a book on the screen:
- * the first page is the address), or, for a screen at least three panels wide, one in six takes an address from
- * {@code config/cityworld_cyberpunk/billboards/videos.txt} (one a line: a URL, or a file under the game folder).
+ * the first page is the address), or, for a screen of six panels or more and at least two each way, one in six
+ * takes an address from {@code config/cityworld_cyberpunk/billboards/videos.txt} (one a line: a URL, or a file
+ * under the game folder, and after it the clip's shape if that is not 16:9), choosing among the clips near the
+ * screen's own shape: a tall clip on a tall screen.
  */
 public final class VideoScreens {
 
@@ -84,7 +86,7 @@ public final class VideoScreens {
         if (address.isEmpty()) {
             long h = origin.asLong() * 0xC2B2AE3D27D4EB4FL;
             h ^= h >>> 31;
-            if (listed.isEmpty() || wide < 3 || Math.floorMod(h, 6) != 0)
+            if (listed.isEmpty() || wide < 2 || high < 2 || wide * high < 6 || Math.floorMod(h, 6) != 0)
                 return false;
             // one of the videos near this screen's shape: a square clip on a square screen, a wide one on a wide
             double shape = Math.log(wide / (double) high);

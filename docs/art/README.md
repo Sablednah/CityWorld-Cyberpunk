@@ -64,6 +64,10 @@ black each side (and the second as the last ten seconds of a twenty-second file)
 `videos.txt` may now end with the clip's shape (`... kessler_noodle.mp4 1:1`): a clip plays only on screens near
 its shape, and is shown whole.
 
+Four more the same night: `koi.mp4` (16:9, only shrunk to 640 by 360), `nyx_cola.mp4` (cut to the billboard in
+the shot: 320 by 480, `2:3`), `orbital.mp4` (cut to the hologram, 16:9) and `ward_eye.mp4` (the text-free first
+3.2 seconds forward then backward, with the caption drawn again: the original's had a spelling mistake).
+
 ## How each kind gets into the mod
 
 | Kind | Where it goes | Notes |
