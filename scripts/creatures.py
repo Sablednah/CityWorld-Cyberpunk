@@ -149,9 +149,11 @@ def rat_things(lang, write, assets, data):
     tex = os.path.join(assets, "textures/block")
     bars = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for i in range(16):
-        for x in (0, 3, 6, 9, 12, 15):  # the wires, and a rail top, middle and bottom
+        # the wires, five pixels apart, and a rail top and bottom (owner, 2026-12-01: "thinner bars / thicker
+        # gaps, if only so you can see the cute rats inside": they were three apart with a rail across the middle)
+        for x in (0, 5, 10, 15):
             bars.putpixel((x, i), (150, 156, 166, 255))
-        for y in (0, 8, 15):
+        for y in (0, 15):
             bars.putpixel((i, y), (112, 118, 128, 255))
     bars.save(os.path.join(tex, "rat_cage_bars.png"))
     rnd = random.Random("rat-cage")

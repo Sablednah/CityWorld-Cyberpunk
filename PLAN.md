@@ -831,6 +831,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 93 | A rat on the shoulder walked its owner about: every living thing shoves what its box touches, and a rat held at the shoulder touches its owner | Ours: a perched rat pushes nobody (one named Remy still does, on the owner's word) |
 | 94 | A screen showed the middle of its advert, as much as its shape had room for: an airship's 14 by 4 flank showed half a logo | Ours: the whole picture always: copies on a long screen, a stretch of up to a fifth, dark edges past that |
 | 95 | Farm districts had bare road (no line, no kerb) each side of some crossroads | CityWorld's own, since 5.16: a farm district removes a roundabout but left its arms marked as a ring's. Fixed there for worlds made with 7.4 |
+| 96 | Twelve one-block paintings were the middle square of a wide or tall advert, and two tall ones lost their sides at one by two | Ours: an advert hangs only at its own shape (the tall ones two by three); the equaliser painting is animated (a painting's picture is a sprite: a strip and an .mcmeta) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

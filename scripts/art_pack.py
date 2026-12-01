@@ -2,7 +2,11 @@
 """The redraw packs: the textures the owner marked on the review page, in two folders (tweak, redo), each with the
 picture enlarged, a drawing of a block that wears it, his note, and a prompt that states what the new one must keep.
 
-    python3 scripts/art_pack.py <marks dir> <sheet.json> <out dir>
+    python3 scripts/art_pack.py <marks dir> <sheet.json> <out dir> [overrides.json]
+
+overrides.json (optional): {"skip": {texture id: why}, "level": {texture id: "tweak"|"redo"},
+"references": {texture id: [picture files to send along as the style to match]}}. A texture he wrote a note on
+without choosing a mark goes in the tweak pack.
 
 <marks dir> holds one JSON a texture, as the review page's database saves them ({texture, state, note}; or wrapped
 as {data: {...}}); <sheet.json> is texture_sheet.py's output. Writes <out>/tweak, <out>/redo and a zip of each.
@@ -53,7 +57,9 @@ one) a drawing of a block that wears it. The note is what the mod's owner wants 
 """
 
 
-def main(marks_dir, sheet_path, out):
+def main(marks_dir, sheet_path, out, overrides_path=None):
+    over = json.load(open(overrides_path)) if overrides_path else {}
+    skip, levels, refs = over.get("skip", {}), over.get("level", {}), over.get("references", {})
     sheet = json.load(open(sheet_path))
     by_id = {t["id"]: t for t in sheet["textures"]}
     picked = {"tweak": [], "redo": []}
@@ -65,8 +71,11 @@ def main(marks_dir, sheet_path, out):
         note = (doc.get("note") or "").strip()
         if "variant" in note.lower():
             variants.append(tid)
-        if doc.get("state") in picked and tid in by_id:
-            picked[doc["state"]].append((by_id[tid], note))
+        state = levels.get(tid) or doc.get("state") or ("tweak" if note else "")
+        if tid in skip:
+            print("  left out:", tid, "-", skip[tid])
+        elif state in picked and tid in by_id:
+            picked[state].append((by_id[tid], note))
     for level, items in picked.items():
         folder = os.path.join(out, level)
         shutil.rmtree(folder, ignore_errors=True)
@@ -81,11 +90,18 @@ def main(marks_dir, sheet_path, out):
                 r = sheet["renders"][block]
                 Image.open(io.BytesIO(base64.b64decode(r["src"].split(",", 1)[1]))).save(
                     os.path.join(folder, name + ".context.png"))
+            shown = []
+            for k, ref in enumerate(refs.get(t["id"], [])):
+                ref_name = f"{name}.reference{k + 1}.png"
+                img_ref = Image.open(ref).convert("RGBA")
+                img_ref.resize((img_ref.width * 16, img_ref.height * 16), Image.NEAREST).save(os.path.join(folder, ref_name))
+                shown.append(ref_name)
             used = ", ".join(t["usedBy"]) + (f" and {t['more']} more" if t["more"] else "")
             rows.append(f"### `{name}.png` ({t['w']} x {t['h']}" + (f", {t['frames']} frames" if t["frames"] > 1 else "") + ")\n\n"
                         + (f"- On: {used}\n" if used else "") + f"- Kind: {RULES[t['group']]}\n"
                         + f"- **Wanted:** {note or ('a polish' if level == 'tweak' else 'a new drawing')}\n"
-                        + ("- Also draw **two more versions** of it that could sit beside it in a wall (the block picks one of the three at random).\n"
+                        + (f"- **Match the style of** {', '.join('`' + r + '`' for r in shown)} (pictures from the same family of mods, enlarged 16 times).\n" if shown else "")
+                        + ("- Also draw **two more versions** of it, named `<name>_2.png` and `<name>_3.png`, the same thing with its marks, stains or contents in other places (the game picks one of the three at random for each block).\n"
                            if t["id"] in variants else ""))
         verb, ask = (("polish", "The idea of each is right. Keep its design, its colours and where everything is, and make it better drawn: cleaner shading, a clearer shape, less noise.")
                      if level == "tweak" else
@@ -97,4 +113,4 @@ def main(marks_dir, sheet_path, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

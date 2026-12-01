@@ -1,9 +1,9 @@
 {
-  "asset_id": "cityworld_cyberpunk:ad_wire",
-  "width": 1,
-  "height": 1,
+  "asset_id": "cityworld_cyberpunk:ad_transit_2x3",
+  "width": 2,
+  "height": 3,
   "title": {
-    "text": "Wire",
+    "text": "Transit",
     "color": "yellow"
   },
   "author": {

@@ -6,6 +6,7 @@ writes their textures and models). The vent plate's Java is block/VentPlateBlock
 Every model is drawn facing north: its front toward -z, its back against a wall at +z.
 """
 import gzip
+import math
 import os
 import random
 
@@ -14,6 +15,7 @@ from PIL import Image
 import fire_escape
 
 MODID = "cityworld_cyberpunk"
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 STEEL = (122, 126, 130)
 DARK = (46, 48, 52)
 
@@ -217,7 +219,37 @@ def wall_kit(lang, write, assets, data):
     for kind in ("box_side", "vent_louvre", "fan_front", "junction_front", "vent_plate", "vent_rim", "aerial_metal",
                  "dish_face", "dish_back"):
         texture(kind).save(os.path.join(tex, kind + ".png"))
+    # the fan turns (owner, 2026-12-01: "can we have the blades animate"): four frames of its three blades behind
+    # the same grille, a twelfth of a turn apart, so the fourth runs into the first
+    still = Image.open(os.path.join(tex, "fan_front.png")).convert("RGBA")
+    strip = Image.new("RGBA", (16, 64))
+    for f in range(4):
+        frame = still.copy()
+        for y in range(16):
+            for x in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                # (the blades fill the mouth, pale on black, under the rim alone: with the grille's inner ring over
+                # them they were a few grey pixels and did not read as a fan, or as moving)
+                if 1.5 <= d < 5.4:
+                    blade = math.sin(3 * (math.atan2(y - 7.5, x - 7.5) - f * math.pi / 6)) > -0.1
+                    frame.putpixel((x, y), (132, 136, 142, 255) if blade else (18, 20, 24, 255))
+        strip.paste(frame, (0, f * 16))
+    strip.save(os.path.join(tex, "fan_front.png"))
+    write(os.path.join(tex, "fan_front.png.mcmeta"), {"animation": {"frametime": 2}})
     boxes(write, assets)
+    # ...and one fan in four is a slatted extractor, the side of Threadwork's recycler (owner: "a variant that's
+    # the same as the side of zarp's recycler block"; that mod is his own, MIT, and the picture is copied from it)
+    recycler = os.path.join(ROOT, "..", "Threadwork/src/main/resources/assets/threadwork/textures/block/recycler_side.png")
+    if os.path.exists(recycler):
+        Image.open(recycler).convert("RGBA").save(os.path.join(tex, "fan_extractor.png"))
+    if os.path.exists(os.path.join(tex, "fan_extractor.png")):
+        model(write, assets, "exhaust_fan_extractor", {"front": "fan_extractor", "side": "box_side"},
+              [el((1, 1, 9), (15, 15, 16), "side", "sewud"), el((1, 1, 9), (15, 15, 16), "front", "n")])
+        turn = {"north": 0, "east": 90, "south": 180, "west": 270}
+        write(os.path.join(assets, "blockstates/exhaust_fan.json"), {"variants": {
+            f"facing={face}": [dict({"model": f"{MODID}:block/exhaust_fan", "weight": 3}, **({"y": y} if y else {})),
+                               dict({"model": f"{MODID}:block/exhaust_fan_extractor", "weight": 1}, **({"y": y} if y else {}))]
+            for face, y in turn.items()}})
     vent_plate(lang, write, assets, data)
     # what a duct joins besides another duct
     write(os.path.join(data, MODID, "tags/block/duct_joins.json"), {"replace": False, "values": [

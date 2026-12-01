@@ -1,19 +1,50 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "cityworld_cyberpunk:block/exhaust_fan"
-    },
-    "facing=east": {
-      "model": "cityworld_cyberpunk:block/exhaust_fan",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "cityworld_cyberpunk:block/exhaust_fan",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "cityworld_cyberpunk:block/exhaust_fan",
-      "y": 270
-    }
+    "facing=north": [
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan",
+        "weight": 3
+      },
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan_extractor",
+        "weight": 1
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan_extractor",
+        "weight": 1,
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan_extractor",
+        "weight": 1,
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan",
+        "weight": 3,
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/exhaust_fan_extractor",
+        "weight": 1,
+        "y": 270
+      }
+    ]
   }
 }

@@ -45,3 +45,4 @@ art/*/sounds/*.mp3
 
 # python
 __pycache__/
+art-packs/

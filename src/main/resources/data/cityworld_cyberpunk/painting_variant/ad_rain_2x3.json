@@ -1,9 +1,9 @@
 {
-  "asset_id": "cityworld_cyberpunk:ad_ticker",
-  "width": 1,
-  "height": 1,
+  "asset_id": "cityworld_cyberpunk:ad_rain_2x3",
+  "width": 2,
+  "height": 3,
   "title": {
-    "text": "Ticker",
+    "text": "Rain",
     "color": "yellow"
   },
   "author": {

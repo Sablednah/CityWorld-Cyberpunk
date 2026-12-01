@@ -112,8 +112,13 @@ def paintings(lang, write, assets, data):
     tex = os.path.join(assets, "textures/painting")
     os.makedirs(tex, exist_ok=True)
     made = {}
-    for name, make in billboards.ADS.items():  # a still of each advertisement, its middle square
+    moving = {}
+    for name, make in billboards.ADS.items():  # a still of each SQUARE advertisement
         w, h, _ms, frames = make()
+        # (a wide or a tall one hangs only at its own shape, below: its middle square was half an advert; owner,
+        # 2026-12-01, of twelve of them: "is middle of ad")
+        if w != h:
+            continue
         fr = frames[len(frames) // 3]
         side = min(w, h)
         x0, y0 = (w - side) // 2, (h - side) // 2
@@ -165,9 +170,10 @@ def paintings(lang, write, assets, data):
         return _edge(big)
 
     # each at the shape it was drawn for: the wide screens two by one or four by two, the square and the tall ones so
+    # (the tall ones are two by three, as they were drawn: one by two cut their sides off)
     shapes = {"weather": (4, 2), "orbital": (2, 1), "sushi": (2, 1), "nosignal": (4, 2), "noodles": (2, 1),
               "ticker": (4, 2), "glitch": (2, 1), "wire": (4, 2), "sale": (2, 1), "eye": (3, 3), "equaliser": (2, 2),
-              "rain": (1, 2), "soda": (2, 3), "transit": (1, 2)}
+              "rain": (2, 3), "soda": (2, 3), "transit": (2, 3)}
     for name in billboards.ADS:
         wide, high = shapes.get(name, (2, 2))
         key = f"ad_{name}_{wide}x{high}"
@@ -180,8 +186,30 @@ def paintings(lang, write, assets, data):
             ("glyphs_2x1", lambda r: glyph(r, (60, 230, 255)), 2, 1, "Signs, Cyan")):
         made[key] = (tiled(draw, wide, high, key), title)
         sizes[key] = (wide, high)
+    # The equaliser moves (owner, 2026-12-01: "or even animation - for random equalizer"): a painting's picture is a
+    # sprite like a block's, so a strip of frames and an .mcmeta beside it animate it.
+    for key, (wide, high) in (("ad_equaliser", (1, 1)), ("ad_equaliser_2x2", (2, 2))):
+        w, h, ms, frames = billboards.ADS["equaliser"]()
+        strip = Image.new("RGBA", (wide * S, high * S * len(frames)))
+        for k, fr in enumerate(frames):
+            img = Image.new("RGBA", (w, h))
+            for y in range(h):
+                for x in range(w):
+                    img.putpixel((x, y), tuple(fr.px[y][x]) + (255,))
+            strip.paste(_edge(img.resize((wide * S, high * S), Image.NEAREST)), (0, k * high * S))
+        made[key] = (strip, made[key][1])
+        moving[key] = max(1, round(ms / 50))
+    for stale in os.listdir(tex):  # pictures this table no longer makes
+        if stale.split(".")[0] not in made:
+            os.remove(os.path.join(tex, stale))
+    variants = os.path.join(data, MODID, "painting_variant")
+    for stale in os.listdir(variants) if os.path.isdir(variants) else []:
+        if stale[:-5] not in made:
+            os.remove(os.path.join(variants, stale))
     for name, (img, title) in made.items():
         img.save(os.path.join(tex, name + ".png"))
+        if name in moving:
+            write(os.path.join(tex, name + ".png.mcmeta"), {"animation": {"frametime": moving[name]}})
         write(os.path.join(data, MODID, "painting_variant", name + ".json"),
               {"asset_id": f"{MODID}:{name}", "width": sizes[name][0], "height": sizes[name][1],
                "title": {"text": title, "color": "yellow"}, "author": {"text": "CityWorld: Cyberpunk", "color": "gray"}})
