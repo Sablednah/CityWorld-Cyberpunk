@@ -2,13 +2,22 @@
   "variants": {
     "": [
       {
-        "model": "cityworld_cyberpunk:block/grimy_tiles"
+        "model": "cityworld_cyberpunk:block/grimy_tiles__m1"
       },
       {
-        "model": "cityworld_cyberpunk:block/grimy_tiles__v2"
+        "model": "cityworld_cyberpunk:block/grimy_tiles__m2"
       },
       {
-        "model": "cityworld_cyberpunk:block/grimy_tiles__v3"
+        "model": "cityworld_cyberpunk:block/grimy_tiles__m3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/grimy_tiles__m4"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/grimy_tiles__m5"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/grimy_tiles__m6"
       }
     ]
   }

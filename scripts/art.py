@@ -17,6 +17,7 @@ A delivered picture is named as the redraw packs name them: its texture path wit
 (block__furniture__leather.png). One drawn at 16 times its size is shrunk by taking each cell's middle pixel.
 """
 import glob
+import itertools
 import json
 import os
 import re
@@ -105,6 +106,16 @@ def _textures(model, seen=None):
     return out
 
 
+def _parent(model):
+    """The first parent in a model's chain that is not this mod's own."""
+    while model.startswith(MODID + ":"):
+        path = os.path.join(ASSETS, "models", model.split(":")[1] + ".json")
+        if not os.path.exists(path):
+            return ""
+        model = json.load(open(path)).get("parent", "")
+    return model
+
+
 def apply():
     """Lay art/textures over the assets, then make every block that wears a texture with versions pick among them."""
     laid, versions = 0, {}
@@ -120,6 +131,8 @@ def apply():
         m = re.match(r"(.*)_([2-9])\.png$", rel)
         if m and os.path.exists(os.path.join(ART, m.group(1) + ".png")):
             versions.setdefault(m.group(1), []).append(m.group(1) + "_" + m.group(2))
+    for stale in glob.glob(os.path.join(ASSETS, "models", "block", "*__[vm][0-9]*.json")):
+        os.remove(stale)
     states, written = 0, set()
     for path in sorted(glob.glob(os.path.join(ASSETS, "blockstates", "*.json"))):
         state = json.load(open(path))
@@ -130,28 +143,57 @@ def apply():
             nonlocal changed
             entries = node if isinstance(node, list) else [node]
             # (a state file the scripts did not write afresh still holds the last run's versions: start from its own)
-            entries = [e for e in entries if not (isinstance(e, dict) and "__v" in str(e.get("model", "")))]
+            entries = [e for e in entries if not (isinstance(e, dict) and re.search(r"__[vm]\d+$", str(e.get("model", ""))))]
             out = []
             for e in entries:
-                out.append(e)
                 if not isinstance(e, dict) or not isinstance(e.get("model"), str):
+                    out.append(e)
                     continue
                 keys = {k: v for k, v in _textures(e["model"]).items()
                         if isinstance(v, str) and v.startswith(MODID + ":") and v.split(":")[1] in versions}
-                if not keys:
-                    continue
-                most = max(len(versions[v.split(":")[1]]) for v in keys.values())
-                for n in range(most):
-                    name = e["model"].split(":")[1] + f"__v{n + 2}"
-                    swapped = {}
-                    for k, v in keys.items():
-                        alts = versions[v.split(":")[1]]
-                        swapped[k] = f"{MODID}:{alts[n % len(alts)]}"
-                    if name not in written:  # once a model, however many states and turns name it
-                        written.add(name)
-                        _write(os.path.join(ASSETS, "models", name + ".json"), {"parent": e["model"], "textures": swapped})
-                    out.append(dict(e, model=f"{MODID}:{name}"))
-                changed = True
+                faces = {k: v for k, v in keys.items() if k != "particle"}
+                same = len(set(faces.values())) == 1 and faces
+                base = e["model"].split(":")[1]
+                made = []
+                if same and (_parent(e["model"]) == "minecraft:block/cube_all" or len(faces) >= 2):
+                    # One texture on several faces: a version to each face, so the top of a block is not its side
+                    # again (owner, 2026-12-01, of a parapet of patched sheet metal: "edge here with same panels
+                    # next to each other isn't working"). A full cube's opposite faces share a version and its
+                    # three pairs take three different ones, so no two faces that meet at an edge match; a model
+                    # with its own face names (a slab's top, bottom and side) has them dealt round those.
+                    tex = next(iter(faces.values()))
+                    all_versions = [tex] + [f"{MODID}:{v}" for v in versions[tex.split(":")[1]]]
+                    cube = _parent(e["model"]) == "minecraft:block/cube_all"
+                    groups = [("down", "up"), ("north", "south"), ("west", "east")] if cube else [(k,) for k in sorted(faces)]
+                    deals = [d for d in itertools.product(all_versions, repeat=len(groups))
+                             if len(set(d)) == min(len(groups), len(all_versions))][:6]
+                    for n, deal in enumerate(deals):
+                        name = f"{base}__m{n + 1}"
+                        textures = {face: deal[g] for g, group in enumerate(groups) for face in group}
+                        textures["particle"] = tex
+                        if name not in written:
+                            written.add(name)
+                            _write(os.path.join(ASSETS, "models", name + ".json"),
+                                   {"parent": "minecraft:block/cube" if cube else e["model"], "textures": textures})
+                        made.append(dict(e, model=f"{MODID}:{name}"))
+                elif keys:
+                    made.append(e)
+                    most = max(len(versions[v.split(":")[1]]) for v in keys.values())
+                    for n in range(most):
+                        name = f"{base}__v{n + 2}"
+                        swapped = {}
+                        for k, v in keys.items():
+                            alts = versions[v.split(":")[1]]
+                            swapped[k] = f"{MODID}:{alts[n % len(alts)]}"
+                        if name not in written:  # once a model, however many states and turns name it
+                            written.add(name)
+                            _write(os.path.join(ASSETS, "models", name + ".json"), {"parent": e["model"], "textures": swapped})
+                        made.append(dict(e, model=f"{MODID}:{name}"))
+                if made:
+                    out += made
+                    changed = True
+                else:
+                    out.append(e)
             return out if len(out) > 1 else (out[0] if out else node)
 
         if "variants" in state:

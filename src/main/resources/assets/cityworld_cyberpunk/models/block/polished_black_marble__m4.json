@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_cyberpunk:block/polished_black_marble_2",
+    "up": "cityworld_cyberpunk:block/polished_black_marble_2",
+    "north": "cityworld_cyberpunk:block/polished_black_marble_3",
+    "south": "cityworld_cyberpunk:block/polished_black_marble_3",
+    "west": "cityworld_cyberpunk:block/polished_black_marble",
+    "east": "cityworld_cyberpunk:block/polished_black_marble",
+    "particle": "cityworld_cyberpunk:block/polished_black_marble"
+  }
+}

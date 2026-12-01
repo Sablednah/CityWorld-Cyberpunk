@@ -1,0 +1,8 @@
+{
+  "parent": "cityworld_cyberpunk:block/fence/worn_sheet_fence_side",
+  "textures": {
+    "edge": "cityworld_cyberpunk:block/fence/worn_sheet_fence",
+    "pane": "cityworld_cyberpunk:block/fence/worn_sheet_fence_3",
+    "particle": "cityworld_cyberpunk:block/fence/worn_sheet_fence"
+  }
+}

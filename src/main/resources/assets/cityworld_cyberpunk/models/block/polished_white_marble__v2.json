@@ -1,6 +1,0 @@
-{
-  "parent": "cityworld_cyberpunk:block/polished_white_marble",
-  "textures": {
-    "all": "cityworld_cyberpunk:block/polished_white_marble_2"
-  }
-}

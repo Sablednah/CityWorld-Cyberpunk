@@ -2,13 +2,22 @@
   "variants": {
     "": [
       {
-        "model": "cityworld_cyberpunk:block/polished_black_marble"
+        "model": "cityworld_cyberpunk:block/polished_black_marble__m1"
       },
       {
-        "model": "cityworld_cyberpunk:block/polished_black_marble__v2"
+        "model": "cityworld_cyberpunk:block/polished_black_marble__m2"
       },
       {
-        "model": "cityworld_cyberpunk:block/polished_black_marble__v3"
+        "model": "cityworld_cyberpunk:block/polished_black_marble__m3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/polished_black_marble__m4"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/polished_black_marble__m5"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/polished_black_marble__m6"
       }
     ]
   }

@@ -2,13 +2,22 @@
   "variants": {
     "": [
       {
-        "model": "cityworld_cyberpunk:block/stained_concrete"
+        "model": "cityworld_cyberpunk:block/stained_concrete__m1"
       },
       {
-        "model": "cityworld_cyberpunk:block/stained_concrete__v2"
+        "model": "cityworld_cyberpunk:block/stained_concrete__m2"
       },
       {
-        "model": "cityworld_cyberpunk:block/stained_concrete__v3"
+        "model": "cityworld_cyberpunk:block/stained_concrete__m3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/stained_concrete__m4"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/stained_concrete__m5"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/stained_concrete__m6"
       }
     ]
   }

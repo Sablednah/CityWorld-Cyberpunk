@@ -3,13 +3,22 @@
     {
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__m1"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__v2"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__m2"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__v3"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__m3"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__m4"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__m5"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_post__m6"
         }
       ]
     },
@@ -19,13 +28,22 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m1"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__v2"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m2"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__v3"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m3"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m4"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m5"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m6"
         }
       ]
     },
@@ -35,15 +53,27 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m1",
           "y": 90
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__v2",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m2",
           "y": 90
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__v3",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m3",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m4",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m5",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side__m6",
           "y": 90
         }
       ]
@@ -54,13 +84,22 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m1"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__v2"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m2"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__v3"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m3"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m4"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m5"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m6"
         }
       ]
     },
@@ -70,15 +109,27 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m1",
           "y": 90
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__v2",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m2",
           "y": 90
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__v3",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m3",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m4",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m5",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_side_alt__m6",
           "y": 90
         }
       ]
@@ -89,13 +140,22 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m1"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__v2"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m2"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__v3"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m3"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m4"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m5"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m6"
         }
       ]
     },
@@ -105,13 +165,22 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m1"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__v2"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m2"
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__v3"
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m3"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m4"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m5"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m6"
         }
       ]
     },
@@ -121,15 +190,27 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m1",
           "y": 90
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__v2",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m2",
           "y": 90
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__v3",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m3",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m4",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m5",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside_alt__m6",
           "y": 90
         }
       ]
@@ -140,15 +221,27 @@
       },
       "apply": [
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m1",
           "y": 270
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__v2",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m2",
           "y": 270
         },
         {
-          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__v3",
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m3",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m4",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m5",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_noside__m6",
           "y": 270
         }
       ]

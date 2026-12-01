@@ -1,0 +1,9 @@
+{
+  "parent": "cityworld_cyberpunk:block/paving_slab_top",
+  "textures": {
+    "bottom": "cityworld_cyberpunk:block/paving_slabs",
+    "side": "cityworld_cyberpunk:block/paving_slabs_2",
+    "top": "cityworld_cyberpunk:block/paving_slabs_3",
+    "particle": "cityworld_cyberpunk:block/paving_slabs"
+  }
+}

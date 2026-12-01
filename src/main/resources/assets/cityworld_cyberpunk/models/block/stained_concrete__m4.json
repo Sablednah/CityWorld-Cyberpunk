@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_cyberpunk:block/stained_concrete_2",
+    "up": "cityworld_cyberpunk:block/stained_concrete_2",
+    "north": "cityworld_cyberpunk:block/stained_concrete_3",
+    "south": "cityworld_cyberpunk:block/stained_concrete_3",
+    "west": "cityworld_cyberpunk:block/stained_concrete",
+    "east": "cityworld_cyberpunk:block/stained_concrete",
+    "particle": "cityworld_cyberpunk:block/stained_concrete"
+  }
+}

@@ -2,13 +2,22 @@
   "variants": {
     "": [
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m1"
       },
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__v2"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m2"
       },
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__v3"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m4"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m5"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m6"
       }
     ]
   }

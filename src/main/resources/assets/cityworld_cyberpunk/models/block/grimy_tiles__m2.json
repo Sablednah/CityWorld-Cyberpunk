@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_cyberpunk:block/grimy_tiles",
+    "up": "cityworld_cyberpunk:block/grimy_tiles",
+    "north": "cityworld_cyberpunk:block/grimy_tiles_3",
+    "south": "cityworld_cyberpunk:block/grimy_tiles_3",
+    "west": "cityworld_cyberpunk:block/grimy_tiles_2",
+    "east": "cityworld_cyberpunk:block/grimy_tiles_2",
+    "particle": "cityworld_cyberpunk:block/grimy_tiles"
+  }
+}

@@ -2,35 +2,62 @@
   "variants": {
     "type=bottom": [
       {
-        "model": "cityworld_cyberpunk:block/paving_slab"
+        "model": "cityworld_cyberpunk:block/paving_slab__m1"
       },
       {
-        "model": "cityworld_cyberpunk:block/paving_slab__v2"
+        "model": "cityworld_cyberpunk:block/paving_slab__m2"
       },
       {
-        "model": "cityworld_cyberpunk:block/paving_slab__v3"
+        "model": "cityworld_cyberpunk:block/paving_slab__m3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab__m4"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab__m5"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab__m6"
       }
     ],
     "type=top": [
       {
-        "model": "cityworld_cyberpunk:block/paving_slab_top"
+        "model": "cityworld_cyberpunk:block/paving_slab_top__m1"
       },
       {
-        "model": "cityworld_cyberpunk:block/paving_slab_top__v2"
+        "model": "cityworld_cyberpunk:block/paving_slab_top__m2"
       },
       {
-        "model": "cityworld_cyberpunk:block/paving_slab_top__v3"
+        "model": "cityworld_cyberpunk:block/paving_slab_top__m3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab_top__m4"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab_top__m5"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab_top__m6"
       }
     ],
     "type=double": [
       {
-        "model": "cityworld_cyberpunk:block/paving_slabs"
+        "model": "cityworld_cyberpunk:block/paving_slabs__m1"
       },
       {
-        "model": "cityworld_cyberpunk:block/paving_slabs__v2"
+        "model": "cityworld_cyberpunk:block/paving_slabs__m2"
       },
       {
-        "model": "cityworld_cyberpunk:block/paving_slabs__v3"
+        "model": "cityworld_cyberpunk:block/paving_slabs__m3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs__m4"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs__m5"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs__m6"
       }
     ]
   }

@@ -442,8 +442,11 @@ CLUTTER = [
     dict(id="vent_box", name="Vent Box", box=(3, 3, 10, 13, 12, 16), light=0, own_model=True),
     dict(id="exhaust_fan", name="Exhaust Fan", box=(1, 1, 9, 15, 15, 16), light=0, own_model=True),
     dict(id="junction_box", name="Junction Box", box=(4, 0, 12, 12, 14, 16), light=0, own_model=True),
+    # whole: the whole picture on each face, squeezed to it. A crate is a little smaller than a block, and with
+    # the picture cut to the face its straps sat off-centre and its edge boards were lost (owner, 2026-12-01:
+    # "the crate lines don't line up ... full block textures on something SLIGHTLY smaller than a block").
     dict(id="crate_stack", name="Crate Stack", box=(1, 0, 1, 15, 13, 15), light=0,
-         front="crate", side="crate", top="crate"),
+         front="crate", side="crate", top="crate", whole=True),
     # the road kit's kerb: a lip in the road cell against the sidewalk (facing = toward the sidewalk), named as
     # CityWorld looks for it: <namespace>:sidewalk_step
     dict(id="sidewalk_step", name="Kerb", box=(0, 0, 0, 16, 8, 5), light=0,
@@ -716,11 +719,13 @@ def clutter(lang):
                 clutter_texture(kind).save(tex)
         x0, y0, z0, x1, y1, z1 = c["box"]
         t = lambda k: f"{MODID}:block/clutter/{c[k]}"
-        front = {"texture": "#front"}
+        uv = {"uv": [0, 0, 16, 16]} if c.get("whole") else {}
+        front = dict({"texture": "#front"}, **uv)
         element = {
             "from": [x0, y0, z0], "to": [x1, y1, z1],
-            "faces": {"north": front, "south": {"texture": "#side"}, "west": {"texture": "#side"},
-                      "east": {"texture": "#side"}, "up": {"texture": "#top"}, "down": {"texture": "#top"}},
+            "faces": {"north": front, "south": dict({"texture": "#side"}, **uv), "west": dict({"texture": "#side"}, **uv),
+                      "east": dict({"texture": "#side"}, **uv), "up": dict({"texture": "#top"}, **uv),
+                      "down": dict({"texture": "#top"}, **uv)},
         }
         elements = [element]
         if c.get("glow_front"):  # the lit front as its own full-bright element, a hair proud of the box

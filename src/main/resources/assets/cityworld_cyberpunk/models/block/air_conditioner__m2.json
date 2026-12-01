@@ -1,0 +1,8 @@
+{
+  "parent": "cityworld_cyberpunk:block/air_conditioner",
+  "textures": {
+    "side": "cityworld_cyberpunk:block/clutter/ac_side",
+    "top": "cityworld_cyberpunk:block/clutter/ac_side_3",
+    "particle": "cityworld_cyberpunk:block/clutter/ac_side"
+  }
+}
