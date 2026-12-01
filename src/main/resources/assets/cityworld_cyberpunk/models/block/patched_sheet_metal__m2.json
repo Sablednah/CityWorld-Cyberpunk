@@ -3,10 +3,10 @@
   "textures": {
     "down": "cityworld_cyberpunk:block/patched_sheet_metal",
     "up": "cityworld_cyberpunk:block/patched_sheet_metal",
-    "north": "cityworld_cyberpunk:block/patched_sheet_metal_3",
-    "south": "cityworld_cyberpunk:block/patched_sheet_metal_3",
-    "west": "cityworld_cyberpunk:block/patched_sheet_metal_2",
-    "east": "cityworld_cyberpunk:block/patched_sheet_metal_2",
+    "north": "cityworld_cyberpunk:block/patched_sheet_metal_2",
+    "south": "cityworld_cyberpunk:block/patched_sheet_metal_2",
+    "west": "cityworld_cyberpunk:block/patched_sheet_metal_4",
+    "east": "cityworld_cyberpunk:block/patched_sheet_metal_4",
     "particle": "cityworld_cyberpunk:block/patched_sheet_metal"
   }
 }

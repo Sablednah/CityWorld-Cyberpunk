@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_cyberpunk:block/patched_sheet_metal_4",
+    "up": "cityworld_cyberpunk:block/patched_sheet_metal_4",
+    "north": "cityworld_cyberpunk:block/patched_sheet_metal_4",
+    "south": "cityworld_cyberpunk:block/patched_sheet_metal_4",
+    "west": "cityworld_cyberpunk:block/patched_sheet_metal_4",
+    "east": "cityworld_cyberpunk:block/patched_sheet_metal_4",
+    "particle": "cityworld_cyberpunk:block/patched_sheet_metal"
+  }
+}

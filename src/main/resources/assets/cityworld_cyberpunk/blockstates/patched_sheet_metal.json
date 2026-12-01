@@ -2,22 +2,140 @@
   "variants": {
     "": [
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m1"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m1",
+        "weight": 10
       },
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m2"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m2",
+        "weight": 11
       },
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m3"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m3",
+        "weight": 10
       },
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m4"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m4",
+        "weight": 11
       },
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m5"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m5",
+        "weight": 11
       },
       {
-        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m6"
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m6",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m7",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m8",
+        "weight": 10
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m9",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m10",
+        "weight": 10
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m11",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m12",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m13",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m14",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m15",
+        "weight": 10
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m16",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m17",
+        "weight": 10
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m18",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m19",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m20",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m21",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m22",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m23",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m24",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m25",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m26",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m27",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m28",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m29",
+        "weight": 11
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m30",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m31",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m32",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m33",
+        "weight": 12
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__m34",
+        "weight": 13
       }
     ]
   }

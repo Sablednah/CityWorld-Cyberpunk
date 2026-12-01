@@ -20,6 +20,7 @@ A delivered picture is named as the redraw packs name them: its texture path wit
 import glob
 import itertools
 import json
+import math
 import os
 import re
 import shutil
@@ -31,6 +32,10 @@ MODID = "cityworld_cyberpunk"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ASSETS = os.path.join(ROOT, "src/main/resources/assets", MODID)
 ART = os.path.join(ROOT, "art", "textures")
+# art/weights.json: {texture id: {"weight": n, "repeats": true}} for a version that should show more often than its
+# fellows (weight; 1 when not given) and may be on two faces that meet (repeats: a sheet with no patch on it).
+_WEIGHTS_FILE = os.path.join(ROOT, "art", "weights.json")
+WEIGHTS = json.load(open(_WEIGHTS_FILE)) if os.path.exists(_WEIGHTS_FILE) else {}
 
 
 def _recolour(img, change):
@@ -133,6 +138,35 @@ def _textures(model, seen=None):
     return out
 
 
+def _deals(all_versions, n):
+    """Ways to give `n` faces (or pairs of faces) a version each, and how often each should be picked. With no
+    weights: every way that gives each a different version, six at most. With weights: every way in which no
+    version but a `repeats` one is used twice, weighted so that a face shows each version in proportion to its
+    weight (a repeating version would otherwise show more than its share: it alone may fill a second face)."""
+    info = lambda v: WEIGHTS.get(v.split(":")[1], {})
+    if not any(info(v) for v in all_versions):
+        return [(d, None) for d in itertools.product(all_versions, repeat=n)
+                if len(set(d)) == min(n, len(all_versions))][:6]
+    repeats = {v for v in all_versions if info(v).get("repeats")}
+    deals = [d for d in itertools.product(all_versions, repeat=n)
+             if len([v for v in d if v not in repeats]) == len({v for v in d if v not in repeats})]
+    want = {v: info(v).get("weight", 1) for v in all_versions}
+    share = sum(want[v] for v in repeats) / sum(want.values())
+
+    def weigh(f):
+        return [math.prod(want[v] * (f if v in repeats else 1) for v in d) for d in deals]
+
+    lo, hi = 0.01, 100.0
+    for _ in range(60):  # the factor at which a face shows a repeating version its due share of the time
+        f = (lo * hi) ** 0.5
+        w = weigh(f)
+        got = sum(x for d, x in zip(deals, w) if d[0] in repeats) / sum(w)
+        lo, hi = (f, hi) if got < share else (lo, f)
+    w = weigh((lo * hi) ** 0.5)
+    least = min(w)
+    return [(d, max(1, round(x / least * 10))) for d, x in zip(deals, w)]
+
+
 def _parent(model):
     """The first parent in a model's chain that is not this mod's own."""
     while model.startswith(MODID + ":"):
@@ -196,9 +230,7 @@ def apply():
                     all_versions = [tex] + [f"{MODID}:{v}" for v in versions[tex.split(":")[1]]]
                     cube = _parent(e["model"]) == "minecraft:block/cube_all"
                     groups = [("down", "up"), ("north", "south"), ("west", "east")] if cube else [(k,) for k in sorted(faces)]
-                    deals = [d for d in itertools.product(all_versions, repeat=len(groups))
-                             if len(set(d)) == min(len(groups), len(all_versions))][:6]
-                    for n, deal in enumerate(deals):
+                    for n, (deal, weight) in enumerate(_deals(all_versions, len(groups))):
                         name = f"{base}__m{n + 1}"
                         textures = {face: deal[g] for g, group in enumerate(groups) for face in group}
                         textures["particle"] = tex
@@ -206,7 +238,7 @@ def apply():
                             written.add(name)
                             _write(os.path.join(ASSETS, "models", name + ".json"),
                                    {"parent": "minecraft:block/cube" if cube else e["model"], "textures": textures})
-                        made.append(dict(e, model=f"{MODID}:{name}"))
+                        made.append(dict(e, model=f"{MODID}:{name}", **({"weight": weight} if weight else {})))
                 elif keys:
                     made.append(e)
                     most = max(len(versions[v.split(":")[1]]) for v in keys.values())
@@ -245,7 +277,8 @@ def unframe(tids):
     remove the 1px tonal borders ... still there ... just so they merge ... and the cracks in marble continue to
     edge".) Each version of a texture is done with it."""
     for tid in tids:
-        for path in [os.path.join(ART, tid + ".png")] + sorted(glob.glob(os.path.join(ART, tid + "_[2-9].png"))):
+        versions = [] if re.search(r"_[2-9]$", tid) else sorted(glob.glob(os.path.join(ART, tid + "_[2-9].png")))
+        for path in [os.path.join(ART, tid + ".png")] + versions:
             img = Image.open(path).convert("RGBA")
             w, h = img.size
             out = img.copy()
@@ -257,8 +290,43 @@ def unframe(tids):
             print("  unframed", os.path.relpath(path, ART))
 
 
+def streaks(tid, count, tone, seed):
+    """Drip streaks down a picture in art/textures: `count` of them, each a column one pixel wide and four to nine
+    long, starting anywhere in the upper two thirds, strongest at its head and fading down; `tone` is the colour
+    it stains toward ("dark", or r,g,b). (Owner, 2026-12-01, of the concretes as redrawn: "good but it's cleaned
+    off some of the grime - can you take that - and put some more streak lines in on some".)"""
+    import random
+    path = os.path.join(ART, tid + ".png")
+    img = Image.open(path).convert("RGBA")
+    rnd = random.Random(f"{tid}-{seed}")
+    stain = None if tone == "dark" else tuple(int(v) for v in tone.split(","))
+    used = set()
+    for _ in range(count):
+        for _try in range(20):
+            x = rnd.randrange(1, img.width - 1)
+            if not ({x - 1, x, x + 1} & used):
+                break
+        used.add(x)
+        y0, length = rnd.randrange(0, 10), rnd.randint(4, 9)
+        for k in range(length):
+            y = y0 + k
+            if y >= img.height:
+                break
+            strength = (0.30 if stain else 0.20) * (1 - 0.7 * k / length)
+            r, g, b, a = img.getpixel((x, y))
+            if stain:
+                r, g, b = (round(c + (t - c) * strength) for c, t in zip((r, g, b), stain))
+            else:
+                r, g, b = (round(c * (1 - strength)) for c in (r, g, b))
+            img.putpixel((x, y), (r, g, b, a))
+    img.save(path)
+    print(f"  {count} streaks on {tid}")
+
+
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["unframe"]:
+    if sys.argv[1:2] == ["streaks"]:
+        streaks(sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else "1")
+    elif sys.argv[1:2] == ["unframe"]:
         unframe(sys.argv[2:])
     elif sys.argv[1:2] == ["import"]:
         import_folder(sys.argv[2])
