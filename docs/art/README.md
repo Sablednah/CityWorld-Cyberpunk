@@ -27,6 +27,18 @@ Second batch, 2026-12-01 (the tweak pack): all 32, with the two extra versions o
 marbles, concretes, tiles and paving, the fences, the stall's and kiosk's goods, vending machines, screens, bins
 and boxes. With the first batch, 29 textures have versions, on 33 block states.
 
+Then, the same day, by hand and by `art.py`:
+
+- `art.py unframe`: the one-pixel frames off black, white and green marble and patched sheet metal (the artist's
+  second try left them on). Each edge pixel is the pixel inside it, so veins run to the edge.
+- A fourth patched sheet metal with no patch (`_4`), at twice the odds and allowed on faces that meet
+  (`art/weights.json`).
+- Grimy and stained concrete redrawn without banding, and `art.py streaks` added three, five and one streaks to
+  the three versions of each.
+- The leather rolled two right and four down so its seams cross in the middle; black leather and red plastic are
+  recolours of the drawn pictures (`art.py` `DERIVED`).
+- Where a texture with versions is on several faces of a block, each face takes a different one.
+
 ## How each kind gets into the mod
 
 | Kind | Where it goes | Notes |
