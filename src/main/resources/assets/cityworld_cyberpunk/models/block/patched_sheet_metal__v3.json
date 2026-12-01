@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/patched_sheet_metal",
+  "textures": {
+    "all": "cityworld_cyberpunk:block/patched_sheet_metal_3"
+  }
+}

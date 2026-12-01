@@ -1603,6 +1603,9 @@ public final class CyberBlocks {{
 '''
     write(os.path.join(ROOT, "src/main/java", PKG, "CyberBlocks.java"), java)
     print(f"{len(BLOCKS)} blocks, {len(SIGN_COLOURS)} signs and {len(CLUTTER)} clutter pieces written")
+    # last of all: the pictures someone drew, over the placeholders drawn above (scripts/art.py)
+    import art
+    art.apply()
 
 
 if __name__ == "__main__":

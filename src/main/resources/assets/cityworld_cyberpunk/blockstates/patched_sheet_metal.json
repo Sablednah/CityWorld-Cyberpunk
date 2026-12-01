@@ -1,7 +1,15 @@
 {
   "variants": {
-    "": {
-      "model": "cityworld_cyberpunk:block/patched_sheet_metal"
-    }
+    "": [
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/patched_sheet_metal__v3"
+      }
+    ]
   }
 }

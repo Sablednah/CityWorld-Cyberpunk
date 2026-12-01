@@ -11,6 +11,18 @@ is the hand-over to whoever draws the real ones.
 - **Briefs for new art**: `brief-billboards.md`, `brief-neon-signs.md`, `brief-paintings.md`, `brief-videos.md`.
   Each is written to be handed over whole.
 
+## Art that comes back
+
+`python3 scripts/art.py import <folder>` copies delivered pictures into `art/textures/` (named as the packs name
+them: the texture's path with `__` for `/`; one drawn at 16 times its size is shrunk). `gen_blocks.py` lays
+everything in `art/textures/` over the placeholders at the end of every run, so drawn art survives regeneration.
+A picture beside its base named `<name>_2.png`, `<name>_3.png` is another version of it: every block that wears
+the base then picks one of the versions by its place.
+
+First batch, 2026-12-01 (the redo pack): worn fabric and patched sheet metal in three versions each, leather,
+the circuit and visor paintings at both sizes, the rat spawn egg and the rat tube (those two came as one sheet on
+a finer grid than 16 pixels, about 19 by 23 and 23 by 22, so they sit on 32-pixel icons at their own size).
+
 ## How each kind gets into the mod
 
 | Kind | Where it goes | Notes |

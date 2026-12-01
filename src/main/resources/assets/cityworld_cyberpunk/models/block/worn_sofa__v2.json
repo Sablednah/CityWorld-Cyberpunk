@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_cyberpunk:block/worn_sofa",
+  "textures": {
+    "fabric_worn": "cityworld_cyberpunk:block/furniture/fabric_worn_2",
+    "particle": "cityworld_cyberpunk:block/furniture/fabric_worn_2"
+  }
+}
