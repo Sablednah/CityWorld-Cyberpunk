@@ -28,14 +28,17 @@ FURNITURE = [
     # kind: "seat" and "sofa" are sat on by using them (seat: how high, in sixteenths); a sofa turns corners;
     # "storage" opens and holds three rows (owner, 2026-11-27)
     dict(id="plastic_chair", name="Plastic Chair", box=(3, 0, 3, 13, 9.5, 13), light=0, own_model=True, kind="seat", seat=9.5),
+    dict(id="red_plastic_chair", name="Red Plastic Chair", box=(3, 0, 3, 13, 9.5, 13), light=0, own_model=True, kind="seat", seat=9.5),
     dict(id="folding_table", name="Folding Table", box=(0, 0, 0, 16, 16, 16), light=0, own_model=True),
     dict(id="worn_sofa", name="Worn Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True, kind="sofa", seat=8),
     dict(id="metal_desk", name="Steel Desk", box=(0, 0, 1, 16, 16, 15), light=0, own_model=True),
     dict(id="metal_locker", name="Dented Locker", box=(1, 0, 4, 15, 16, 16), light=0, own_model=True, kind="storage"),
     dict(id="old_tv", name="Old Television", box=(2.5, 0, 4, 13.5, 9, 13), light=6, own_model=True),
     dict(id="office_chair", name="Office Chair", box=(3.5, 0, 3.5, 12.5, 9, 12.5), light=0, own_model=True, kind="seat", seat=9),
+    dict(id="black_office_chair", name="Black Office Chair", box=(3.5, 0, 3.5, 12.5, 9, 12.5), light=0, own_model=True, kind="seat", seat=9),
     dict(id="glass_table", name="Glass Table", box=(0, 0, 0, 16, 16, 16), light=0, own_model=True),
     dict(id="leather_sofa", name="Leather Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True, kind="sofa", seat=8),
+    dict(id="black_leather_sofa", name="Black Leather Sofa", box=(0, 0, 2, 16, 8, 15), light=0, own_model=True, kind="sofa", seat=8),
     dict(id="executive_desk", name="Executive Desk", box=(0, 0, 1, 16, 16, 15), light=0, own_model=True),
     dict(id="sleek_cabinet", name="Composite Cabinet", box=(0, 0, 3, 16, 16, 16), light=0, own_model=True, kind="storage"),
     dict(id="grey_cabinet", name="Grey Composite Cabinet", box=(0, 0, 3, 16, 16, 16), light=0, own_model=True, kind="storage"),
@@ -54,7 +57,7 @@ FURNITURE = [
 # CityWorld's pools, by tier: role -> pieces. "#..." keeps CityWorld's own pool in the mix (a tag may name a tag).
 FURNITURE_POOLS = {
     "worn": {
-        "furniture/chair": ["plastic_chair"],
+        "furniture/chair": ["plastic_chair", "red_plastic_chair"],
         "furniture/table": ["folding_table"],
         "furniture/sofa": ["worn_sofa"],
         "furniture/desk": ["metal_desk"],
@@ -68,9 +71,9 @@ FURNITURE_POOLS = {
         "decor/wall": ["#cityworld:decor/wall"],
     },
     "sleek": {
-        "furniture/chair": ["office_chair"],
+        "furniture/chair": ["office_chair", "black_office_chair"],
         "furniture/table": ["glass_table"],
-        "furniture/sofa": ["leather_sofa"],
+        "furniture/sofa": ["leather_sofa", "black_leather_sofa"],
         "furniture/desk": ["executive_desk"],
         "furniture/cabinet": ["sleek_cabinet", "grey_cabinet", "dark_cabinet"],
         "furniture/drawer": ["sleek_cabinet", "grey_cabinet", "dark_cabinet"],
@@ -99,6 +102,13 @@ def mix(a, b, t):
 
 
 def texture(kind):
+    import art
+    if "block/furniture/" + kind in art.DERIVED:
+        return art.derived("block/furniture/" + kind, texture(art.DERIVED["block/furniture/" + kind][0].split("/")[-1]))
+    return _texture(kind)
+
+
+def _texture(kind):
     rnd = random.Random("furniture-" + kind)
     if kind == "keyboard":  # 64 to the block: a key is a sixteenth of one ("keyboard's buttons are chunky")
         img = Image.new("RGBA", (64, 64), (38, 38, 42, 255))
@@ -209,8 +219,10 @@ def texture(kind):
                 put(x, y, (96, 98, 104))
     elif kind == "black_gloss":
         fill((18, 18, 22), 2)
-        for i in range(16):  # one streak of reflection
-            put(i, max(0, 15 - i - 1), (44, 46, 56))
+        # one streak of reflection, faint (owner, 2026-12-01, of the executive desk: "can we darken the grey
+        # stripe": at 44, 46, 56 it read as a painted line across the top)
+        for i in range(16):
+            put(i, max(0, 15 - i - 1), (27, 28, 34))
         frame((8, 8, 10))
     elif kind == "chrome":
         for y in range(16):
@@ -301,9 +313,11 @@ def texture(kind):
     return img
 
 
-def box(b, tex, glow=False, faces=S6, uv=None, **named):
-    """An element with one texture on every face (or on `faces`), and others by face name: north="#screen"."""
-    out = {f: {"texture": named.get(f, tex)} for f in faces}
+def box(b, tex, glow=False, faces=S6, uv=None, whole=False, **named):
+    """An element with one texture on every face (or on `faces`), and others by face name: north="#screen".
+    `whole`: the whole picture on each face, squeezed to it (a cushion's seams then sit in its middle, whatever
+    its size: cut to the face, a seat thirteen deep had its cross off to one side)."""
+    out = {f: dict({"texture": named.get(f, tex)}, **({"uv": [0, 0, 16, 16]} if whole else {})) for f in faces}
     for f, t in named.items():
         out[f] = {"texture": t}
     if uv:
@@ -329,9 +343,10 @@ def legs(tex, y1, inset=1, w=1.0):
 
 def models():
     m = {}
-    m["plastic_chair"] = (["plastic", "steel_worn"], None,
-                          [box((x, 0, z, x + 1, 8, z + 1), "#steel_worn") for x in (3, 12) for z in (3, 12)]
-                          + [box((3, 8, 3, 13, 9.5, 13), "#plastic"), box((3, 9.5, 12, 13, 18, 13), "#plastic")])
+    for bid, plastic in (("plastic_chair", "plastic"), ("red_plastic_chair", "plastic_red")):
+        m[bid] = ([plastic, "steel_worn"], None,
+                  [box((x, 0, z, x + 1, 8, z + 1), "#steel_worn") for x in (3, 12) for z in (3, 12)]
+                  + [box((3, 8, 3, 13, 9.5, 13), "#" + plastic), box((3, 9.5, 12, 13, 18, 13), "#" + plastic)])
     m["folding_table"] = (["laminate", "steel_worn"], None,
                           # (a brace between each pair of legs and a stretcher joining the two: the one bar
                           # it had ran down the middle and met nothing)
@@ -340,24 +355,29 @@ def models():
                                                        box((2, 6, 7.5, 14, 7, 8.5), "#steel_worn"),
                                                        box((0, 14.5, 0, 16, 16, 16), "#laminate")])
     for bid, cloth, under, feet, high in (("worn_sofa", "fabric_worn", "crate_dark", None, 15),
-                                           ("leather_sofa", "leather", "chrome", [(1, 3), (14, 3), (1, 13), (14, 13)], 14)):
+                                           ("leather_sofa", "leather", "chrome", [(1, 3), (14, 3), (1, 13), (14, 13)], 14),
+                                           ("black_leather_sofa", "leather_black", "chrome",
+                                            [(1, 3), (14, 3), (1, 13), (14, 13)], 14)):
+        # leather is quilted: the whole picture on each cushion, its seams in the cushion's middle
+        quilt = cloth.startswith("leather")
+        cushion = lambda b, t: box(b, t, whole=quilt)
         # straight, and turning a corner (block/SofaBlock): "left" is the side the front turns to clockwise (east,
         # for this model's north-facing front): an inner corner has a second back along that side, an outer corner
         # no back but a post at the far one
         for shape in ("", "_inner_left", "_inner_right", "_outer_left", "_outer_right"):
             base = ([box((x, 0, z, x + 1, 2, z + 1), "#" + under) for x, z in feet] if feet
                     else [box((0, 0, 2, 16, 2, 15), "#" + under)])
-            parts = base + [box((0, 2, 2, 16, 6, 15), "#" + cloth)]
+            parts = base + [cushion((0, 2, 2, 16, 6, 15), "#" + cloth)]
             east = shape.endswith("left")
             if shape.startswith("_inner"):
-                parts += [box((0, 6, 12, 16, high, 15), "#" + cloth),
-                          box((13, 6, 2, 16, high, 12), "#" + cloth) if east else box((0, 6, 2, 3, high, 12), "#" + cloth),
-                          box((0.5, 6, 2, 13, 8, 12), "#" + cloth) if east else box((3, 6, 2, 15.5, 8, 12), "#" + cloth)]
+                parts += [cushion((0, 6, 12, 16, high, 15), "#" + cloth),
+                          cushion((13, 6, 2, 16, high, 12), "#" + cloth) if east else cushion((0, 6, 2, 3, high, 12), "#" + cloth),
+                          cushion((0.5, 6, 2, 13, 8, 12), "#" + cloth) if east else cushion((3, 6, 2, 15.5, 8, 12), "#" + cloth)]
             elif shape.startswith("_outer"):
-                parts += [box((0, 6, 12, 3, high, 15), "#" + cloth) if east else box((13, 6, 12, 16, high, 15), "#" + cloth),
-                          box((0.5, 6, 2, 15.5, 8, 15), "#" + cloth)]
+                parts += [cushion((0, 6, 12, 3, high, 15), "#" + cloth) if east else cushion((13, 6, 12, 16, high, 15), "#" + cloth),
+                          cushion((0.5, 6, 2, 15.5, 8, 15), "#" + cloth)]
             else:
-                parts += [box((0.5, 6, 2, 15.5, 8, 12), "#" + cloth), box((0, 6, 12, 16, high, 15), "#" + cloth)]
+                parts += [cushion((0.5, 6, 2, 15.5, 8, 12), "#" + cloth), cushion((0, 6, 12, 16, high, 15), "#" + cloth)]
             m[bid + shape] = ([cloth, under], None, parts)
     # a desk's top is the top of its cell, so what stands on it (in the cell above) stands ON it
     m["metal_desk"] = (["steel_worn"], None,
@@ -397,11 +417,12 @@ def models():
                       screen((2, 9.5, 3.9, 7.5, 15.5, 4), "#screen_tv", (0, 0, 16, 16)),
                       box((8.5, 9, 4.5, 14.5, 15, 12), "#beige"),
                       screen((9, 9.5, 4.4, 14, 14.5, 4.5), "#crt_screen", (1, 1, 15, 15))])
-    m["office_chair"] = (["leather", "chrome", "black_gloss"], None,
-                         [box((3, 0, 7.5, 13, 1, 8.5), "#black_gloss"), box((7.5, 0, 3, 8.5, 1, 13), "#black_gloss"),
-                          box((7.25, 1, 7.25, 8.75, 7, 8.75), "#chrome"), box((3.5, 7, 3.5, 12.5, 9, 12.5), "#leather"),
-                          box((4, 9.5, 11.5, 12, 19, 13), "#leather"), box((7.5, 9, 12.2, 8.5, 10, 13.2), "#chrome"),
-                          box((2.5, 9, 5, 3.5, 12, 11), "#black_gloss"), box((12.5, 9, 5, 13.5, 12, 11), "#black_gloss")])
+    for bid, hide in (("office_chair", "leather"), ("black_office_chair", "leather_black")):
+        m[bid] = ([hide, "chrome", "black_gloss"], None,
+                  [box((3, 0, 7.5, 13, 1, 8.5), "#black_gloss"), box((7.5, 0, 3, 8.5, 1, 13), "#black_gloss"),
+                   box((7.25, 1, 7.25, 8.75, 7, 8.75), "#chrome"), box((3.5, 7, 3.5, 12.5, 9, 12.5), "#" + hide, whole=True),
+                   box((4, 9.5, 11.5, 12, 19, 13), "#" + hide, whole=True), box((7.5, 9, 12.2, 8.5, 10, 13.2), "#chrome"),
+                   box((2.5, 9, 5, 3.5, 12, 11), "#black_gloss"), box((12.5, 9, 5, 13.5, 12, 11), "#black_gloss")])
     m["glass_table"] = (["glass_top", "chrome"], "minecraft:translucent",
                         legs("#chrome", 15) + [box((1, 14, 1.2, 15, 15, 1.8), "#chrome"),
                                                box((1, 14, 14.2, 15, 15, 14.8), "#chrome"),

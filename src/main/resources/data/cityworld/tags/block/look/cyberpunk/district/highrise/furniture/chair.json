@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "cityworld_cyberpunk:office_chair"
+    "cityworld_cyberpunk:office_chair",
+    "cityworld_cyberpunk:black_office_chair"
   ]
 }

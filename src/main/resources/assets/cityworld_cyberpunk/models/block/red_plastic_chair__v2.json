@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/red_plastic_chair",
+  "textures": {
+    "steel_worn": "cityworld_cyberpunk:block/furniture/steel_worn_2"
+  }
+}

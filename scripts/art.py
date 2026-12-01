@@ -32,6 +32,32 @@ ASSETS = os.path.join(ROOT, "src/main/resources/assets", MODID)
 ART = os.path.join(ROOT, "art", "textures")
 
 
+def _recolour(img, change):
+    """Every pixel's hue, saturation and value through `change`; its alpha kept."""
+    import colorsys
+    out = img.convert("RGBA").copy()
+    for y in range(out.height):
+        for x in range(out.width):
+            r, g, b, a = out.getpixel((x, y))
+            h, s, v = change(*colorsys.rgb_to_hsv(r / 255, g / 255, b / 255))
+            r, g, b = colorsys.hsv_to_rgb(h, min(1, s), min(1, v))
+            out.putpixel((x, y), (round(r * 255), round(g * 255), round(b * 255), a))
+    return out
+
+
+# A texture that is another in a different colour (owner, 2026-12-01: "a black leather version with same texture -
+# just darkened ... the plastic chair - a red version - same texture pattern just shift colour to red"): made from
+# the picture as it stands after art/ is laid, so a redrawn leather is a redrawn black leather too.
+DERIVED = {
+    "block/furniture/leather_black": ("block/furniture/leather", lambda h, s, v: (h, s * 0.45, v * 0.42)),
+    "block/furniture/plastic_red": ("block/furniture/plastic", lambda h, s, v: (0.005, s * 1.05, v * 0.86)),
+}
+
+
+def derived(tid, base_img):
+    return _recolour(base_img, DERIVED[tid][1])
+
+
 def _write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -131,6 +157,10 @@ def apply():
         m = re.match(r"(.*)_([2-9])\.png$", rel)
         if m and os.path.exists(os.path.join(ART, m.group(1) + ".png")):
             versions.setdefault(m.group(1), []).append(m.group(1) + "_" + m.group(2))
+    for tid, (base, _change) in DERIVED.items():
+        src = os.path.join(ASSETS, "textures", base + ".png")
+        if os.path.exists(src):
+            derived(tid, Image.open(src)).save(os.path.join(ASSETS, "textures", tid + ".png"))
     for stale in glob.glob(os.path.join(ASSETS, "models", "block", "*__[vm][0-9]*.json")):
         os.remove(stale)
     states, written = 0, set()

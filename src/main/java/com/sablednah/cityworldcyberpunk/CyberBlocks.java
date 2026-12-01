@@ -229,14 +229,17 @@ public final class CyberBlocks {
         clutter("warning_light", 7, 5, 0, 5, 11, 10, 11);
         seat("kiosk_stool", 0, 10, 4, 0, 4, 12, 10, 12);
         seat("plastic_chair", 0, 9.5, 3, 0, 3, 13, 9.5, 13);
+        seat("red_plastic_chair", 0, 9.5, 3, 0, 3, 13, 9.5, 13);
         clutter("folding_table", 0, 0, 0, 0, 16, 16, 16);
         sofa("worn_sofa", 0, 8, 0, 0, 2, 16, 8, 15);
         clutter("metal_desk", 0, 0, 0, 1, 16, 16, 15);
         storage("metal_locker", 0, 1, 0, 4, 15, 16, 16);
         clutter("old_tv", 6, 2.5, 0, 4, 13.5, 9, 13);
         seat("office_chair", 0, 9, 3.5, 0, 3.5, 12.5, 9, 12.5);
+        seat("black_office_chair", 0, 9, 3.5, 0, 3.5, 12.5, 9, 12.5);
         clutter("glass_table", 0, 0, 0, 0, 16, 16, 16);
         sofa("leather_sofa", 0, 8, 0, 0, 2, 16, 8, 15);
+        sofa("black_leather_sofa", 0, 8, 0, 0, 2, 16, 8, 15);
         clutter("executive_desk", 0, 0, 0, 1, 16, 16, 15);
         storage("sleek_cabinet", 0, 0, 0, 3, 16, 16, 16);
         storage("grey_cabinet", 0, 0, 0, 3, 16, 16, 16);
