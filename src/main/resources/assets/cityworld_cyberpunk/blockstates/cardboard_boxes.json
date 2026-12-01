@@ -1,364 +1,1276 @@
 {
   "variants": {
-    "boxes=1,crumpled=false,rotation=0": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0"
-    },
-    "boxes=1,crumpled=false,rotation=1": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1"
-    },
-    "boxes=1,crumpled=false,rotation=2": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2"
-    },
-    "boxes=1,crumpled=false,rotation=3": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3",
-      "y": 90
-    },
-    "boxes=1,crumpled=false,rotation=4": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0",
-      "y": 90
-    },
-    "boxes=1,crumpled=false,rotation=5": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1",
-      "y": 90
-    },
-    "boxes=1,crumpled=false,rotation=6": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2",
-      "y": 90
-    },
-    "boxes=1,crumpled=false,rotation=7": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3",
-      "y": 180
-    },
-    "boxes=1,crumpled=false,rotation=8": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0",
-      "y": 180
-    },
-    "boxes=1,crumpled=false,rotation=9": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1",
-      "y": 180
-    },
-    "boxes=1,crumpled=false,rotation=10": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2",
-      "y": 180
-    },
-    "boxes=1,crumpled=false,rotation=11": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3",
-      "y": 270
-    },
-    "boxes=1,crumpled=false,rotation=12": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0",
-      "y": 270
-    },
-    "boxes=1,crumpled=false,rotation=13": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1",
-      "y": 270
-    },
-    "boxes=1,crumpled=false,rotation=14": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2",
-      "y": 270
-    },
-    "boxes=1,crumpled=false,rotation=15": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3"
-    },
-    "boxes=1,crumpled=true,rotation=0": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0"
-    },
-    "boxes=1,crumpled=true,rotation=1": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1"
-    },
-    "boxes=1,crumpled=true,rotation=2": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2"
-    },
-    "boxes=1,crumpled=true,rotation=3": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3",
-      "y": 90
-    },
-    "boxes=1,crumpled=true,rotation=4": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0",
-      "y": 90
-    },
-    "boxes=1,crumpled=true,rotation=5": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1",
-      "y": 90
-    },
-    "boxes=1,crumpled=true,rotation=6": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2",
-      "y": 90
-    },
-    "boxes=1,crumpled=true,rotation=7": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3",
-      "y": 180
-    },
-    "boxes=1,crumpled=true,rotation=8": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0",
-      "y": 180
-    },
-    "boxes=1,crumpled=true,rotation=9": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1",
-      "y": 180
-    },
-    "boxes=1,crumpled=true,rotation=10": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2",
-      "y": 180
-    },
-    "boxes=1,crumpled=true,rotation=11": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3",
-      "y": 270
-    },
-    "boxes=1,crumpled=true,rotation=12": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0",
-      "y": 270
-    },
-    "boxes=1,crumpled=true,rotation=13": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1",
-      "y": 270
-    },
-    "boxes=1,crumpled=true,rotation=14": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2",
-      "y": 270
-    },
-    "boxes=1,crumpled=true,rotation=15": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3"
-    },
-    "boxes=2,crumpled=false,rotation=0": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0"
-    },
-    "boxes=2,crumpled=false,rotation=1": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1"
-    },
-    "boxes=2,crumpled=false,rotation=2": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2"
-    },
-    "boxes=2,crumpled=false,rotation=3": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3",
-      "y": 90
-    },
-    "boxes=2,crumpled=false,rotation=4": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0",
-      "y": 90
-    },
-    "boxes=2,crumpled=false,rotation=5": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1",
-      "y": 90
-    },
-    "boxes=2,crumpled=false,rotation=6": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2",
-      "y": 90
-    },
-    "boxes=2,crumpled=false,rotation=7": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3",
-      "y": 180
-    },
-    "boxes=2,crumpled=false,rotation=8": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0",
-      "y": 180
-    },
-    "boxes=2,crumpled=false,rotation=9": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1",
-      "y": 180
-    },
-    "boxes=2,crumpled=false,rotation=10": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2",
-      "y": 180
-    },
-    "boxes=2,crumpled=false,rotation=11": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3",
-      "y": 270
-    },
-    "boxes=2,crumpled=false,rotation=12": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0",
-      "y": 270
-    },
-    "boxes=2,crumpled=false,rotation=13": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1",
-      "y": 270
-    },
-    "boxes=2,crumpled=false,rotation=14": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2",
-      "y": 270
-    },
-    "boxes=2,crumpled=false,rotation=15": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3"
-    },
-    "boxes=2,crumpled=true,rotation=0": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0"
-    },
-    "boxes=2,crumpled=true,rotation=1": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1"
-    },
-    "boxes=2,crumpled=true,rotation=2": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2"
-    },
-    "boxes=2,crumpled=true,rotation=3": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3",
-      "y": 90
-    },
-    "boxes=2,crumpled=true,rotation=4": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0",
-      "y": 90
-    },
-    "boxes=2,crumpled=true,rotation=5": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1",
-      "y": 90
-    },
-    "boxes=2,crumpled=true,rotation=6": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2",
-      "y": 90
-    },
-    "boxes=2,crumpled=true,rotation=7": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3",
-      "y": 180
-    },
-    "boxes=2,crumpled=true,rotation=8": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0",
-      "y": 180
-    },
-    "boxes=2,crumpled=true,rotation=9": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1",
-      "y": 180
-    },
-    "boxes=2,crumpled=true,rotation=10": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2",
-      "y": 180
-    },
-    "boxes=2,crumpled=true,rotation=11": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3",
-      "y": 270
-    },
-    "boxes=2,crumpled=true,rotation=12": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0",
-      "y": 270
-    },
-    "boxes=2,crumpled=true,rotation=13": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1",
-      "y": 270
-    },
-    "boxes=2,crumpled=true,rotation=14": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2",
-      "y": 270
-    },
-    "boxes=2,crumpled=true,rotation=15": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3"
-    },
-    "boxes=3,crumpled=false,rotation=0": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0"
-    },
-    "boxes=3,crumpled=false,rotation=1": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1"
-    },
-    "boxes=3,crumpled=false,rotation=2": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2"
-    },
-    "boxes=3,crumpled=false,rotation=3": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3",
-      "y": 90
-    },
-    "boxes=3,crumpled=false,rotation=4": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0",
-      "y": 90
-    },
-    "boxes=3,crumpled=false,rotation=5": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1",
-      "y": 90
-    },
-    "boxes=3,crumpled=false,rotation=6": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2",
-      "y": 90
-    },
-    "boxes=3,crumpled=false,rotation=7": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3",
-      "y": 180
-    },
-    "boxes=3,crumpled=false,rotation=8": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0",
-      "y": 180
-    },
-    "boxes=3,crumpled=false,rotation=9": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1",
-      "y": 180
-    },
-    "boxes=3,crumpled=false,rotation=10": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2",
-      "y": 180
-    },
-    "boxes=3,crumpled=false,rotation=11": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3",
-      "y": 270
-    },
-    "boxes=3,crumpled=false,rotation=12": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0",
-      "y": 270
-    },
-    "boxes=3,crumpled=false,rotation=13": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1",
-      "y": 270
-    },
-    "boxes=3,crumpled=false,rotation=14": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2",
-      "y": 270
-    },
-    "boxes=3,crumpled=false,rotation=15": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3"
-    },
-    "boxes=3,crumpled=true,rotation=0": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0"
-    },
-    "boxes=3,crumpled=true,rotation=1": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1"
-    },
-    "boxes=3,crumpled=true,rotation=2": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2"
-    },
-    "boxes=3,crumpled=true,rotation=3": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3",
-      "y": 90
-    },
-    "boxes=3,crumpled=true,rotation=4": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0",
-      "y": 90
-    },
-    "boxes=3,crumpled=true,rotation=5": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1",
-      "y": 90
-    },
-    "boxes=3,crumpled=true,rotation=6": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2",
-      "y": 90
-    },
-    "boxes=3,crumpled=true,rotation=7": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3",
-      "y": 180
-    },
-    "boxes=3,crumpled=true,rotation=8": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0",
-      "y": 180
-    },
-    "boxes=3,crumpled=true,rotation=9": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1",
-      "y": 180
-    },
-    "boxes=3,crumpled=true,rotation=10": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2",
-      "y": 180
-    },
-    "boxes=3,crumpled=true,rotation=11": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3",
-      "y": 270
-    },
-    "boxes=3,crumpled=true,rotation=12": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0",
-      "y": 270
-    },
-    "boxes=3,crumpled=true,rotation=13": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1",
-      "y": 270
-    },
-    "boxes=3,crumpled=true,rotation=14": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2",
-      "y": 270
-    },
-    "boxes=3,crumpled=true,rotation=15": {
-      "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3"
-    }
+    "boxes=1,crumpled=false,rotation=0": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v3"
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=1": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v3"
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=2": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v3"
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=3": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=4": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=5": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=6": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=7": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=8": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=9": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=10": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=11": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=12": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_0__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=13": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_1__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=14": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_2__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=false,rotation=15": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_3__v3"
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=0": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v3"
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=1": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v3"
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=2": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v3"
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=3": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=4": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=5": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=6": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v3",
+        "y": 90
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=7": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=8": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=9": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=10": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v3",
+        "y": 180
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=11": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=12": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_0__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=13": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_1__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=14": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_2__v3",
+        "y": 270
+      }
+    ],
+    "boxes=1,crumpled=true,rotation=15": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_1_crumpled_3__v3"
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=0": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v3"
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=1": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v3"
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=2": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v3"
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=3": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=4": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=5": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=6": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=7": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=8": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=9": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=10": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=11": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=12": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_0__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=13": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_1__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=14": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_2__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=false,rotation=15": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_3__v3"
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=0": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v3"
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=1": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v3"
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=2": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v3"
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=3": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=4": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=5": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=6": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v3",
+        "y": 90
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=7": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=8": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=9": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=10": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v3",
+        "y": 180
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=11": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=12": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_0__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=13": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_1__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=14": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_2__v3",
+        "y": 270
+      }
+    ],
+    "boxes=2,crumpled=true,rotation=15": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_2_crumpled_3__v3"
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=0": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v3"
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=1": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v3"
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=2": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v3"
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=3": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=4": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=5": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=6": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=7": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=8": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=9": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=10": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=11": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=12": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_0__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=13": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_1__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=14": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_2__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=false,rotation=15": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_3__v3"
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=0": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v3"
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=1": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v3"
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=2": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v3"
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=3": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=4": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=5": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=6": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v3",
+        "y": 90
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=7": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=8": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=9": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=10": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v3",
+        "y": 180
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=11": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=12": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_0__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=13": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_1__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=14": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_2__v3",
+        "y": 270
+      }
+    ],
+    "boxes=3,crumpled=true,rotation=15": [
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/cardboard_boxes_3_crumpled_3__v3"
+      }
+    ]
   }
 }

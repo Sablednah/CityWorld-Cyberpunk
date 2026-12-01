@@ -1,7 +1,15 @@
 {
   "variants": {
-    "": {
-      "model": "cityworld_cyberpunk:block/paving_slabs"
-    }
+    "": [
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs__v3"
+      }
+    ]
   }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/garbage_can_open",
+  "textures": {
+    "inside": "cityworld_cyberpunk:block/clutter/bin_rubbish_2"
+  }
+}

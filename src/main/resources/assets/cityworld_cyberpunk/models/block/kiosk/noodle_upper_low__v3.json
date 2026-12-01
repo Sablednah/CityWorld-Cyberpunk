@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/kiosk/noodle_upper_low",
+  "textures": {
+    "inside": "cityworld_cyberpunk:block/clutter/kiosk_inside_3"
+  }
+}

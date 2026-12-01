@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/vending_machine_lower",
+  "textures": {
+    "front": "cityworld_cyberpunk:block/clutter/vending_front_2"
+  }
+}

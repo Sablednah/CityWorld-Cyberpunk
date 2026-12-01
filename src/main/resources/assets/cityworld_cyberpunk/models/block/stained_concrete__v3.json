@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/stained_concrete",
+  "textures": {
+    "all": "cityworld_cyberpunk:block/stained_concrete_3"
+  }
+}

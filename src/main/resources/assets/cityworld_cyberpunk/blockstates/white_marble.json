@@ -1,7 +1,15 @@
 {
   "variants": {
-    "": {
-      "model": "cityworld_cyberpunk:block/white_marble"
-    }
+    "": [
+      {
+        "model": "cityworld_cyberpunk:block/white_marble"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/white_marble__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/white_marble__v3"
+      }
+    ]
   }
 }

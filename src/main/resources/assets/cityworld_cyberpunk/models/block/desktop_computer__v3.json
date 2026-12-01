@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/desktop_computer",
+  "textures": {
+    "crt_screen": "cityworld_cyberpunk:block/furniture/crt_screen_3"
+  }
+}

@@ -1,94 +1,322 @@
 {
   "variants": {
-    "facing=north,open=false,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single"
-    },
-    "facing=north,open=true,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single_open"
-    },
-    "facing=north,open=false,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left"
-    },
-    "facing=north,open=true,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left_open"
-    },
-    "facing=north,open=false,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right"
-    },
-    "facing=north,open=true,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right_open"
-    },
-    "facing=east,open=false,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single",
-      "y": 90
-    },
-    "facing=east,open=true,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single_open",
-      "y": 90
-    },
-    "facing=east,open=false,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left",
-      "y": 90
-    },
-    "facing=east,open=true,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left_open",
-      "y": 90
-    },
-    "facing=east,open=false,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right",
-      "y": 90
-    },
-    "facing=east,open=true,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right_open",
-      "y": 90
-    },
-    "facing=south,open=false,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single",
-      "y": 180
-    },
-    "facing=south,open=true,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single_open",
-      "y": 180
-    },
-    "facing=south,open=false,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left",
-      "y": 180
-    },
-    "facing=south,open=true,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left_open",
-      "y": 180
-    },
-    "facing=south,open=false,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right",
-      "y": 180
-    },
-    "facing=south,open=true,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right_open",
-      "y": 180
-    },
-    "facing=west,open=false,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single",
-      "y": 270
-    },
-    "facing=west,open=true,type=single": {
-      "model": "cityworld_cyberpunk:block/dumpster_single_open",
-      "y": 270
-    },
-    "facing=west,open=false,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left",
-      "y": 270
-    },
-    "facing=west,open=true,type=left": {
-      "model": "cityworld_cyberpunk:block/dumpster_left_open",
-      "y": 270
-    },
-    "facing=west,open=false,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right",
-      "y": 270
-    },
-    "facing=west,open=true,type=right": {
-      "model": "cityworld_cyberpunk:block/dumpster_right_open",
-      "y": 270
-    }
+    "facing=north,open=false,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v3"
+      }
+    ],
+    "facing=north,open=true,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v3"
+      }
+    ],
+    "facing=north,open=false,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v3"
+      }
+    ],
+    "facing=north,open=true,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v3"
+      }
+    ],
+    "facing=north,open=false,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v3"
+      }
+    ],
+    "facing=north,open=true,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v3"
+      }
+    ],
+    "facing=east,open=false,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v3",
+        "y": 90
+      }
+    ],
+    "facing=east,open=true,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v3",
+        "y": 90
+      }
+    ],
+    "facing=east,open=false,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v3",
+        "y": 90
+      }
+    ],
+    "facing=east,open=true,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v3",
+        "y": 90
+      }
+    ],
+    "facing=east,open=false,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v3",
+        "y": 90
+      }
+    ],
+    "facing=east,open=true,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v3",
+        "y": 90
+      }
+    ],
+    "facing=south,open=false,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v3",
+        "y": 180
+      }
+    ],
+    "facing=south,open=true,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v3",
+        "y": 180
+      }
+    ],
+    "facing=south,open=false,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v3",
+        "y": 180
+      }
+    ],
+    "facing=south,open=true,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v3",
+        "y": 180
+      }
+    ],
+    "facing=south,open=false,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v3",
+        "y": 180
+      }
+    ],
+    "facing=south,open=true,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v3",
+        "y": 180
+      }
+    ],
+    "facing=west,open=false,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single__v3",
+        "y": 270
+      }
+    ],
+    "facing=west,open=true,type=single": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_single_open__v3",
+        "y": 270
+      }
+    ],
+    "facing=west,open=false,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left__v3",
+        "y": 270
+      }
+    ],
+    "facing=west,open=true,type=left": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_left_open__v3",
+        "y": 270
+      }
+    ],
+    "facing=west,open=false,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right__v3",
+        "y": 270
+      }
+    ],
+    "facing=west,open=true,type=right": [
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/dumpster_right_open__v3",
+        "y": 270
+      }
+    ]
   }
 }

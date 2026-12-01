@@ -1,34 +1,110 @@
 {
   "variants": {
-    "facing=north,half=lower": {
-      "model": "cityworld_cyberpunk:block/vending_machine_lower"
-    },
-    "facing=north,half=upper": {
-      "model": "cityworld_cyberpunk:block/vending_machine_upper"
-    },
-    "facing=east,half=lower": {
-      "model": "cityworld_cyberpunk:block/vending_machine_lower",
-      "y": 90
-    },
-    "facing=east,half=upper": {
-      "model": "cityworld_cyberpunk:block/vending_machine_upper",
-      "y": 90
-    },
-    "facing=south,half=lower": {
-      "model": "cityworld_cyberpunk:block/vending_machine_lower",
-      "y": 180
-    },
-    "facing=south,half=upper": {
-      "model": "cityworld_cyberpunk:block/vending_machine_upper",
-      "y": 180
-    },
-    "facing=west,half=lower": {
-      "model": "cityworld_cyberpunk:block/vending_machine_lower",
-      "y": 270
-    },
-    "facing=west,half=upper": {
-      "model": "cityworld_cyberpunk:block/vending_machine_upper",
-      "y": 270
-    }
+    "facing=north,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v3"
+      }
+    ],
+    "facing=north,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v3"
+      }
+    ],
+    "facing=east,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v3",
+        "y": 90
+      }
+    ],
+    "facing=east,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v3",
+        "y": 90
+      }
+    ],
+    "facing=south,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v3",
+        "y": 180
+      }
+    ],
+    "facing=south,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v3",
+        "y": 180
+      }
+    ],
+    "facing=west,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_lower__v3",
+        "y": 270
+      }
+    ],
+    "facing=west,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/vending_machine_upper__v3",
+        "y": 270
+      }
+    ]
   }
 }

@@ -1,7 +1,15 @@
 {
   "variants": {
-    "": {
-      "model": "cityworld_cyberpunk:block/wet_roots"
-    }
+    "": [
+      {
+        "model": "cityworld_cyberpunk:block/wet_roots"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/wet_roots__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/wet_roots__v3"
+      }
+    ]
   }
 }

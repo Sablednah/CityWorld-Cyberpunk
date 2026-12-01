@@ -83,8 +83,14 @@ def _models_of(node, out):
             _models_of(v, out)
 
 
+_known = {}
+
+
 def _textures(model, seen=None):
-    """A model's texture names, its parents' included: {key: value}."""
+    """A model's texture names, its parents' included: {key: value}. Remembered: a sign's block state names its
+    models hundreds of times, and each look was a file read."""
+    if model in _known:
+        return _known[model]
     seen = seen or set()
     if not model.startswith(MODID + ":") or model in seen:
         return {}
@@ -93,8 +99,9 @@ def _textures(model, seen=None):
     if not os.path.exists(path):
         return {}
     data = json.load(open(path))
-    out = _textures(data["parent"], seen) if "parent" in data else {}
+    out = dict(_textures(data["parent"], seen)) if "parent" in data else {}
     out.update(data.get("textures", {}))
+    _known[model] = out
     return out
 
 
@@ -113,7 +120,7 @@ def apply():
         m = re.match(r"(.*)_([2-9])\.png$", rel)
         if m and os.path.exists(os.path.join(ART, m.group(1) + ".png")):
             versions.setdefault(m.group(1), []).append(m.group(1) + "_" + m.group(2))
-    states = 0
+    states, written = 0, set()
     for path in sorted(glob.glob(os.path.join(ASSETS, "blockstates", "*.json"))):
         state = json.load(open(path))
         changed = False
@@ -122,6 +129,8 @@ def apply():
             """A model entry, or a list of them, with a version of each that wears a versioned texture."""
             nonlocal changed
             entries = node if isinstance(node, list) else [node]
+            # (a state file the scripts did not write afresh still holds the last run's versions: start from its own)
+            entries = [e for e in entries if not (isinstance(e, dict) and "__v" in str(e.get("model", "")))]
             out = []
             for e in entries:
                 out.append(e)
@@ -138,10 +147,12 @@ def apply():
                     for k, v in keys.items():
                         alts = versions[v.split(":")[1]]
                         swapped[k] = f"{MODID}:{alts[n % len(alts)]}"
-                    _write(os.path.join(ASSETS, "models", name + ".json"), {"parent": e["model"], "textures": swapped})
+                    if name not in written:  # once a model, however many states and turns name it
+                        written.add(name)
+                        _write(os.path.join(ASSETS, "models", name + ".json"), {"parent": e["model"], "textures": swapped})
                     out.append(dict(e, model=f"{MODID}:{name}"))
                 changed = True
-            return out if len(out) > 1 else node
+            return out if len(out) > 1 else (out[0] if out else node)
 
         if "variants" in state:
             state["variants"] = {k: widen(v) for k, v in state["variants"].items()}

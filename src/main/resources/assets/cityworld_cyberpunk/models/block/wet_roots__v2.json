@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_cyberpunk:block/wet_roots",
+  "textures": {
+    "mat": "cityworld_cyberpunk:block/wet_roots_mat_2",
+    "particle": "cityworld_cyberpunk:block/wet_roots_mat_2"
+  }
+}

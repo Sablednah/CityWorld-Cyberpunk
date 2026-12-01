@@ -1,0 +1,8 @@
+{
+  "parent": "cityworld_cyberpunk:block/tv_stack",
+  "textures": {
+    "tv_static": "cityworld_cyberpunk:block/furniture/tv_static_3",
+    "crt_screen": "cityworld_cyberpunk:block/furniture/crt_screen_3",
+    "steel_worn": "cityworld_cyberpunk:block/furniture/steel_worn_3"
+  }
+}

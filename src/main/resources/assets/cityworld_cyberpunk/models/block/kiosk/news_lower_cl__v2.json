@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/kiosk/news_lower_cl",
+  "textures": {
+    "inside": "cityworld_cyberpunk:block/clutter/kiosk_inside_2"
+  }
+}

@@ -1,7 +1,15 @@
 {
   "variants": {
-    "": {
-      "model": "cityworld_cyberpunk:block/grimy_tiles"
-    }
+    "": [
+      {
+        "model": "cityworld_cyberpunk:block/grimy_tiles"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/grimy_tiles__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/grimy_tiles__v3"
+      }
+    ]
   }
 }

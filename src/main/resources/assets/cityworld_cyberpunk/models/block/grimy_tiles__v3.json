@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/grimy_tiles",
+  "textures": {
+    "all": "cityworld_cyberpunk:block/grimy_tiles_3"
+  }
+}

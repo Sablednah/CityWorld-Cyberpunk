@@ -1,0 +1,8 @@
+{
+  "parent": "cityworld_cyberpunk:block/dumpster_right",
+  "textures": {
+    "side": "cityworld_cyberpunk:block/clutter/dumpster_side_2",
+    "particle": "cityworld_cyberpunk:block/clutter/dumpster_side_2",
+    "inside": "cityworld_cyberpunk:block/clutter/bin_rubbish_2"
+  }
+}

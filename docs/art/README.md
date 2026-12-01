@@ -23,6 +23,10 @@ First batch, 2026-12-01 (the redo pack): worn fabric and patched sheet metal in 
 the circuit and visor paintings at both sizes, the rat spawn egg and the rat tube (those two came as one sheet on
 a finer grid than 16 pixels, about 19 by 23 and 23 by 22, so they sit on 32-pixel icons at their own size).
 
+Second batch, 2026-12-01 (the tweak pack): all 32, with the two extra versions of the 27 asked for in three: the
+marbles, concretes, tiles and paving, the fences, the stall's and kiosk's goods, vending machines, screens, bins
+and boxes. With the first batch, 29 textures have versions, on 33 block states.
+
 ## How each kind gets into the mod
 
 | Kind | Where it goes | Notes |

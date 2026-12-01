@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/paving_slabs",
+  "textures": {
+    "all": "cityworld_cyberpunk:block/paving_slabs_3"
+  }
+}

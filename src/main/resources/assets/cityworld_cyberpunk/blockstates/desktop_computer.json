@@ -1,19 +1,57 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "cityworld_cyberpunk:block/desktop_computer"
-    },
-    "facing=east": {
-      "model": "cityworld_cyberpunk:block/desktop_computer",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "cityworld_cyberpunk:block/desktop_computer",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "cityworld_cyberpunk:block/desktop_computer",
-      "y": 270
-    }
+    "facing=north": [
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v3"
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v3",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v3",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/desktop_computer__v3",
+        "y": 270
+      }
+    ]
   }
 }

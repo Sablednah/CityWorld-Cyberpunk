@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/cardboard_boxes_2_1",
+  "textures": {
+    "wet": "cityworld_cyberpunk:block/clutter/cardboard_crumpled_2"
+  }
+}

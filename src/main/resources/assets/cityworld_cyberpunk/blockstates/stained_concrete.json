@@ -1,7 +1,15 @@
 {
   "variants": {
-    "": {
-      "model": "cityworld_cyberpunk:block/stained_concrete"
-    }
+    "": [
+      {
+        "model": "cityworld_cyberpunk:block/stained_concrete"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/stained_concrete__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/stained_concrete__v3"
+      }
+    ]
   }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_gate",
+  "textures": {
+    "pane": "cityworld_cyberpunk:block/fence/worn_corrugated_fence_2"
+  }
+}

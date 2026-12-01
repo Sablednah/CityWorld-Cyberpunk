@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_cyberpunk:block/metal_desk",
+  "textures": {
+    "steel_worn": "cityworld_cyberpunk:block/furniture/steel_worn_2",
+    "particle": "cityworld_cyberpunk:block/furniture/steel_worn_2"
+  }
+}

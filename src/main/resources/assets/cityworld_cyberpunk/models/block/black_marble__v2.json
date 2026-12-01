@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/black_marble",
+  "textures": {
+    "all": "cityworld_cyberpunk:block/black_marble_2"
+  }
+}

@@ -1,19 +1,57 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "cityworld_cyberpunk:block/crt_terminal"
-    },
-    "facing=east": {
-      "model": "cityworld_cyberpunk:block/crt_terminal",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "cityworld_cyberpunk:block/crt_terminal",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "cityworld_cyberpunk:block/crt_terminal",
-      "y": 270
-    }
+    "facing=north": [
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v3"
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v3",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v3",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/crt_terminal__v3",
+        "y": 270
+      }
+    ]
   }
 }

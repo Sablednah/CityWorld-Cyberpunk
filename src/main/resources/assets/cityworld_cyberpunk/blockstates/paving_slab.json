@@ -1,13 +1,37 @@
 {
   "variants": {
-    "type=bottom": {
-      "model": "cityworld_cyberpunk:block/paving_slab"
-    },
-    "type=top": {
-      "model": "cityworld_cyberpunk:block/paving_slab_top"
-    },
-    "type=double": {
-      "model": "cityworld_cyberpunk:block/paving_slabs"
-    }
+    "type=bottom": [
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab__v3"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab_top"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab_top__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slab_top__v3"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs__v2"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/paving_slabs__v3"
+      }
+    ]
   }
 }

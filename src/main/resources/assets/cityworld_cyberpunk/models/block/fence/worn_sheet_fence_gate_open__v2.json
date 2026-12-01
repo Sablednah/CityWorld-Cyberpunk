@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/fence/worn_sheet_fence_gate_open",
+  "textures": {
+    "pane": "cityworld_cyberpunk:block/fence/worn_sheet_fence_2"
+  }
+}
