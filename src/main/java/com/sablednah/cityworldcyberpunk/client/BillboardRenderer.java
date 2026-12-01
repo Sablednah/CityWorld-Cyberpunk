@@ -75,20 +75,10 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         // and past that by leaving the screen dark at two edges.
         int[] copies = BillboardAds.copies(ad, wide, high);
         int tileWide = wide / copies[0], tileHigh = high / copies[1];
-        int cellX = left % tileWide, cellY = (high - 1 - down) % tileHigh; // this panel in its copy, from the top left
-        float misfit = tileWide / (float) tileHigh / ad.aspect(); // over 1: the screen is wider than the picture
-        float litWide = tileWide * Math.min(1, STRETCH / misfit), litHigh = tileHigh * Math.min(1, STRETCH * misfit);
-        float litX = (tileWide - litWide) / 2, litY = (tileHigh - litHigh) / 2;
-        float xa = Math.max(cellX, litX), xb = Math.min(cellX + 1, litX + litWide);
-        float ya = Math.max(cellY, litY), yb = Math.min(cellY + 1, litY + litHigh);
-        if (xa >= xb || ya >= yb)
+        float[] part = fit(state, left % tileWide, (high - 1 - down) % tileHigh, tileWide, tileHigh, ad.aspect());
+        if (part == null)
             return; // a panel wholly in the dark edge
-        state.x0 = xa - cellX;
-        state.x1 = xb - cellX;
-        state.top = 1 - (ya - cellY);
-        state.bottom = 1 - (yb - cellY);
-        float fu0 = (xa - litX) / litWide, fu1 = (xb - litX) / litWide;
-        float fv0 = (ya - litY) / litHigh, fv1 = (yb - litY) / litHigh;
+        float fu0 = part[0], fu1 = part[1], fv0 = part[2], fv1 = part[3];
         int col = frame % ad.columns(), row = frame / ad.columns();
         state.texture = ad.texture();
         state.u0 = (col + fu0) / ad.columns();
@@ -103,6 +93,28 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
 
     /** How far a picture may be pulled out of shape to fill its screen: a fifth, either way. */
     private static final float STRETCH = 1.2F;
+
+    /**
+     * One panel's piece of a whole picture laid on a screen (or on one copy's share of it) {@code tileWide} by
+     * {@code tileHigh}: the picture is stretched by up to a fifth to fill it and the rest of the misfit is left
+     * dark at two edges. Sets the part of the panel's face that is lit in the state, and answers the piece of the
+     * picture that goes there (left, right, top, bottom, each 0 to 1), or null for a panel wholly in the dark.
+     * {@code cellX}, {@code cellY}: the panel's place in the tile, from its top left.
+     */
+    static float[] fit(State state, int cellX, int cellY, int tileWide, int tileHigh, float aspect) {
+        float misfit = tileWide / (float) tileHigh / aspect; // over 1: the screen is wider than the picture
+        float litWide = tileWide * Math.min(1, STRETCH / misfit), litHigh = tileHigh * Math.min(1, STRETCH * misfit);
+        float litX = (tileWide - litWide) / 2, litY = (tileHigh - litHigh) / 2;
+        float xa = Math.max(cellX, litX), xb = Math.min(cellX + 1, litX + litWide);
+        float ya = Math.max(cellY, litY), yb = Math.min(cellY + 1, litY + litHigh);
+        if (xa >= xb || ya >= yb)
+            return null;
+        state.x0 = xa - cellX;
+        state.x1 = xb - cellX;
+        state.top = 1 - (ya - cellY);
+        state.bottom = 1 - (yb - cellY);
+        return new float[] { (xa - litX) / litWide, (xb - litX) / litWide, (ya - litY) / litHigh, (yb - litY) / litHigh };
+    }
 
     /**
      * A faulty screen's glitch at this moment, written into the state: for 800 ms in every five to nine seconds,

@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:moon_pond_2x2",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "text": "Moon Pond",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

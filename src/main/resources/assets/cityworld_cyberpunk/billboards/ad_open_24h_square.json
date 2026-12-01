@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/ad_open_24h_square.png",
+  "frame_width": 96,
+  "frame_height": 96,
+  "columns": 2,
+  "frames": 2,
+  "frame_ms": 1400
+}

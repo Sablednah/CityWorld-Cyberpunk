@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:after_rain_3x3",
+  "width": 3,
+  "height": 3,
+  "title": {
+    "text": "After the Rain",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:company_sun_3x3",
+  "width": 3,
+  "height": 3,
+  "title": {
+    "text": "The Company Sun",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

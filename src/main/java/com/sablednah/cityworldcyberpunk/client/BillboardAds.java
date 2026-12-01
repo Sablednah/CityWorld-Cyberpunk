@@ -164,7 +164,8 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
                         + "A GIF is scaled to fit 256 pixels and keeps at most 64 frames. These are yours alone: on a\n"
                         + "server each player sees the pictures in their own folder.\n\n"
                         + "videos.txt (one address a line: a URL, or a file under the game folder) lists videos, played\n"
-                        + "only when the WATERMeDIA mod and its binaries are installed.\n");
+                        + "only when the WATERMeDIA mod and its binaries are installed. A video that is not 16:9 says\n"
+                        + "its shape after its address (video/noodles.mp4 1:1): it plays on screens near that shape.\n");
             try (Stream<Path> list = Files.list(folder)) {
                 for (Path file : list.filter(p -> picture(p.getFileName().toString())).sorted(Comparator.naturalOrder()).toList()) {
                     if (files[0]++ >= MAX_FILES)

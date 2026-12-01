@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/ad_lumen_transit_wide.png",
+  "frame_width": 128,
+  "frame_height": 64,
+  "columns": 1,
+  "frames": 1,
+  "frame_ms": 1400
+}

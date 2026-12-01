@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:long_way_home_2x3",
+  "width": 2,
+  "height": 3,
+  "title": {
+    "text": "The Long Way Home",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

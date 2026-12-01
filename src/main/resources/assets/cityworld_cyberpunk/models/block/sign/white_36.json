@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "face": "cityworld_cyberpunk:block/sign/white_36",
+    "back": "cityworld_cyberpunk:block/sign/backing",
+    "particle": "cityworld_cyberpunk:block/sign/backing"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#back"
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "up": {
+          "texture": "#back"
+        },
+        "down": {
+          "texture": "#back"
+        },
+        "west": {
+          "texture": "#back"
+        },
+        "east": {
+          "texture": "#back"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        14.9
+      ],
+      "to": [
+        16,
+        16,
+        14.9
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#face"
+        }
+      }
+    }
+  ]
+}

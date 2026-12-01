@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:tower_blueprint_1x2",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "text": "Vertical Futures",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

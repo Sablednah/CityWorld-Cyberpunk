@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/sign/green_12",
+  "textures": {
+    "face": "cityworld_cyberpunk:block/sign/green_12_failing"
+  }
+}

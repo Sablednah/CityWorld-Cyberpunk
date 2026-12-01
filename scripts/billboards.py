@@ -459,6 +459,25 @@ def billboards(lang, write, assets, data):
         write(os.path.join(assets, "billboards", name + ".json"), {
             "texture": f"{MODID}:textures/billboard/{name}.png", "frame_width": w, "frame_height": h,
             "columns": columns, "frames": len(frames), "frame_ms": ms})
+    # ...and the adverts someone drew (art/billboards/*.png, each at its own size: 128 x 64, 96 x 96 or 64 x 96).
+    # One whose name ends _2 is the second frame of the one without: the screen flips between them.
+    import glob
+    drawn = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", "billboards")
+    for path in sorted(glob.glob(os.path.join(drawn, "*.png"))):
+        name = os.path.basename(path)[:-4]
+        if name.endswith("_2"):
+            continue
+        frames = [Image.open(path).convert("RGBA")]
+        if os.path.exists(path[:-4] + "_2.png"):
+            frames.append(Image.open(path[:-4] + "_2.png").convert("RGBA"))
+        w, h = frames[0].size
+        img = Image.new("RGBA", (w * len(frames), h), (0, 0, 0, 255))
+        for i, fr in enumerate(frames):
+            img.paste(fr, (i * w, 0))
+        img.save(os.path.join(tex, name + ".png"))
+        write(os.path.join(assets, "billboards", name + ".json"), {
+            "texture": f"{MODID}:textures/billboard/{name}.png", "frame_width": w, "frame_height": h,
+            "columns": len(frames), "frames": len(frames), "frame_ms": 1400})
     # the panel: a thin dark screen against the back of its cell (drawn facing north: its back at z 13..16)
     rnd = random.Random("screen")
     for kind, base in (("billboard_back", (40, 42, 48)), ("billboard_screen", (10, 12, 18))):

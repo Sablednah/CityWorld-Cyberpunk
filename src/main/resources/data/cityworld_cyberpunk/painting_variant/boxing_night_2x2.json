@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:boxing_night_2x2",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "text": "After Hours at the Ring",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

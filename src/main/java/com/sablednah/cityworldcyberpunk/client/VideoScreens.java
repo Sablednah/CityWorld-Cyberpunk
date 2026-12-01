@@ -27,6 +27,12 @@ public final class VideoScreens {
 
     private static Boolean media;
     private static volatile List<String> listed = List.of();
+    /** Each listed video's shape (width over height), by its address: 16:9 unless its line says otherwise. */
+    private static volatile java.util.Map<String, Float> shapes = java.util.Map.of();
+    private static final java.util.regex.Pattern SHAPE = java.util.regex.Pattern
+            .compile("^(.*\\S)\\s+(\\d+(?:\\.\\d+)?):(\\d+(?:\\.\\d+)?)$");
+    /** How far a screen's shape may be from a video's for it to play there: about a third. */
+    private static final double NEAR = 0.3;
 
     private static boolean media() {
         if (media == null)
@@ -47,8 +53,22 @@ public final class VideoScreens {
                 listed = List.of();
                 return;
             }
-            listed = Files.readAllLines(file, StandardCharsets.UTF_8).stream().map(String::trim)
-                    .filter(line -> !line.isEmpty() && !line.startsWith("#")).toList();
+            // a line is an address, and after it (if it is not 16:9) its shape: "video/noodles.mp4 1:1"
+            java.util.List<String> addresses = new java.util.ArrayList<>();
+            java.util.Map<String, Float> known = new java.util.HashMap<>();
+            for (String raw : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+                String line = raw.trim();
+                if (line.isEmpty() || line.startsWith("#"))
+                    continue;
+                var m = SHAPE.matcher(line);
+                if (m.matches() && Float.parseFloat(m.group(3)) > 0) {
+                    line = m.group(1);
+                    known.put(line, Float.parseFloat(m.group(2)) / Float.parseFloat(m.group(3)));
+                }
+                addresses.add(line);
+            }
+            shapes = java.util.Map.copyOf(known);
+            listed = List.copyOf(addresses);
         } catch (Exception e) {
             CyberpunkMod.LOGGER.warn("Billboards: could not read {}: {}", file, e.toString());
             listed = List.of();
@@ -62,10 +82,16 @@ public final class VideoScreens {
             return false;
         String address = panel.getLevel().getBlockEntity(origin) instanceof BillboardBlockEntity first ? first.video() : "";
         if (address.isEmpty()) {
-            List<String> all = listed;
             long h = origin.asLong() * 0xC2B2AE3D27D4EB4FL;
             h ^= h >>> 31;
-            if (all.isEmpty() || wide < 3 || Math.floorMod(h, 6) != 0)
+            if (listed.isEmpty() || wide < 3 || Math.floorMod(h, 6) != 0)
+                return false;
+            // one of the videos near this screen's shape: a square clip on a square screen, a wide one on a wide
+            double shape = Math.log(wide / (double) high);
+            java.util.Map<String, Float> known = shapes;
+            List<String> all = listed.stream()
+                    .filter(a -> Math.abs(Math.log(known.getOrDefault(a, 16F / 9F)) - shape) <= NEAR).toList();
+            if (all.isEmpty())
                 return false;
             address = all.get((int) Math.floorMod(h >>> 8, (long) all.size()));
         }
@@ -73,14 +99,16 @@ public final class VideoScreens {
             WaterMediaVideo.Playing playing = WaterMediaVideo.playing(address);
             if (playing == null)
                 return false;
-            // the middle of the picture, as much as the screen's shape shows
-            float shape = wide / (float) high, aspect = playing.width() / (float) Math.max(1, playing.height());
-            float cu = Math.min(1, shape / aspect), cv = Math.min(1, aspect / shape);
+            // the whole picture, as a still advert is shown: stretched a little to fit, dark at two edges past that
+            float aspect = playing.width() / (float) Math.max(1, playing.height());
+            float[] part = BillboardRenderer.fit(state, left, high - 1 - down, wide, high, aspect);
+            if (part == null)
+                return true; // this panel is in the dark edge beside the video: no picture, and no advert either
             state.texture = playing.texture();
-            state.u0 = 0.5F - cu / 2 + cu * left / wide;
-            state.u1 = 0.5F - cu / 2 + cu * (left + 1) / wide;
-            state.v0 = 0.5F - cv / 2 + cv * (high - 1 - down) / high;
-            state.v1 = 0.5F - cv / 2 + cv * (high - down) / high;
+            state.u0 = part[0];
+            state.u1 = part[1];
+            state.v0 = part[2];
+            state.v1 = part[3];
             state.red = state.green = state.blue = 1;
             state.torn = false;
             return true;

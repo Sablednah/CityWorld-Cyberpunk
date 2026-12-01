@@ -43,7 +43,7 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
 
     public static final MapCodec<NeonSignBlock> CODEC = simpleCodec(NeonSignBlock::new);
 
-    public static final int DESIGNS = 8;
+    public static final int DESIGNS = com.sablednah.cityworldcyberpunk.CyberBlocks.SIGN_DESIGNS;
     public static final IntegerProperty DESIGN = IntegerProperty.create("design", 0, DESIGNS - 1);
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN,
             LEFT = BooleanProperty.create("left"), RIGHT = BooleanProperty.create("right");

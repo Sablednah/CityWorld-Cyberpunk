@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:rat_patron_3x3",
+  "width": 3,
+  "height": 3,
+  "title": {
+    "text": "The Patron of the Ducts",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

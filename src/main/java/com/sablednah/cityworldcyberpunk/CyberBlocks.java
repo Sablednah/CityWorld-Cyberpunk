@@ -20,6 +20,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class CyberBlocks {
 
+    /** How many designs a neon sign has (the generator counts the drawn ones in art/signs). */
+    public static final int SIGN_DESIGNS = 48;
+
     private CyberBlocks() {
     }
 

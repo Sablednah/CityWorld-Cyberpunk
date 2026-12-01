@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/ad_greenroom_hydroponics_square.png",
+  "frame_width": 96,
+  "frame_height": 96,
+  "columns": 1,
+  "frames": 1,
+  "frame_ms": 1400
+}

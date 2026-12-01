@@ -39,6 +39,31 @@ Then, the same day, by hand and by `art.py`:
   recolours of the drawn pictures (`art.py` `DERIVED`).
 - Where a texture with versions is on several faces of a block, each face takes a different one.
 
+## New art (not a redraw of a placeholder)
+
+These have folders of their own under `art/`, and the generators read whatever is in them: adding a picture and
+running `gen_blocks.py` is the whole job.
+
+| Folder | What goes in | What the script does |
+|---|---|---|
+| `art/signs/` | `sign_<what>.png`, 16 by 16: white tube, grey edge, clear ground | Every design is tinted to all eight colours and becomes a `design` of every neon sign block (the count goes to `CyberBlocks.SIGN_DESIGNS`); a failing twin of each is made too. A generated sign takes any design |
+| `art/billboards/` | `ad_<name>.png` at 128 by 64, 96 by 96 or 64 by 96; `ad_<name>_2.png` is its second frame | A built-in advert each (two frames flip every 1.4 seconds) |
+| `art/paintings/` | `painting_<name>_<wide>x<high>.png` at 32 pixels a block, and `titles.txt` (`file | title`) | A `painting_variant` each, in the look's painting tag and placeable by hand |
+| `art/video/` | Clips cut for the screens (kept here; NOT put in the jar) | Nothing: copy them to `config/cityworld_cyberpunk/billboards/video/` and list them in `videos.txt` |
+
+First batch, 2026-12-01: forty sign designs (25 pictograms, 15 groups of made-up characters), forty paintings in
+seven sizes, and 52 advert pictures: the whole "dystopian" set (30 adverts, four with a second frame) and
+sixteen of the first, softer set, kept as `ad_soft_*` because they read as shop adverts (noodles, cola, the sale
+tag, sushi, the bar, the open sign, the plant shop, the couriers, the jacket, the radio station, the missing cat,
+the transit line; two with a second frame). The soft set's mascots and smiling faces were left out. One more wide advert the same evening, `ad_wrong_universe_wide`
+(a line of Aurebesh over a skyline).
+
+Videos, the same day: two clips arrived as 1280 by 720 with the advert in a 720-pixel square in the middle and
+black each side (and the second as the last ten seconds of a twenty-second file). Cut with ffmpeg to the square,
+480 by 480, no sound, ten seconds each: `halcyon_sleep.mp4` (133 KB) and `kessler_noodle.mp4` (231 KB). A line in
+`videos.txt` may now end with the clip's shape (`... kessler_noodle.mp4 1:1`): a clip plays only on screens near
+its shape, and is shown whole.
+
 ## How each kind gets into the mod
 
 | Kind | Where it goes | Notes |

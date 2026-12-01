@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:slow_freight_1x2",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "text": "Slow Freight",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

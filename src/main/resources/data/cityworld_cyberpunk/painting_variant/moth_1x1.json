@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_cyberpunk:moth_1x1",
+  "width": 1,
+  "height": 1,
+  "title": {
+    "text": "Night Visitor",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: Cyberpunk",
+    "color": "gray"
+  }
+}

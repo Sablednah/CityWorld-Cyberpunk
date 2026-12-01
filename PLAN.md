@@ -724,6 +724,34 @@ villagers beside four kiosks each took the right job within seconds and stood by
 screen. A kiosk generated before this build has no job record and is not taken (the game notes a workstation when
 its block is placed).
 
+### 6l. The first drawn signs, adverts and paintings, and two video clips (2026-12-01)
+
+Owner: four zips from another image model and two clips from a video model ("see what's usable ... if you spot
+easy gains on tweaks go ahead"; the clips "will need cropping").
+
+- **Drawn art has folders of its own** (`art/signs`, `art/billboards`, `art/paintings`; `docs/art/README.md` has
+  the table): `gen_blocks.py`, `billboards.py` and `paintings.py` read whatever is there. A neon sign's designs
+  went from 8 to 48 (the count is generated into `CyberBlocks.SIGN_DESIGNS`); built-in adverts from 14 to 61;
+  paintings from 28 to 68. No data file changed: a generated sign already takes any design (`[design=*]`), a
+  screen any advert near its shape, a wall any painting in the look's tag that fits.
+- **What was kept of the adverts:** all of the second, "dystopian" set (every one has a name and a slogan in its
+  native file), and sixteen of the first set as `ad_soft_*`, the ones that read as a shop's own advert. A city of
+  nothing but threats reads as flat as one of nothing but mascots.
+- **Video:** both clips were a 720-pixel square advert in the middle of a 1280 by 720 frame. Cut to the square
+  (480 by 480, silent, ten seconds; ffmpeg from the `imageio-ffmpeg` wheel in a scratch virtual environment: no
+  ffmpeg is installed here). `VideoScreens`: a line of `videos.txt` may end with the clip's shape (`1:1`); a
+  screen plays only clips within about a third of its own shape, and a clip is shown WHOLE (stretched by up to a
+  fifth, dark at two edges past that: `BillboardRenderer.fit`, the same rule a still advert has) where it used
+  to show the middle of the picture. Clips live in `art/video/` and are not in the jar. Seen in the dev client
+  with WATERMeDIA in `run/mods` for the test: each square clip whole on a three-by-three screen (chosen by the
+  shape rule, not by address), the 16:9 sample on a four-by-two, and the noodle clip by address on a
+  four-by-two, in the middle with a dark panel each side.
+- **One more advert the same evening** (`ad_wrong_universe_wide`): a skyline with a line of Aurebesh over it,
+  "I'm in the wrong universe" (the font, Aurebesh Pixel, is licensed for commercial use; no font file is kept).
+- **A weakness seen, not changed:** which screen plays a video is one multiply and a shift of the screen's packed
+  position, and the low bits of that depend only on y and z: for half of all (y, z) pairs no screen ever plays
+  one. The average is still one wide screen in six.
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own

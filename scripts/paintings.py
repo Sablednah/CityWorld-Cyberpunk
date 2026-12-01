@@ -186,6 +186,22 @@ def paintings(lang, write, assets, data):
             ("glyphs_2x1", lambda r: glyph(r, (60, 230, 255)), 2, 1, "Signs, Cyan")):
         made[key] = (tiled(draw, wide, high, key), title)
         sizes[key] = (wide, high)
+    # ...and the paintings someone drew (art/paintings/painting_<name>_<wide>x<high>.png at 32 pixels a block, its
+    # title in art/paintings/titles.txt as "file | title"; the first batch 2026-12-01, forty of them). Each has
+    # its own dark edge.
+    import glob
+    drawn = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", "paintings")
+    titles = {}
+    if os.path.exists(os.path.join(drawn, "titles.txt")):
+        for line in open(os.path.join(drawn, "titles.txt"), encoding="utf-8-sig"):
+            if "|" in line:
+                f, t = line.split("|", 1)
+                titles[f.strip()] = t.strip()
+    for path in sorted(glob.glob(os.path.join(drawn, "painting_*.png"))):
+        img = Image.open(path).convert("RGBA")
+        name = os.path.basename(path)[len("painting_"):-4]
+        made[name] = (img, titles.get(os.path.basename(path), name.replace("_", " ").title()))
+        sizes[name] = (img.width // S, img.height // S)
     # The equaliser moves (owner, 2026-12-01: "or even animation - for random equalizer"): a painting's picture is a
     # sprite like a block's, so a strip of frames and an .mcmeta beside it animate it.
     for key, (wide, high) in (("ad_equaliser", (1, 1)), ("ad_equaliser_2x2", (2, 2))):

@@ -281,12 +281,28 @@ def texture(block):
 SIGN_COLOURS = [("pink", (255, 60, 170)), ("cyan", (40, 235, 255)), ("purple", (170, 70, 255)),
                 ("green", (70, 255, 110)), ("amber", (255, 170, 40)), ("red", (255, 50, 50)),
                 ("blue", (60, 110, 255)), ("white", (235, 240, 255))]
-SIGN_DESIGNS = 8
+# ...and designs someone drew (art/signs/*.png: white tube, grey edge, clear ground; the first batch 2026-12-01,
+# forty pictograms and marks), each tinted to every colour. A design is a block state, so the count goes to the
+# Java too (CyberBlocks.SIGN_DESIGNS, which block/NeonSignBlock reads).
+DRAWN_SIGNS = sorted(__import__("glob").glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", "signs", "*.png")))
+CODE_SIGNS = 8
+SIGN_DESIGNS = CODE_SIGNS + len(DRAWN_SIGNS)
 FACINGS = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
 
 
 def sign_texture(colour, design):
-    """Strokes that read as writing without being any: two or three made-up characters, some designs framed."""
+    """Strokes that read as writing without being any: two or three made-up characters, some designs framed.
+    Past the eight drawn here, a design someone drew, its white the tube's bright core and its grey the tube."""
+    if design >= CODE_SIGNS:
+        art = Image.open(DRAWN_SIGNS[design - CODE_SIGNS]).convert("RGBA")
+        out = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        core, tube = mix(colour, (255, 255, 255), 0.6), mix(colour, (0, 0, 0), 0.2)
+        for y in range(16):
+            for x in range(16):
+                r, g, b, a = art.getpixel((x, y))
+                if a > 127:
+                    out.putpixel((x, y), (core if r > 220 else tube) + (255,))
+        return out
     rnd = random.Random(f"sign-{design}")  # the same strokes in every colour
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     lit = set()
@@ -1456,6 +1472,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * datapack's business (data/cityworld/tags/block/palette/...), not this class's.
  */
 public final class CyberBlocks {{
+
+    /** How many designs a neon sign has (the generator counts the drawn ones in art/signs). */
+    public static final int SIGN_DESIGNS = {SIGN_DESIGNS};
 
     private CyberBlocks() {{
     }}

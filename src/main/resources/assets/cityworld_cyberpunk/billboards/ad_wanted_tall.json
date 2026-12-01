@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/ad_wanted_tall.png",
+  "frame_width": 64,
+  "frame_height": 96,
+  "columns": 1,
+  "frames": 1,
+  "frame_ms": 1400
+}

@@ -1,0 +1,8 @@
+{
+  "texture": "cityworld_cyberpunk:textures/billboard/ad_city_weather_office_wide.png",
+  "frame_width": 128,
+  "frame_height": 64,
+  "columns": 2,
+  "frames": 2,
+  "frame_ms": 1400
+}

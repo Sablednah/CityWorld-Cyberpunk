@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_cyberpunk:block/sign/amber_27",
+  "textures": {
+    "face": "cityworld_cyberpunk:block/sign/amber_27_failing"
+  }
+}
