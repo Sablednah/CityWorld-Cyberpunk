@@ -304,6 +304,10 @@ SETTINGS = {
     # hover cars are light (one small mob each), so more of them are parked than CityWorld's cautious default of
     # one a car-park chunk and one a district's kerbs, which was set for Immersive Vehicles' heavy ones. (With
     # one of the big vehicle mods installed as well, these numbers park its vehicles too.)
+    # a crowded city: someone tried for on every road chunk (CityWorld's "People on streets: Many"; one chunk in
+    # four as shipped). The streets want people, and so does the traffic: a hover car calls a villager who is
+    # near (owner, 2026-12-01: "more villagers ... would help as well ... yes also set the defaults as you said")
+    "spawns": {"residents": {"streets": 1.0}},
     "roads": {"skybridges": True, "vehicles": {"enabled": True, "carParkVehicles": 3, "oddsOfParkedVehicle": 0.6,
                                                "streetVehicles": 3, "oddsOfStreetVehicle": 0.6}},
     # a ruin smoulders in a spot or two rather than burning from end to end (decay.oddsOfDecayFire; CityWorld's

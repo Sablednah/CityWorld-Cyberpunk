@@ -51,3 +51,8 @@ ${mod_description}
     versionRange="${watermedia_version_range}"
     ordering="AFTER"
     side="CLIENT"
+
+# CityWorld's Customize screen for this mod's world type (CityWorld 7.4 reads this: its screen is otherwise only
+# on its own world types). The style stays as the world type has it.
+[modproperties.${mod_id}]
+cityworld_customize = "${mod_id}:cyberpunk"

@@ -81,6 +81,11 @@
       "rarity": 0.62
     }
   },
+  "spawns": {
+    "residents": {
+      "streets": 1.0
+    }
+  },
   "roads": {
     "skybridges": true,
     "vehicles": {
