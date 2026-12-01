@@ -102,6 +102,10 @@ public class HoverCarEntity extends Mob {
 
     @Override
     public void travel(Vec3 input) {
+        if (trip != null && !level().isClientSide()) {
+            selfDrive();
+            return;
+        }
         if (!(getControllingPassenger() instanceof Player)) {
             super.travel(input);
             return;
@@ -159,6 +163,150 @@ public class HoverCarEntity extends Mob {
         return new Vec3(side, 0.5 + hover(0), -0.5).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
 
+    // ---- traffic: a villager takes it for a drive ------------------------------------------------------------
+    // (Owner, 2026-12-01: "can we have villagers decide to get in the hovercars and go for a drive ... and then
+    // get out - so there's traffic in the city".) A car standing empty on a street now and then calls a villager
+    // who is near, by day. They walk to it and get in; it follows the streets a little way (traffic/Trip), parks
+    // at a kerb and lets them out on the pavement. All of it is the server's: the car is moved as any mob is, and
+    // nothing of the trip is saved (a villager found aboard with no trip, after a restart, is let out).
+
+    /** Ticks between a parked car's looks for a driver, and after a drive before it looks again. */
+    private static final int LOOK_EVERY = 120, REST = 900;
+    /** How far it calls a villager from, how near they must come to get in, and how long it waits for them. */
+    private static final double CALL = 14, REACH = 2.8;
+    private static final int PATIENCE = 400;
+    /** Its speed along a street, through a corner and coming in to park (blocks a tick), and its turn (degrees a tick). */
+    private static final double CRUISE = 0.30, CORNER = 0.14, CRAWL = 0.07;
+    private static final float TURN = 7.0F;
+    /** Ticks it will sit behind something before it gives the drive up. */
+    private static final int GIVE_UP = 300;
+
+    private com.sablednah.cityworldcyberpunk.traffic.Trip trip;
+    private net.minecraft.world.entity.npc.villager.Villager called;
+    private int look = 200, waited, held, parked;
+
+    private void traffic(ServerLevel level) {
+        if (trip != null) {
+            if (!(getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager))
+                trip = null; // the driver is gone (or a player took the wheel): the drive is over
+            return;
+        }
+        if (isVehicle()) {
+            // a villager aboard and no drive (the world was reloaded mid-drive): out they get
+            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider && ++parked > 60) {
+                rider.stopRiding();
+                parked = 0;
+            }
+            return;
+        }
+        if (called != null) {
+            if (!called.isAlive() || called.isPassenger() || called.isSleeping() || ++waited > PATIENCE
+                    || called.distanceToSqr(this) > (CALL + 8) * (CALL + 8)) {
+                called = null;
+                look = LOOK_EVERY;
+            } else if (called.distanceToSqr(this) <= REACH * REACH) {
+                var drive = com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, position(), getYRot(), random);
+                var driver = called;
+                called = null;
+                look = REST;
+                if (drive != null && driver.startRiding(this)) {
+                    trip = drive;
+                    held = 0;
+                }
+            } else if (waited % 10 == 0) {
+                called.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,
+                        new net.minecraft.world.entity.ai.memory.WalkTarget(position(), 0.6F, 1));
+            }
+            return;
+        }
+        if (--look > 0)
+            return;
+        look = LOOK_EVERY + random.nextInt(LOOK_EVERY);
+        if (!level.isBrightOutside() || !onGround()
+                || com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, position(), getYRot(), random) == null)
+            return;
+        var near = level.getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class,
+                getBoundingBox().inflate(CALL, 4, CALL),
+                v -> v.isAlive() && !v.isBaby() && !v.isPassenger() && !v.isSleeping() && !v.isTrading());
+        if (near.isEmpty() || random.nextInt(2) != 0)
+            return;
+        called = near.get(random.nextInt(near.size()));
+        waited = 0;
+    }
+
+    /** A tick of a drive: steer for the next point, keep to a speed, stop for what is in the way, park at the end. */
+    private void selfDrive() {
+        Vec3 target = trip.target();
+        double dx = target.x - getX(), dz = target.z - getZ(), far = Math.sqrt(dx * dx + dz * dz);
+        if (!trip.last() && far < 2.4) {
+            trip.next++;
+            target = trip.target();
+            dx = target.x - getX();
+            dz = target.z - getZ();
+            far = Math.sqrt(dx * dx + dz * dz);
+        }
+        boolean parking = trip.last();
+        if (parking && far < 0.45) {
+            // parked: square to the street, and the driver out on to the pavement
+            setDeltaMovement(0, getDeltaMovement().y, 0);
+            setRot(trip.parkedYaw, 0);
+            yBodyRot = yHeadRot = getYRot();
+            if (++parked > 20) {
+                if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider) {
+                    rider.stopRiding();
+                    rider.teleportTo(getX() + trip.kerbX * 2.2, getY() + 0.6, getZ() + trip.kerbZ * 2.2);
+                }
+                trip = null;
+                parked = 0;
+                look = REST + random.nextInt(REST);
+            }
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            return;
+        }
+        parked = 0;
+        float want = (float) (Mth.atan2(-dx, dz) * Mth.RAD_TO_DEG);
+        float off = Mth.wrapDegrees(want - getYRot());
+        setRot(getYRot() + Mth.clamp(off, -TURN, TURN), 0);
+        yBodyRot = yHeadRot = getYRot();
+        // something in the lane ahead (a car, a person): wait for it
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        double fx = -Mth.sin(yaw), fz = Mth.cos(yaw);
+        boolean blocked = false;
+        if (tickCount % 4 == 0 || held > 0) {
+            var ahead = new net.minecraft.world.phys.AABB(getX() + fx * 2.7 - 0.9, getY(), getZ() + fz * 2.7 - 0.9,
+                    getX() + fx * 2.7 + 0.9, getY() + 1.6, getZ() + fz * 2.7 + 0.9);
+            blocked = !level().getEntities(this, ahead, e -> e.isPickable() && !hasPassenger(e)).isEmpty();
+        }
+        held = blocked ? held + 1 : 0;
+        if (parking && held > 60) {
+            // someone is parked where it meant to: it drives on to another street
+            var onward = com.sablednah.cityworldcyberpunk.traffic.Trip.plan((ServerLevel) level(), position(), getYRot(), random);
+            if (onward != null) {
+                trip = onward;
+                held = 0;
+                return;
+            }
+        }
+        if (held > GIVE_UP || !((ServerLevel) level()).isPositionEntityTicking(net.minecraft.core.BlockPos.containing(target))) {
+            // it cannot get on (or the street ahead is not loaded): the drive ends here
+            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider)
+                rider.stopRiding();
+            trip = null;
+            look = REST;
+            return;
+        }
+        double speed = blocked ? 0 : parking ? (far < 5 ? CRAWL : CORNER) : Math.abs(off) > 22 ? CORNER : CRUISE;
+        Vec3 now = getDeltaMovement();
+        double along = now.x * fx + now.z * fz, across = now.x * fz + now.z * -fx;
+        along += along < speed ? THRUST : along > speed + 0.03 ? -THRUST * 1.5 : 0;
+        along = Mth.clamp(along * GLIDE, blocked ? 0 : -0.05, TOP);
+        if (blocked && along < 0.02)
+            along = 0;
+        across *= 0.6; // it does not slide as a player's does: it is going slowly, and keeps its lane
+        setDeltaMovement(fx * along + fz * across, now.y - 0.08, fz * along - fx * across);
+        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+    }
+
     // ---- hovering ----------------------------------------------------------------------------------------------
     // With someone aboard it lifts off the ground and bobs, and its nose dips as it gathers speed and lifts as it
     // loses it (owner, 2026-11-30: "when a hover car is occupied can it hover, like 4 or 5 pixels off the ground,
@@ -177,6 +325,8 @@ public class HoverCarEntity extends Mob {
     @Override
     public void tick() {
         super.tick();
+        if (level() instanceof ServerLevel server)
+            traffic(server);
         liftO = lift;
         tiltO = tilt;
         boolean manned = isVehicle();

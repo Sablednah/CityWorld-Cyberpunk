@@ -688,6 +688,30 @@ standing poses. **Met there and fixed before it shipped:** a tamable rat with a 
 game the first tick it was tempted (`minecraft:tempt_range`); it would have done so in any world with rats in it.
 A mock-up: no breeding, no shoulder across a log-out, tubes are for show (rats stay on the cage's floor).
 
+### 6j. Traffic: villagers take the hover cars for a drive (2026-12-01)
+
+Owner: "can we have villagers decide to get in the hovercars and go for a drive. Just follow the road for a few
+blocks - maybe go round one or two corners/roundabouts - and then get out - so there's traffic in the city. It may
+be ambitious to have them use car parks and multi-storey car parks too."
+
+- **`traffic/CityRoads`** reads the city's plan through CityWorld's PUBLIC API (`CityWorldAPI.lotAtIfPlanned`,
+  `lotAtAsync`, `streetLevel`), by name, so the mod still compiles against nothing but NeoForge. A street is a
+  chunk planned as a road whose roadway is really open (a block at street level in its middle, nothing on it):
+  that leaves out a market street paved over and a bridge's raised deck.
+- **`traffic/Trip`** plans a drive: four to nine streets, a turn or two, ending on a plain street. Traffic keeps
+  right; a car drives 1.15 from the centre line and parks 3.5 from it. Round a roundabout it goes anticlockwise
+  and leaves by any arm but the one it came in by.
+- **`HoverCarEntity`**: an empty car on a street looks every six to twelve seconds, by day; half the time, if a
+  villager is within 14 blocks, it calls one (their walk target); they get in and it drives itself: steers for
+  the next point at up to 7 degrees a tick, 0.30 blocks a tick on a street, 0.14 through a corner, stops for
+  whatever is in its lane, parks square to the kerb and puts its driver on the pavement. Then it rests 45 to 90
+  seconds. If its place is taken it drives on; stuck for 15 seconds, the drive ends where it is.
+- Seen in the dev client from above: pulling out, the lane, a crossroads, parking and the villager on the
+  pavement; into a roundabout and a quarter of the way round. **Not built:** car parks and multi-storeys (a car
+  there is not on a street and takes no drive); left-hand traffic (`roads.driveOnLeft` is not in the public
+  API); settings for the numbers above. Unmeasured: how much traffic a real city gets (it needs a villager near
+  a parked car; of 23 looks by cars already in the test world, 2 found one).
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
