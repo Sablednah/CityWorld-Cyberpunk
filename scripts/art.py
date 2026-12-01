@@ -12,6 +12,7 @@ place (a blockstate variant list, in the game since 1.8): a wall of patched shee
 
     python3 scripts/art.py import <folder of delivered pictures>   # copies them into art/textures/
     python3 scripts/art.py apply                                   # what gen_blocks.py does at its end
+    python3 scripts/art.py unframe block/black_marble ...          # takes a one-pixel frame off pictures in art/
 
 A delivered picture is named as the redraw packs name them: its texture path with "__" for "/"
 (block__furniture__leather.png). One drawn at 16 times its size is shrunk by taking each cell's middle pixel.
@@ -237,8 +238,29 @@ def apply():
     print(f"art: {laid} pictures laid over the placeholders; {len(versions)} with versions, in {states} block states")
 
 
+def unframe(tids):
+    """Take the one-pixel frame off pictures in art/textures: each edge pixel becomes the pixel just inside it, so a
+    wall of the block is one surface and whatever reaches the last pixel but one (a marble's vein) runs to the edge.
+    (Owner, 2026-12-01, of the marbles and the patched sheet metal, after the artist's second try: "asked it to
+    remove the 1px tonal borders ... still there ... just so they merge ... and the cracks in marble continue to
+    edge".) Each version of a texture is done with it."""
+    for tid in tids:
+        for path in [os.path.join(ART, tid + ".png")] + sorted(glob.glob(os.path.join(ART, tid + "_[2-9].png"))):
+            img = Image.open(path).convert("RGBA")
+            w, h = img.size
+            out = img.copy()
+            for y in range(h):
+                for x in range(w):
+                    if x in (0, w - 1) or y in (0, h - 1):
+                        out.putpixel((x, y), img.getpixel((min(max(x, 1), w - 2), min(max(y, 1), h - 2))))
+            out.save(path)
+            print("  unframed", os.path.relpath(path, ART))
+
+
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["import"]:
+    if sys.argv[1:2] == ["unframe"]:
+        unframe(sys.argv[2:])
+    elif sys.argv[1:2] == ["import"]:
         import_folder(sys.argv[2])
     else:
         apply()
