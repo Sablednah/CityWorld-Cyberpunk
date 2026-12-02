@@ -7,6 +7,7 @@ import java.util.OptionalInt;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 
@@ -20,25 +21,35 @@ import net.minecraft.world.phys.Vec3;
  * drives a little over a cell from the centre line and parks three and a half from it, hard by the kerb, so one
  * passes a parked one with a hand's width to spare. At a crossroads it turns through the corner where its lane
  * meets the lane it is taking. Round a roundabout it goes the one way (anticlockwise, the island on its left),
- * and leaves by any arm.</p>
+ * and leaves by any arm. A drive may begin in a car park's bay and may end in one (CarParks).</p>
  */
 public final class Trip {
 
     /** How far from a street's centre line a car drives, and parks. */
     public static final double LANE = 1.15, KERB = 3.5;
 
-    /** The points to steer for, in order; the last is the parking place. */
-    public final List<Vec3> points = new ArrayList<>();
+    /**
+     * How a stop is driven to: along a street at speed, steering as it goes; slowing to stop on it; at a walk and
+     * turning on the spot first where it is not pointing at it (a car park); or tail first.
+     */
+    public static final int DRIVE = 0, SLOW = 1, CREEP = 2, BACK = 3;
+
+    /** A place to steer for, and how. */
+    public record Stop(Vec3 at, int how) {
+    }
+
+    /** The places to steer for, in order; the last is the parking place. */
+    public final List<Stop> stops = new ArrayList<>();
     /** The way the car faces when parked, as a yaw. */
     public float parkedYaw;
-    /** The side of the parked car the pavement is on: a unit step. */
-    public int kerbX, kerbZ;
+    /** Where its driver is put down, from the parked car: on the pavement, or beside it in a car park. */
+    public double outX, outZ;
     public int next;
 
     private Trip() {
     }
 
-    private static final int[][] WAYS = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }; // north, east, south, west
+    static final int[][] WAYS = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }; // north, east, south, west
     /** Round a roundabout's ring anticlockwise, as seen from above with north up: the places about its middle. */
     private static final int[][] RING = { { 0, -1 }, { -1, -1 }, { -1, 0 }, { -1, 1 }, { 0, 1 }, { 1, 1 }, { 1, 0 }, { 1, -1 } };
 
@@ -49,32 +60,53 @@ public final class Trip {
         return -1;
     }
 
+    /** Of the drives that pass a car park with a bay to be had, the share that end in it: so many in three. */
+    private static final int PARK_IN = 2;
+    /** How many streets it drives before it will turn in to one. */
+    private static final int PARK_AFTER = 2;
+
     /**
-     * A drive for a car standing at {@code from} facing {@code yaw}: four to nine streets with a turn or two, ending
-     * on a straight street with a free kerb. Null where there is none to be had (not on a street, nowhere to go).
+     * A drive for a car where it stands: four to nine streets with a turn or two, ending on a straight street with
+     * a free kerb, or in a car park beside one. Null where there is none to be had (not on a street or in a car
+     * park's bay, nowhere to go).
      */
-    public static Trip plan(ServerLevel level, Vec3 from, float yaw, RandomSource random) {
+    public static Trip plan(ServerLevel level, Entity car, RandomSource random) {
         OptionalInt streetLevel = CityRoads.streetLevel(level);
         if (streetLevel.isEmpty())
             return null;
         int street = streetLevel.getAsInt();
+        Vec3 from = car.position();
         int cx = Mth.floor(from.x) >> 4, cz = Mth.floor(from.z) >> 4;
-        if (!CityRoads.drivable(level, cx, cz, street) || CityRoads.ringCentre(level, cx, cz) != null)
-            return null;
-        // the way it faces, to the nearest street direction; failing that way, any way there is
-        int facing = Math.floorMod(Math.round(yaw / 90F) + 2, 4); // yaw 0 is south
-        int way = -1;
-        for (int turn : new int[] { 0, 2, 1, 3 }) {
-            int w = (facing + turn) % 4;
-            if (CityRoads.drivable(level, cx + WAYS[w][0], cz + WAYS[w][1], street)) {
-                way = w;
-                break;
-            }
-        }
-        if (way < 0)
-            return null;
+        Trip trip = new Trip();
         List<int[]> chunks = new ArrayList<>(); // each: chunk x, chunk z, the way out of it
+        int way = -1, built = 0;
+        if (CityRoads.parking(level, cx, cz)) {
+            // out of the car park first: CarParks lays the stops as far as the edge of the street chunk it joins
+            int[] joined = CarParks.leave(level, car, street, random, trip);
+            if (joined == null)
+                return null;
+            chunks.add(joined);
+            built = 1;
+            way = joined[2];
+            cx = joined[0] + WAYS[way][0];
+            cz = joined[1] + WAYS[way][1];
+        } else {
+            if (!CityRoads.plainStreet(level, cx, cz, street))
+                return null;
+            // the way it faces, to the nearest street direction; failing that way, any way there is
+            int facing = Math.floorMod(Math.round(car.getYRot() / 90F) + 2, 4); // yaw 0 is south
+            for (int turn : new int[] { 0, 2, 1, 3 }) {
+                int w = (facing + turn) % 4;
+                if (CityRoads.drivable(level, cx + WAYS[w][0], cz + WAYS[w][1], street)) {
+                    way = w;
+                    break;
+                }
+            }
+            if (way < 0)
+                return null;
+        }
         int want = 4 + random.nextInt(6), turns = 1 + random.nextInt(2);
+        boolean parked = false; // its last stops are a car park's, laid by CarParks
         for (int step = 0; step < 40; step++) {
             ChunkPos ring = CityRoads.ringCentre(level, cx, cz);
             int out;
@@ -91,14 +123,38 @@ public final class Trip {
                     int[] to = RING[(at + 1) % RING.length];
                     out = wayOf(ring.x + to[0] - cx, ring.z + to[1] - cz);
                     if (!CityRoads.drivable(level, cx + WAYS[out][0], cz + WAYS[out][1], street))
-            return null; // a ring with a piece missing
+                        return null; // a ring with a piece missing
                 }
             } else {
+                if (!CityRoads.drivable(level, cx, cz, street))
+                    return null; // the street it turned on to is not there to drive
                 boolean ahead = CityRoads.drivable(level, cx + WAYS[way][0], cz + WAYS[way][1], street);
                 int left = (way + 3) % 4, right = (way + 1) % 4;
                 boolean canLeft = CityRoads.drivable(level, cx + WAYS[left][0], cz + WAYS[left][1], street);
                 boolean canRight = CityRoads.drivable(level, cx + WAYS[right][0], cz + WAYS[right][1], street);
                 boolean straightStreet = ahead && !canLeft && !canRight;
+                // a car park beside this street (or off this crossroads), a few streets on: mostly it turns in,
+                // where there is a bay
+                if (chunks.size() >= PARK_AFTER) {
+                    boolean leftFirst = random.nextBoolean();
+                    for (int i = 0; i < 2 && !parked; i++) {
+                        int side = (i == 0) == leftFirst ? left : right;
+                        if (CityRoads.parking(level, cx + WAYS[side][0], cz + WAYS[side][1])
+                                && random.nextInt(3) < PARK_IN) {
+                            Trip tail = new Trip();
+                            if (CarParks.enter(level, car, street, cx, cz, way, side, random, tail)) {
+                                lay(trip, chunks, built, street + 1);
+                                trip.stops.addAll(tail.stops);
+                                trip.parkedYaw = tail.parkedYaw;
+                                trip.outX = tail.outX;
+                                trip.outZ = tail.outZ;
+                                parked = true;
+                            }
+                        }
+                    }
+                    if (parked)
+                        break;
+                }
                 // enough streets, and here is one to stop on
                 if (chunks.size() >= want && straightStreet)
                     break;
@@ -119,6 +175,8 @@ public final class Trip {
             cx += WAYS[out][0];
             cz += WAYS[out][1];
         }
+        if (parked)
+            return trip.open(level, from, street + 1) ? trip : null;
         if (chunks.size() < 3 || CityRoads.ringCentre(level, cx, cz) != null)
             return null;
         // the last street must be a plain one, to park on
@@ -127,22 +185,82 @@ public final class Trip {
                 || CityRoads.drivable(level, cx + WAYS[left][0], cz + WAYS[left][1], street)
                 || CityRoads.drivable(level, cx + WAYS[right][0], cz + WAYS[right][1], street))
             return null;
+        lay(trip, chunks, built, street + 1);
+        trip.stops.add(new Stop(new Vec3(cx * 16 + 8 + rightX(way) * KERB, street + 1, cz * 16 + 8 + rightZ(way) * KERB), DRIVE));
+        trip.parkedYaw = CarParks.yawOf(way);
+        trip.outX = rightX(way) * 2.2;
+        trip.outZ = rightZ(way) * 2.2;
+        return trip.open(level, from, street + 1) ? trip : null;
+    }
+
+    /** A little under half a car's width: what a street leg must have clear either side of its line. */
+    private static final double SWEPT = 1.0;
+
+    /**
+     * Whether the way is open now, stop to stop: no block standing in any leg of it. The plan says where the
+     * streets are, not what has since been stood on one (in the dev client a car sat against a few stray blocks a
+     * step above the roadway until its drive was given up, 2026-12-02). A leg along a lane or an aisle is swept
+     * whole; a slanting one (out from a kerb, in to one) only where it ends.
+     */
+    private boolean open(ServerLevel level, Vec3 from, int stand) {
+        Vec3 was = from;
+        for (Stop stop : stops) {
+            Vec3 at = stop.at();
+            boolean straight = Math.abs(at.x - was.x) < 0.3 || Math.abs(at.z - was.z) < 0.3;
+            if (!CityRoads.clear(level, straight ? was.x : at.x, straight ? was.z : at.z, at.x, at.z, stand, SWEPT))
+                return false;
+            was = at;
+        }
+        return true;
+    }
+
+    /**
+     * Where a drive is given up on a plain street: to the kerb beside it, so the car is not left standing in its
+     * lane for every car behind to queue at. Null where it is not on a straight street, is at the kerb already,
+     * or the kerb there is taken.
+     */
+    public static Trip pullOver(ServerLevel level, Entity car) {
+        OptionalInt streetLevel = CityRoads.streetLevel(level);
+        if (streetLevel.isEmpty())
+            return null;
+        int street = streetLevel.getAsInt();
+        Vec3 from = car.position();
+        int cx = Mth.floor(from.x) >> 4, cz = Mth.floor(from.z) >> 4;
+        if (!CityRoads.plainStreet(level, cx, cz, street))
+            return null;
+        int way = Math.floorMod(Math.round(car.getYRot() / 90F) + 2, 4), left = (way + 3) % 4, right = (way + 1) % 4;
+        if (CityRoads.drivable(level, cx + WAYS[left][0], cz + WAYS[left][1], street)
+                || CityRoads.drivable(level, cx + WAYS[right][0], cz + WAYS[right][1], street))
+            return null; // a crossroads: nowhere to stand out of the way
+        boolean alongZ = way == 0 || way == 2;
+        Vec3 kerb = alongZ ? new Vec3(cx * 16 + 8 + rightX(way) * KERB, street + 1, from.z)
+                : new Vec3(from.x, street + 1, cz * 16 + 8 + rightZ(way) * KERB);
+        if (kerb.distanceTo(from) < 0.5 || !CityRoads.clear(level, kerb.x, kerb.z, kerb.x, kerb.z, street + 1, 1.2)
+                || !level.getEntities(car, new net.minecraft.world.phys.AABB(kerb.x - 1.6, street + 1, kerb.z - 1.6,
+                        kerb.x + 1.6, street + 2.6, kerb.z + 1.6), e -> e.isPickable() && !car.hasPassenger(e)).isEmpty())
+            return null;
         Trip trip = new Trip();
-        double y = street + 1;
-        int came = -1;
-        for (int[] c : chunks) {
+        trip.stops.add(new Stop(kerb, CREEP));
+        trip.parkedYaw = CarParks.yawOf(way);
+        trip.outX = rightX(way) * 2.2;
+        trip.outZ = rightZ(way) * 2.2;
+        return trip;
+    }
+
+    /**
+     * The streets as stops: for each chunk the corner, where it turns in it, and the place it leaves by. The first
+     * {@code built} chunks have theirs already (the street a car park's way out joins).
+     */
+    private static void lay(Trip trip, List<int[]> chunks, int built, double y) {
+        int came = built > 0 ? chunks.get(built - 1)[2] : -1;
+        for (int[] c : chunks.subList(built, chunks.size())) {
             double mx = c[0] * 16 + 8, mz = c[1] * 16 + 8;
             int out = c[2];
             if (came >= 0 && came != out) // the corner: where the lane it is in meets the lane it is taking
-                trip.points.add(new Vec3(mx + rightX(came) * LANE + rightX(out) * LANE, y, mz + rightZ(came) * LANE + rightZ(out) * LANE));
-            trip.points.add(new Vec3(mx + rightX(out) * LANE + WAYS[out][0] * 8, y, mz + rightZ(out) * LANE + WAYS[out][1] * 8));
+                trip.stops.add(new Stop(new Vec3(mx + rightX(came) * LANE + rightX(out) * LANE, y, mz + rightZ(came) * LANE + rightZ(out) * LANE), DRIVE));
+            trip.stops.add(new Stop(new Vec3(mx + rightX(out) * LANE + WAYS[out][0] * 8, y, mz + rightZ(out) * LANE + WAYS[out][1] * 8), DRIVE));
             came = out;
         }
-        trip.points.add(new Vec3(cx * 16 + 8 + rightX(way) * KERB, y, cz * 16 + 8 + rightZ(way) * KERB));
-        trip.parkedYaw = way == 0 ? 180 : way == 1 ? -90 : way == 2 ? 0 : 90;
-        trip.kerbX = rightX(way);
-        trip.kerbZ = rightZ(way);
-        return trip;
     }
 
     private static int wayOf(int dx, int dz) {
@@ -153,19 +271,35 @@ public final class Trip {
     }
 
     /** The right-hand side of a way of travel: east of north, south of east. */
-    private static int rightX(int way) {
+    static int rightX(int way) {
         return -WAYS[way][1];
     }
 
-    private static int rightZ(int way) {
+    static int rightZ(int way) {
         return WAYS[way][0];
     }
 
-    public boolean last() {
-        return next >= points.size() - 1;
+    /**
+     * For a car that goes on from where it had pulled in to park and found the place taken: first sideways to its
+     * lane, turning on the spot. Left to steer for the lane from behind the parked car it never got past it: it
+     * waits for whatever is in front of its nose, and that was the parked car's corner (seen in the dev client,
+     * 2026-12-02: five minutes behind it, and the drive given up).
+     */
+    public void fromKerb(Vec3 from, float yaw) {
+        if (stops.isEmpty() || stops.get(0).how() != DRIVE)
+            return;
+        Vec3 first = stops.get(0).at();
+        boolean alongZ = Math.floorMod(Math.round(yaw / 90F), 2) == 0; // the street it is on runs north and south
+        Vec3 abreast = alongZ ? new Vec3(first.x, first.y, from.z) : new Vec3(from.x, first.y, first.z);
+        if (abreast.distanceTo(from) > 0.4)
+            stops.add(0, new Stop(abreast, CREEP));
     }
 
-    public Vec3 target() {
-        return points.get(Math.min(next, points.size() - 1));
+    public boolean last() {
+        return next >= stops.size() - 1;
+    }
+
+    public Stop target() {
+        return stops.get(Math.min(next, stops.size() - 1));
     }
 }

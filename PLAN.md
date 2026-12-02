@@ -343,6 +343,10 @@ naming; the structure switches; the find/lot API.
   only; glasshouse and barn doorways in every wall, on a sill over a slab pavement; a ladder up a vertical farm;
   the district's small barn in `farm/barn_wall|roof`.
 
+- **5.61 Car park lamp posts off the aisle (built 2026-12-02):** `ParkingLot` stood its two posts in the aisle,
+  where a two-wide block car passes and nothing wider does; a real vehicle in the bay beside one could not back
+  out. They stand on the painted lines between bays now. New chunks only.
+
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
 **Done since this list was written, or not needed after all:** 5.5 condition by district is
@@ -766,6 +770,67 @@ easy gains on tweaks go ahead"; the clips "will need cropping").
   position, and the low bits of that depend only on y and z: for half of all (y, z) pairs no screen ever plays
   one. The average is still one wide screen in six.
 
+### 6m. Villagers sit, and car parks are driven (2026-12-02)
+
+Owner, of his first look at the traffic: "cars get given - but - villagers dont sit. head pokes out top - and they
+look at me so riding backwards lol. can you work on that - and the car park driving now the concept works."
+
+- **Sitting.** The game has no sitting pose for a villager: one stands in a boat and in a minecart, and stood on
+  the car's seat with its head through the roof. A model's pose is set as it is drawn, so only the model can bend
+  the legs: `mixin/VillagerModelMixin` (the mod's first mixin, client only) puts a marked villager's legs forward
+  and leaves the robe's skirt out, which would hang through the seat and out under the car. The mark is a value on
+  the villager's render state, set for one riding a hover car (`client/SeatedVillagers`, NeoForge's render state
+  modifiers). `HoverCarEntity` seats a rider who is not a player 0.77 lower than a player's seat point (a player is
+  set down with hips at the seat by the game; a villager's hips go a little into the cushion, which is what the
+  roof leaves room for).
+- **Facing forward.** A villager looks at whoever is near and its body follows its head. `positionRider` holds a
+  rider who is not a player to the car's heading each tick, body and all, and lets the head turn 55 degrees
+  either way (as a boat holds its passengers).
+- **Car parks** (`traffic/CarParks`). A surface car park is known by its lot's class in the plan (`ParkingLot`,
+  through `LotInfo.lotClass`); its layout is CityWorld's and is written down there (bays three cells wide between
+  painted lines, the rows in cells z 1 to 5 and 10 to 14, the aisle between, running east and west and on into the
+  next car park chunk). Two ways out and in: straight across the pavement from a bay whose row fronts a street
+  (nose first out, nose first in; a car that came in that way stands nose to the aisle and leaves tail first, then
+  turns on its lane), or along the aisle to a street at its end, or out through an empty bay of a row that fronts
+  one. In the aisle a hover car turns on the spot: it backs out to the aisle's middle, turns, goes; coming in it
+  stops by its bay, turns and noses in. The aisle is four cells wide and a car four and a quarter long, so the
+  turn clears the cars parked either side by a hair, and nothing with wheels could do it.
+- Every leg is tried against the blocks standing there before it is offered (`noBlockCollision` along it, a car's
+  width), and a bay against whatever is in it, so a verge, a wall or a full bay simply is not a way. A drive that
+  passes a car park with a bay to be had, two streets or more from where it began, ends in it two times in three.
+- **`Trip`'s stops now say how they are driven**: along a street (as before), slowing to stop on it, at a walk
+  with a turn on the spot first, or tail first. The controller in `HoverCarEntity.selfDrive` reads that.
+- **Found on the way, each in the dev client's log of drives:**
+  - A car that had pulled in to a kerb and found the place taken planned a new drive but never left: it waits for
+    whatever is in front of its nose, and from half way in to the kerb that was the parked car's corner. It goes
+    sideways to its lane first (`Trip.fromKerb`).
+  - A villager loitering in an aisle kept a car in its bay until its drive was given up, three times running. After
+    a second and a half of waiting a car edges aside whoever is in its way and is no car and no player, a nudge a
+    second.
+  - A drive given up left the car standing in its lane, and every car after it queued there and gave up in turn.
+    It now ends at the kerb beside it where the street is a straight one (`Trip.pullOver`). Not seen happen: no
+    drive was given up in the run after it was written.
+  - A few stray blocks a step above a roadway stopped a car dead (the plan says where streets are, not what stands
+    on one). Every leg of a drive is now swept for blocks when it is planned (`Trip.open`), and a drive also ends
+    when the car makes no headway for five seconds with nothing seen in its way.
+- **CityWorld's part (hooks-7.4):** its car park's lamp posts stood in the aisle (5.61).
+- **Seen in the dev client** (from above, a picture every two and a half seconds, and each drive's stops in the
+  log), at a car park with a street to its north: out of a north bay nose first; out of a south bay tail first to
+  the aisle, a turn, and out through an empty bay opposite; in from the street to a bay and parked; a second car
+  sent to the same bay turning away and parking elsewhere; that first car later leaving tail first. At a mall's
+  car park, which lies both sides of a street with its aisles opening on to it: out by the aisle's end, across
+  the street and in by the aisle opposite to a bay, both ways, and cars CityWorld had parked there leaving of their
+  own accord. The last run: eleven drives begun, none given up. The seated villager from four sides. (For these
+  runs a drive turned in to the first car park it passed; as shipped it is two streets on and two times in three.)
+- **Not built: multi-storey car parks.** Their decks are laid out for a car two blocks wide and four long: bays
+  four cells deep, an aisle two wide, the way from a ramp to the aisle through a bay. A hover car (two and a
+  quarter by four and a quarter) parked there already pokes into the aisle, and one driving it would pass through
+  the cars either side. That wants CityWorld's deck laid out again for a real vehicle, which changes how every
+  world's multi-storey looks: the owner's call. A car parked in one is left alone.
+- **Still by convention, not by hook:** the bay and lane layout is known to the mod, not asked of CityWorld. The
+  hook that would say it is `CityWorldAPI.roadAt` / `parkingAt` (lanes, the side traffic keeps to, bays and
+  aisle): not built.
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
@@ -911,6 +976,12 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 95 | Farm districts had bare road (no line, no kerb) each side of some crossroads | CityWorld's own, since 5.16: a farm district removes a roundabout but left its arms marked as a ring's. Fixed there for worlds made with 7.4 |
 | 96 | Twelve one-block paintings were the middle square of a wide or tall advert, and two tall ones lost their sides at one by two | Ours: an advert hangs only at its own shape (the tall ones two by three); the equaliser painting is animated (a painting's picture is a sprite: a strip and an .mcmeta) |
 | 97 | Every 16:9 video showed with a dark strip at each side once clips were shown whole | Ours, from a fact about WATERMeDIA: its texture is not the picture's shape (each side is fitted to 512 separately); the shape is read from the player's source size |
+| 98 | A villager driving stood on the seat with its head through the roof, and rode backwards when it looked at someone | The game has no sitting pose for a villager. Ours: a mixin on the villager model (legs forward, no skirt) for one marked as riding a hover car; a lower seat for a rider who is not a player; the rider held to the car's heading |
+| 99 | A car park's lamp posts stood in its aisle: nothing wider than two blocks could drive it, or back out of the bay beside a post | CityWorld: the posts on the lines between bays (5.61) |
+| 100 | A multi-storey's decks are sized for a block car two by four: a hover car fills more than its bay and its aisle | Not solved: car parks are driven, multi-storeys are not. It wants CityWorld's decks laid out for a real vehicle (the owner's call) |
+| 101 | A car that found its kerb place taken planned a new drive and sat five minutes behind the parked car | Ours: it waits for what is before its nose, and that was the parked car's corner. It goes sideways to its lane first |
+| 102 | A drive given up left its car in the lane, and the cars behind queued and gave up too; a villager standing in an aisle held a car in its bay | Ours: a given-up drive ends at the kerb; a waiting car edges aside whoever is in its way (never a player, never a car) |
+| 103 | Stray blocks a step above a roadway stopped a car: the plan says where the streets are, not what stands on one | Ours: every leg of a drive is swept for blocks when it is planned |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

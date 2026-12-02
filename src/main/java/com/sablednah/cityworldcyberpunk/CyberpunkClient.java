@@ -65,6 +65,8 @@ public class CyberpunkClient {
                 com.sablednah.cityworldcyberpunk.client.HoverCarModel.GLASS,
                 com.sablednah.cityworldcyberpunk.client.HoverCarModel::createGlassLayer));
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
+        modEventBus.addListener(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent.class,
+                com.sablednah.cityworldcyberpunk.client.SeatedVillagers::register);
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
         modEventBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(

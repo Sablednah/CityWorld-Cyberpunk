@@ -13,6 +13,10 @@ description='''
 ${mod_description}
 '''
 
+# One mixin, client only: the villager model, so a villager in a hover car sits (mixin/VillagerModelMixin).
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

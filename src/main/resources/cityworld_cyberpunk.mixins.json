@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.sablednah.cityworldcyberpunk.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "VillagerModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

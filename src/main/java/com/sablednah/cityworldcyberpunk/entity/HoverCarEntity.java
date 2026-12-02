@@ -27,6 +27,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
+import com.sablednah.cityworldcyberpunk.traffic.Trip;
+
 /**
  * A hover car (owner's brief: "maybe sci-fi vehicles in the streets, simple drivable ones, no fuel or anything like
  * that"). Use it to get in. It glides: its nose swings round after the driver's look, never at once; it gathers
@@ -160,14 +162,38 @@ public class HoverCarEntity extends Mob {
         // two seats abreast, the driver on the left
         // (on the seats, inside: the model's are half a block either side of its middle and half a block back)
         float side = getPassengers().indexOf(passenger) <= 0 ? 0.5F : -0.5F;
-        return new Vec3(side, 0.5 + hover(0), -0.5).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        // A player is set down by the game with their hips at the seat. A villager is not (the game stands one up
+        // in whatever it rides), and is a head taller sitting: theirs is put so they sit as deep as the roof asks,
+        // a little way into the cushion (client/SeatedVillagers bends their legs).
+        double seat = passenger instanceof Player ? 0.5 : -0.27;
+        return new Vec3(side, seat + hover(0), -0.5).yRot(-getYRot() * Mth.DEG_TO_RAD);
+    }
+
+    /** How far a rider who is not a player may turn their head from the way the car points. */
+    private static final float GLANCE = 55.0F;
+
+    /**
+     * A villager aboard faces the way the car does. Left to themselves they turn to look at whoever is near, and
+     * their body follows their head: one drove past riding backwards (owner, 2026-12-02: "they look at me so
+     * riding backwards"). Their head may still turn to the side windows. As a boat holds its passengers.
+     */
+    @Override
+    protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+        super.positionRider(passenger, move);
+        if (passenger instanceof Player || !(passenger instanceof LivingEntity rider))
+            return;
+        rider.setYBodyRot(getYRot());
+        rider.setYRot(getYRot());
+        float off = Mth.wrapDegrees(rider.getYHeadRot() - getYRot());
+        rider.setYHeadRot(getYRot() + Mth.clamp(off, -GLANCE, GLANCE));
     }
 
     // ---- traffic: a villager takes it for a drive ------------------------------------------------------------
     // (Owner, 2026-12-01: "can we have villagers decide to get in the hovercars and go for a drive ... and then
     // get out - so there's traffic in the city".) A car standing empty on a street now and then calls a villager
     // who is near, by day. They walk to it and get in; it follows the streets a little way (traffic/Trip), parks
-    // at a kerb and lets them out on the pavement. All of it is the server's: the car is moved as any mob is, and
+    // at a kerb and lets them out on the pavement. A car in a car park's bay is called the same way, and a drive
+    // may end in a bay (traffic/CarParks). All of it is the server's: the car is moved as any mob is, and
     // nothing of the trip is saved (a villager found aboard with no trip, after a restart, is let out).
 
     /** Ticks between a parked car's looks for a driver, and after a drive before it looks again. */
@@ -205,13 +231,15 @@ public class HoverCarEntity extends Mob {
                 called = null;
                 look = LOOK_EVERY;
             } else if (called.distanceToSqr(this) <= REACH * REACH) {
-                var drive = com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, position(), getYRot(), random);
+                var drive = com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, this, random);
                 var driver = called;
                 called = null;
                 look = REST;
                 if (drive != null && driver.startRiding(this)) {
                     trip = drive;
                     held = 0;
+                    stuck = 0;
+                    pivoting = pulling = false;
                 }
             } else if (waited % 10 == 0) {
                 called.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,
@@ -223,7 +251,7 @@ public class HoverCarEntity extends Mob {
             return;
         look = LOOK_EVERY + random.nextInt(LOOK_EVERY);
         if (!level.isBrightOutside() || !onGround()
-                || com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, position(), getYRot(), random) == null)
+                || com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, this, random) == null)
             return;
         var near = level.getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class,
                 getBoundingBox().inflate(CALL, 4, CALL),
@@ -234,29 +262,49 @@ public class HoverCarEntity extends Mob {
         waited = 0;
     }
 
-    /** A tick of a drive: steer for the next point, keep to a speed, stop for what is in the way, park at the end. */
+    /** Its speed in a car park and tail first, and how fast it turns on the spot (degrees a tick). */
+    private static final double WALK = 0.12, REVERSE_AT = 0.08;
+    private static final float PIVOT = 5.0F;
+    /** Ticks it may make no headway, with nothing seen in its way, before the drive is given up. */
+    private static final int STUCK = 100;
+
+    private boolean pivoting, pulling;
+    private int stuck;
+
+    /**
+     * A tick of a drive: steer for the next stop, keep to a speed, stop for what is in the way, park at the end.
+     * On a street it steers as it goes. In a car park it goes at a walk, and where it is not pointing at its next
+     * stop it turns on the spot first, as a thing that hovers can; out of a bay whose nose is to the kerb it goes
+     * tail first.
+     */
     private void selfDrive() {
-        Vec3 target = trip.target();
+        var stop = trip.target();
+        Vec3 target = stop.at();
         double dx = target.x - getX(), dz = target.z - getZ(), far = Math.sqrt(dx * dx + dz * dz);
-        if (!trip.last() && far < 2.4) {
+        // a stop on a street is rounded off; one in a car park is come to, for what follows is a turn on the spot
+        if (!trip.last() && far < (stop.how() == Trip.DRIVE ? 2.4 : stop.how() == Trip.SLOW ? 0.6 : 0.3)) {
             trip.next++;
-            target = trip.target();
+            pivoting = false;
+            stop = trip.target();
+            target = stop.at();
             dx = target.x - getX();
             dz = target.z - getZ();
             far = Math.sqrt(dx * dx + dz * dz);
         }
+        int how = stop.how();
         boolean parking = trip.last();
-        if (parking && far < 0.45) {
-            // parked: square to the street, and the driver out on to the pavement
+        if (parking && far < (how == Trip.DRIVE ? 0.45 : 0.2)) {
+            // parked: square to the street or the bay, and the driver out beside it
             setDeltaMovement(0, getDeltaMovement().y, 0);
             setRot(trip.parkedYaw, 0);
             yBodyRot = yHeadRot = getYRot();
             if (++parked > 20) {
                 if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider) {
                     rider.stopRiding();
-                    rider.teleportTo(getX() + trip.kerbX * 2.2, getY() + 0.6, getZ() + trip.kerbZ * 2.2);
+                    rider.teleportTo(getX() + trip.outX, getY() + 0.6, getZ() + trip.outZ);
                 }
                 trip = null;
+                pulling = false;
                 parked = 0;
                 look = REST + random.nextInt(REST);
             }
@@ -264,47 +312,90 @@ public class HoverCarEntity extends Mob {
             return;
         }
         parked = 0;
-        float want = (float) (Mth.atan2(-dx, dz) * Mth.RAD_TO_DEG);
+        boolean back = how == Trip.BACK;
+        float want = (float) (Mth.atan2(-dx, dz) * Mth.RAD_TO_DEG) + (back ? 180 : 0);
         float off = Mth.wrapDegrees(want - getYRot());
-        setRot(getYRot() + Mth.clamp(off, -TURN, TURN), 0);
+        if (how == Trip.DRIVE || how == Trip.SLOW)
+            pivoting = false;
+        else if (Math.abs(off) > 25)
+            pivoting = true;
+        else if (Math.abs(off) < 3)
+            pivoting = false;
+        float turn = pivoting ? PIVOT : TURN;
+        setRot(getYRot() + Mth.clamp(off, -turn, turn), 0);
         yBodyRot = yHeadRot = getYRot();
-        // something in the lane ahead (a car, a person): wait for it
+        // something in the way ahead (a car, a person), or behind when it is backing: wait for it
         float yaw = getYRot() * Mth.DEG_TO_RAD;
         double fx = -Mth.sin(yaw), fz = Mth.cos(yaw);
         boolean blocked = false;
-        if (tickCount % 4 == 0 || held > 0) {
-            var ahead = new net.minecraft.world.phys.AABB(getX() + fx * 2.7 - 0.9, getY(), getZ() + fz * 2.7 - 0.9,
-                    getX() + fx * 2.7 + 0.9, getY() + 1.6, getZ() + fz * 2.7 + 0.9);
-            blocked = !level().getEntities(this, ahead, e -> e.isPickable() && !hasPassenger(e)).isEmpty();
+        if (!pivoting && (tickCount % 4 == 0 || held > 0)) {
+            // on a street it looks a car's length on; in a car park further, but never past the bay it is going into
+            double near = how == Trip.DRIVE ? 1.8 : 1.3, reach = how == Trip.DRIVE ? 3.6 : Math.min(4.2, far + 1.2);
+            double sign = back ? -1 : 1, mid = sign * (near + reach) / 2, half = Math.max(0.1, (reach - near) / 2);
+            double px = getX() + fx * mid, pz = getZ() + fz * mid;
+            double hx = Math.abs(fx) * half + Math.abs(fz) * 0.9, hz = Math.abs(fz) * half + Math.abs(fx) * 0.9;
+            var ahead = new net.minecraft.world.phys.AABB(px - hx, getY(), pz - hz, px + hx, getY() + 1.6, pz + hz);
+            var inWay = level().getEntities(this, ahead, e -> e.isPickable() && !hasPassenger(e));
+            blocked = !inWay.isEmpty();
+            // Whoever stands in its way and is no car is edged aside, a nudge a second, after a moment's wait: a
+            // villager loitering in a car park's aisle does not move for a car, and kept one in its bay until its
+            // drive was given up, three times running (dev client, 2026-12-02). Never a player.
+            if (blocked && held > 30 && held % 20 == 0)
+                for (Entity e : inWay)
+                    if (e instanceof LivingEntity && !(e instanceof Player) && !(e instanceof HoverCarEntity) && !e.isPassenger()) {
+                        double side = (e.getX() - getX()) * fz - (e.getZ() - getZ()) * fx >= 0 ? 1 : -1;
+                        e.push(fz * side * 0.35, 0.08, -fx * side * 0.35);
+                    }
         }
         held = blocked ? held + 1 : 0;
-        if (parking && held > 60) {
-            // someone is parked where it meant to: it drives on to another street
-            var onward = com.sablednah.cityworldcyberpunk.traffic.Trip.plan((ServerLevel) level(), position(), getYRot(), random);
+        if (parking && !pulling && held > 60) {
+            // someone is parked where it meant to: it drives on to somewhere else
+            var onward = com.sablednah.cityworldcyberpunk.traffic.Trip.plan((ServerLevel) level(), this, random);
             if (onward != null) {
+                if (how == Trip.DRIVE)
+                    onward.fromKerb(position(), getYRot()); // it is half way in to the kerb, behind what took its place
                 trip = onward;
                 held = 0;
+                pivoting = false;
                 return;
             }
         }
-        if (held > GIVE_UP || !((ServerLevel) level()).isPositionEntityTicking(net.minecraft.core.BlockPos.containing(target))) {
-            // it cannot get on (or the street ahead is not loaded): the drive ends here
+        if (held > GIVE_UP || stuck > STUCK
+                || !((ServerLevel) level()).isPositionEntityTicking(net.minecraft.core.BlockPos.containing(target))) {
+            // it cannot get on (or the street ahead is not loaded): the drive ends here, at the kerb if there is
+            // one beside it, so it is not left in its lane for the next car to wait behind
+            Trip aside = pulling ? null : Trip.pullOver((ServerLevel) level(), this);
+            held = stuck = 0;
+            pivoting = false;
+            if (aside != null) {
+                trip = aside;
+                pulling = true;
+                return;
+            }
             if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider)
                 rider.stopRiding();
             trip = null;
+            pulling = false;
             look = REST;
             return;
         }
-        double speed = blocked ? 0 : parking ? (far < 5 ? CRAWL : CORNER) : Math.abs(off) > 22 ? CORNER : CRUISE;
+        double speed = blocked || pivoting ? 0
+                : back ? -REVERSE_AT
+                : how == Trip.CREEP ? (parking && far < 1.5 ? CRAWL : WALK)
+                : how == Trip.SLOW ? (far < 3 ? WALK : CORNER)
+                : parking ? (far < 5 ? CRAWL : CORNER) : Math.abs(off) > 22 ? CORNER : CRUISE;
         Vec3 now = getDeltaMovement();
         double along = now.x * fx + now.z * fz, across = now.x * fz + now.z * -fx;
-        along += along < speed ? THRUST : along > speed + 0.03 ? -THRUST * 1.5 : 0;
-        along = Mth.clamp(along * GLIDE, blocked ? 0 : -0.05, TOP);
-        if (blocked && along < 0.02)
+        along = Mth.clamp((along + Mth.clamp(speed - along, -THRUST * 1.5, THRUST)) * GLIDE, -0.12, TOP);
+        if (speed == 0 && Math.abs(along) < 0.02)
             along = 0;
         across *= 0.6; // it does not slide as a player's does: it is going slowly, and keeps its lane
+        double wasX = getX(), wasZ = getZ();
         setDeltaMovement(fx * along + fz * across, now.y - 0.08, fz * along - fx * across);
         move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+        // up against something that is no car and no person (a thing built in its way since the street was laid)
+        double moved = Math.abs(getX() - wasX) + Math.abs(getZ() - wasZ);
+        stuck = speed != 0 && moved < 0.004 ? stuck + 1 : 0;
     }
 
     // ---- hovering ----------------------------------------------------------------------------------------------

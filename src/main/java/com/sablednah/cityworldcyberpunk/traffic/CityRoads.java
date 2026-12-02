@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 /**
  * Where the city's streets are, read from CityWorld's public API ({@code CityWorldAPI.lotAtIfPlanned}: the lot a
  * chunk holds, never planning and never waiting; {@code lotAtAsync} to have one planned for later; and
- * {@code streetLevel}). Called by name, so this mod still compiles against nothing but NeoForge, and where the
+ * {@code streetLevel}; a lot's {@code lotStyle} and {@code lotClass}). Called by name, so this mod still compiles against nothing but NeoForge, and where the
  * API is not to be found every chunk is simply unknown and nothing drives.
  *
  * <p>A street is a chunk CityWorld planned as a road whose roadway is in fact there to drive on: a block at the
@@ -29,11 +29,11 @@ public final class CityRoads {
     }
 
     public enum Kind {
-        ROAD, ROUNDABOUT, OTHER, UNKNOWN
+        ROAD, ROUNDABOUT, PARKING, OTHER, UNKNOWN
     }
 
     private static boolean looked;
-    private static Method lotIfPlanned, lotAsync, streetLevel, lotStyle;
+    private static Method lotIfPlanned, lotAsync, streetLevel, lotStyle, lotClass;
 
     private static synchronized boolean api() {
         if (!looked) {
@@ -44,6 +44,7 @@ public final class CityRoads {
                 lotAsync = api.getMethod("lotAtAsync", ServerLevel.class, BlockPos.class);
                 streetLevel = api.getMethod("streetLevel", ServerLevel.class);
                 lotStyle = Class.forName("me.daddychurchill.CityWorld.api.LotInfo").getMethod("lotStyle");
+                lotClass = Class.forName("me.daddychurchill.CityWorld.api.LotInfo").getMethod("lotClass");
             } catch (ReflectiveOperationException | LinkageError e) {
                 lotIfPlanned = null;
             }
@@ -76,7 +77,8 @@ public final class CityRoads {
                 return Kind.UNKNOWN;
             }
             String style = String.valueOf(lotStyle.invoke(lot.get()));
-            kind = style.equals("ROAD") ? Kind.ROAD : style.equals("ROUNDABOUT") ? Kind.ROUNDABOUT : Kind.OTHER;
+            kind = style.equals("ROAD") ? Kind.ROAD : style.equals("ROUNDABOUT") ? Kind.ROUNDABOUT
+                    : "ParkingLot".equals(String.valueOf(lotClass.invoke(lot.get()))) ? Kind.PARKING : Kind.OTHER;
             known.put(key, kind);
             return kind;
         } catch (ReflectiveOperationException | RuntimeException e) {
@@ -102,6 +104,31 @@ public final class CityRoads {
         return !level.getBlockState(road).getCollisionShape(level, road).isEmpty()
                 && level.getBlockState(road.above()).getCollisionShape(level, road.above(), CollisionContext.empty()).isEmpty()
                 && level.getBlockState(road.above(2)).getCollisionShape(level, road.above(2), CollisionContext.empty()).isEmpty();
+    }
+
+    /**
+     * Whether a car could pass along a straight line between two places, for the blocks there: nothing standing in
+     * a strip {@code half} wide either side of the line, from a step above the ground to a car's height. (A kerb's
+     * lip and a painted line are under the step. What stands on a street is not always in the plan: rubble, a
+     * thing a spawn file put there, something a player built.)
+     */
+    public static boolean clear(ServerLevel level, double x0, double z0, double x1, double z1, int stand, double half) {
+        return level.noBlockCollision(null, new net.minecraft.world.phys.AABB(Math.min(x0, x1) - half, stand + 0.2,
+                Math.min(z0, z1) - half, Math.max(x0, x1) + half, stand + 1.7, Math.max(z0, z1) + half));
+    }
+
+    /** Whether a chunk is a street and no part of a roundabout's ring: one a car may turn on to from a car park. */
+    public static boolean plainStreet(ServerLevel level, int cx, int cz, int street) {
+        return drivable(level, cx, cz, street) && ringCentre(level, cx, cz) == null;
+    }
+
+    /**
+     * Whether a chunk is a surface car park (CityWorld's {@code ParkingLot}: a district's own, or a mall's) that is
+     * loaded. Its layout is CarParks' to know. A multi-storey is another lot and is not driven: its decks are laid
+     * out for a car two blocks wide and four long, and a hover car is wider and longer than its aisle and bays.
+     */
+    public static boolean parking(ServerLevel level, int cx, int cz) {
+        return kind(level, cx, cz) == Kind.PARKING && level.getChunkSource().getChunkNow(cx, cz) != null;
     }
 
     /** The middle of the roundabout a chunk is part of the ring of, or null. */
