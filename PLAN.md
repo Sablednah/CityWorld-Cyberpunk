@@ -814,6 +814,15 @@ look at me so riding backwards lol. can you work on that - and the car park driv
     on one). Every leg of a drive is now swept for blocks when it is planned (`Trip.open`), and a drive also ends
     when the car makes no headway for five seconds with nothing seen in its way.
 - **CityWorld's part (hooks-7.4):** its car park's lamp posts stood in the aisle (5.61).
+- **The searchlight's beam, the same day** (his note on the list: "can it stay full length, but at the bottom fade
+  to transparent so there's not a stark cone of light that just ends"). His screenshot of the first beam showed a
+  cone of even brightness with a hard rim, though it had been given a fade from the start: the render type it was
+  drawn with discards every pixel under a tenth opaque, so the fade was cut where it crossed that. The fix of
+  2026-11-30 (ending the beam where it met something) only moved the cut short of the target. `SearchlightRenderer`
+  now draws with the game's type for the dragon's death rays (added light, nothing discarded, no depth written):
+  56 blocks always, through whatever is in the way, seven rings from 0.26 to nothing, and let down to 40% in full
+  daylight (added to a bright sky it was a white wedge). Seen in the dev client by night, day and dusk, one lamp
+  whose beam reaches the ground and one whose beam ends in the air.
 - **Seen in the dev client** (from above, a picture every two and a half seconds, and each drive's stops in the
   log), at a car park with a street to its north: out of a north bay nose first; out of a south bay tail first to
   the aisle, a turn, and out through an empty bay opposite; in from the street to a bay and parked; a second car
@@ -982,6 +991,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 101 | A car that found its kerb place taken planned a new drive and sat five minutes behind the parked car | Ours: it waits for what is before its nose, and that was the parked car's corner. It goes sideways to its lane first |
 | 102 | A drive given up left its car in the lane, and the cars behind queued and gave up too; a villager standing in an aisle held a car in its bay | Ours: a given-up drive ends at the kerb; a waiting car edges aside whoever is in its way (never a player, never a car) |
 | 103 | Stray blocks a step above a roadway stopped a car: the plan says where the streets are, not what stands on one | Ours: every leg of a drive is swept for blocks when it is planned |
+| 104 | The searchlight's beam ended in a hard rim however it was faded, and ending it where it met a roof left it short of what it pointed at (owner, twice) | Ours, from a fact about the game: the render type behind a name tag (`textBackground`) throws away every pixel fainter than a tenth, so a fade drawn with it is cut off. The beam is drawn as added light (`dragonRays`), always its full length, fading to nothing; under half as bright by day |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)
