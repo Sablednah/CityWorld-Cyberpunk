@@ -754,6 +754,12 @@ easy gains on tweaks go ahead"; the clips "will need cropping").
   video** (it was three wide or more), so a two-by-three plays the tall clip. Seen in the dev client: the cola
   on a two-by-three by the rule, Orbital and the eye by address. `WaterMediaVideo.MOST` is 3: a fourth screen
   in view shows an advert (the koi did, on the first try).
+- **A fault the whole-clip change exposed, fixed the same night:** WATERMeDIA fits each side of a frame to the
+  size asked for (`scale(512, 512)`) on its own, so a 640 by 360 clip arrives as a 512 by 360 texture and a
+  1280 by 720 one as a square; read as the picture's shape, that left a dark strip at each side of every 16:9
+  clip on a four-by-two screen (measured in the shots: 86% of the width lit). `WaterMediaVideo` now gives the
+  player's `sourceWidth`/`sourceHeight`. Seen after: the koi edge to edge on a four-by-two, the noodles on a
+  three-by-three, the cola on a two-by-three.
 - **One more advert the same evening** (`ad_wrong_universe_wide`): a skyline with a line of Aurebesh over it,
   "I'm in the wrong universe" (the font, Aurebesh Pixel, is licensed for commercial use; no font file is kept).
 - **A weakness seen, not changed:** which screen plays a video is one multiply and a shift of the screen's packed
@@ -904,6 +910,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 94 | A screen showed the middle of its advert, as much as its shape had room for: an airship's 14 by 4 flank showed half a logo | Ours: the whole picture always: copies on a long screen, a stretch of up to a fifth, dark edges past that |
 | 95 | Farm districts had bare road (no line, no kerb) each side of some crossroads | CityWorld's own, since 5.16: a farm district removes a roundabout but left its arms marked as a ring's. Fixed there for worlds made with 7.4 |
 | 96 | Twelve one-block paintings were the middle square of a wide or tall advert, and two tall ones lost their sides at one by two | Ours: an advert hangs only at its own shape (the tall ones two by three); the equaliser painting is animated (a painting's picture is a sprite: a strip and an .mcmeta) |
+| 97 | Every 16:9 video showed with a dark strip at each side once clips were shown whole | Ours, from a fact about WATERMeDIA: its texture is not the picture's shape (each side is fitted to 512 separately); the shape is read from the player's source size |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

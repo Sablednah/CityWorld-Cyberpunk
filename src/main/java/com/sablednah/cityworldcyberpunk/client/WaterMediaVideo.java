@@ -139,7 +139,14 @@ final class WaterMediaVideo {
             Minecraft.getInstance().getTextureManager().register(video.id, video.texture);
             video.registered = true;
         }
-        return new Playing(video.id, video.texture.width, video.texture.height);
+        // The picture's own shape, not the texture's: the player fits each side to 512 by itself (scale above), so
+        // a 640 by 360 clip arrives as 512 by 360 and a 1280 by 720 one as a square, with the whole frame in it.
+        int w = video.player.sourceWidth(), h = video.player.sourceHeight();
+        if (w <= 0 || h <= 0) {
+            w = video.texture.width;
+            h = video.texture.height;
+        }
+        return new Playing(video.id, w, h);
     }
 
     static void tick() {
