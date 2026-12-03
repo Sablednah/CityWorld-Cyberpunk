@@ -250,7 +250,9 @@ public class HoverCarEntity extends Mob {
         if (--look > 0)
             return;
         look = LOOK_EVERY + random.nextInt(LOOK_EVERY);
-        if (!level.isBrightOutside() || !onGround()
+        // by day and by night (owner, 2026-12-02: "any way we can let them use cars at night too?"): whoever is
+        // up and about is called; a villager asleep is not
+        if (!onGround()
                 || com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, this, random) == null)
             return;
         var near = level.getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class,
@@ -409,13 +411,22 @@ public class HoverCarEntity extends Mob {
     private static final float HOVER = 4.5F / 16, BOB = 0.6F / 16, RISE = 0.12F;
     /** Degrees of pitch for a block a tick of speed gained in a tick, the most it pitches, and how fast it follows. */
     private static final float PITCH = 200.0F, PITCH_MOST = 6.0F, PITCH_EASE = 0.2F;
+    /**
+     * A tick's share of the way its smoothed speed goes to its speed: where the car is moved on this side (its
+     * driver's own game, or the server), and where it is only watched and its place comes in eased steps.
+     */
+    private static final float PACE_EASE = 0.3F, PACE_EASE_SEEN = 0.08F;
 
     private float lift, liftO, tilt, tiltO;
-    private double alongO;
+    private double alongO, pace, paceO;
 
     @Override
     public void tick() {
         super.tick();
+        // The car is drawn the way its body points, and a client is not told that: it works it out, and for a mob
+        // with a mob aboard that stands still it does not (a car turning on the spot in a car park showed no turn,
+        // then jumped round as it moved off). It is a machine: its body points where it does.
+        yBodyRot = yHeadRot = getYRot();
         if (level() instanceof ServerLevel server)
             traffic(server);
         liftO = lift;
@@ -426,7 +437,13 @@ public class HoverCarEntity extends Mob {
             lift = 0;
         float yaw = getYRot() * Mth.DEG_TO_RAD;
         double along = (getX() - xo) * -Mth.sin(yaw) + (getZ() - zo) * Mth.cos(yaw);
-        float want = manned ? Mth.clamp((float) ((along - alongO) * PITCH), -PITCH_MOST, PITCH_MOST) : 0;
+        // Its pitch follows its speed's change, and on a client that watches a car driven by the server its speed
+        // tick to tick is uneven (its place comes in steps and is eased between them): taken raw, the nose nodded
+        // all the way down a straight street (owner, 2026-12-02: "car movement is a bit juddery"). The speed is
+        // smoothed first, so a real gathering or losing of speed still tips it and the unevenness does not.
+        paceO = pace;
+        pace += (along - pace) * (isLocalInstanceAuthoritative() ? PACE_EASE : PACE_EASE_SEEN);
+        float want = manned ? Mth.clamp((float) ((pace - paceO) * PITCH), -PITCH_MOST, PITCH_MOST) : 0;
         alongO = along;
         tilt += (want - tilt) * PITCH_EASE;
     }

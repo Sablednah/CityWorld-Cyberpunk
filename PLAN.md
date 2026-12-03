@@ -814,6 +814,27 @@ look at me so riding backwards lol. can you work on that - and the car park driv
     on one). Every leg of a drive is now swept for blocks when it is planned (`Trip.open`), and a drive also ends
     when the car makes no headway for five seconds with nothing seen in its way.
 - **CityWorld's part (hooks-7.4):** its car park's lamp posts stood in the aisle (5.61).
+- **His notes on this build, 2026-12-02 night ("works - sat right - but car movement is a bit juddery - also they
+  only get in cars [by day] - any way we can let them use cars at night too?"; and of the sheet metal, "the dark
+  area stands out in a wall ... tonally match"):**
+  - *Judder.* Logged every tick on both sides in the dev client. The server's car is even: cruising at 0.2909 a
+    tick, standard deviation 0.0014, braking for something once in 600 ticks. The client's copy was not (its
+    speed tick to tick varied by a fifth on the test rig, which draws few frames a second: his will be far less
+    uneven, but a late packet still hitches it), and the pitch, which is worked out on each side from the change
+    in the car's speed, turned every hitch into a nod: its aim swung 2.9 degrees either way all down a straight
+    street. Three changes: the car's place goes to clients every tick (`updateInterval(1)`); the pitch is taken
+    from a smoothed speed (a share of 0.3 a tick where the car is moved on this side, 0.08 where it is watched),
+    which cut the pitch's change a tick to a third on the same rig (0.68 to 0.20 degrees); and the car's body is
+    set to its heading every tick on both sides (a client works a mob's body out for itself, and for one standing
+    still with a mob aboard it does not: a turn on the spot was not drawn, then jumped). **Not seen at a real
+    frame rate: his look is the test.**
+  - *Night.* The daylight test is gone from `traffic()`: whoever is awake is called. Drives began at night in two
+    of three test runs (day times 15082 to 16516).
+  - *Sheet metal.* `scripts/art.py flatten block/patched_sheet_metal`: the plain surface is found (within five of
+    its best plane), averaged over seven pixels square, and each pixel moved by how far that is from one level for
+    all four versions (64); plain pixels more than two off the level are drawn in. Shading ran 55 to 70 before.
+    Taking a plane out was tried first and sloped what had been flat. Seen as a wall of mixed versions at three
+    times the contrast: no plates.
 - **The searchlight's beam, the same day** (his note on the list: "can it stay full length, but at the bottom fade
   to transparent so there's not a stark cone of light that just ends"). His screenshot of the first beam showed a
   cone of even brightness with a hard rim, though it had been given a fade from the start: the render type it was
@@ -992,6 +1013,8 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 102 | A drive given up left its car in the lane, and the cars behind queued and gave up too; a villager standing in an aisle held a car in its bay | Ours: a given-up drive ends at the kerb; a waiting car edges aside whoever is in its way (never a player, never a car) |
 | 103 | Stray blocks a step above a roadway stopped a car: the plan says where the streets are, not what stands on one | Ours: every leg of a drive is swept for blocks when it is planned |
 | 104 | The searchlight's beam ended in a hard rim however it was faded, and ending it where it met a roof left it short of what it pointed at (owner, twice) | Ours, from a fact about the game: the render type behind a name tag (`textBackground`) throws away every pixel fainter than a tenth, so a fade drawn with it is cut off. The beam is drawn as added light (`dragonRays`), always its full length, fading to nothing; under half as bright by day |
+| 105 | A car driven by a villager moved in judders (owner) | Measured in the dev client: on the server its speed is even (0.291 a tick, to a thousandth), but a watching client's copy was not, and the nose pitched with every hitch (a nod of up to 6 degrees, all the way down a straight street). Ours: its place sent every tick, not every third; the pitch taken from a smoothed speed, more heavily where the car is only watched; its body held to its heading on every side (a turn on the spot was not shown, then jumped) |
+| 106 | Patched sheet metal read as plates across a wall: each version darkened toward its lower right corner | Ours: `art.py flatten` takes the slow shading off and sets the four versions to one level; grain, patches and rust stay |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

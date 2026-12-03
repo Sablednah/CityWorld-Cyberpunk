@@ -13,6 +13,7 @@ place (a blockstate variant list, in the game since 1.8): a wall of patched shee
     python3 scripts/art.py import <folder of delivered pictures>   # copies them into art/textures/
     python3 scripts/art.py apply                                   # what gen_blocks.py does at its end
     python3 scripts/art.py unframe block/black_marble ...          # takes a one-pixel frame off pictures in art/
+    python3 scripts/art.py flatten block/patched_sheet_metal       # takes the slow shading off, versions to one tone
 
 A delivered picture is named as the redraw packs name them: its texture path with "__" for "/"
 (block__furniture__leather.png). One drawn at 16 times its size is shrunk by taking each cell's middle pixel.
@@ -290,6 +291,68 @@ def unframe(tids):
             print("  unframed", os.path.relpath(path, ART))
 
 
+def flatten(tids):
+    """Take the slow shading off a picture in art/textures and bring its versions to one tone. Its plain surface is
+    found (what lies within five of the plane that best fits it: not a patch, a rivet or a shadow); the shading is
+    that surface averaged over seven pixels square; each pixel is moved by how far the shading there is from the
+    one level every version is set to. What is small stays as it was: the grain, a patch and its shadow, a rust
+    mark; of the plain surface, what stands more than two off the level is drawn in toward it.
+    (Owner, 2026-12-02, of the patched sheet metal, each version of which darkened toward its lower right
+    corner: "the dark area stands out in a wall ... if we can have it tonally match - and just be the odd
+    darker/grime". Taking the plane itself out was tried first and put a slope into what had been flat.)"""
+    def lum(c):
+        return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+
+    def shading(img):
+        w, h = img.size
+        pts = [(x, y, lum(img.getpixel((x, y)))) for y in range(h) for x in range(w)]
+        a = b = 0.0
+        c = sum(p[2] for p in pts) / len(pts)
+        keep = pts
+        for _ in range(6):  # least squares, over again without what stands off the plane by more than five
+            keep = [p for p in pts if abs(p[2] - (a * p[0] + b * p[1] + c)) <= 5] or pts
+            n = len(keep)
+            mx, my, ml = (sum(p[i] for p in keep) / n for i in range(3))
+            sxx = sum((p[0] - mx) ** 2 for p in keep)
+            syy = sum((p[1] - my) ** 2 for p in keep)
+            sxy = sum((p[0] - mx) * (p[1] - my) for p in keep)
+            sxl = sum((p[0] - mx) * (p[2] - ml) for p in keep)
+            syl = sum((p[1] - my) * (p[2] - ml) for p in keep)
+            det = sxx * syy - sxy * sxy
+            a, b = ((sxl * syy - syl * sxy) / det, (syl * sxx - sxl * sxy) / det) if det else (0.0, 0.0)
+            c = ml - a * mx - b * my
+        plain = {(p[0], p[1]): p[2] for p in keep}
+        field = {}
+        for y in range(h):
+            for x in range(w):
+                near = [plain[(i, j)] for j in range(y - 3, y + 4) for i in range(x - 3, x + 4) if (i, j) in plain]
+                field[(x, y)] = sum(near) / len(near) if near else a * x + b * y + c
+        return field, sum(plain.values()) / len(plain), plain
+
+    for tid in tids:
+        versions = [] if re.search(r"_[2-9]$", tid) else sorted(glob.glob(os.path.join(ART, tid + "_[2-9].png")))
+        paths = [os.path.join(ART, tid + ".png")] + versions
+        done = []
+        for path in paths:
+            img = Image.open(path).convert("RGBA")
+            done.append((img,) + shading(img))
+        level = sum(d[2] for d in done) / len(done)
+        for path, (img, field, was, plain) in zip(paths, done):
+            lo, hi = min(field.values()), max(field.values())
+            for (x, y), f in field.items():
+                r, g, bl, al = img.getpixel((x, y))
+                shift = level - f
+                if (x, y) in plain:
+                    # the plain surface keeps its grain, but what stands more than two off the level stands less
+                    # (a lighter corner the same in every block shows as a grid of dots across a wall)
+                    off = plain[(x, y)] - f
+                    if abs(off) > 2:
+                        shift -= (abs(off) - 2) * 0.6 * (1 if off > 0 else -1)
+                img.putpixel((x, y), tuple(max(0, min(255, round(v + shift))) for v in (r, g, bl)) + (al,))
+            img.save(path)
+            print(f"  flattened {os.path.relpath(path, ART)}: shading {lo:.1f} to {hi:.1f}, plain level {was:.1f} -> {level:.1f}")
+
+
 def streaks(tid, count, tone, seed):
     """Drip streaks down a picture in art/textures: `count` of them, each a column one pixel wide and four to nine
     long, starting anywhere in the upper two thirds, strongest at its head and fading down; `tone` is the colour
@@ -328,6 +391,8 @@ if __name__ == "__main__":
         streaks(sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else "1")
     elif sys.argv[1:2] == ["unframe"]:
         unframe(sys.argv[2:])
+    elif sys.argv[1:2] == ["flatten"]:
+        flatten(sys.argv[2:])
     elif sys.argv[1:2] == ["import"]:
         import_folder(sys.argv[2])
     else:

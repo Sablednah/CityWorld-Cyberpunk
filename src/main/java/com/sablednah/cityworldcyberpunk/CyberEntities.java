@@ -26,9 +26,12 @@ public final class CyberEntities {
             p -> new SpawnEggItem(p.spawnEgg(RAT.get())));
 
     /** A hover car: two seats, no fuel (entity/HoverCarEntity). Its item stands one where it is used. */
+    // Its place is sent to clients every tick it moves, not every third as a mob's is: a car driven by the server
+    // is watched, not ridden, and at a mob's rate a late packet shows as a hitch in its glide (owner, 2026-12-02:
+    // "car movement is a bit juddery"). A parked car sends nothing either way.
     public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.HoverCarEntity>> HOVER_CAR =
             TYPES.registerEntityType("hover_car", com.sablednah.cityworldcyberpunk.entity.HoverCarEntity::new, MobCategory.MISC,
-                    builder -> builder.sized(2.2F, 1.85F).eyeHeight(1.4F).clientTrackingRange(10));
+                    builder -> builder.sized(2.2F, 1.85F).eyeHeight(1.4F).clientTrackingRange(10).updateInterval(1));
     public static final DeferredItem<SpawnEggItem> HOVER_CAR_ITEM = CyberBlocks.ITEMS.registerItem("hover_car",
             p -> new SpawnEggItem(p.spawnEgg(HOVER_CAR.get()).stacksTo(1)));
 
