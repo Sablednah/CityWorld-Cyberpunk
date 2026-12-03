@@ -89,59 +89,10 @@ def creatures(lang, write, assets, data):
     lang[f"subtitles.{MODID}.rat.squeak"] = "Rat squeaks"
     lang[f"subtitles.{MODID}.rat.hurt"] = "Rat squeals"
     lang[f"subtitles.{MODID}.rat.death"] = "Rat dies"
-    # the hover car's skins, laid out for client/HoverCarModel's boxes (a box's faces: top at (u+d, v), bottom
-    # beside it, then west, north, east, south in a row below)
-    paints = {"red": (190, 40, 44), "white": (224, 226, 230), "black": (34, 34, 40), "blue": (40, 80, 180),
-              "yellow": (224, 180, 40)}
-    def laid(img, u, v, w, h, d, c, rnd, j=4, top=None, bottom=None, front=None, back=None):
-        """Paint a box's six faces where a model's addBox(w, h, d) at texOffs(u, v) reads them."""
-        def area(x0, y0, x1, y1, col):
-            for y in range(y0, y1):
-                for x in range(x0, x1):
-                    k = rnd.randint(-j, j)
-                    img.putpixel((x, y), tuple(max(0, min(255, col[i] + k)) for i in range(3)) + (col[3] if len(col) > 3 else 255,))
-        area(u + d, v, u + d + w, v + d, top or c)
-        area(u + d + w, v, u + d + 2 * w, v + d, bottom or c)
-        area(u, v + d, u + d, v + d + h, c)
-        area(u + d, v + d, u + d + w, v + d + h, front or c)
-        area(u + d + w, v + d, u + 2 * d + w, v + d + h, c)
-        area(u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h, back or c)
-        return area
-
-    dark, trim, seat = (26, 26, 30), (16, 16, 20), (44, 36, 34)
-    for name, paint in paints.items():
-        rnd = random.Random("hover-" + name)
-        car = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
-        # (offsets and sizes as client/HoverCarModel.createBodyLayer names them)
-        laid(car, 0, 0, 36, 2, 68, paint, rnd, top=(34, 34, 38), bottom=dark)        # the pan: the cabin's floor on top
-        area = laid(car, 0, 72, 36, 7, 22, paint, rnd)                                # the nose
-        for x0 in (22 + 3, 22 + 27):                                                  # headlights on its front
-            area(x0, 72 + 22 + 2, x0 + 6, 72 + 22 + 5, (255, 250, 220))
-        area(22 + 12, 72 + 22 + 3, 22 + 24, 72 + 22 + 5, trim)                        # a grille between them
-        area = laid(car, 120, 72, 36, 9, 12, paint, rnd)                              # the tail
-        back = 120 + 2 * 12 + 36
-        area(back + 2, 72 + 12 + 2, back + 34, 72 + 12 + 4, (255, 40, 40))            # one light bar across its back
-        laid(car, 0, 104, 34, 2, 34, paint, rnd, bottom=(40, 40, 46))                 # the roof: a headlining under it
-        area = laid(car, 140, 104, 2, 9, 34, paint, rnd, top=trim)                    # a door (both)
-        for x0 in (140, 140 + 34 + 2):                                                # a dark line along it, either face
-            area(x0, 104 + 34 + 6, x0 + 34, 104 + 34 + 7, trim)
-        area = laid(car, 0, 142, 32, 9, 2, dark, rnd, top=trim)                       # the dash and the rear bulkhead
-        area(2 + 32 + 2 + 4, 142 + 2 + 2, 2 + 32 + 2 + 28, 142 + 2 + 4, (80, 230, 255))  # instruments, on its cabin face
-        laid(car, 72, 142, 2, 13, 2, trim, rnd)                                       # a pillar
-        laid(car, 84, 142, 12, 2, 12, seat, rnd)                                      # a seat's cushion
-        laid(car, 0, 156, 12, 11, 2, seat, rnd)                                       # and its back
-        laid(car, 32, 156, 4, 2, 1, (70, 70, 78), rnd)                                # the yoke
-        laid(car, 48, 158, 6, 3, 12, (30, 30, 36), rnd, bottom=(80, 230, 255))        # a lift pad, glowing underneath
-        car.save(os.path.join(assets, f"textures/entity/hover_car_{name}.png"))
-    # the glass (client/HoverCarModel.createGlassLayer): a cool tint you can see through from either side, a glint
-    rnd = random.Random("hover-glass")
-    glass = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
-    laid(glass, 0, 0, 30, 13, 1, (150, 205, 230, 70), rnd, 3)
-    laid(glass, 0, 16, 1, 13, 30, (150, 205, 230, 70), rnd, 3)
-    for x0, y0, n in ((1 + 3, 1 + 2, 9), (0 + 4, 16 + 30 + 2, 9), (1 + 30 + 1 + 6, 1 + 3, 7)):
-        for k in range(n):
-            glass.putpixel((x0 + k, y0 + k), (235, 248, 255, 130))
-    glass.save(os.path.join(assets, "textures/entity/hover_car_glass.png"))
+    # the hover cars: three designs in five paints, drawn models and skins from art/models (scripts/cars.py)
+    paints = ["red", "white", "black", "blue", "yellow"]
+    import cars
+    cars.lay(assets)
     icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for y in range(8, 12):
         for x in range(1, 15):

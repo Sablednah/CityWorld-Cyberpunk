@@ -17,19 +17,37 @@ import net.minecraft.resources.Identifier;
 public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRenderer.State, HoverCarModel> {
 
     public static class State extends LivingEntityRenderState {
-        int paint;
+        int design, paint;
         float hover, tilt;
     }
 
-    private static final Identifier[] TEXTURES = HoverCarEntity.PAINTS.stream()
-            .map(paint -> Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "textures/entity/hover_car_" + paint + ".png"))
+    private static Identifier skin(String design, String paint) {
+        return Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "textures/entity/hover_car/" + design + "_" + paint + ".png");
+    }
+
+    /** A design's five paints, and its glass. */
+    private static final Identifier[][] TEXTURES = HoverCarEntity.DESIGNS.stream()
+            .map(design -> HoverCarEntity.PAINTS.stream().map(paint -> skin(design, paint)).toArray(Identifier[]::new))
+            .toArray(Identifier[][]::new);
+    private static final Identifier[] GLASS = HoverCarEntity.DESIGNS.stream().map(design -> skin(design, "glass"))
             .toArray(Identifier[]::new);
-    private static final Identifier GLASS = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID,
-            "textures/entity/hover_car_glass.png");
+
+    /** A body for each design: the one a car is drawn with is picked as it is drawn. */
+    private final HoverCarModel[] bodies;
 
     public HoverCarRenderer(EntityRendererProvider.Context context) {
-        super(context, new HoverCarModel(context.bakeLayer(HoverCarModel.LAYER)), 1.4F);
-        addLayer(new Glass(this, new HoverCarModel(context.bakeLayer(HoverCarModel.GLASS))));
+        super(context, new HoverCarModel(context.bakeLayer(HoverCarModel.DESIGNS.get(0).body())), 1.4F);
+        bodies = HoverCarModel.DESIGNS.stream().map(design -> new HoverCarModel(context.bakeLayer(design.body())))
+                .toArray(HoverCarModel[]::new);
+        addLayer(new Glass(this, HoverCarModel.DESIGNS.stream().map(design -> new HoverCarModel(context.bakeLayer(design.glass())))
+                .toArray(HoverCarModel[]::new)));
+    }
+
+    @Override
+    public void submit(State state, PoseStack pose, SubmitNodeCollector collector,
+            net.minecraft.client.renderer.state.CameraRenderState camera) {
+        model = bodies[state.design];
+        super.submit(state, pose, collector, camera);
     }
 
     /**
@@ -37,18 +55,18 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
      * whoever sits in the car is seen through the glass and not cut out by it.
      */
     private static class Glass extends RenderLayer<State, HoverCarModel> {
-        private final HoverCarModel model;
+        private final HoverCarModel[] models;
 
-        Glass(RenderLayerParent<State, HoverCarModel> parent, HoverCarModel model) {
+        Glass(RenderLayerParent<State, HoverCarModel> parent, HoverCarModel[] models) {
             super(parent);
-            this.model = model;
+            this.models = models;
         }
 
         @Override
         public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State state, float yRot, float xRot) {
             if (state.isInvisible)
                 return;
-            collector.order(1).submitModel(model, state, pose, RenderTypes.entityTranslucent(GLASS), light,
+            collector.order(1).submitModel(models[state.design], state, pose, RenderTypes.entityTranslucent(GLASS[state.design]), light,
                     LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor, null);
         }
     }
@@ -61,6 +79,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
     @Override
     public void extractRenderState(HoverCarEntity car, State state, float partialTick) {
         super.extractRenderState(car, state, partialTick);
+        state.design = car.design();
         state.paint = car.paint();
         state.hover = car.hover(partialTick);
         state.tilt = car.tilt(partialTick);
@@ -80,7 +99,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
 
     @Override
     public Identifier getTextureLocation(State state) {
-        return TEXTURES[state.paint];
+        return TEXTURES[state.design][state.paint];
     }
 
     @Override

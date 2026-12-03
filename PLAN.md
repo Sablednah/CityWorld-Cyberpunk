@@ -910,6 +910,40 @@ Owner: "yes re-lay the multi-storey decks for real vehicles".
   a way in from the east, west or south; an aisle running through two joined chunks; the third deck and above; a
   ruin's decks; the decks in a plain Modern world.
 
+### 6o. Three drawn cars, two more clips, the mod's marks, and a crowd that costs less (2026-12-03 night)
+
+Owner: "i come bearing gifts. 2 new videos - and 3 new car models. as well as logos for the mod."
+
+- **The hover car is three designs** in place of the box it began as: the Commuter, the Executive and the Outrider
+  (front wheel housings out on arms). They came as Blockbench projects with Java exports, five paints each and a
+  glass picture, to the footprint and seats asked for (36 by 68 pixels, hips at Y 8, roof underside at Y 29).
+  `art/models/<folder>/` holds them as delivered; **`scripts/cars.py`** reads the exports' meshes (checking that
+  every statement is one model part and its boxes and nothing else, since the text becomes code), writes
+  `client/HoverCarMeshes.java`, and copies the pictures to `textures/entity/hover_car/<design>_<paint>.png`. A car
+  has a `Design` beside its `Paint` (saved, synced); one that says none takes it from its own id, so cars already
+  in a world, cars CityWorld parks and cars from an egg all come out a mix. The renderer picks its body model as
+  it draws (as the game's does for a baby). The placeholder's box model, its skins and the Blockbench export of it
+  are gone.
+- **Two clips** (`static_fm`, `weather`): 16:9 as they came, shrunk to 640 by 360, silent. Nine clips now.
+- **The mod's marks:** a wordmark and a badge (`art/logo/`). The wordmark, cut to its edge at 800 wide, is the mods
+  list's logo (`logoFile`); the badge is kept at 512 for a project page.
+- **"getting a lot of slowdowns generating - can't keep up."** Fourteen samples of his running game's server thread:
+  eleven in villagers looking for a point of interest (`AcquirePoi`: six reading the points within 48 blocks, five
+  finding paths to them). His save: 1,126 villagers (742 jobless), 351 rats, 3,398 item frames, 3,290 paintings
+  in 1,298 chunks; he had set People on streets to Busy and indoors to one in sixteen. He killed the villagers
+  ("1.7k") and the game came back. A villager with no bed, job or meeting place looks for each about every
+  thirty ticks, and a street crowd has none of them. **`Crowds` + `mixin/AcquirePoiMixin`:** the twenty ticks in
+  that wait are multiplied by the villagers loaded over fifty (one to sixteen). Measured in the dev client, 408
+  villagers in one car park, the pace switched by the weather in one run: 165 ms a tick off, 68 on, 150 off again.
+  The mixin is on a lambda's compiler-given name and is asked for, not required: on a game that names it otherwise
+  it does nothing.
+- **Rats, asked about, not changed:** one to three in 35% of alleys and 30% of gaps in the sprawl and the shopping
+  streets; 0.27 a chunk in his save. Four hundred packed into one car park cost at most 20 ms a tick on the test
+  machine (an upper bound: the client drawing them shares its processor), and none of the fourteen samples was in a
+  rat.
+- **Seen in the dev client:** the three designs in six paints from the front, the back and above, a villager
+  seated in one under its roof; both clips playing on four-by-two screens.
+
 ## 7. The world, as generated tonight
 
 `cityworld_cyberpunk:cyberpunk`: CityWorld's Modern behaviour (subway, malls, shops, furniture), its own
@@ -1066,6 +1100,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 106 | Patched sheet metal read as plates across a wall: each version darkened toward its lower right corner | Ours: `art.py flatten` takes the slow shading off and sets the four versions to one level; grain, patches and rust stay |
 | 107 | A multi-storey's decks were sized for a block car: no real vehicle could park in a bay, pass along the aisle or reach a ramp but through a bay | CityWorld: the decks laid out again for worlds made with 7.4 (5.62). Ours: `traffic/Decks`, with a sideways move and a turn on the spot for the ramps |
 | 108 | A car stuck at the foot of a ramp, going up and coming down | CityWorld: a vehicle is longer than a cell and rides as high as the step under its tail; the opening over a ramp runs two cells past its foot |
+| 109 | A crowded city could not keep up: the server spent most of its time in villagers looking for beds and jobs | A fact about the game: every villager without a bed, a job or a meeting place searches 48 blocks round for each about every thirty ticks. Ours: that wait grows with the crowd (`Crowds`, a mixin on the game's `AcquirePoi`); 165 ms a tick to 68 with 408 villagers |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

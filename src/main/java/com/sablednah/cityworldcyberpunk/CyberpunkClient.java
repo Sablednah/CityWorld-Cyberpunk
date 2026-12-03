@@ -58,12 +58,12 @@ public class CyberpunkClient {
         });
         modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
                 com.sablednah.cityworldcyberpunk.client.RatModel.LAYER, com.sablednah.cityworldcyberpunk.client.RatModel::createBodyLayer));
-        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
-                com.sablednah.cityworldcyberpunk.client.HoverCarModel.LAYER,
-                com.sablednah.cityworldcyberpunk.client.HoverCarModel::createBodyLayer));
-        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
-                com.sablednah.cityworldcyberpunk.client.HoverCarModel.GLASS,
-                com.sablednah.cityworldcyberpunk.client.HoverCarModel::createGlassLayer));
+        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
+            for (var design : com.sablednah.cityworldcyberpunk.client.HoverCarModel.DESIGNS) {
+                event.registerLayerDefinition(design.body(), design.bodyMesh());
+                event.registerLayerDefinition(design.glass(), design.glassMesh());
+            }
+        });
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
         modEventBus.addListener(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent.class,
                 com.sablednah.cityworldcyberpunk.client.SeatedVillagers::register);

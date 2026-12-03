@@ -1,0 +1,4004 @@
+[
+  {
+    "name": "floor_pan",
+    "from": [
+      -17,
+      4,
+      -32
+    ],
+    "to": [
+      17,
+      6,
+      32
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "underbody",
+    "layer": "body",
+    "uuid": "e75c4105-2b72-5723-bd65-4482d39ec30c",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          64,
+          64,
+          66
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          64,
+          64,
+          98,
+          66
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          98,
+          64,
+          162,
+          66
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          162,
+          64,
+          196,
+          66
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          98,
+          64,
+          64,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          132,
+          0,
+          98,
+          64
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_front_lift_pad",
+    "from": [
+      -16,
+      1,
+      -28
+    ],
+    "to": [
+      -10,
+      4,
+      -16
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "metal",
+    "detail": "pad",
+    "layer": "body",
+    "uuid": "91ef5a82-144c-59d4-9764-2742ce1c2a4b",
+    "uv_offset": [
+      204,
+      25
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          204,
+          37,
+          216,
+          40
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          216,
+          37,
+          222,
+          40
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          222,
+          37,
+          234,
+          40
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          234,
+          37,
+          240,
+          40
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          222,
+          37,
+          216,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          228,
+          25,
+          222,
+          37
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_rear_lift_pad",
+    "from": [
+      -16,
+      1,
+      16
+    ],
+    "to": [
+      -10,
+      4,
+      28
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "metal",
+    "detail": "pad",
+    "layer": "body",
+    "uuid": "f8371886-a8cc-5193-8653-59c2a367523b",
+    "uv_offset": [
+      204,
+      25
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          204,
+          37,
+          216,
+          40
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          216,
+          37,
+          222,
+          40
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          222,
+          37,
+          234,
+          40
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          234,
+          37,
+          240,
+          40
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          222,
+          37,
+          216,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          228,
+          25,
+          222,
+          37
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_front_lift_pad",
+    "from": [
+      10,
+      1,
+      -28
+    ],
+    "to": [
+      16,
+      4,
+      -16
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "metal",
+    "detail": "pad",
+    "layer": "body",
+    "uuid": "cf00b820-c5f8-5bcb-aecf-c350b1faa665",
+    "uv_offset": [
+      204,
+      25
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          204,
+          37,
+          216,
+          40
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          216,
+          37,
+          222,
+          40
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          222,
+          37,
+          234,
+          40
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          234,
+          37,
+          240,
+          40
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          222,
+          37,
+          216,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          228,
+          25,
+          222,
+          37
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_rear_lift_pad",
+    "from": [
+      10,
+      1,
+      16
+    ],
+    "to": [
+      16,
+      4,
+      28
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "metal",
+    "detail": "pad",
+    "layer": "body",
+    "uuid": "1f1a81fd-8e6f-5c87-a725-bebfe9a3919e",
+    "uv_offset": [
+      204,
+      25
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          204,
+          37,
+          216,
+          40
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          216,
+          37,
+          222,
+          40
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          222,
+          37,
+          234,
+          40
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          234,
+          37,
+          240,
+          40
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          222,
+          37,
+          216,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          228,
+          25,
+          222,
+          37
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "long_nose_core",
+    "from": [
+      -16,
+      6,
+      -33
+    ],
+    "to": [
+      16,
+      11,
+      -9
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "",
+    "layer": "body",
+    "uuid": "c2677058-f60c-5382-aa24-1bb5f6f1e15e",
+    "uv_offset": [
+      0,
+      66
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          90,
+          24,
+          95
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          24,
+          90,
+          56,
+          95
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          56,
+          90,
+          80,
+          95
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          80,
+          90,
+          112,
+          95
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          56,
+          90,
+          24,
+          66
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          88,
+          66,
+          56,
+          90
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "long_sloped_bonnet",
+    "from": [
+      -16,
+      12,
+      -33
+    ],
+    "to": [
+      16,
+      14,
+      -8
+    ],
+    "origin": [
+      0,
+      14,
+      -8
+    ],
+    "rotation": [
+      -5,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "executive_hood",
+    "layer": "body",
+    "uuid": "90ea16e3-70f9-5c75-b130-db133e07cf2a",
+    "uv_offset": [
+      0,
+      95
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          120,
+          25,
+          122
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          25,
+          120,
+          57,
+          122
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          57,
+          120,
+          82,
+          122
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          82,
+          120,
+          114,
+          122
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          57,
+          120,
+          25,
+          95
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          89,
+          95,
+          57,
+          120
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "front_bumper",
+    "from": [
+      -17,
+      6,
+      -34
+    ],
+    "to": [
+      17,
+      9,
+      -32
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "front",
+    "layer": "body",
+    "uuid": "9a585e54-893b-5a7c-a25f-a3c247d7723a",
+    "uv_offset": [
+      168,
+      155
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          168,
+          157,
+          170,
+          160
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          170,
+          157,
+          204,
+          160
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          204,
+          157,
+          206,
+          160
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          206,
+          157,
+          240,
+          160
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          204,
+          157,
+          170,
+          155
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          238,
+          155,
+          204,
+          157
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "continuous_headlights",
+    "from": [
+      -17,
+      10,
+      -34
+    ],
+    "to": [
+      17,
+      12,
+      -33
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "executive_front",
+    "layer": "body",
+    "uuid": "aa527435-ec68-5ee6-8088-6caccd35e22b",
+    "uv_offset": [
+      186,
+      141
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          186,
+          142,
+          187,
+          144
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          187,
+          142,
+          221,
+          144
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          221,
+          142,
+          222,
+          144
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          222,
+          142,
+          256,
+          144
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          221,
+          142,
+          187,
+          141
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          255,
+          141,
+          221,
+          142
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_door",
+    "from": [
+      16,
+      7,
+      -8
+    ],
+    "to": [
+      18,
+      17,
+      24
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "executive_door",
+    "layer": "body",
+    "uuid": "ecc1cc48-9040-58dc-a48e-bda1882f11b9",
+    "uv_offset": [
+      0,
+      122
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          154,
+          32,
+          164
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          32,
+          154,
+          34,
+          164
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          34,
+          154,
+          66,
+          164
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          66,
+          154,
+          68,
+          164
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          34,
+          154,
+          32,
+          122
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          36,
+          122,
+          34,
+          154
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_shoulder",
+    "from": [
+      15,
+      14,
+      -8
+    ],
+    "to": [
+      18,
+      17,
+      24
+    ],
+    "origin": [
+      15,
+      17,
+      8
+    ],
+    "rotation": [
+      0,
+      0,
+      -15
+    ],
+    "material": "paint",
+    "detail": "shoulder",
+    "layer": "body",
+    "uuid": "f9c9d45b-26df-5869-bf6b-5237422ccef0",
+    "uv_offset": [
+      68,
+      122
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          68,
+          154,
+          100,
+          157
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          100,
+          154,
+          103,
+          157
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          103,
+          154,
+          135,
+          157
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          135,
+          154,
+          138,
+          157
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          103,
+          154,
+          100,
+          122
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          106,
+          122,
+          103,
+          154
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_front_fender",
+    "from": [
+      15,
+      11,
+      -33
+    ],
+    "to": [
+      17,
+      14,
+      -8
+    ],
+    "origin": [
+      0,
+      14,
+      -8
+    ],
+    "rotation": [
+      -5,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "fender",
+    "layer": "body",
+    "uuid": "3a235267-b892-58f3-a90d-b2a43cc346ed",
+    "uv_offset": [
+      114,
+      85
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          114,
+          110,
+          139,
+          113
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          139,
+          110,
+          141,
+          113
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          141,
+          110,
+          166,
+          113
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          166,
+          110,
+          168,
+          113
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          141,
+          110,
+          139,
+          85
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          143,
+          85,
+          141,
+          110
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_lower_trim",
+    "from": [
+      17,
+      7,
+      -7
+    ],
+    "to": [
+      18,
+      9,
+      23
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "silver",
+    "detail": "trim",
+    "layer": "body",
+    "uuid": "552617c2-9ee8-52ed-940c-1b7cec254619",
+    "uv_offset": [
+      106,
+      157
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          106,
+          187,
+          136,
+          189
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          136,
+          187,
+          137,
+          189
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          137,
+          187,
+          167,
+          189
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          167,
+          187,
+          168,
+          189
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          137,
+          187,
+          136,
+          157
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          138,
+          157,
+          137,
+          187
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_door",
+    "from": [
+      -18,
+      7,
+      -8
+    ],
+    "to": [
+      -16,
+      17,
+      24
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "executive_door",
+    "layer": "body",
+    "uuid": "46a22a65-63f8-5651-a5b7-22b01ec02b84",
+    "uv_offset": [
+      0,
+      122
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          154,
+          32,
+          164
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          32,
+          154,
+          34,
+          164
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          34,
+          154,
+          66,
+          164
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          66,
+          154,
+          68,
+          164
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          34,
+          154,
+          32,
+          122
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          36,
+          122,
+          34,
+          154
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_shoulder",
+    "from": [
+      -18,
+      14,
+      -8
+    ],
+    "to": [
+      -15,
+      17,
+      24
+    ],
+    "origin": [
+      -15,
+      17,
+      8
+    ],
+    "rotation": [
+      0,
+      0,
+      15
+    ],
+    "material": "paint",
+    "detail": "shoulder",
+    "layer": "body",
+    "uuid": "11f4e6f2-1988-5a54-acb0-59a8ba55de74",
+    "uv_offset": [
+      68,
+      122
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          68,
+          154,
+          100,
+          157
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          100,
+          154,
+          103,
+          157
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          103,
+          154,
+          135,
+          157
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          135,
+          154,
+          138,
+          157
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          103,
+          154,
+          100,
+          122
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          106,
+          122,
+          103,
+          154
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_front_fender",
+    "from": [
+      -17,
+      11,
+      -33
+    ],
+    "to": [
+      -15,
+      14,
+      -8
+    ],
+    "origin": [
+      0,
+      14,
+      -8
+    ],
+    "rotation": [
+      -5,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "fender",
+    "layer": "body",
+    "uuid": "27fbd518-dd03-5081-a1aa-0559bc67e009",
+    "uv_offset": [
+      114,
+      85
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          114,
+          110,
+          139,
+          113
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          139,
+          110,
+          141,
+          113
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          141,
+          110,
+          166,
+          113
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          166,
+          110,
+          168,
+          113
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          141,
+          110,
+          139,
+          85
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          143,
+          85,
+          141,
+          110
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_lower_trim",
+    "from": [
+      -18,
+      7,
+      -7
+    ],
+    "to": [
+      -17,
+      9,
+      23
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "silver",
+    "detail": "trim",
+    "layer": "body",
+    "uuid": "2bfd0d1f-6959-5d55-81f1-af4c9dd91b99",
+    "uv_offset": [
+      106,
+      157
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          106,
+          187,
+          136,
+          189
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          136,
+          187,
+          137,
+          189
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          137,
+          187,
+          167,
+          189
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          167,
+          187,
+          168,
+          189
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          137,
+          187,
+          136,
+          157
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          138,
+          157,
+          137,
+          187
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "dashboard",
+    "from": [
+      -15,
+      7,
+      -9
+    ],
+    "to": [
+      15,
+      16,
+      -6
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "dashboard",
+    "layer": "body",
+    "uuid": "570d3239-a7bf-5388-8fde-fc52d0f1b308",
+    "uv_offset": [
+      138,
+      129
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          138,
+          132,
+          141,
+          141
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          141,
+          132,
+          171,
+          141
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          171,
+          132,
+          174,
+          141
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          174,
+          132,
+          204,
+          141
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          171,
+          132,
+          141,
+          129
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          201,
+          129,
+          171,
+          132
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "rear_bulkhead",
+    "from": [
+      -15,
+      6,
+      22
+    ],
+    "to": [
+      15,
+      17,
+      24
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "metal",
+    "detail": "",
+    "layer": "body",
+    "uuid": "cf037c6f-6b62-5e53-bb91-a601aac483bb",
+    "uv_offset": [
+      168,
+      116
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          168,
+          118,
+          170,
+          129
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          170,
+          118,
+          200,
+          129
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          200,
+          118,
+          202,
+          129
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          202,
+          118,
+          232,
+          129
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          200,
+          118,
+          170,
+          116
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          230,
+          116,
+          200,
+          118
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "tail_body",
+    "from": [
+      -16,
+      6,
+      24
+    ],
+    "to": [
+      16,
+      16,
+      34
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "",
+    "layer": "body",
+    "uuid": "59cae032-37a1-5cb7-b1c5-fe3ea0b6c531",
+    "uv_offset": [
+      168,
+      85
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          168,
+          95,
+          178,
+          105
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          178,
+          95,
+          210,
+          105
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          210,
+          95,
+          220,
+          105
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          220,
+          95,
+          252,
+          105
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          210,
+          95,
+          178,
+          85
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          242,
+          85,
+          210,
+          95
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "sloped_boot",
+    "from": [
+      -16,
+      16,
+      24
+    ],
+    "to": [
+      16,
+      18,
+      33
+    ],
+    "origin": [
+      0,
+      18,
+      24
+    ],
+    "rotation": [
+      8,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "executive_hood",
+    "layer": "body",
+    "uuid": "bf63cd2a-7370-57ce-a3a9-d183d5e08142",
+    "uv_offset": [
+      168,
+      105
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          168,
+          114,
+          177,
+          116
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          177,
+          114,
+          209,
+          116
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          209,
+          114,
+          218,
+          116
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          218,
+          114,
+          250,
+          116
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          209,
+          114,
+          177,
+          105
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          241,
+          105,
+          209,
+          114
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "tail_lamp_panel",
+    "from": [
+      -17,
+      15,
+      33
+    ],
+    "to": [
+      17,
+      17,
+      34
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "executive_rear",
+    "layer": "body",
+    "uuid": "b74eaf94-7f11-5b0e-a33d-218c223d631c",
+    "uv_offset": [
+      186,
+      144
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          186,
+          145,
+          187,
+          147
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          187,
+          145,
+          221,
+          147
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          221,
+          145,
+          222,
+          147
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          222,
+          145,
+          256,
+          147
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          221,
+          145,
+          187,
+          144
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          255,
+          144,
+          221,
+          145
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "rear_bumper",
+    "from": [
+      -17,
+      6,
+      32
+    ],
+    "to": [
+      17,
+      9,
+      34
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "",
+    "layer": "body",
+    "uuid": "9d2ecf5e-3ef0-5e59-b114-6cbdd15f0cd8",
+    "uv_offset": [
+      168,
+      160
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          168,
+          162,
+          170,
+          165
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          170,
+          162,
+          204,
+          165
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          204,
+          162,
+          206,
+          165
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          206,
+          162,
+          240,
+          165
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          204,
+          162,
+          170,
+          160
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          238,
+          160,
+          204,
+          162
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "panoramic_roof",
+    "from": [
+      -16,
+      29,
+      -1
+    ],
+    "to": [
+      16,
+      31,
+      20
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "roof",
+    "layer": "body",
+    "uuid": "ada6cf82-0dad-5a64-aad2-6bb1945be529",
+    "uv_offset": [
+      0,
+      164
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          185,
+          21,
+          187
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          21,
+          185,
+          53,
+          187
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          53,
+          185,
+          74,
+          187
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          74,
+          185,
+          106,
+          187
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          53,
+          185,
+          21,
+          164
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          85,
+          164,
+          53,
+          185
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "roof_centre",
+    "from": [
+      -14,
+      31,
+      0
+    ],
+    "to": [
+      14,
+      32,
+      18
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "roof",
+    "layer": "body",
+    "uuid": "b50c6f72-2ecd-5ffe-89a8-0f521ca2cbf2",
+    "uv_offset": [
+      112,
+      66
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          112,
+          84,
+          130,
+          85
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          130,
+          84,
+          158,
+          85
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          158,
+          84,
+          176,
+          85
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          176,
+          84,
+          204,
+          85
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          158,
+          84,
+          130,
+          66
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          186,
+          66,
+          158,
+          84
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "driver_seat",
+    "from": [
+      2,
+      6,
+      2
+    ],
+    "to": [
+      14,
+      8,
+      14
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "saddle",
+    "detail": "seat",
+    "layer": "body",
+    "uuid": "9d9f6edd-1912-5e4b-a74c-3298c8fa3fcb",
+    "uv_offset": [
+      138,
+      141
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          138,
+          153,
+          150,
+          155
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          150,
+          153,
+          162,
+          155
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          162,
+          153,
+          174,
+          155
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          174,
+          153,
+          186,
+          155
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          162,
+          153,
+          150,
+          141
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          174,
+          141,
+          162,
+          153
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "driver_back",
+    "from": [
+      2,
+      8,
+      13
+    ],
+    "to": [
+      14,
+      20,
+      15
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "saddle",
+    "detail": "seat",
+    "layer": "body",
+    "uuid": "8da03e5b-f7e0-570a-8717-c8f9ed3b515d",
+    "uv_offset": [
+      138,
+      113
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          138,
+          115,
+          140,
+          127
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          140,
+          115,
+          152,
+          127
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          152,
+          115,
+          154,
+          127
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          154,
+          115,
+          166,
+          127
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          152,
+          115,
+          140,
+          113
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          164,
+          113,
+          152,
+          115
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "driver_headrest",
+    "from": [
+      4,
+      20,
+      13
+    ],
+    "to": [
+      12,
+      24,
+      16
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "saddle",
+    "detail": "seat",
+    "layer": "body",
+    "uuid": "9527b8a9-4b57-516a-931d-061e82e9d0d8",
+    "uv_offset": [
+      68,
+      157
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          68,
+          160,
+          71,
+          164
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          71,
+          160,
+          79,
+          164
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          79,
+          160,
+          82,
+          164
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          82,
+          160,
+          90,
+          164
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          79,
+          160,
+          71,
+          157
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          87,
+          157,
+          79,
+          160
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "passenger_seat",
+    "from": [
+      -14,
+      6,
+      2
+    ],
+    "to": [
+      -2,
+      8,
+      14
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "saddle",
+    "detail": "seat",
+    "layer": "body",
+    "uuid": "cf90f4b8-7cee-5c15-927f-2896fb80d335",
+    "uv_offset": [
+      138,
+      141
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          138,
+          153,
+          150,
+          155
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          150,
+          153,
+          162,
+          155
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          162,
+          153,
+          174,
+          155
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          174,
+          153,
+          186,
+          155
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          162,
+          153,
+          150,
+          141
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          174,
+          141,
+          162,
+          153
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "passenger_back",
+    "from": [
+      -14,
+      8,
+      13
+    ],
+    "to": [
+      -2,
+      20,
+      15
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "saddle",
+    "detail": "seat",
+    "layer": "body",
+    "uuid": "dd5b6027-b394-527b-8cff-2d8fae005228",
+    "uv_offset": [
+      138,
+      113
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          138,
+          115,
+          140,
+          127
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          140,
+          115,
+          152,
+          127
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          152,
+          115,
+          154,
+          127
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          154,
+          115,
+          166,
+          127
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          152,
+          115,
+          140,
+          113
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          164,
+          113,
+          152,
+          115
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "passenger_headrest",
+    "from": [
+      -12,
+      20,
+      13
+    ],
+    "to": [
+      -4,
+      24,
+      16
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "saddle",
+    "detail": "seat",
+    "layer": "body",
+    "uuid": "e2ba3b98-e17a-5bd6-98a2-088350a0668c",
+    "uv_offset": [
+      68,
+      157
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          68,
+          160,
+          71,
+          164
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          71,
+          160,
+          79,
+          164
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          79,
+          160,
+          82,
+          164
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          82,
+          160,
+          90,
+          164
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          79,
+          160,
+          71,
+          157
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          87,
+          157,
+          79,
+          160
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "driver_yoke",
+    "from": [
+      5,
+      13,
+      -8
+    ],
+    "to": [
+      11,
+      15,
+      -7
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "metal",
+    "detail": "yoke",
+    "layer": "body",
+    "uuid": "8d9d00fd-25eb-5a6f-9d35-50fa789eb252",
+    "uv_offset": [
+      0,
+      189
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          190,
+          1,
+          192
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          1,
+          190,
+          7,
+          192
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          7,
+          190,
+          8,
+          192
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          8,
+          190,
+          14,
+          192
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          7,
+          190,
+          1,
+          189
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          13,
+          189,
+          7,
+          190
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "steering_column",
+    "from": [
+      7,
+      10,
+      -10
+    ],
+    "to": [
+      9,
+      15,
+      -8
+    ],
+    "origin": [
+      8,
+      10,
+      -10
+    ],
+    "rotation": [
+      18,
+      0,
+      0
+    ],
+    "material": "metal",
+    "detail": "",
+    "layer": "body",
+    "uuid": "c3448d3e-bc5b-5653-b905-215ba92781cb",
+    "uv_offset": [
+      90,
+      157
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          90,
+          159,
+          92,
+          164
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          92,
+          159,
+          94,
+          164
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          94,
+          159,
+          96,
+          164
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          96,
+          159,
+          98,
+          164
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          94,
+          159,
+          92,
+          157
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          96,
+          157,
+          94,
+          159
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "centre_console",
+    "from": [
+      -2,
+      6,
+      -6
+    ],
+    "to": [
+      2,
+      11,
+      14
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "console",
+    "layer": "body",
+    "uuid": "809e80eb-b436-5003-81f7-8b0fcb317ee9",
+    "uv_offset": [
+      204,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          204,
+          20,
+          224,
+          25
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          224,
+          20,
+          228,
+          25
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          228,
+          20,
+          248,
+          25
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          248,
+          20,
+          252,
+          25
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          228,
+          20,
+          224,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          232,
+          0,
+          228,
+          20
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_a_pillar",
+    "from": [
+      14.5,
+      16,
+      -10
+    ],
+    "to": [
+      16.5,
+      32,
+      -8
+    ],
+    "origin": [
+      15.5,
+      16,
+      -9
+    ],
+    "rotation": [
+      30,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "pillar",
+    "layer": "body",
+    "uuid": "f05ee995-e5bf-5967-93c8-8145bf00c3d4",
+    "uv_offset": [
+      196,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          196,
+          2,
+          198,
+          18
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          198,
+          2,
+          200,
+          18
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          200,
+          2,
+          202,
+          18
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          202,
+          2,
+          204,
+          18
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          200,
+          2,
+          198,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          202,
+          0,
+          200,
+          2
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_c_pillar",
+    "from": [
+      14.5,
+      16,
+      23
+    ],
+    "to": [
+      16.5,
+      30,
+      25
+    ],
+    "origin": [
+      15.5,
+      16,
+      24
+    ],
+    "rotation": [
+      -18,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "pillar",
+    "layer": "body",
+    "uuid": "54660154-7032-5c7e-b496-1ac37b90e675",
+    "uv_offset": [
+      196,
+      18
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          196,
+          20,
+          198,
+          34
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          198,
+          20,
+          200,
+          34
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          200,
+          20,
+          202,
+          34
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          202,
+          20,
+          204,
+          34
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          200,
+          20,
+          198,
+          18
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          202,
+          18,
+          200,
+          20
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_side_glass_1",
+    "from": [
+      15.5,
+      17,
+      -8
+    ],
+    "to": [
+      16.5,
+      21,
+      23
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "e87adf3a-aec3-5758-be09-9f2220ac4067",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          31,
+          31,
+          35
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          31,
+          31,
+          32,
+          35
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          32,
+          31,
+          63,
+          35
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          63,
+          31,
+          64,
+          35
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          32,
+          31,
+          31,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          33,
+          0,
+          32,
+          31
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_side_glass_2",
+    "from": [
+      15.5,
+      21,
+      -5
+    ],
+    "to": [
+      16.5,
+      25,
+      22
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "fb978dcd-0716-5aa1-9e08-80dd463b2928",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          27,
+          27,
+          31
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          27,
+          27,
+          28,
+          31
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          28,
+          27,
+          55,
+          31
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          55,
+          27,
+          56,
+          31
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          28,
+          27,
+          27,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          29,
+          0,
+          28,
+          27
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "left_side_glass_3",
+    "from": [
+      15.5,
+      25,
+      -2
+    ],
+    "to": [
+      16.5,
+      29,
+      20
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "3cb7654e-16a7-5327-be46-1beb6d7fd44f",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          22,
+          22,
+          26
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          22,
+          22,
+          23,
+          26
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          23,
+          22,
+          45,
+          26
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          45,
+          22,
+          46,
+          26
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          23,
+          22,
+          22,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          24,
+          0,
+          23,
+          22
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_a_pillar",
+    "from": [
+      -16.5,
+      16,
+      -10
+    ],
+    "to": [
+      -14.5,
+      32,
+      -8
+    ],
+    "origin": [
+      -15.5,
+      16,
+      -9
+    ],
+    "rotation": [
+      30,
+      0,
+      0
+    ],
+    "material": "black",
+    "detail": "pillar",
+    "layer": "body",
+    "uuid": "56cc4235-d87e-5f30-95d9-85e7c089ea02",
+    "uv_offset": [
+      196,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          196,
+          2,
+          198,
+          18
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          198,
+          2,
+          200,
+          18
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          200,
+          2,
+          202,
+          18
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          202,
+          2,
+          204,
+          18
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          200,
+          2,
+          198,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          202,
+          0,
+          200,
+          2
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_c_pillar",
+    "from": [
+      -16.5,
+      16,
+      23
+    ],
+    "to": [
+      -14.5,
+      30,
+      25
+    ],
+    "origin": [
+      -15.5,
+      16,
+      24
+    ],
+    "rotation": [
+      -18,
+      0,
+      0
+    ],
+    "material": "paint",
+    "detail": "pillar",
+    "layer": "body",
+    "uuid": "7876cf2a-b1f4-52c6-a324-74072d7930c7",
+    "uv_offset": [
+      196,
+      18
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          196,
+          20,
+          198,
+          34
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          198,
+          20,
+          200,
+          34
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          200,
+          20,
+          202,
+          34
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          202,
+          20,
+          204,
+          34
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          200,
+          20,
+          198,
+          18
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          202,
+          18,
+          200,
+          20
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_side_glass_1",
+    "from": [
+      -16.5,
+      17,
+      -8
+    ],
+    "to": [
+      -15.5,
+      21,
+      23
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "b78ff8cb-2eaa-5b89-92c0-64dc1ef1fe8e",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          31,
+          31,
+          35
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          31,
+          31,
+          32,
+          35
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          32,
+          31,
+          63,
+          35
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          63,
+          31,
+          64,
+          35
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          32,
+          31,
+          31,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          33,
+          0,
+          32,
+          31
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_side_glass_2",
+    "from": [
+      -16.5,
+      21,
+      -5
+    ],
+    "to": [
+      -15.5,
+      25,
+      22
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "c099e118-95e6-5241-8fdc-db074645d995",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          27,
+          27,
+          31
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          27,
+          27,
+          28,
+          31
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          28,
+          27,
+          55,
+          31
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          55,
+          27,
+          56,
+          31
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          28,
+          27,
+          27,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          29,
+          0,
+          28,
+          27
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "right_side_glass_3",
+    "from": [
+      -16.5,
+      25,
+      -2
+    ],
+    "to": [
+      -15.5,
+      29,
+      20
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "ce59d618-e603-59ef-a1b6-d8dffe498881",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          22,
+          22,
+          26
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          22,
+          22,
+          23,
+          26
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          23,
+          22,
+          45,
+          26
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          45,
+          22,
+          46,
+          26
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          23,
+          22,
+          22,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          24,
+          0,
+          23,
+          22
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "windscreen",
+    "from": [
+      -14.5,
+      16,
+      -9.25
+    ],
+    "to": [
+      14.5,
+      32,
+      -8.25
+    ],
+    "origin": [
+      0,
+      16,
+      -8.75
+    ],
+    "rotation": [
+      30,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "08f76d13-257e-58ff-85f5-de4c58c19e1c",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          1,
+          1,
+          17
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          1,
+          1,
+          30,
+          17
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          30,
+          1,
+          31,
+          17
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          31,
+          1,
+          60,
+          17
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          30,
+          1,
+          1,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          59,
+          0,
+          30,
+          1
+        ],
+        "texture": 0
+      }
+    }
+  },
+  {
+    "name": "rear_glass",
+    "from": [
+      -14.5,
+      16,
+      23.25
+    ],
+    "to": [
+      14.5,
+      30,
+      24.25
+    ],
+    "origin": [
+      0,
+      16,
+      23.75
+    ],
+    "rotation": [
+      -18,
+      0,
+      0
+    ],
+    "material": "glass",
+    "detail": "",
+    "layer": "glass",
+    "uuid": "098956c4-64cd-5c29-9ab1-8196abba2dd5",
+    "uv_offset": [
+      0,
+      0
+    ],
+    "faces": {
+      "east": {
+        "uv": [
+          0,
+          1,
+          1,
+          15
+        ],
+        "texture": 0
+      },
+      "north": {
+        "uv": [
+          1,
+          1,
+          30,
+          15
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          30,
+          1,
+          31,
+          15
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          31,
+          1,
+          60,
+          15
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          30,
+          1,
+          1,
+          0
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          59,
+          0,
+          30,
+          1
+        ],
+        "texture": 0
+      }
+    }
+  }
+]

@@ -38,16 +38,31 @@ import com.sablednah.cityworldcyberpunk.traffic.Trip;
  * and takes no harm.
  *
  * <p>CityWorld parks them through its vehicle registry (data/cityworld_cyberpunk/cityworld/vehicle/hover_car.json):
- * car parks and kerbs, in one of five paints.</p>
+ * car parks and kerbs, in one of five paints and one of three designs.</p>
  */
 public class HoverCarEntity extends Mob {
 
     public static final List<String> PAINTS = List.of("red", "white", "black", "blue", "yellow");
+    /** Its designs (client/HoverCarModel, in this order): a car is one of them for good. */
+    public static final List<String> DESIGNS = List.of("commuter", "executive", "outrider");
     private static final EntityDataAccessor<Integer> PAINT = SynchedEntityData.defineId(HoverCarEntity.class,
+            EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DESIGN = SynchedEntityData.defineId(HoverCarEntity.class,
             EntityDataSerializers.INT);
 
     public HoverCarEntity(EntityType<? extends HoverCarEntity> type, Level level) {
         super(type, level);
+        if (!level.isClientSide())
+            setDesign(ownDesign());
+    }
+
+    /**
+     * The design a car has when nothing says: by what it is, so a car keeps it. That is every car CityWorld parks
+     * (its vehicle file names a paint and no design), one from a spawn egg, and every car in a world from before
+     * there were designs, which so come out a mix of the three.
+     */
+    private int ownDesign() {
+        return Math.floorMod(getUUID().hashCode(), DESIGNS.size());
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -59,6 +74,16 @@ public class HoverCarEntity extends Mob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(PAINT, 0);
+        builder.define(DESIGN, 0);
+    }
+
+    /** Which of {@link #DESIGNS} it is. */
+    public int design() {
+        return Mth.clamp(entityData.get(DESIGN), 0, DESIGNS.size() - 1);
+    }
+
+    public void setDesign(int design) {
+        entityData.set(DESIGN, Math.floorMod(design, DESIGNS.size()));
     }
 
     /** Which of {@link #PAINTS} it wears. */
@@ -74,12 +99,15 @@ public class HoverCarEntity extends Mob {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putString("Paint", PAINTS.get(paint()));
+        output.putString("Design", DESIGNS.get(design()));
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         setPaint(Math.max(0, PAINTS.indexOf(input.getStringOr("Paint", PAINTS.get(0)))));
+        int design = DESIGNS.indexOf(input.getStringOr("Design", ""));
+        setDesign(design >= 0 ? design : ownDesign()); // (its own id is read before this)
     }
 
     // ---- driving: the way a saddled horse is ridden ----------------------------------------------------------
