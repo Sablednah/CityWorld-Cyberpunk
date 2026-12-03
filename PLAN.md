@@ -347,6 +347,9 @@ naming; the structure switches; the find/lot API.
   where a two-wide block car passes and nothing wider does; a real vehicle in the bay beside one could not back
   out. They stand on the painted lines between bays now. New chunks only.
 
+- **5.62 Multi-storey car parks for real vehicles (built 2026-12-03):** decks re-laid in worlds made with 7.4 (two
+  ramp lanes, an aisle of five, bays of five, thin rails); see 6n.
+
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
 **Done since this list was written, or not needed after all:** 5.5 condition by district is
@@ -852,7 +855,7 @@ look at me so riding backwards lol. can you work on that - and the car park driv
   the street and in by the aisle opposite to a bay, both ways, and cars CityWorld had parked there leaving of their
   own accord. The last run: eleven drives begun, none given up. The seated villager from four sides. (For these
   runs a drive turned in to the first car park it passed; as shipped it is two streets on and two times in three.)
-- **Not built: multi-storey car parks.** Their decks are laid out for a car two blocks wide and four long: bays
+- **Multi-storey car parks were not driven in this build** (they are since 6n). Their decks were laid out for a car two blocks wide and four long: bays
   four cells deep, an aisle two wide, the way from a ramp to the aisle through a bay. A hover car (two and a
   quarter by four and a quarter) parked there already pokes into the aisle, and one driving it would pass through
   the cars either side. That wants CityWorld's deck laid out again for a real vehicle, which changes how every
@@ -860,6 +863,42 @@ look at me so riding backwards lol. can you work on that - and the car park driv
 - **Still by convention, not by hook:** the bay and lane layout is known to the mod, not asked of CityWorld. The
   hook that would say it is `CityWorldAPI.roadAt` / `parkingAt` (lanes, the side traffic keeps to, bays and
   aisle): not built.
+
+### 6n. Multi-storey car parks, re-laid and driven (2026-12-03)
+
+Owner: "yes re-lay the multi-storey decks for real vehicles".
+
+- **CityWorld's part (hooks-7.4 `1b12071a`, 5.62).** A world made with 7.4 gets new decks; an older world keeps the
+  first layout. Decks four blocks apart. North to south: two ramp lanes three cells wide (rows 0 to 2, 3 to 5), an
+  aisle five wide (6 to 10), four bays five deep (11 to 15), nose south. The way up from an even deck is the outer
+  lane, rising east from a foot at cell 4; from an odd deck the inner lane, rising west from cell 11: a climb goes
+  up one lane, across at its end and back up the other. A ramp is seven half-block cells and an eighth level with
+  the deck above. Rails are iron trapdoors stood open on the edge of the cell: with sixteen cells for 3 + 3 + 5 + 5
+  there is none to spare for a parapet. Ways in: the aisle's end (a road east or west), the foot of the outer ramp
+  (north), the first bay, kept empty (south). Four bays a deck a chunk, where there were eight.
+- **Why this shape.** An aisle of five is what a car four and a quarter long turns round in with nothing either
+  side of it to clip. Both ramp lanes are on one side so that every bay is on the aisle and neither ramp is behind
+  the bays (the first layout's ramps were reached through a bay). Four blocks deck to deck makes a ramp eight cells,
+  which leaves four or five flat cells at each end; at five blocks a ramp is ten cells and its ends three, shorter
+  than a car.
+- **The mod's part: `traffic/Decks`.** A multi-storey is known by its lot's class and by its ramp (the new one
+  stops two cells short of where the old one did), its decks counted by the floor over the aisle. Out: from a bay
+  to the aisle, down the ramps to the ground, and to a street by the aisle's end or the chunk's own way in. In: off
+  the street to the ground aisle, and to a bay there or up the ramps to a deck that has one (one time in three it
+  goes on past a deck with room).
+- **Two new ways to a stop** (`Trip.SLIDE`, `Trip.TURN`): a ramp lane is three cells wide, so a car comes on to
+  its line sideways, without turning, and turns about on the flat between the two lanes' ends, the one place there
+  is a circle's room. `HoverCarEntity.slideTo` and `turnToFace`.
+- **Found by driving it:** a car stuck at a ramp's foot going up, and at the foot coming down. Its box is 2.2 long:
+  it stands as high as the step under its tail while its nose is still under the floor above. CityWorld's well over
+  each ramp now runs two cells past the foot. And a villager standing in a bay's mouth, pillars either side, could
+  not be nudged clear sideways: the nudge is now away from the car as well.
+- **Seen in the dev client** (a four-deck car park with a street to its north, each drive's stops and the car's
+  place every ten ticks in the log): a car off the street, in by the ramp's foot, up to the first deck and parked
+  in a bay; a car from a bay on the second deck down both ramps and out to a kerb down the street (28 seconds from
+  bay to street); cars on the ground in and out. The decks themselves from inside and from the roof. **Not seen:**
+  a way in from the east, west or south; an aisle running through two joined chunks; the third deck and above; a
+  ruin's decks; the decks in a plain Modern world.
 
 ## 7. The world, as generated tonight
 
@@ -1015,6 +1054,8 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 104 | The searchlight's beam ended in a hard rim however it was faded, and ending it where it met a roof left it short of what it pointed at (owner, twice) | Ours, from a fact about the game: the render type behind a name tag (`textBackground`) throws away every pixel fainter than a tenth, so a fade drawn with it is cut off. The beam is drawn as added light (`dragonRays`), always its full length, fading to nothing; under half as bright by day |
 | 105 | A car driven by a villager moved in judders (owner) | Measured in the dev client: on the server its speed is even (0.291 a tick, to a thousandth), but a watching client's copy was not, and the nose pitched with every hitch (a nod of up to 6 degrees, all the way down a straight street). Ours: its place sent every tick, not every third; the pitch taken from a smoothed speed, more heavily where the car is only watched; its body held to its heading on every side (a turn on the spot was not shown, then jumped) |
 | 106 | Patched sheet metal read as plates across a wall: each version darkened toward its lower right corner | Ours: `art.py flatten` takes the slow shading off and sets the four versions to one level; grain, patches and rust stay |
+| 107 | A multi-storey's decks were sized for a block car: no real vehicle could park in a bay, pass along the aisle or reach a ramp but through a bay | CityWorld: the decks laid out again for worlds made with 7.4 (5.62). Ours: `traffic/Decks`, with a sideways move and a turn on the spot for the ramps |
+| 108 | A car stuck at the foot of a ramp, going up and coming down | CityWorld: a vehicle is longer than a cell and rides as high as the step under its tail; the opening over a ramp runs two cells past its foot |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

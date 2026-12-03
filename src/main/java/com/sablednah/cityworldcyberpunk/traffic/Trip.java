@@ -33,6 +33,12 @@ public final class Trip {
      * turning on the spot first where it is not pointing at it (a car park); or tail first.
      */
     public static final int DRIVE = 0, SLOW = 1, CREEP = 2, BACK = 3;
+    /**
+     * Two more, for a multi-storey's ramps, which are three cells wide with no room to turn on: sideways (or any
+     * way) to a stop without turning, as a thing that hovers can; and turning on the spot to face a place, the
+     * stop being that place and never gone to.
+     */
+    public static final int SLIDE = 4, TURN = 5;
 
     /** A place to steer for, and how. */
     public record Stop(Vec3 at, int how) {
@@ -80,9 +86,10 @@ public final class Trip {
         Trip trip = new Trip();
         List<int[]> chunks = new ArrayList<>(); // each: chunk x, chunk z, the way out of it
         int way = -1, built = 0;
-        if (CityRoads.parking(level, cx, cz)) {
-            // out of the car park first: CarParks lays the stops as far as the edge of the street chunk it joins
-            int[] joined = CarParks.leave(level, car, street, random, trip);
+        boolean decks = Decks.is(level, cx, cz, street);
+        if (decks || CityRoads.parking(level, cx, cz)) {
+            // out of the car park first: its stops are laid as far as the edge of the street chunk it joins
+            int[] joined = decks ? Decks.leave(level, car, street, random, trip) : CarParks.leave(level, car, street, random, trip);
             if (joined == null)
                 return null;
             chunks.add(joined);
@@ -139,10 +146,12 @@ public final class Trip {
                     boolean leftFirst = random.nextBoolean();
                     for (int i = 0; i < 2 && !parked; i++) {
                         int side = (i == 0) == leftFirst ? left : right;
-                        if (CityRoads.parking(level, cx + WAYS[side][0], cz + WAYS[side][1])
-                                && random.nextInt(3) < PARK_IN) {
+                        int px = cx + WAYS[side][0], pz = cz + WAYS[side][1];
+                        boolean multi = Decks.is(level, px, pz, street);
+                        if ((multi || CityRoads.parking(level, px, pz)) && random.nextInt(3) < PARK_IN) {
                             Trip tail = new Trip();
-                            if (CarParks.enter(level, car, street, cx, cz, way, side, random, tail)) {
+                            if (multi ? Decks.enter(level, car, street, cx, cz, way, side, random, tail)
+                                    : CarParks.enter(level, car, street, cx, cz, way, side, random, tail)) {
                                 lay(trip, chunks, built, street + 1);
                                 trip.stops.addAll(tail.stops);
                                 trip.parkedYaw = tail.parkedYaw;
@@ -176,7 +185,7 @@ public final class Trip {
             cz += WAYS[out][1];
         }
         if (parked)
-            return trip.open(level, from, street + 1) ? trip : null;
+            return trip.open(level, new Vec3(from.x, Math.round(from.y), from.z), street + 1) ? trip : null;
         if (chunks.size() < 3 || CityRoads.ringCentre(level, cx, cz) != null)
             return null;
         // the last street must be a plain one, to park on
@@ -190,7 +199,7 @@ public final class Trip {
         trip.parkedYaw = CarParks.yawOf(way);
         trip.outX = rightX(way) * 2.2;
         trip.outZ = rightZ(way) * 2.2;
-        return trip.open(level, from, street + 1) ? trip : null;
+        return trip.open(level, new Vec3(from.x, Math.round(from.y), from.z), street + 1) ? trip : null;
     }
 
     /** A little under half a car's width: what a street leg must have clear either side of its line. */
@@ -205,10 +214,16 @@ public final class Trip {
     private boolean open(ServerLevel level, Vec3 from, int stand) {
         Vec3 was = from;
         for (Stop stop : stops) {
+            if (stop.how() == TURN)
+                continue; // a place to face, not to go to
             Vec3 at = stop.at();
-            boolean straight = Math.abs(at.x - was.x) < 0.3 || Math.abs(at.z - was.z) < 0.3;
-            if (!CityRoads.clear(level, straight ? was.x : at.x, straight ? was.z : at.z, at.x, at.z, stand, SWEPT))
-                return false;
+            // each leg at its own level (a multi-storey's decks); a ramp between two is taken on trust
+            if (Math.abs(at.y - was.y) < 0.3) {
+                boolean straight = Math.abs(at.x - was.x) < 0.3 || Math.abs(at.z - was.z) < 0.3;
+                if (!CityRoads.clear(level, straight ? was.x : at.x, straight ? was.z : at.z, at.x, at.z,
+                        (int) Math.round(at.y), SWEPT))
+                    return false;
+            }
             was = at;
         }
         return true;

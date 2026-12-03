@@ -29,7 +29,7 @@ public final class CityRoads {
     }
 
     public enum Kind {
-        ROAD, ROUNDABOUT, PARKING, OTHER, UNKNOWN
+        ROAD, ROUNDABOUT, PARKING, MULTI_STOREY, OTHER, UNKNOWN
     }
 
     private static boolean looked;
@@ -78,7 +78,8 @@ public final class CityRoads {
             }
             String style = String.valueOf(lotStyle.invoke(lot.get()));
             kind = style.equals("ROAD") ? Kind.ROAD : style.equals("ROUNDABOUT") ? Kind.ROUNDABOUT
-                    : "ParkingLot".equals(String.valueOf(lotClass.invoke(lot.get()))) ? Kind.PARKING : Kind.OTHER;
+                    : "ParkingLot".equals(String.valueOf(lotClass.invoke(lot.get()))) ? Kind.PARKING
+                    : "MultiStoreyCarParkLot".equals(String.valueOf(lotClass.invoke(lot.get()))) ? Kind.MULTI_STOREY : Kind.OTHER;
             known.put(key, kind);
             return kind;
         } catch (ReflectiveOperationException | RuntimeException e) {
@@ -124,8 +125,7 @@ public final class CityRoads {
 
     /**
      * Whether a chunk is a surface car park (CityWorld's {@code ParkingLot}: a district's own, or a mall's) that is
-     * loaded. Its layout is CarParks' to know. A multi-storey is another lot and is not driven: its decks are laid
-     * out for a car two blocks wide and four long, and a hover car is wider and longer than its aisle and bays.
+     * loaded. Its layout is CarParks' to know. A multi-storey is another lot, and Decks' to know.
      */
     public static boolean parking(ServerLevel level, int cx, int cz) {
         return kind(level, cx, cz) == Kind.PARKING && level.getChunkSource().getChunkNow(cx, cz) != null;

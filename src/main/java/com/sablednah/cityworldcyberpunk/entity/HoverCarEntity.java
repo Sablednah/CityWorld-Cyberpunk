@@ -277,23 +277,36 @@ public class HoverCarEntity extends Mob {
      * A tick of a drive: steer for the next stop, keep to a speed, stop for what is in the way, park at the end.
      * On a street it steers as it goes. In a car park it goes at a walk, and where it is not pointing at its next
      * stop it turns on the spot first, as a thing that hovers can; out of a bay whose nose is to the kerb it goes
-     * tail first.
+     * tail first. On a multi-storey's ramps, where a lane is too narrow to turn in, it comes across to a lane's
+     * line sideways and turns about on the flat between the lanes (traffic/Decks).
      */
     private void selfDrive() {
         var stop = trip.target();
+        if (stop.how() == Trip.TURN) {
+            turnToFace(stop.at());
+            return;
+        }
         Vec3 target = stop.at();
         double dx = target.x - getX(), dz = target.z - getZ(), far = Math.sqrt(dx * dx + dz * dz);
-        // a stop on a street is rounded off; one in a car park is come to, for what follows is a turn on the spot
-        if (!trip.last() && far < (stop.how() == Trip.DRIVE ? 2.4 : stop.how() == Trip.SLOW ? 0.6 : 0.3)) {
+        // a stop on a street is rounded off; one in a car park is come to, for what follows is a turn on the spot;
+        // one come to sideways, on a ramp lane's line, more nearly still
+        if (!trip.last() && far < (stop.how() == Trip.DRIVE ? 2.4 : stop.how() == Trip.SLOW ? 0.6
+                : stop.how() == Trip.SLIDE ? 0.12 : 0.3)) {
             trip.next++;
             pivoting = false;
             stop = trip.target();
+            if (stop.how() == Trip.TURN)
+                return; // next tick
             target = stop.at();
             dx = target.x - getX();
             dz = target.z - getZ();
             far = Math.sqrt(dx * dx + dz * dz);
         }
         int how = stop.how();
+        if (how == Trip.SLIDE) {
+            slideTo(dx, dz, far);
+            return;
+        }
         boolean parking = trip.last();
         if (parking && far < (how == Trip.DRIVE ? 0.45 : 0.2)) {
             // parked: square to the street or the bay, and the driver out beside it
@@ -339,15 +352,8 @@ public class HoverCarEntity extends Mob {
             var ahead = new net.minecraft.world.phys.AABB(px - hx, getY(), pz - hz, px + hx, getY() + 1.6, pz + hz);
             var inWay = level().getEntities(this, ahead, e -> e.isPickable() && !hasPassenger(e));
             blocked = !inWay.isEmpty();
-            // Whoever stands in its way and is no car is edged aside, a nudge a second, after a moment's wait: a
-            // villager loitering in a car park's aisle does not move for a car, and kept one in its bay until its
-            // drive was given up, three times running (dev client, 2026-12-02). Never a player.
             if (blocked && held > 30 && held % 20 == 0)
-                for (Entity e : inWay)
-                    if (e instanceof LivingEntity && !(e instanceof Player) && !(e instanceof HoverCarEntity) && !e.isPassenger()) {
-                        double side = (e.getX() - getX()) * fz - (e.getZ() - getZ()) * fx >= 0 ? 1 : -1;
-                        e.push(fz * side * 0.35, 0.08, -fx * side * 0.35);
-                    }
+                nudge(inWay, fx, fz);
         }
         held = blocked ? held + 1 : 0;
         if (parking && !pulling && held > 60) {
@@ -398,6 +404,77 @@ public class HoverCarEntity extends Mob {
         // up against something that is no car and no person (a thing built in its way since the street was laid)
         double moved = Math.abs(getX() - wasX) + Math.abs(getZ() - wasZ);
         stuck = speed != 0 && moved < 0.004 ? stuck + 1 : 0;
+    }
+
+    /**
+     * Whoever stands in its way and is no car is edged aside, a nudge a second, after a moment's wait: a villager
+     * loitering in a car park's aisle does not move for a car, and kept one in its bay until its drive was given
+     * up, three times running (dev client, 2026-12-02). Away from the car and to the side: to the side alone left
+     * one standing in a bay's mouth, between the pillars, where there is no side to go to (2026-12-03). Never a
+     * player.
+     */
+    private void nudge(List<Entity> inWay, double fx, double fz) {
+        for (Entity e : inWay)
+            if (e instanceof LivingEntity && !(e instanceof Player) && !(e instanceof HoverCarEntity) && !e.isPassenger()) {
+                double ax = e.getX() - getX(), az = e.getZ() - getZ(), far = Math.max(0.1, Math.sqrt(ax * ax + az * az));
+                double side = ax * fz - az * fx >= 0 ? 1 : -1;
+                e.push(ax / far * 0.25 + fz * side * 0.3, 0.08, az / far * 0.25 - fx * side * 0.3);
+            }
+    }
+
+    /** A tick of turning on the spot to face a place: no way on it, and on to the next stop once it does. */
+    private void turnToFace(Vec3 place) {
+        float want = (float) (Mth.atan2(-(place.x - getX()), place.z - getZ()) * Mth.RAD_TO_DEG);
+        float off = Mth.wrapDegrees(want - getYRot());
+        setRot(getYRot() + Mth.clamp(off, -PIVOT, PIVOT), 0);
+        yBodyRot = yHeadRot = getYRot();
+        Vec3 now = getDeltaMovement();
+        setDeltaMovement(now.x * 0.5, now.y - 0.08, now.z * 0.5);
+        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+        held = stuck = 0;
+        if (Math.abs(off) < 1.5F && !trip.last())
+            trip.next++;
+    }
+
+    /**
+     * A tick of going to a stop without turning: sideways on to a ramp lane's line, or along the flat at its end.
+     * It waits for whatever is in the way it is going, as it does driving.
+     */
+    private void slideTo(double dx, double dz, double far) {
+        parked = 0;
+        pivoting = false;
+        double ux = dx / Math.max(far, 1.0E-4), uz = dz / Math.max(far, 1.0E-4);
+        boolean blocked = false;
+        if (tickCount % 4 == 0 || held > 0) {
+            // the car is as long as it points and as wide across: so much of it leads, whichever way it goes
+            float yaw = getYRot() * Mth.DEG_TO_RAD;
+            double lead = 1.2 + Math.abs(ux * -Mth.sin(yaw) + uz * Mth.cos(yaw)), reach = Math.min(lead + 2.2, lead + far + 0.4);
+            double mid = (lead + reach) / 2, half = Math.max(0.1, (reach - lead) / 2);
+            double px = getX() + ux * mid, pz = getZ() + uz * mid;
+            double hx = Math.abs(ux) * half + Math.abs(uz) * 1.0, hz = Math.abs(uz) * half + Math.abs(ux) * 1.0;
+            var inWay = level().getEntities(this, new net.minecraft.world.phys.AABB(px - hx, getY(), pz - hz, px + hx,
+                    getY() + 1.6, pz + hz), e -> e.isPickable() && !hasPassenger(e));
+            blocked = !inWay.isEmpty();
+            if (blocked && held > 30 && held % 20 == 0)
+                nudge(inWay, ux, uz);
+        }
+        held = blocked ? held + 1 : 0;
+        if (held > GIVE_UP || stuck > STUCK) {
+            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider)
+                rider.stopRiding();
+            trip = null;
+            pulling = false;
+            held = stuck = 0;
+            look = REST;
+            return;
+        }
+        double speed = blocked ? 0 : Math.min(CRAWL + 0.03, Math.max(0.03, far * 0.3));
+        Vec3 now = getDeltaMovement();
+        double vx = now.x + Mth.clamp(ux * speed - now.x, -0.03, 0.03), vz = now.z + Mth.clamp(uz * speed - now.z, -0.03, 0.03);
+        double wasX = getX(), wasZ = getZ();
+        setDeltaMovement(vx, now.y - 0.08, vz);
+        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+        stuck = speed != 0 && Math.abs(getX() - wasX) + Math.abs(getZ() - wasZ) < 0.002 ? stuck + 1 : 0;
     }
 
     // ---- hovering ----------------------------------------------------------------------------------------------

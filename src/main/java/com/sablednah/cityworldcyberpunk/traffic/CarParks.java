@@ -68,7 +68,7 @@ final class CarParks {
     }
 
     /** Whether a car coming into a street chunk a way could turn along it, left or right. */
-    private static boolean joinable(ServerLevel level, int rx, int rz, int came, int street) {
+    static boolean joinable(ServerLevel level, int rx, int rz, int came, int street) {
         if (!CityRoads.plainStreet(level, rx, rz, street))
             return false;
         int left = (came + 3) % 4, right = (came + 1) % 4;
@@ -77,7 +77,7 @@ final class CarParks {
     }
 
     /** A way out: by a bay's column (or not, by the aisle's end), into a street chunk, crossing its edge on a line. */
-    private record Exit(double viaX, int rx, int rz, int came, double line) {
+    record Exit(double viaX, int rx, int rz, int came, double line) {
     }
 
     /**
@@ -156,7 +156,7 @@ final class CarParks {
      * On to the street: to the lane it is taking, where the line it comes out on meets it, and along that lane to
      * the chunk's edge, slowly. Mostly the near lane (a right turn), sometimes across to the far one.
      */
-    private static int[] join(ServerLevel level, Exit exit, double y, int street, RandomSource random, Trip trip, int how) {
+    static int[] join(ServerLevel level, Exit exit, double y, int street, RandomSource random, Trip trip, int how) {
         int left = (exit.came + 3) % 4, right = (exit.came + 1) % 4;
         boolean canLeft = CityRoads.drivable(level, exit.rx + Trip.WAYS[left][0], exit.rz + Trip.WAYS[left][1], street);
         boolean canRight = CityRoads.drivable(level, exit.rx + Trip.WAYS[right][0], exit.rz + Trip.WAYS[right][1], street);
