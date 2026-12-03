@@ -96,6 +96,17 @@ final class Decks {
                 && level.getEntities(car, box, e -> e.isPickable() || e instanceof LivingEntity).isEmpty();
     }
 
+    /**
+     * Whether another car is being driven in this chunk of the car park, on any deck. Its ramps and its aisle are
+     * one car wide and go both ways: two cars met nose to nose on a ramp and neither drive was finished (dev
+     * client, 2026-12-03). So one drive at a time begins or ends here; the next car waits its turn where it is
+     * parked, or parks somewhere else.
+     */
+    private static boolean busy(ServerLevel level, Entity car, Park park, int levels) {
+        AABB all = new AABB(park.cx * 16, park.street, park.cz * 16, park.cx * 16 + 16, park.stand(levels) + 2, park.cz * 16 + 16);
+        return !level.getEntities(car, all, e -> e.getType() == car.getType() && e.isVehicle()).isEmpty();
+    }
+
     private static boolean clear(ServerLevel level, Vec3 a, Vec3 b) {
         return CityRoads.clear(level, a.x, a.z, b.x, b.z, (int) Math.round(a.y), HALF);
     }
@@ -149,8 +160,8 @@ final class Decks {
     static int[] leave(ServerLevel level, Entity car, int street, RandomSource random, Trip trip) {
         Vec3 from = car.position();
         Park park = new Park(Mth.floor(from.x) >> 4, Mth.floor(from.z) >> 4, street);
-        int deck = (int) Math.round((from.y - (street + 1)) / RISE);
-        if (deck < 0 || deck >= levels(level, park.cx, park.cz, street) || Math.abs(from.y - park.stand(deck)) > 0.6)
+        int deck = (int) Math.round((from.y - (street + 1)) / RISE), levels = levels(level, park.cx, park.cz, street);
+        if (deck < 0 || deck >= levels || Math.abs(from.y - park.stand(deck)) > 0.6 || busy(level, car, park, levels))
             return null;
         double lx = from.x - park.cx * 16, lz = from.z - park.cz * 16;
         List<Stop> stops = new ArrayList<>();
@@ -169,7 +180,12 @@ final class Decks {
             boolean noseOut = Math.abs(Mth.wrapDegrees(car.getYRot())) < 90; // nose south, to the edge
             stops.add(new Stop(inAisle, noseOut ? Trip.BACK : Trip.CREEP));
         } else {
-            return null; // on a ramp lane: a drive given up there waits for a player
+            // on the flat at the end of a ramp lane (a drive given up there): across to the aisle from where it is.
+            // On a ramp itself it is at no deck's level, and was turned away above: that one waits for a player
+            if (lx > 4.3 && lx < 11.7)
+                return null;
+            inAisle = park.at(lx < 8 ? AISLE_WEST : AISLE_EAST, deck, AISLE);
+            stops.add(new Stop(inAisle, Trip.SLIDE));
         }
         if (deck > 0) {
             climb(stops, park, deck, 0);
@@ -241,6 +257,8 @@ final class Decks {
             return false;
         // a bay: of the decks that have one, mostly a low one
         int levels = levels(level, park.cx, park.cz, street);
+        if (busy(level, car, park, levels))
+            return false;
         List<int[]> bays = new ArrayList<>();
         for (int deck = 0; deck < levels && bays.isEmpty(); deck++) {
             for (int bay = 0; bay < 4; bay++)

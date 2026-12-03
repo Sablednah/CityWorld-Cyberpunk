@@ -893,6 +893,16 @@ Owner: "yes re-lay the multi-storey decks for real vehicles".
   it stands as high as the step under its tail while its nose is still under the floor above. CityWorld's well over
   each ramp now runs two cells past the foot. And a villager standing in a bay's mouth, pillars either side, could
   not be nudged clear sideways: the nudge is now away from the car as well.
+- **Two cars met nose to nose on a ramp** (one going up, one coming down, both drives given up there). Two rules:
+  one drive at a time begins or ends in a chunk of a multi-storey (`Decks.busy`, asked when a drive is planned),
+  and in a car park a car that has waited five seconds for another car drives on through it
+  (`HoverCarEntity.passesCars`: cars do not knock into each other; seen for a moment, and better than a car park
+  that has seized up). Never on a street.
+- **Three more street faults the same logs showed, fixed and compiled but not run again:** a given-up drive was not
+  pulling over on a crowded street (someone walking by counted as the kerb being taken: only a car does now); a
+  car held at a taken kerb place with no other drive to be had sat out the full fifteen seconds (now six); and a
+  car at the edge of what is loaded was called, set off and stopped at once, over and over (a drive is not planned
+  through ground that is not ticking).
 - **Seen in the dev client** (a four-deck car park with a street to its north, each drive's stops and the car's
   place every ten ticks in the log): a car off the street, in by the ramp's foot, up to the first deck and parked
   in a bay; a car from a bay on the second deck down both ramps and out to a kerb down the street (28 seconds from

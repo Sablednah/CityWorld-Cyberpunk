@@ -217,6 +217,10 @@ public final class Trip {
             if (stop.how() == TURN)
                 continue; // a place to face, not to go to
             Vec3 at = stop.at();
+            // all of it where things are moving: a car at the edge of what is loaded was called, set off and
+            // stopped at once, over and over, each time the street ahead was not ticking
+            if (!level.isPositionEntityTicking(net.minecraft.core.BlockPos.containing(at)))
+                return false;
             // each leg at its own level (a multi-storey's decks); a ramp between two is taken on trust
             if (Math.abs(at.y - was.y) < 0.3) {
                 boolean straight = Math.abs(at.x - was.x) < 0.3 || Math.abs(at.z - was.z) < 0.3;
@@ -252,7 +256,11 @@ public final class Trip {
                 : new Vec3(from.x, street + 1, cz * 16 + 8 + rightZ(way) * KERB);
         if (kerb.distanceTo(from) < 0.5 || !CityRoads.clear(level, kerb.x, kerb.z, kerb.x, kerb.z, street + 1, 1.2)
                 || !level.getEntities(car, new net.minecraft.world.phys.AABB(kerb.x - 1.6, street + 1, kerb.z - 1.6,
-                        kerb.x + 1.6, street + 2.6, kerb.z + 1.6), e -> e.isPickable() && !car.hasPassenger(e)).isEmpty())
+                        kerb.x + 1.6, street + 2.6, kerb.z + 1.6),
+                        // another car there; not whoever is walking by (on a crowded street someone always is, and
+                        // the car was left in its lane for them: dev client, 2026-12-03)
+                        e -> e.isPickable() && !(e instanceof net.minecraft.world.entity.LivingEntity living
+                                && living.getType() != car.getType())).isEmpty())
             return null;
         Trip trip = new Trip();
         trip.stops.add(new Stop(kerb, CREEP));

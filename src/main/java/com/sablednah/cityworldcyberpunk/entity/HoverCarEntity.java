@@ -281,6 +281,8 @@ public class HoverCarEntity extends Mob {
      * line sideways and turns about on the flat between the lanes (traffic/Decks).
      */
     private void selfDrive() {
+        if (passing > 0)
+            passing--;
         var stop = trip.target();
         if (stop.how() == Trip.TURN) {
             turnToFace(stop.at());
@@ -350,7 +352,8 @@ public class HoverCarEntity extends Mob {
             double px = getX() + fx * mid, pz = getZ() + fz * mid;
             double hx = Math.abs(fx) * half + Math.abs(fz) * 0.9, hz = Math.abs(fz) * half + Math.abs(fx) * 0.9;
             var ahead = new net.minecraft.world.phys.AABB(px - hx, getY(), pz - hz, px + hx, getY() + 1.6, pz + hz);
-            var inWay = level().getEntities(this, ahead, e -> e.isPickable() && !hasPassenger(e));
+            boolean past = passesCars(how);
+            var inWay = level().getEntities(this, ahead, e -> e.isPickable() && !hasPassenger(e) && !(past && e instanceof HoverCarEntity));
             blocked = !inWay.isEmpty();
             if (blocked && held > 30 && held % 20 == 0)
                 nudge(inWay, fx, fz);
@@ -368,7 +371,8 @@ public class HoverCarEntity extends Mob {
                 return;
             }
         }
-        if (held > GIVE_UP || stuck > STUCK
+        // (held at the place it meant to park, with no other drive to be had: it does not sit out the full wait)
+        if (held > GIVE_UP || stuck > STUCK || parking && !pulling && held > 120
                 || !((ServerLevel) level()).isPositionEntityTicking(net.minecraft.core.BlockPos.containing(target))) {
             // it cannot get on (or the street ahead is not loaded): the drive ends here, at the kerb if there is
             // one beside it, so it is not left in its lane for the next car to wait behind
@@ -404,6 +408,26 @@ public class HoverCarEntity extends Mob {
         // up against something that is no car and no person (a thing built in its way since the street was laid)
         double moved = Math.abs(getX() - wasX) + Math.abs(getZ() - wasZ);
         stuck = speed != 0 && moved < 0.004 ? stuck + 1 : 0;
+    }
+
+    /** Ticks a car in a car park waits for another car before it goes on past it. */
+    private static final int WAIT_FOR_CAR = 100;
+    private int passing;
+
+    /**
+     * In a car park, a car that has waited five seconds for another car goes on as if it were not there. An aisle
+     * and a ramp are one car wide and go both ways: two cars nose to nose wait for each other for ever, and a car
+     * left standing in an aisle stops every car behind it. Cars do not knock into each other, so the one passes
+     * through the other, which is seen for a moment and is better than a car park that has seized up. On a street
+     * it never does this: there it waits, and at last pulls over. Once it has begun to pass it goes on passing
+     * for three seconds, or it would stop again half way through.
+     */
+    private boolean passesCars(int how) {
+        if (how == Trip.DRIVE || how == Trip.SLOW)
+            return false;
+        if (held > WAIT_FOR_CAR)
+            passing = 60;
+        return passing > 0;
     }
 
     /**
@@ -452,8 +476,9 @@ public class HoverCarEntity extends Mob {
             double mid = (lead + reach) / 2, half = Math.max(0.1, (reach - lead) / 2);
             double px = getX() + ux * mid, pz = getZ() + uz * mid;
             double hx = Math.abs(ux) * half + Math.abs(uz) * 1.0, hz = Math.abs(uz) * half + Math.abs(ux) * 1.0;
+            boolean past = passesCars(Trip.SLIDE);
             var inWay = level().getEntities(this, new net.minecraft.world.phys.AABB(px - hx, getY(), pz - hz, px + hx,
-                    getY() + 1.6, pz + hz), e -> e.isPickable() && !hasPassenger(e));
+                    getY() + 1.6, pz + hz), e -> e.isPickable() && !hasPassenger(e) && !(past && e instanceof HoverCarEntity));
             blocked = !inWay.isEmpty();
             if (blocked && held > 30 && held % 20 == 0)
                 nudge(inWay, ux, uz);
