@@ -943,6 +943,11 @@ Owner: "i come bearing gifts. 2 new videos - and 3 new car models. as well as lo
   rat.
 - **Seen in the dev client:** the three designs in six paints from the front, the back and above, a villager
   seated in one under its roof; both clips playing on four-by-two screens.
+- **After (2026-12-04):** rats stay as they are (owner: "i'd hate to cut them down they work well"). CityWorld's
+  Customize writes the heavy crowd rungs in a warning colour with a warning in the tip (hooks-7.4 `e36eafc5`; seen
+  on the dev client's screen: Busy in gold, Crowded in red). The mod's metadata names both marks: the badge as
+  `iconFile`, the wordmark as `bannerFile` and `logoFile` (owner: "26.3 uses both now - square in list and banner
+  in description - keep in mind when we do the porting": a 26.2+ line must drop `logoFile`).
 
 ## 7. The world, as generated tonight
 
