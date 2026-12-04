@@ -943,6 +943,13 @@ Owner: "i come bearing gifts. 2 new videos - and 3 new car models. as well as lo
   rat.
 - **Seen in the dev client:** the three designs in six paints from the front, the back and above, a villager
   seated in one under its roof; both clips playing on four-by-two screens.
+- **Flicker on the cars** (owner, 2026-12-04, three screenshots: "some z fighting in the cars - flickery bits -
+  might need to do that invisible offsets"): boxes of the delivered models that end on one plane facing the same
+  way (a bumper flush with the tail, a sill strip flush with the door). `scripts/cars.py` now finds every such
+  pair, body and glass together (20, 27 and 16 in the three designs), and puffs the smaller box of each out by
+  0.08 of a pixel (a box's own deformation: its faces move, its picture does not); his Blockbench files are as he
+  gave them. Seen in the dev client close up from behind, the side and the front: no stipple. A hairline gap
+  where a sloped part meets a box (the ground shows through it as a dotted line) is the models' own and is left.
 - **After (2026-12-04):** rats stay as they are (owner: "i'd hate to cut them down they work well"). CityWorld's
   Customize writes the heavy crowd rungs in a warning colour with a warning in the tip (hooks-7.4 `e36eafc5`; seen
   on the dev client's screen: Busy in gold, Crowded in red). The mod's metadata names both marks: the badge as
