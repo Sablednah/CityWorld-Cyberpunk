@@ -17,11 +17,13 @@ import net.minecraft.world.phys.Vec3;
  * few blocks - maybe go round one or two corners/roundabouts - and then get out, so there's traffic in the city.")
  *
  * <p>CityWorld's streets are a chunk wide each: a pavement three cells deep down each side, ten cells of roadway,
- * its centre line between cells 7 and 8. Traffic keeps to the right: a car heading north uses the east half. It
+ * its centre line between cells 7 and 8. Traffic keeps to the side the world's settings say (CityWorld's
+ * {@code roads.driveOnLeft}): on the right a car heading north uses the east half, on the left the west. It
  * drives a little over a cell from the centre line and parks three and a half from it, hard by the kerb, so one
  * passes a parked one with a hand's width to spare. At a crossroads it turns through the corner where its lane
- * meets the lane it is taking. Round a roundabout it goes the one way (anticlockwise, the island on its left),
- * and leaves by any arm. A drive may begin in a car park's bay and may end in one (CarParks).</p>
+ * meets the lane it is taking. Round a roundabout it goes the one way (keeping right, anticlockwise with the
+ * island on its left; keeping left, clockwise), and leaves by any arm. A drive may begin in a car park's bay and
+ * may end in one (CarParks).</p>
  */
 public final class Trip {
 
@@ -55,8 +57,22 @@ public final class Trip {
     private Trip() {
     }
 
+    /**
+     * The side this plan keeps to: 1 the right, -1 the left. Set from the level at the start of each plan (a plan
+     * is made whole, on the server thread, before another begins), and read by {@link #sideX}/{@link #sideZ},
+     * which is every place the side of the road enters: here, CarParks and Decks.
+     */
+    private static int keep = 1;
+
+    private static void keepTo(ServerLevel level) {
+        keep = CityRoads.drivesOnLeft(level) ? -1 : 1;
+    }
+
     static final int[][] WAYS = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }; // north, east, south, west
-    /** Round a roundabout's ring anticlockwise, as seen from above with north up: the places about its middle. */
+    /**
+     * Round a roundabout's ring anticlockwise, as seen from above with north up: the places about its middle.
+     * Traffic keeping right goes round it this way, keeping left the other.
+     */
     private static final int[][] RING = { { 0, -1 }, { -1, -1 }, { -1, 0 }, { -1, 1 }, { 0, 1 }, { 1, 1 }, { 1, 0 }, { 1, -1 } };
 
     private static int ringIndex(int dx, int dz) {
@@ -81,6 +97,7 @@ public final class Trip {
         if (streetLevel.isEmpty())
             return null;
         int street = streetLevel.getAsInt();
+        keepTo(level);
         Vec3 from = car.position();
         int cx = Mth.floor(from.x) >> 4, cz = Mth.floor(from.z) >> 4;
         Trip trip = new Trip();
@@ -127,7 +144,7 @@ public final class Trip {
                         && random.nextInt(2) == 0) {
                     out = outward;
                 } else {
-                    int[] to = RING[(at + 1) % RING.length];
+                    int[] to = RING[Math.floorMod(at + keep, RING.length)];
                     out = wayOf(ring.x + to[0] - cx, ring.z + to[1] - cz);
                     if (!CityRoads.drivable(level, cx + WAYS[out][0], cz + WAYS[out][1], street))
                         return null; // a ring with a piece missing
@@ -195,10 +212,10 @@ public final class Trip {
                 || CityRoads.drivable(level, cx + WAYS[right][0], cz + WAYS[right][1], street))
             return null;
         lay(trip, chunks, built, street + 1);
-        trip.stops.add(new Stop(new Vec3(cx * 16 + 8 + rightX(way) * KERB, street + 1, cz * 16 + 8 + rightZ(way) * KERB), DRIVE));
+        trip.stops.add(new Stop(new Vec3(cx * 16 + 8 + sideX(way) * KERB, street + 1, cz * 16 + 8 + sideZ(way) * KERB), DRIVE));
         trip.parkedYaw = CarParks.yawOf(way);
-        trip.outX = rightX(way) * 2.2;
-        trip.outZ = rightZ(way) * 2.2;
+        trip.outX = sideX(way) * 2.2;
+        trip.outZ = sideZ(way) * 2.2;
         return trip.open(level, new Vec3(from.x, Math.round(from.y), from.z), street + 1) ? trip : null;
     }
 
@@ -243,6 +260,7 @@ public final class Trip {
         if (streetLevel.isEmpty())
             return null;
         int street = streetLevel.getAsInt();
+        keepTo(level);
         Vec3 from = car.position();
         int cx = Mth.floor(from.x) >> 4, cz = Mth.floor(from.z) >> 4;
         if (!CityRoads.plainStreet(level, cx, cz, street))
@@ -252,8 +270,8 @@ public final class Trip {
                 || CityRoads.drivable(level, cx + WAYS[right][0], cz + WAYS[right][1], street))
             return null; // a crossroads: nowhere to stand out of the way
         boolean alongZ = way == 0 || way == 2;
-        Vec3 kerb = alongZ ? new Vec3(cx * 16 + 8 + rightX(way) * KERB, street + 1, from.z)
-                : new Vec3(from.x, street + 1, cz * 16 + 8 + rightZ(way) * KERB);
+        Vec3 kerb = alongZ ? new Vec3(cx * 16 + 8 + sideX(way) * KERB, street + 1, from.z)
+                : new Vec3(from.x, street + 1, cz * 16 + 8 + sideZ(way) * KERB);
         if (kerb.distanceTo(from) < 0.5 || !CityRoads.clear(level, kerb.x, kerb.z, kerb.x, kerb.z, street + 1, 1.2)
                 || !level.getEntities(car, new net.minecraft.world.phys.AABB(kerb.x - 1.6, street + 1, kerb.z - 1.6,
                         kerb.x + 1.6, street + 2.6, kerb.z + 1.6),
@@ -265,8 +283,8 @@ public final class Trip {
         Trip trip = new Trip();
         trip.stops.add(new Stop(kerb, CREEP));
         trip.parkedYaw = CarParks.yawOf(way);
-        trip.outX = rightX(way) * 2.2;
-        trip.outZ = rightZ(way) * 2.2;
+        trip.outX = sideX(way) * 2.2;
+        trip.outZ = sideZ(way) * 2.2;
         return trip;
     }
 
@@ -280,8 +298,8 @@ public final class Trip {
             double mx = c[0] * 16 + 8, mz = c[1] * 16 + 8;
             int out = c[2];
             if (came >= 0 && came != out) // the corner: where the lane it is in meets the lane it is taking
-                trip.stops.add(new Stop(new Vec3(mx + rightX(came) * LANE + rightX(out) * LANE, y, mz + rightZ(came) * LANE + rightZ(out) * LANE), DRIVE));
-            trip.stops.add(new Stop(new Vec3(mx + rightX(out) * LANE + WAYS[out][0] * 8, y, mz + rightZ(out) * LANE + WAYS[out][1] * 8), DRIVE));
+                trip.stops.add(new Stop(new Vec3(mx + sideX(came) * LANE + sideX(out) * LANE, y, mz + sideZ(came) * LANE + sideZ(out) * LANE), DRIVE));
+            trip.stops.add(new Stop(new Vec3(mx + sideX(out) * LANE + WAYS[out][0] * 8, y, mz + sideZ(out) * LANE + WAYS[out][1] * 8), DRIVE));
             came = out;
         }
     }
@@ -293,13 +311,16 @@ public final class Trip {
         return -1;
     }
 
-    /** The right-hand side of a way of travel: east of north, south of east. */
-    static int rightX(int way) {
-        return -WAYS[way][1];
+    /**
+     * The side of a way of travel that this plan's traffic keeps to: its lane and its kerb. Keeping right, east
+     * of north and south of east; keeping left, the other.
+     */
+    static int sideX(int way) {
+        return -WAYS[way][1] * keep;
     }
 
-    static int rightZ(int way) {
-        return WAYS[way][0];
+    static int sideZ(int way) {
+        return WAYS[way][0] * keep;
     }
 
     /**

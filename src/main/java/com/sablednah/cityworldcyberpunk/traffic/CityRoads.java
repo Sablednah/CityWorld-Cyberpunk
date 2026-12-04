@@ -34,6 +34,9 @@ public final class CityRoads {
 
     private static boolean looked;
     private static Method lotIfPlanned, lotAsync, streetLevel, lotStyle, lotClass;
+    /** CityWorld 7.4's; null on an older one, where traffic keeps right as it always did. */
+    private static Method drivesOnLeft;
+    private static final Map<ServerLevel, Boolean> LEFT = new WeakHashMap<>();
 
     private static synchronized boolean api() {
         if (!looked) {
@@ -47,6 +50,12 @@ public final class CityRoads {
                 lotClass = Class.forName("me.daddychurchill.CityWorld.api.LotInfo").getMethod("lotClass");
             } catch (ReflectiveOperationException | LinkageError e) {
                 lotIfPlanned = null;
+            }
+            try {
+                if (lotIfPlanned != null)
+                    drivesOnLeft = Class.forName("me.daddychurchill.CityWorld.api.CityWorldAPI").getMethod("drivesOnLeft", ServerLevel.class);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                drivesOnLeft = null;
             }
         }
         return lotIfPlanned != null;
@@ -85,6 +94,26 @@ public final class CityRoads {
         } catch (ReflectiveOperationException | RuntimeException e) {
             return Kind.UNKNOWN;
         }
+    }
+
+    /**
+     * Whether this world's traffic keeps to the left (CityWorld's {@code roads.driveOnLeft}, Customize's "Drive
+     * on"; owner, 2026-12-04: "have them drive according to the left/right toggle in settings"). A world's
+     * settings do not change while it runs, so it is asked once a level. Server thread.
+     */
+    public static boolean drivesOnLeft(ServerLevel level) {
+        Boolean known = LEFT.get(level);
+        if (known == null) {
+            known = false;
+            if (api() && drivesOnLeft != null)
+                try {
+                    known = ((java.util.Optional<?>) drivesOnLeft.invoke(null, level)).map(Boolean.TRUE::equals).orElse(false);
+                } catch (ReflectiveOperationException | RuntimeException e) {
+                    known = false;
+                }
+            LEFT.put(level, known);
+        }
+        return known;
     }
 
     public static OptionalInt streetLevel(ServerLevel level) {

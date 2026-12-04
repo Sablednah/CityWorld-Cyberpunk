@@ -165,10 +165,10 @@ final class CarParks {
         int out = canLeft && canRight ? (random.nextInt(3) == 0 ? left : right) : canLeft ? left : right;
         double mx = exit.rx * 16 + 8, mz = exit.rz * 16 + 8;
         boolean alongZ = exit.came == 0 || exit.came == 2; // it comes out heading north or south, on a line of x
-        trip.stops.add(new Stop(alongZ ? new Vec3(exit.line, y, mz + Trip.rightZ(out) * Trip.LANE)
-                : new Vec3(mx + Trip.rightX(out) * Trip.LANE, y, exit.line), how));
-        trip.stops.add(new Stop(new Vec3(mx + Trip.rightX(out) * Trip.LANE + Trip.WAYS[out][0] * 8, y,
-                mz + Trip.rightZ(out) * Trip.LANE + Trip.WAYS[out][1] * 8), Trip.CREEP));
+        trip.stops.add(new Stop(alongZ ? new Vec3(exit.line, y, mz + Trip.sideZ(out) * Trip.LANE)
+                : new Vec3(mx + Trip.sideX(out) * Trip.LANE, y, exit.line), how));
+        trip.stops.add(new Stop(new Vec3(mx + Trip.sideX(out) * Trip.LANE + Trip.WAYS[out][0] * 8, y,
+                mz + Trip.sideZ(out) * Trip.LANE + Trip.WAYS[out][1] * 8), Trip.CREEP));
         return new int[] { exit.rx, exit.rz, out };
     }
 
@@ -185,7 +185,7 @@ final class CarParks {
             // the car park is north or south of an east-west street: straight across the pavement into a bay of
             // the row that fronts it
             int row = side == 0 ? 1 : 0;
-            double lane = mz + Trip.rightZ(way) * Trip.LANE, rz = pz * 16 + ROW[row];
+            double lane = mz + Trip.sideZ(way) * Trip.LANE, rz = pz * 16 + ROW[row];
             List<Integer> bays = new ArrayList<>();
             for (int bay = 0; bay < 4; bay++)
                 if (free(level, car, px, pz, row, bay, stand)
@@ -201,7 +201,7 @@ final class CarParks {
         }
         // east or west of a north-south street: in by the aisle, to a bay of either row, in the first chunk that has one
         int dir = Trip.WAYS[side][0];
-        double lane = mx + Trip.rightX(way) * Trip.LANE, az = pz * 16 + AISLE;
+        double lane = mx + Trip.sideX(way) * Trip.LANE, az = pz * 16 + AISLE;
         for (int k = 0; k < CHAIN; k++) {
             int cx = px + dir * k;
             if (!CityRoads.parking(level, cx, pz))

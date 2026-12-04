@@ -59,7 +59,8 @@ public class CyberpunkClient {
         modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
                 com.sablednah.cityworldcyberpunk.client.RatModel.LAYER, com.sablednah.cityworldcyberpunk.client.RatModel::createBodyLayer));
         modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
-            for (var design : com.sablednah.cityworldcyberpunk.client.HoverCarModel.DESIGNS) {
+            for (var design : java.util.stream.Stream.concat(com.sablednah.cityworldcyberpunk.client.HoverCarModel.DESIGNS.stream(),
+                    com.sablednah.cityworldcyberpunk.client.HoverCarModel.MIRRORED.stream()).toList()) {
                 event.registerLayerDefinition(design.body(), design.bodyMesh());
                 event.registerLayerDefinition(design.glass(), design.glassMesh());
             }

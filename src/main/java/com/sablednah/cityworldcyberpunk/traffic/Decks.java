@@ -247,10 +247,10 @@ final class Decks {
             // north or south of an east-west street: in by the first bay (the street is south of it) or by the foot
             // of the outer ramp (north of it)
             double column = park.cx * 16 + (side == 0 ? BAY[0] : TURN_WEST);
-            lane = new Vec3(column, stand, mz + Trip.rightZ(way) * Trip.LANE);
+            lane = new Vec3(column, stand, mz + Trip.sideZ(way) * Trip.LANE);
             inAisle = new Vec3(column, stand, az);
         } else {
-            lane = new Vec3(mx + Trip.rightX(way) * Trip.LANE, stand, az);
+            lane = new Vec3(mx + Trip.sideX(way) * Trip.LANE, stand, az);
             inAisle = park.at(side == 1 ? 1.5 : 14.5, 0, AISLE); // just inside, at the aisle's end
         }
         if (!CityRoads.clear(level, lane.x, lane.z, inAisle.x, inAisle.z, stand, HALF))

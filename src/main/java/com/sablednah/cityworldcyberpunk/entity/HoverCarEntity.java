@@ -50,6 +50,16 @@ public class HoverCarEntity extends Mob {
     private static final EntityDataAccessor<Integer> DESIGN = SynchedEntityData.defineId(HoverCarEntity.class,
             EntityDataSerializers.INT);
 
+    /**
+     * Its steering wheel on the left: a car for a world that drives on the right. The models are drawn with the
+     * wheel on the right, as in the UK (owner, 2026-12-04: "Cars are uk steering on right. can we mirror them for
+     * USA and have them drive according to the left/right toggle in settings"); where traffic keeps right the car
+     * is drawn mirrored and its driver sits on the other side. The server knows the world's side and tells the
+     * client through this.
+     */
+    private static final EntityDataAccessor<Boolean> WHEEL_LEFT = SynchedEntityData.defineId(HoverCarEntity.class,
+            EntityDataSerializers.BOOLEAN);
+
     public HoverCarEntity(EntityType<? extends HoverCarEntity> type, Level level) {
         super(type, level);
         if (!level.isClientSide())
@@ -75,6 +85,12 @@ public class HoverCarEntity extends Mob {
         super.defineSynchedData(builder);
         builder.define(PAINT, 0);
         builder.define(DESIGN, 0);
+        builder.define(WHEEL_LEFT, true); // most worlds drive on the right: so until the server says
+    }
+
+    /** Whether its wheel, and so its driver, is on its left. */
+    public boolean wheelLeft() {
+        return entityData.get(WHEEL_LEFT);
     }
 
     /** Which of {@link #DESIGNS} it is. */
@@ -202,9 +218,9 @@ public class HoverCarEntity extends Mob {
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        // two seats abreast, the driver on the left
+        // two seats abreast, the driver behind the wheel: on the left where the world drives on the right
         // (on the seats, inside: the model's are half a block either side of its middle and half a block back)
-        float side = getPassengers().indexOf(passenger) <= 0 ? 0.5F : -0.5F;
+        float side = (getPassengers().indexOf(passenger) <= 0) == wheelLeft() ? 0.5F : -0.5F;
         // A player is set down by the game with their hips at the seat. A villager is not (the game stands one up
         // in whatever it rides), and is a head taller sitting: theirs is put so they sit as deep as the roof asks,
         // a little way into the cushion (client/SeatedVillagers bends their legs).
@@ -572,8 +588,16 @@ public class HoverCarEntity extends Mob {
         // with a mob aboard that stands still it does not (a car turning on the spot in a car park showed no turn,
         // then jumped round as it moved off). It is a machine: its body points where it does.
         yBodyRot = yHeadRot = getYRot();
-        if (level() instanceof ServerLevel server)
+        if (level() instanceof ServerLevel server) {
+            // which side its wheel is on, by the side this world drives on (asked once a level; told to clients
+            // only when it differs)
+            if ((tickCount & 63) == 1) {
+                boolean left = !com.sablednah.cityworldcyberpunk.traffic.CityRoads.drivesOnLeft(server);
+                if (wheelLeft() != left)
+                    entityData.set(WHEEL_LEFT, left);
+            }
             traffic(server);
+        }
         liftO = lift;
         tiltO = tilt;
         boolean manned = isVehicle();

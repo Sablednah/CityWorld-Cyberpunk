@@ -982,6 +982,21 @@ Owner: "i come bearing gifts. 2 new videos - and 3 new car models. as well as lo
   the hotbar each with its own picture, a car stood from each of three items in the right design and paint, a
   blue dye turning the white Executive blue, a green dye doing nothing; 1,662 recipes loaded, no error. Not
   done: nothing crafted on a grid, no car picked up by hand.
+- **Left and right** (owner, 2026-12-04: "Cars are uk steering on right. can we mirror them for USA and have
+  them drive according to the left/right toggle in settings"). Hook 5.63: `CityWorldAPI.drivesOnLeft(level)`
+  (the world's `roads.driveOnLeft`, Customize's "Drive on"), read by `CityRoads.drivesOnLeft` once a level, by
+  reflection; on a CityWorld without it traffic keeps right as before. **Traffic:** the side of the road was
+  already in one place, `Trip.rightX/rightZ`: now `sideX/sideZ`, times `Trip.keep` (1 right, -1 left, set at the
+  start of each plan), which CarParks and Decks read too; a roundabout is gone round the other way
+  (`RING[at + keep]`). **Cars:** the delivered models have the wheel on the right. A car has a synced
+  `WHEEL_LEFT` (true where the world drives on the right, set by the server); with it the renderer draws the
+  design's MIRRORED meshes (`scripts/cars.py mirrored()`: every box and part put across the car's middle, turns
+  about its length and height reversed, the builder's own `mirror()` for the picture) and the driver's seat is the
+  left one. Seen in the dev client in both worlds (the mod's settings file set to `driveOnLeft` for one run, then
+  put back): keeping right, instruments and driver on the car's left, a drive whose eastbound lane is the south
+  one; keeping left, the cars as delivered, the driver on the right, the eastbound lane the north one. Not seen:
+  a roundabout taken clockwise, a car park or a multi-storey in a left-hand world (they read the same two
+  functions), and the villager in the seat (the player sat there for the pictures).
 - **After (2026-12-04):** rats stay as they are (owner: "i'd hate to cut them down they work well"). CityWorld's
   Customize writes the heavy crowd rungs in a warning colour with a warning in the tip (hooks-7.4 `e36eafc5`; seen
   on the dev client's screen: Busy in gold, Crowded in red). The mod's metadata names both marks: the badge as
@@ -1145,6 +1160,7 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 107 | A multi-storey's decks were sized for a block car: no real vehicle could park in a bay, pass along the aisle or reach a ramp but through a bay | CityWorld: the decks laid out again for worlds made with 7.4 (5.62). Ours: `traffic/Decks`, with a sideways move and a turn on the spot for the ramps |
 | 108 | A car stuck at the foot of a ramp, going up and coming down | CityWorld: a vehicle is longer than a cell and rides as high as the step under its tail; the opening over a ramp runs two cells past its foot |
 | 109 | A crowded city could not keep up: the server spent most of its time in villagers looking for beds and jobs | A fact about the game: every villager without a bed, a job or a meeting place searches 48 blocks round for each about every thirty ticks. Ours: that wait grows with the crowd (`Crowds`, a mixin on the game's `AcquirePoi`); 165 ms a tick to 68 with 408 villagers |
+| 110 | A car drawn through a mirror (`pose.scale(-1, 1, 1)`) is dark | The first way the cars were mirrored. The game's entity shader lights the back of a face as facing away (per-face lighting on the no-cull types), and a mirror makes every face a back face. | Mirrored MESHES, generated (`cars.py mirrored()`), drawn the ordinary way. Seen side by side: the white Executive grey through the mirror, white as a mesh. |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

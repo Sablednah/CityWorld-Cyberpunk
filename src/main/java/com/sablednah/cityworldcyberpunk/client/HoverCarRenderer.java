@@ -19,6 +19,8 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
     public static class State extends LivingEntityRenderState {
         int design, paint;
         float hover, tilt;
+        /** Drawn from the mirrored meshes, its wheel on the left (HoverCarEntity.wheelLeft). */
+        boolean mirrored;
     }
 
     private static Identifier skin(String design, String paint) {
@@ -32,21 +34,28 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
     private static final Identifier[] GLASS = HoverCarEntity.DESIGNS.stream().map(design -> skin(design, "glass"))
             .toArray(Identifier[]::new);
 
-    /** A body for each design: the one a car is drawn with is picked as it is drawn. */
-    private final HoverCarModel[] bodies;
+    /**
+     * A body for each design, as drawn and mirrored ([0] the wheel on the right, [1] on the left): the one a car
+     * is drawn with is picked as it is drawn.
+     */
+    private final HoverCarModel[][] bodies;
 
     public HoverCarRenderer(EntityRendererProvider.Context context) {
         super(context, new HoverCarModel(context.bakeLayer(HoverCarModel.DESIGNS.get(0).body())), 1.4F);
-        bodies = HoverCarModel.DESIGNS.stream().map(design -> new HoverCarModel(context.bakeLayer(design.body())))
-                .toArray(HoverCarModel[]::new);
-        addLayer(new Glass(this, HoverCarModel.DESIGNS.stream().map(design -> new HoverCarModel(context.bakeLayer(design.glass())))
-                .toArray(HoverCarModel[]::new)));
+        bodies = java.util.stream.Stream.of(HoverCarModel.DESIGNS, HoverCarModel.MIRRORED)
+                .map(hand -> hand.stream().map(design -> new HoverCarModel(context.bakeLayer(design.body())))
+                        .toArray(HoverCarModel[]::new))
+                .toArray(HoverCarModel[][]::new);
+        addLayer(new Glass(this, java.util.stream.Stream.of(HoverCarModel.DESIGNS, HoverCarModel.MIRRORED)
+                .map(hand -> hand.stream().map(design -> new HoverCarModel(context.bakeLayer(design.glass())))
+                        .toArray(HoverCarModel[]::new))
+                .toArray(HoverCarModel[][]::new)));
     }
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector,
             net.minecraft.client.renderer.state.CameraRenderState camera) {
-        model = bodies[state.design];
+        model = bodies[state.mirrored ? 1 : 0][state.design];
         super.submit(state, pose, collector, camera);
     }
 
@@ -55,9 +64,9 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
      * whoever sits in the car is seen through the glass and not cut out by it.
      */
     private static class Glass extends RenderLayer<State, HoverCarModel> {
-        private final HoverCarModel[] models;
+        private final HoverCarModel[][] models;
 
-        Glass(RenderLayerParent<State, HoverCarModel> parent, HoverCarModel[] models) {
+        Glass(RenderLayerParent<State, HoverCarModel> parent, HoverCarModel[][] models) {
             super(parent);
             this.models = models;
         }
@@ -66,7 +75,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
         public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State state, float yRot, float xRot) {
             if (state.isInvisible)
                 return;
-            collector.order(1).submitModel(models[state.design], state, pose, RenderTypes.entityTranslucent(GLASS[state.design]), light,
+            collector.order(1).submitModel(models[state.mirrored ? 1 : 0][state.design], state, pose, RenderTypes.entityTranslucent(GLASS[state.design]), light,
                     LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor, null);
         }
     }
@@ -83,18 +92,19 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
         state.paint = car.paint();
         state.hover = car.hover(partialTick);
         state.tilt = car.tilt(partialTick);
+        state.mirrored = car.wheelLeft();
     }
 
     /** Manned, it rides off the ground and pitches about its middle (HoverCarEntity, "hovering"). */
     @Override
     protected void setupRotations(State state, PoseStack pose, float bodyRot, float scale) {
         super.setupRotations(state, pose, bodyRot, scale);
-        if (state.hover == 0 && state.tilt == 0)
-            return;
-        // here the car's nose is toward -z and up is +y: a turn about +x lifts the nose, so a dip is a turn back
-        pose.translate(0, state.hover + 0.6F, 0);
-        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-state.tilt));
-        pose.translate(0, -0.6F, 0);
+        if (state.hover != 0 || state.tilt != 0) {
+            // here the car's nose is toward -z and up is +y: a turn about +x lifts the nose, so a dip is a turn back
+            pose.translate(0, state.hover + 0.6F, 0);
+            pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-state.tilt));
+            pose.translate(0, -0.6F, 0);
+        }
     }
 
     @Override

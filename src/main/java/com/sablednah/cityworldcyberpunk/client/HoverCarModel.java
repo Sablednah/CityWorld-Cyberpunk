@@ -38,6 +38,16 @@ public class HoverCarModel extends EntityModel<HoverCarRenderer.State> {
             layers("executive", HoverCarMeshes::executiveBody, HoverCarMeshes::executiveGlass),
             layers("outrider", HoverCarMeshes::outriderBody, HoverCarMeshes::outriderGlass));
 
+    /**
+     * The same three the other way about, the steering wheel on the left: for a world that drives on the right
+     * (HoverCarEntity.wheelLeft). Meshes of their own, not the others drawn through a mirror, which the game
+     * lights as if every face were turned away.
+     */
+    public static final List<Layers> MIRRORED = List.of(
+            layers("commuter_mirrored", HoverCarMeshes::commuterBodyMirrored, HoverCarMeshes::commuterGlassMirrored),
+            layers("executive_mirrored", HoverCarMeshes::executiveBodyMirrored, HoverCarMeshes::executiveGlassMirrored),
+            layers("outrider_mirrored", HoverCarMeshes::outriderBodyMirrored, HoverCarMeshes::outriderGlassMirrored));
+
     public HoverCarModel(ModelPart root) {
         super(root);
     }
