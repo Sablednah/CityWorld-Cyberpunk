@@ -349,6 +349,9 @@ naming; the structure switches; the find/lot API.
 
 - **5.62 Multi-storey car parks for real vehicles (built 2026-12-03):** decks re-laid in worlds made with 7.4 (two
   ramp lanes, an aisle of five, bays of five, thin rails); see 6n.
+- **5.63 The side of the road (built 2026-12-04):** `CityWorldAPI.drivesOnLeft(level)`: the world's
+  `roads.driveOnLeft`, for a mod that drives the streets or draws a vehicle with its wheel on one side. The mod's
+  traffic and its cars' handedness follow it (6o).
 
 **Still needed:** nothing on this list. (5.7, 5.11 and 5.12 are 5.41, 5.42 and 5.40.)
 
