@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hover_car": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cityworld_cyberpunk:hover_car"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cityworld_cyberpunk:hover_car_painted_white"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hover_car"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cityworld_cyberpunk:hover_car_painted_white"
+    ]
+  }
+}

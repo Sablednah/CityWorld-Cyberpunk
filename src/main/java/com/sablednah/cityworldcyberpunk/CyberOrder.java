@@ -200,6 +200,8 @@ public final class CyberOrder {
             "rat_bed",
             "rat_tube",
             "hover_car",
+            "hover_car_executive",
+            "hover_car_outrider",
             "rat_spawn_egg"
     );
 }

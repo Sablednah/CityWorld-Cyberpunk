@@ -169,6 +169,21 @@ public class HoverCarEntity extends Mob {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        // A dye of one of the paints, used on the car, repaints it (owner, 2026-12-04: "dyes for changing colour";
+        // the same five dyes repaint the item on a crafting grid). A dye that is no paint, or the paint it wears
+        // already, is not used up, and the click gets in as any other does.
+        ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof net.minecraft.world.item.DyeItem dye) {
+            int paint = PAINTS.indexOf(dye.getDyeColor().getName());
+            if (paint >= 0 && paint != paint()) {
+                if (!level().isClientSide()) {
+                    setPaint(paint);
+                    held.consume(1, player);
+                    playSound(net.minecraft.sounds.SoundEvents.DYE_USE, 1.0F, 1.0F);
+                }
+                return InteractionResult.SUCCESS;
+            }
+        }
         if (player.isSecondaryUseActive() || getPassengers().size() >= 2)
             return InteractionResult.PASS;
         // Whoever gets in is turned to face the way the car does. The car steers to where its driver looks, so
@@ -599,7 +614,7 @@ public class HoverCarEntity extends Mob {
             // hit by hand: picked up, as a boat is
             ejectPassengers();
             if (!player.hasInfiniteMaterials())
-                spawnAtLocation(level, new ItemStack(CyberEntities.HOVER_CAR_ITEM.get()));
+                spawnAtLocation(level, HoverCarItem.stack(design(), paint()));
             discard();
             return true;
         }
@@ -608,7 +623,7 @@ public class HoverCarEntity extends Mob {
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(CyberEntities.HOVER_CAR_ITEM.get());
+        return HoverCarItem.stack(design(), paint());
     }
 
     @Override

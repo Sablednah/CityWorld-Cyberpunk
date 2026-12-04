@@ -32,8 +32,14 @@ public final class CyberEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.HoverCarEntity>> HOVER_CAR =
             TYPES.registerEntityType("hover_car", com.sablednah.cityworldcyberpunk.entity.HoverCarEntity::new, MobCategory.MISC,
                     builder -> builder.sized(2.2F, 1.85F).eyeHeight(1.4F).clientTrackingRange(10).updateInterval(1));
-    public static final DeferredItem<SpawnEggItem> HOVER_CAR_ITEM = CyberBlocks.ITEMS.registerItem("hover_car",
-            p -> new SpawnEggItem(p.spawnEgg(HOVER_CAR.get()).stacksTo(1)));
+    /** The car's items, one to a design, in the order of HoverCarEntity.DESIGNS (the first keeps the old id). */
+    public static final java.util.List<DeferredItem<com.sablednah.cityworldcyberpunk.entity.HoverCarItem>> HOVER_CAR_ITEMS = java.util.List.of(
+            carItem("hover_car", 0), carItem("hover_car_executive", 1), carItem("hover_car_outrider", 2));
+
+    private static DeferredItem<com.sablednah.cityworldcyberpunk.entity.HoverCarItem> carItem(String id, int design) {
+        return CyberBlocks.ITEMS.registerItem(id, p -> new com.sablednah.cityworldcyberpunk.entity.HoverCarItem(
+                com.sablednah.cityworldcyberpunk.entity.HoverCarItem.of(p, HOVER_CAR.get(), design)));
+    }
 
     /** A player's figure in light (entity/HoloFigureEntity): what a statue plinth stands when its statue is a hologram. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity>> HOLO_FIGURE =

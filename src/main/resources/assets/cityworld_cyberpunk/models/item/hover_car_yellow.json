@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "cityworld_cyberpunk:item/hover_car"
+    "layer0": "cityworld_cyberpunk:item/hover_car_yellow"
   }
 }

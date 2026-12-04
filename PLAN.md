@@ -968,6 +968,20 @@ Owner: "i come bearing gifts. 2 new videos - and 3 new car models. as well as lo
   picks, in the game's manner (eight of a plain block round a dye or an ore for a batch of a finished one; rusty =
   round raw iron, worn = round gravel; a colour of a thing = the thing and a dye): his to change in the table.
   `devtools/shotmod` gained `creative <tab id> <row>` (the creative inventory open on a tab, scrolled).
+- **A car item to each design, and paint by dye** (owner, 2026-12-04: "recipes all good. Can we split the car
+  recipes into 3 one for each type. and dyes for changing colour"). Three items, `hover_car` (the Commuter, the
+  old id), `hover_car_executive`, `hover_car_outrider` (`entity/HoverCarItem`: a spawn egg whose entity data names
+  the design, and the paint once one is chosen). Recipes: glass over a middle row over copper blocks; the middle
+  row is iron, redstone, iron for the Commuter, gold, redstone, gold for the Executive, redstone, iron, redstone
+  for the Outrider. Paint: a car item and a red, white, black, blue or yellow dye on a grid give that car in that
+  paint (15 recipes), and the same dyes used on a standing car repaint it (one dye used up; a dye that is no
+  paint gets in as any click does). A car picked up comes back as its own design in its own paint. The item's
+  name and picture follow the paint: the model file is a `minecraft:select` on the `minecraft:entity_data`
+  component, whose cases must be spelt as the item and the recipes spell the data ({id, Design, Paint}). The
+  fifteen pictures are side views drawn by `creatures.py`: placeholders. Seen in the dev client: nine items in
+  the hotbar each with its own picture, a car stood from each of three items in the right design and paint, a
+  blue dye turning the white Executive blue, a green dye doing nothing; 1,662 recipes loaded, no error. Not
+  done: nothing crafted on a grid, no car picked up by hand.
 - **After (2026-12-04):** rats stay as they are (owner: "i'd hate to cut them down they work well"). CityWorld's
   Customize writes the heavy crowd rungs in a warning colour with a warning in the tip (hooks-7.4 `e36eafc5`; seen
   on the dev client's screen: Busy in gold, Crowded in red). The mod's metadata names both marks: the badge as

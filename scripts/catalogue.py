@@ -253,7 +253,9 @@ CATALOGUE = [
         ("rat_cage", KEPT),
         ("rat_bed", KEPT),
         ("rat_tube", KEPT),
-        ("hover_car", KEPT),
+        ("hover_car", KEPT),  # (and, as for the two below, the item and a dye: the car in that paint)
+        ("hover_car_executive", KEPT),
+        ("hover_car_outrider", KEPT),
         ("rat_spawn_egg", NONE),
     ]),
 ]
@@ -407,7 +409,7 @@ def check(written, known):
 
 
 def main():
-    order, written, kept = [], {}, []
+    order, written, kept, beside = [], {}, [], []
     for section, lines in CATALOGUE:
         for item, recipe in lines:
             order.append(item)
@@ -433,6 +435,13 @@ def main():
             written_elsewhere = json.load(open(path))
             if written_elsewhere.get("type", "").startswith("minecraft:"):
                 written[f"{MODID}:{item}"] = written_elsewhere  # checked with the rest, written by its own script
+        # and any more its script wrote beside it (<item>_<something>.json: a hover car and a dye)
+        for more in sorted(glob.glob(os.path.join(recipe_dir, item + "_*.json"))):
+            stem = os.path.basename(more)[:-5]
+            if stem in order or "_from_stonecutting" in stem or f"{MODID}:{stem}" in written:
+                continue
+            written[f"{MODID}:{stem}"] = json.load(open(more))
+            beside.append(stem)
     known = game()
     if known:
         problems += check(written, known)
@@ -443,7 +452,7 @@ def main():
     count = 0
     for name, recipe in written.items():
         item = name.split(":")[1]
-        if item in kept:
+        if item in kept or item in beside:
             continue
         with open(os.path.join(recipe_dir, item + ".json"), "w") as f:
             json.dump(recipe, f, indent=2)
@@ -473,7 +482,7 @@ def main():
     body[-1] = body[-1].rstrip(',')
     lines += body + ['    );', '}', '']
     open(JAVA, "w").write("\n".join(lines))
-    print(f"catalogue: {len(order)} items in {len(CATALOGUE)} sections; {count} recipes written, {len(kept)} kept, {len(wanted)} unlocks, "
+    print(f"catalogue: {len(order)} items in {len(CATALOGUE)} sections; {count} recipes written, {len(kept) + len(beside)} kept, {len(wanted)} unlocks, "
           + ("checked against the game's" if known else "unchecked"))
 
 

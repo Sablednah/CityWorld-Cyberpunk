@@ -93,35 +93,104 @@ def creatures(lang, write, assets, data):
     paints = ["red", "white", "black", "blue", "yellow"]
     import cars
     cars.lay(assets)
-    icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for y in range(8, 12):
-        for x in range(1, 15):
-            icon.putpixel((x, y), (190, 40, 44, 255))
-    for y in range(5, 8):
-        for x in range(5, 12):
-            icon.putpixel((x, y), (24, 34, 52, 255))
-    for x in (3, 4, 11, 12):
-        icon.putpixel((x, 13), (80, 230, 255, 255))
-    icon.putpixel((1, 9), (255, 250, 220, 255))
-    icon.putpixel((14, 9), (255, 40, 40, 255))
-    icon.save(os.path.join(assets, "textures/item/hover_car.png"))
-    write(os.path.join(assets, "models/item/hover_car.json"),
-          {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:item/hover_car"}})
-    write(os.path.join(assets, "items/hover_car.json"),
-          {"model": {"type": "minecraft:model", "model": f"{MODID}:item/hover_car"}})
+    # The car in the hand: an item to each design, its picture and its name by its paint (entity/HoverCarItem).
+    # The picture is a side view sixteen pixels long, drawn here; the item's model file chooses one by the item's
+    # entity data, which must be spelt as HoverCarItem and the recipes below spell it.
+    car_items = [("hover_car", "commuter", "Commuter Hover Car"), ("hover_car_executive", "executive", "Executive Hover Car"),
+                 ("hover_car_outrider", "outrider", "Outrider Hover Car")]
+    colour = {"red": (190, 40, 44), "white": (226, 229, 233), "black": (44, 46, 54), "blue": (44, 84, 196), "yellow": (236, 190, 40)}
+    dye = {"red": "red_dye", "white": "white_dye", "black": "black_dye", "blue": "blue_dye", "yellow": "yellow_dye"}
+    # each design's side view, nose to the left: '#' body, '=' a darker sill, 'g' glass, 'o' a lifter's glow,
+    # 'h' a headlight, 't' a tail light
+    views = {
+        "commuter": ["................",
+                     "................",
+                     "................",
+                     "................",
+                     "....gggggg......",
+                     "...gg#gg#gg.....",
+                     "..############..",
+                     ".h############t.",
+                     ".##############.",
+                     ".==============.",
+                     "..oo........oo..",
+                     "................"],
+        "executive": ["................",
+                      "................",
+                      "................",
+                      "................",
+                      "................",
+                      ".....gggggg.....",
+                      "...ggg#gg#ggg...",
+                      "h##############t",
+                      "################",
+                      "================",
+                      ".ooo........ooo.",
+                      "................"],
+        "outrider": ["................",
+                     "................",
+                     "................",
+                     "................",
+                     "......ggggg.....",
+                     ".....gg#gg##....",
+                     "##...########...",
+                     "h##.##########t.",
+                     "####.##########.",
+                     ".==..=========..",
+                     ".oo.........oo..",
+                     "................"],
+    }
+    for item, design, name in car_items:
+        cases = []
+        for paint in paints:
+            r, g, b = colour[paint]
+            icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+            for y, row in enumerate(views[design]):
+                for x, ch in enumerate(row):
+                    if ch == ".":
+                        continue
+                    shade = 1.0 - 0.07 * max(0, y - 6)  # a little darker toward the ground
+                    icon.putpixel((x, y + 2), {
+                        "#": (int(r * shade), int(g * shade), int(b * shade), 255),
+                        "=": (int(r * 0.45), int(g * 0.45), int(b * 0.45), 255),
+                        "g": (120, 200, 226, 255), "o": (80, 230, 255, 255), "h": (255, 250, 220, 255), "t": (255, 40, 40, 255)}[ch])
+            icon.save(os.path.join(assets, f"textures/item/{item}_{paint}.png"))
+            write(os.path.join(assets, f"models/item/{item}_{paint}.json"),
+                  {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:item/{item}_{paint}"}})
+            cases.append({"when": {"id": f"{MODID}:hover_car", "Design": design, "Paint": paint},
+                          "model": {"type": "minecraft:model", "model": f"{MODID}:item/{item}_{paint}"}})
+            lang[f"item.{MODID}.{item}.{paint}"] = f"{paint.capitalize()} {name}"
+            # the car and a dye, in any paint it has: the car in that paint
+            write(os.path.join(data, MODID, f"recipe/{item}_painted_{paint}.json"), {
+                "type": "minecraft:crafting_shapeless", "category": "misc",
+                "ingredients": [f"{MODID}:{item}", f"minecraft:{dye[paint]}"],
+                "result": {"id": f"{MODID}:{item}", "count": 1, "components": {
+                    "minecraft:entity_data": {"id": f"{MODID}:hover_car", "Design": design, "Paint": paint}}}})
+        # one with no paint named is as it is stood: the first paint
+        write(os.path.join(assets, f"items/{item}.json"), {"model": {
+            "type": "minecraft:select", "property": "minecraft:component", "component": "minecraft:entity_data",
+            "cases": cases, "fallback": {"type": "minecraft:model", "model": f"{MODID}:item/{item}_{paints[0]}"}}})
+        lang[f"item.{MODID}.{item}"] = name
+    for stale in ("textures/item/hover_car.png", "models/item/hover_car.json"):
+        if os.path.exists(os.path.join(assets, stale)):
+            os.remove(os.path.join(assets, stale))
     write(os.path.join(data, MODID, "loot_table/entities/hover_car.json"), {"type": "minecraft:entity", "pools": []})
     write(os.path.join(data, MODID, "loot_table/entities/holo_figure.json"), {"type": "minecraft:entity", "pools": []})
-    write(os.path.join(data, MODID, "recipe/hover_car.json"), {
-        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["GGG", "IRI", "CCC"],
-        "key": {"G": "minecraft:glass", "I": "minecraft:iron_block", "R": "minecraft:redstone_block",
-                "C": "minecraft:copper_block"},
-        "result": {"id": f"{MODID}:hover_car", "count": 1}})
+    # A recipe to each design: glass over a row of what drives it over a copper keel. The commuter is iron about a
+    # redstone block; the executive the same in gold; the outrider, the quick one, two redstone blocks about iron.
+    for item, rows, key in (
+            ("hover_car", ["GGG", "IRI", "CCC"], {"I": "minecraft:iron_block"}),
+            ("hover_car_executive", ["GGG", "ORO", "CCC"], {"O": "minecraft:gold_block"}),
+            ("hover_car_outrider", ["GGG", "RIR", "CCC"], {"I": "minecraft:iron_block"})):
+        write(os.path.join(data, MODID, f"recipe/{item}.json"), {
+            "type": "minecraft:crafting_shaped", "category": "misc", "pattern": rows,
+            "key": {"G": "minecraft:glass", "R": "minecraft:redstone_block", "C": "minecraft:copper_block", **key},
+            "result": {"id": f"{MODID}:{item}", "count": 1}})
     # CityWorld parks them (7.4: a vehicle file whose vehicle is an entity type), in car parks and at the kerb
     write(os.path.join(data, MODID, "cityworld/vehicle/hover_car.json"), {
         "vehicle": f"{MODID}:hover_car", "kind": "car", "paints": list(paints),
         "data": '{Paint:"{paint}",PersistenceRequired:1b}'})
     lang[f"entity.{MODID}.hover_car"] = "Hover Car"
-    lang[f"item.{MODID}.hover_car"] = "Hover Car"
     lang[f"entity.{MODID}.rat"] = "Rat"
     lang[f"entity.{MODID}.seat"] = "Seat"
     lang[f"item.{MODID}.rat_spawn_egg"] = "Rat Spawn Egg"
