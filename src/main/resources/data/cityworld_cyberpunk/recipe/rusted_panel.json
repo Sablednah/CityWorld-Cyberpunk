@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "cityworld_cyberpunk:dark_metal_panel",
+    "B": "minecraft:raw_iron"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:rusted_panel",
+    "count": 8
+  }
+}

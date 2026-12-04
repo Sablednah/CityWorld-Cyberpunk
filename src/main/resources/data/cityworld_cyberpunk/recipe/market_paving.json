@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:bricks"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:market_paving",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "I I"
+  ],
+  "key": {
+    "P": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:glass_table",
+    "count": 1
+  }
+}

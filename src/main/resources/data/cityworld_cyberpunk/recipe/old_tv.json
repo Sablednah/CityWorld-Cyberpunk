@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WPW",
+    "WRW"
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "P": "minecraft:glass_pane",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:old_tv",
+    "count": 1
+  }
+}

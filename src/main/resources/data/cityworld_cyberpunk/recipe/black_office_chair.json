@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:office_chair",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:black_office_chair",
+    "count": 1
+  }
+}

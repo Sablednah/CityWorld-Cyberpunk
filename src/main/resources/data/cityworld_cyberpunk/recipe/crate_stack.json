@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WSW",
+    "S S",
+    "WSW"
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:crate_stack",
+    "count": 2
+  }
+}

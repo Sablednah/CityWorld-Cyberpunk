@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T",
+    "K"
+  ],
+  "key": {
+    "T": "cityworld_cyberpunk:crt_terminal",
+    "K": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:desktop_computer",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:glass",
+    "B": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:mirror_glass",
+    "count": 8
+  }
+}

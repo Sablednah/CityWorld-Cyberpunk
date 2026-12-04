@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PRP"
+  ],
+  "key": {
+    "P": "minecraft:glass_pane",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:wall_screen",
+    "count": 2
+  }
+}

@@ -133,6 +133,32 @@ public class Shots {
                     mc.gameMode.startDestroyBlock(hit.getBlockPos(), hit.getDirection());
                 else
                     System.out.println("CWSHOTS: nothing to punch: " + mc.hitResult);
+            } else if (s.startsWith("creative ")) {
+                // creative <tab id> <row>: the creative inventory open on that tab, scrolled to that row (the
+                // player must be in creative mode; follow with `screen keep` before it and a wait after)
+                String[] p = s.substring(9).trim().split(" ");
+                try {
+                    var tab = net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB
+                            .getValue(net.minecraft.resources.Identifier.parse(p[0]));
+                    var type = net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.class;
+                    var selected = type.getDeclaredField("selectedTab");
+                    selected.setAccessible(true);
+                    selected.set(null, tab);
+                    var screen = new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player,
+                            mc.player.connection.enabledFeatures(), mc.options.operatorItemsTab().get());
+                    mc.setScreen(screen);
+                    int rows = Math.max(1, (screen.getMenu().items.size() + 8) / 9 - 5);
+                    float scroll = Math.min(1F, Integer.parseInt(p[1]) / (float) rows);
+                    var offs = type.getDeclaredField("scrollOffs");
+                    offs.setAccessible(true);
+                    offs.setFloat(screen, scroll);
+                    screen.getMenu().scrollTo(scroll);
+                    System.out.println("CWSHOTS: creative tab " + p[0] + " has " + screen.getMenu().items.size() + " items");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                wait = 5;
+                return;
             } else if (s.equals("use")) {
                 // a right click on the block looked at (survival or creative: a spectator uses nothing)
                 if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit

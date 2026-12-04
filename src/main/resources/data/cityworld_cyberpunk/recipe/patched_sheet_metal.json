@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:patched_sheet_metal",
+    "count": 16
+  }
+}

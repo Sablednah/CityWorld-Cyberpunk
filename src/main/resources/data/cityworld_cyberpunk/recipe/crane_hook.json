@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_chain",
+    "minecraft:tripwire_hook"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:crane_hook",
+    "count": 1
+  }
+}

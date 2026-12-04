@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_metal_ladder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cityworld_cyberpunk:metal_ladder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cityworld_cyberpunk:rusty_metal_ladder"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_metal_ladder"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cityworld_cyberpunk:rusty_metal_ladder"
+    ]
+  }
+}

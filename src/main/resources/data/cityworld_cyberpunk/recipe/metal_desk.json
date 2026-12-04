@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    "I I"
+  ],
+  "key": {
+    "K": "minecraft:heavy_weighted_pressure_plate",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:metal_desk",
+    "count": 1
+  }
+}

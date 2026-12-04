@@ -950,6 +950,24 @@ Owner: "i come bearing gifts. 2 new videos - and 3 new car models. as well as lo
   0.08 of a pixel (a box's own deformation: its faces move, its picture does not); his Blockbench files are as he
   gave them. Seen in the dev client close up from behind, the side and the front: no stipple. A hairline gap
   where a sloped part meets a box (the ground shows through it as a dotted line) is the models' own and is left.
+- **The creative tab in order, and a recipe for everything** (owner, 2026-12-04: "the item order in creative tab
+  is a little haphazard - can we re-order things appropriately. In jei too ... we have a cable recipe... but not
+  cable bracket recipe. Can we make recipes for everything - well not spawn eggs"). `scripts/catalogue.py` is one
+  table of all 171 items in eighteen sections (concrete and stone, metal, glass, streets, trusses and fire
+  escapes, fences, neon, lights, screens, computers, wall kit, cables and cranes, seats, tables and storage,
+  markets, rubbish, gardens, rats and cars), each line an item and its recipe. It writes the 160 recipes that were
+  missing (155 crafting, 5 stonecutting; the fifteen made earlier stay with their own scripts), a recipe-book
+  unlock for each of the 174 that are the game's kinds (holding what it is mostly made of), and
+  `CyberOrder.java`, which the tab reads. It refuses to finish if an item is missing from the table or in it
+  twice, if a recipe names an item or tag the game does not have, or if a recipe could be laid on the same grid as
+  another of ours or one of the game's (its first run caught an exhaust fan that was a compass). Run at the end of
+  `gen_blocks.py`. JEI: his `jei-client.ini` sorts by mod, then kind, then CREATIVE_MENU, so the tab's order is
+  JEI's. Seen in the dev client: the tab on four pages in the table's order, 171 items, none shown late; the game
+  loaded 1,645 recipes (its own 1,470 and our 175) with no error. Not done: no recipe was crafted by hand, and JEI
+  itself was not seen (the jar in his instance needs NeoForge 21.11.44, the dev bed has .42). The recipes are my
+  picks, in the game's manner (eight of a plain block round a dye or an ore for a batch of a finished one; rusty =
+  round raw iron, worn = round gravel; a colour of a thing = the thing and a dye): his to change in the table.
+  `devtools/shotmod` gained `creative <tab id> <row>` (the creative inventory open on a tab, scrolled).
 - **After (2026-12-04):** rats stay as they are (owner: "i'd hate to cut them down they work well"). CityWorld's
   Customize writes the heavy crowd rungs in a warning colour with a warning in the tip (hooks-7.4 `e36eafc5`; seen
   on the dev client's screen: Busy in gold, Crowded in red). The mod's metadata names both marks: the badge as

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "S S",
+    "WWW"
+  ],
+  "key": {
+    "C": "minecraft:red_wool",
+    "S": "minecraft:stick",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:market_stall",
+    "count": 1
+  }
+}

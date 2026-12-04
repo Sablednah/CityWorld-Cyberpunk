@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "cityworld_cyberpunk:sheet_fence",
+    "B": "minecraft:raw_iron"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:rusty_sheet_fence",
+    "count": 8
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C",
+    "B"
+  ],
+  "key": {
+    "C": "minecraft:iron_chain",
+    "B": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:crane_magnet",
+    "count": 1
+  }
+}

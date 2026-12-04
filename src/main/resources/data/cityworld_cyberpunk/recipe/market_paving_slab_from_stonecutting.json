@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_cyberpunk:market_paving",
+  "result": {
+    "id": "cityworld_cyberpunk:market_paving_slab",
+    "count": 2
+  }
+}

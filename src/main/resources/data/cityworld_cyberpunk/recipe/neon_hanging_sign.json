@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glowstone",
+    "C": "minecraft:iron_chain"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:neon_hanging_sign",
+    "count": 6
+  }
+}

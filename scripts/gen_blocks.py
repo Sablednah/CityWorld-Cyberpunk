@@ -1630,6 +1630,9 @@ public final class CyberBlocks {{
     # last of all: the pictures someone drew, over the placeholders drawn above (scripts/art.py)
     import art
     art.apply()
+    # and the table of every item: the creative tab's order, and a recipe for each (scripts/catalogue.py)
+    import catalogue
+    catalogue.main()
 
 
 if __name__ == "__main__":

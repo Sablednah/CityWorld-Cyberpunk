@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "PXP",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:glass_pane",
+    "X": "minecraft:bowl"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:kiosk",
+    "count": 1
+  }
+}

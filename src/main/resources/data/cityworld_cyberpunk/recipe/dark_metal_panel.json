@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "minecraft:black_dye"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:dark_metal_panel",
+    "count": 16
+  }
+}

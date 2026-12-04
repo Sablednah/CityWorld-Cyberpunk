@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:light_gray_concrete",
+    "B": "minecraft:chest"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:grey_cabinet",
+    "count": 2
+  }
+}

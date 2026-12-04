@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:cable_bracket",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:festoon_bracket",
+    "count": 1
+  }
+}

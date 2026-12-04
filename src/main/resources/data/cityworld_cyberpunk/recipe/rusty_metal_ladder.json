@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "cityworld_cyberpunk:metal_ladder",
+    "B": "minecraft:raw_iron"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:rusty_metal_ladder",
+    "count": 8
+  }
+}

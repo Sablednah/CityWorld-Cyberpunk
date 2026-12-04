@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "ISI",
+    "B B"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:glass_pane",
+    "S": "minecraft:smoker",
+    "B": "minecraft:black_concrete"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:food_truck",
+    "count": 1
+  }
+}

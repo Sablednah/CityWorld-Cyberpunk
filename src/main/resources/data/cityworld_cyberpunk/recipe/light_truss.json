@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "cityworld_cyberpunk:steel_truss",
+    "cityworld_cyberpunk:steel_truss",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:light_truss",
+    "count": 2
+  }
+}

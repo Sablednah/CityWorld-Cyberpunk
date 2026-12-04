@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "cityworld_cyberpunk:asphalt_slab",
+    "B": "minecraft:bone_meal"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:asphalt_slab_half_broken_line",
+    "count": 8
+  }
+}

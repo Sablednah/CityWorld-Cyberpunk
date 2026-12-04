@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BSB",
+    "BSB"
+  ],
+  "key": {
+    "B": "minecraft:iron_bars",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:chainlink_fence",
+    "count": 6
+  }
+}

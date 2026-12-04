@@ -35,27 +35,31 @@ public class CyberpunkMod {
                     .title(Component.translatable("itemGroup." + MODID))
                     .icon(() -> new ItemStack(CyberBlocks.ALL.get(0).get()))
                     .displayItems((parameters, output) -> {
-                        CyberBlocks.ALL.forEach(block -> output.accept(block.get()));
-                        StreetKitBlocks.EXTRA_ITEMS.forEach(item -> output.accept(item.get()));
-                        output.accept(HoloBlocks.PLATE.get());
-                        output.accept(HoloBlocks.CABLE_SPOOL.get());
-                        output.accept(CyberEntities.RAT_EGG.get());
-                        output.accept(CyberEntities.HOVER_CAR_ITEM.get());
-                        output.accept(HoloBlocks.PLINTH_ITEM.get());
-                        output.accept(HoloBlocks.WET_ROOTS_ITEM.get());
-                        output.accept(HoloBlocks.GLASS_PANE_ITEM.get());
-                        output.accept(HoloBlocks.BENCH_ITEM.get());
-                        output.accept(HoloBlocks.HOLOGRAM_ITEM.get());
-                        output.accept(GardenBlocks.GLASS_DOOR_ITEM.get());
-                        output.accept(GardenBlocks.RAKED_SAND_ITEM.get());
-                        output.accept(GardenBlocks.STEPPING_STONE_ITEM.get());
-                        output.accept(SkyBlocks.SEARCHLIGHT_ITEM.get());
-                        output.accept(RatThings.CAGE_ITEM.get());
-                        output.accept(RatThings.BED.get());
-                        output.accept(RatThings.TUBE.get());
-                        com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> output.accept(item.get()));
+                        // In the order of scripts/catalogue.py's table (owner, 2026-12-04: "the item order in
+                        // creative tab is a little haphazard"): materials first, then the street, what hangs on
+                        // walls, what stands in rooms, and the living things last. JEI lists a mod's items in
+                        // its tab's order. Anything registered and not in the table still shows, at the end.
+                        java.util.Set<net.minecraft.world.item.Item> shown = new java.util.HashSet<>();
+                        for (String id : CyberOrder.ITEMS)
+                            net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                    .getOptional(net.minecraft.resources.Identifier.fromNamespaceAndPath(MODID, id))
+                                    .ifPresent(item -> {
+                                        if (shown.add(item))
+                                            output.accept(item);
+                                    });
+                        CyberBlocks.ALL.forEach(block -> late(shown, output, block.get().asItem()));
+                        StreetKitBlocks.EXTRA_ITEMS.forEach(item -> late(shown, output, item.get()));
+                        com.sablednah.cityworldcyberpunk.sign.NeonSigns.items().forEach(item -> late(shown, output, item.get()));
                     })
                     .build());
+
+    private static void late(java.util.Set<net.minecraft.world.item.Item> shown, CreativeModeTab.Output output,
+            net.minecraft.world.item.Item item) {
+        if (item != net.minecraft.world.item.Items.AIR && shown.add(item)) {
+            LOGGER.warn("{} is not in the creative tab's order (scripts/catalogue.py): shown last", item);
+            output.accept(item);
+        }
+    }
 
     public CyberpunkMod(IEventBus modEventBus, net.neoforged.fml.ModContainer container) {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, ServerOptions.SPEC);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:gravel",
+    "B": "minecraft:coal"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:asphalt",
+    "count": 8
+  }
+}

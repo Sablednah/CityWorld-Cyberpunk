@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:purple_neon",
+    "minecraft:redstone_torch"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:failing_purple_neon",
+    "count": 1
+  }
+}

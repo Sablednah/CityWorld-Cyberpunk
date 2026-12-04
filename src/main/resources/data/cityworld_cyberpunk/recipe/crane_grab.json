@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "B B",
+    "B B"
+  ],
+  "key": {
+    "C": "minecraft:iron_chain",
+    "B": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:crane_grab",
+    "count": 1
+  }
+}

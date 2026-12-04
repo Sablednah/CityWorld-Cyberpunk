@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:food_truck",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:food_truck_white",
+    "count": 1
+  }
+}

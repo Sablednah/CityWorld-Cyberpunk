@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    " S ",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:statue_plinth",
+    "count": 2
+  }
+}
