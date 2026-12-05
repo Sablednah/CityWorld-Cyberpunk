@@ -1,0 +1,2 @@
+client.log
+# run/ (mods, saves, options.txt, screenshots) is ignored by the repo root .gitignore; setup.sh rebuilds it
