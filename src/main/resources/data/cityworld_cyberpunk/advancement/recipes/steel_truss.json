@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:steel_truss"
+        "recipes": "cityworld_cyberpunk:steel_truss"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:cable_spool"
+        "recipes": "cityworld_cyberpunk:cable_spool"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

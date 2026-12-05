@@ -116,7 +116,6 @@
         10.7
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#screen_ui",
@@ -127,7 +126,8 @@
             8
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     },
     {
       "from": [
@@ -141,7 +141,6 @@
         10.7
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#screen_ui",
@@ -152,7 +151,8 @@
             16
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     },
     {
       "from": [

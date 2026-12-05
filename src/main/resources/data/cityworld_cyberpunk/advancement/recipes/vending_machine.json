@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:vending_machine"
+        "recipes": "cityworld_cyberpunk:vending_machine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -16,15 +16,13 @@
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:rat_bed",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:rat_cage",
-              "properties": {
-                "bed": "true"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:rat_cage",
+            "state": {
+              "bed": "true"
             }
-          ]
+          }
         }
       ]
     },
@@ -34,15 +32,13 @@
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:rat_tube",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:rat_cage",
-              "properties": {
-                "tube": "true"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:rat_cage",
+            "state": {
+              "tube": "true"
             }
-          ]
+          }
         }
       ]
     }

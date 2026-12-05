@@ -7,15 +7,13 @@
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:hologram",
-          "functions": [
-            {
-              "function": "minecraft:copy_components",
-              "source": "block_entity",
-              "include": [
-                "cityworld_cyberpunk:shown"
-              ]
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "cityworld_cyberpunk:shown"
+            ]
+          }
         }
       ]
     }

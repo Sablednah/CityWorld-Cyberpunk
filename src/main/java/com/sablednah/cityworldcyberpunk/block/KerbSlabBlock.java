@@ -3,8 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -25,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class KerbSlabBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<KerbSlabBlock> CODEC = simpleCodec(KerbSlabBlock::new);
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
     static {
         VoxelShape slab = Block.box(0, 0, 0, 16, 8, 16);
@@ -38,11 +35,6 @@ public class KerbSlabBlock extends HorizontalDirectionalBlock {
     public KerbSlabBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

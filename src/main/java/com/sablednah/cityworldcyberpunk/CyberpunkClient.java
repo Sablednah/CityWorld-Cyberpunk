@@ -66,6 +66,9 @@ public class CyberpunkClient {
                 com.sablednah.cityworldcyberpunk.client.SeatedVillagers::register);
         // 26.x (26.2+): a sign's board is a block model now (blockstates and models written by scripts/text_signs.py), so
         // there is no sign sheet for the neon "wood" to join
+        // 26.x (26.3): the wires' own render layer (client/CableRenderer.WIRE_PIPELINE)
+        modEventBus.addListener(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent.class,
+                event -> event.registerPipeline(com.sablednah.cityworldcyberpunk.client.CableRenderer.WIRE_PIPELINE));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
         modEventBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(
                 Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboards"), new BillboardAds()));

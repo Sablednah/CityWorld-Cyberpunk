@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:black_office_chair"
+        "recipes": "cityworld_cyberpunk:black_office_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

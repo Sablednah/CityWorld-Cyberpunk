@@ -14,6 +14,8 @@ Everything here is a PUBLIC CityWorld hook (see its wiki, "Building Palettes" an
 No base stones in a palette (stone, andesite, diorite, tuff, deepslate): vanilla's ore pass replaces them.
 """
 import json
+
+import dialect
 import os
 
 import furniture
@@ -996,7 +998,7 @@ FURNITURE_TIERS = {"highrise": ["sleek"], "municipal": ["sleek", "worn"], "shopp
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        json.dump(obj, f, indent=2)
+        json.dump(dialect.port(path, obj), f, indent=2)  # 26.3's forms: scripts/dialect.py
         f.write("\n")
 
 

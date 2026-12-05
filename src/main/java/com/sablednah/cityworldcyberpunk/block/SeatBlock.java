@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcyberpunk.entity.SeatEntity;
 
 import net.minecraft.core.BlockPos;
@@ -28,11 +27,6 @@ public class SeatBlock extends ClutterBlock {
         this.y1 = y1;
         this.z1 = z1;
         this.seat = seat;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new SeatBlock(p, x0, y0, z0, x1, y1, z1, seat));
     }
 
     @Override

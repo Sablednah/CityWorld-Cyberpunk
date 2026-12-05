@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:asphalt_slab_kerb"
+        "recipes": "cityworld_cyberpunk:asphalt_slab_kerb"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

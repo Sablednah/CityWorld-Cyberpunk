@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:market_stall_blue"
+        "recipes": "cityworld_cyberpunk:market_stall_blue"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

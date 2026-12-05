@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:amber_neon_sign"
+        "recipes": "cityworld_cyberpunk:amber_neon_sign"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

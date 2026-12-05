@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:server_rack"
+        "recipes": "cityworld_cyberpunk:server_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

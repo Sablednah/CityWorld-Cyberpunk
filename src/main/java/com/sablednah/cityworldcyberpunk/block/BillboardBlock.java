@@ -3,8 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -32,7 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BillboardBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
-    public static final MapCodec<BillboardBlock> CODEC = simpleCodec(BillboardBlock::new);
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
     static {
         SHAPES.put(Direction.NORTH, Block.box(0, 0, 13, 16, 16, 16));
@@ -44,11 +41,6 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
     public BillboardBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

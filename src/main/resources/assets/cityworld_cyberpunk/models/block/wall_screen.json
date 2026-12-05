@@ -50,7 +50,6 @@
         14.8
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#screen_tv",
@@ -61,7 +60,8 @@
             14
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     }
   ]
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:vent_plate"
+        "recipes": "cityworld_cyberpunk:vent_plate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:metal_ladder"
+        "recipes": "cityworld_cyberpunk:metal_ladder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

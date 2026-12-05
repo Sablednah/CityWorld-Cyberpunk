@@ -1,9 +1,10 @@
 package com.sablednah.cityworldcyberpunk.sign;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
-import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -15,6 +16,7 @@ public class NeonHangingSignBlockEntity extends HangingSignBlockEntity {
 
     public NeonHangingSignBlockEntity(BlockPos pos, BlockState state) {
         super(pos, state);
+        applyImplicitComponents(DataComponentMap.EMPTY); // 26.x (26.3): the lit text it starts with (NeonSigns.lit)
     }
 
     @Override
@@ -23,7 +25,7 @@ public class NeonHangingSignBlockEntity extends HangingSignBlockEntity {
     }
 
     @Override
-    protected SignText createDefaultSignText() {
-        return NeonSigns.litText(getBlockPos());
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(NeonSigns.lit(components, getBlockPos()));
     }
 }

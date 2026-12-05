@@ -1,7 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -28,7 +26,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class DuctBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<DuctBlock> CODEC = simpleCodec(DuctBlock::new);
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN,
             LEFT = BooleanProperty.create("left"), RIGHT = BooleanProperty.create("right");
     /** What a duct joins besides another duct on its wall (data: block tag cityworld_cyberpunk:duct_joins). */
@@ -40,11 +37,6 @@ public class DuctBlock extends HorizontalDirectionalBlock {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(UP, false)
                 .setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

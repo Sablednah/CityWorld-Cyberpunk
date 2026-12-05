@@ -576,9 +576,7 @@
             11
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -637,9 +635,7 @@
             2
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -703,9 +699,7 @@
             16
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [

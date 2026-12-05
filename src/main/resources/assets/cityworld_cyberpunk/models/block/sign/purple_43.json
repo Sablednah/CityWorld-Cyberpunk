@@ -51,12 +51,12 @@
         14.9
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#face"
         }
-      }
+      },
+      "shade_direction_override": "up"
     }
   ]
 }

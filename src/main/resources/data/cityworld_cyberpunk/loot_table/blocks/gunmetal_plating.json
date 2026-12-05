@@ -9,11 +9,9 @@
           "name": "cityworld_cyberpunk:gunmetal_plating"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

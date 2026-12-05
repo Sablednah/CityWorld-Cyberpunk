@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:sidewalk_step"
+        "recipes": "cityworld_cyberpunk:sidewalk_step"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

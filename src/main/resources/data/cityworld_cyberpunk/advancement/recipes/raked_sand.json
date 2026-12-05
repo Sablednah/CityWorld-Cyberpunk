@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:raked_sand"
+        "recipes": "cityworld_cyberpunk:raked_sand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

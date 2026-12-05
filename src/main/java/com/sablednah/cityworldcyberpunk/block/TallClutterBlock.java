@@ -1,7 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -50,11 +48,6 @@ public class TallClutterBlock extends HorizontalDirectionalBlock {
         this.x1 = x1;
         this.z1 = z1;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new TallClutterBlock(p, x0, z0, x1, z1, canopy));
     }
 
     @Override

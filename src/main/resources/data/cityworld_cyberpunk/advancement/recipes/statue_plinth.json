@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:statue_plinth"
+        "recipes": "cityworld_cyberpunk:statue_plinth"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:asphalt_crosswalk"
+        "recipes": "cityworld_cyberpunk:asphalt_crosswalk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

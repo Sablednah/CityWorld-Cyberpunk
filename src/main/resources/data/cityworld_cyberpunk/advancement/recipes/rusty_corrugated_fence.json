@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:rusty_corrugated_fence"
+        "recipes": "cityworld_cyberpunk:rusty_corrugated_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

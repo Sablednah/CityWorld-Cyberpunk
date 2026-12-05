@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:festoon_bracket"
+        "recipes": "cityworld_cyberpunk:festoon_bracket"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

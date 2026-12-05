@@ -5,8 +5,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -61,7 +59,6 @@ public class StallBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<StallBlock> CODEC = simpleCodec(StallBlock::new);
     /**
      * A stall behind this one that faces sideways (an L's other arm): this one's counter runs back to meet it, and
      * stops flush with its face where nothing joins on that side. Left is the west side of a stall facing north.
@@ -90,11 +87,6 @@ public class StallBlock extends HorizontalDirectionalBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER)
                 .setValue(COLOUR, Colour.RED).setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false)
                 .setValue(WEST, false).setValue(CORNER, Corner.NONE).setValue(FRONT, Corner.NONE));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

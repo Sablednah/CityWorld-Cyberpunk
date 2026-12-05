@@ -166,7 +166,7 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         pose.pushPose();
         // drawn for a panel facing south (its back against the north of its cell), turned to its facing
         pose.translate(0.5F, 0, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(-state.facing.toYRot()));
+        pose.rotate(Axis.YP.rotationDegrees(-state.facing.toYRot()));
         pose.translate(-0.5F, 0, -0.5F);
         float z = 3F / 16F + 0.004F;
         int r = (int) (state.red * 255), g = (int) (state.green * 255), b = (int) (state.blue * 255);

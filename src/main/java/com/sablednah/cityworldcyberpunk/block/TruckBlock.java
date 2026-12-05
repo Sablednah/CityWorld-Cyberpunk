@@ -5,8 +5,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -62,7 +60,6 @@ public class TruckBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<TruckBlock> CODEC = simpleCodec(TruckBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     public static final EnumProperty<Livery> LIVERY = EnumProperty.create("livery", Livery.class);
@@ -88,11 +85,6 @@ public class TruckBlock extends HorizontalDirectionalBlock {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER)
                 .setValue(PART, Part.GALLEY).setValue(LIVERY, Livery.BLUE).setValue(BACK, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

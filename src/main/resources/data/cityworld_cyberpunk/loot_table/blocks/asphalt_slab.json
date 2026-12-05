@@ -7,29 +7,23 @@
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:asphalt_slab",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "add": false,
-              "count": 2,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "cityworld_cyberpunk:asphalt_slab",
-                  "properties": {
-                    "type": "double"
-                  }
-                }
-              ]
+          "modifier": {
+            "type": "minecraft:set_count",
+            "add": false,
+            "count": 2,
+            "condition": {
+              "type": "minecraft:match_block",
+              "blocks": "cityworld_cyberpunk:asphalt_slab",
+              "state": {
+                "type": "double"
+              }
             }
-          ]
+          }
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

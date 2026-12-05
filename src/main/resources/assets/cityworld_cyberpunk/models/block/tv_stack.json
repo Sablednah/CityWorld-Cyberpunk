@@ -53,7 +53,6 @@
         3
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#tv_static",
@@ -64,7 +63,8 @@
             14
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     },
     {
       "from": [
@@ -127,7 +127,6 @@
         4
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#screen_tv",
@@ -138,7 +137,8 @@
             16
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     },
     {
       "from": [
@@ -184,7 +184,6 @@
         4.5
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#crt_screen",
@@ -195,7 +194,8 @@
             15
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     }
   ]
 }

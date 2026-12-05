@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:food_truck_white"
+        "recipes": "cityworld_cyberpunk:food_truck_white"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

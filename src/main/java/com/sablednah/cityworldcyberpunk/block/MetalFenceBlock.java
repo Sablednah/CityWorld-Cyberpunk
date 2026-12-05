@@ -1,7 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -20,15 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class MetalFenceBlock extends IronBarsBlock {
 
-    public static final MapCodec<MetalFenceBlock> CODEC = simpleCodec(MetalFenceBlock::new);
-
     public MetalFenceBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<? extends IronBarsBlock> codec() {
-        return CODEC;
     }
 
     private static BlockState withGates(BlockState state, BlockGetter level, BlockPos pos) {

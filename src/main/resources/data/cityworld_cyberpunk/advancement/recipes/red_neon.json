@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:red_neon"
+        "recipes": "cityworld_cyberpunk:red_neon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

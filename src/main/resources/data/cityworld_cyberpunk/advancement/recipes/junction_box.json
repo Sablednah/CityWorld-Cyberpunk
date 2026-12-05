@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:junction_box"
+        "recipes": "cityworld_cyberpunk:junction_box"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

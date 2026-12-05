@@ -7,22 +7,18 @@
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:glass_door",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:glass_door",
-              "properties": {
-                "half": "lower"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:glass_door",
+            "state": {
+              "half": "lower"
             }
-          ]
+          }
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

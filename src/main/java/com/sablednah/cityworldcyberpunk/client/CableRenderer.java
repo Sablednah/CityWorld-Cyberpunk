@@ -1,7 +1,13 @@
 package com.sablednah.cityworldcyberpunk.client;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import com.sablednah.cityworldcyberpunk.block.CableBlockEntity;
 import com.sablednah.cityworldcyberpunk.block.CableBracketBlock;
 
@@ -10,9 +16,13 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.BindGroupLayouts;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
@@ -24,6 +34,25 @@ import net.minecraft.world.phys.Vec3;
  * at each end. Thickness by the bracket's {@code size}.
  */
 public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, CableRenderer.State> {
+
+    /**
+     * 26.x (26.3): the plain coloured, lit quads these wires were drawn as (RenderTypes.textBackground) left the game
+     * with their shader, so the mod has a layer of its own for them: the leash's shader (position, colour, light:
+     * the one the game keeps for exactly this) on quads. Its colour is flat across each quad, which the wires' short
+     * pieces do not show. Registered by CyberpunkClient (RegisterRenderPipelinesEvent).
+     */
+    public static final RenderPipeline WIRE_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+            .withLocation(Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "pipeline/wire"))
+            .withVertexShader("core/rendertype_leash")
+            .withFragmentShader("core/rendertype_leash")
+            .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR_LIGHTMAP)
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .withColorTargetState(ColorTargetState.DEFAULT)
+            .withDepthStencilState(DepthStencilState.DEFAULT)
+            .build();
+    private static final RenderType WIRE = RenderType.create(CyberpunkMod.MODID + "_wire",
+            RenderSetup.builder(WIRE_PIPELINE).useLightmap().createRenderSetup());
 
     private static final int STEPS = 20;
     private static final float[] WIDTH = { 0.045F, 0.075F, 0.12F };
@@ -98,7 +127,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         float out = 0.5F - 5F / 16F;
         // the wires of a bundle leave the bracket a little apart, so they read as several
         Direction side = state.facing.getClockWise();
-        collector.submitCustomGeometry(pose, RenderTypes.textBackground(), (p, vc) -> {
+        collector.submitCustomGeometry(pose, WIRE, (p, vc) -> {
             for (int i = 0; i < n; i++) {
                 int dx = state.wires[i * 6], dy = state.wires[i * 6 + 1], dz = state.wires[i * 6 + 2];
                 boolean farBracket = state.wires[i * 6 + 4] == 1;

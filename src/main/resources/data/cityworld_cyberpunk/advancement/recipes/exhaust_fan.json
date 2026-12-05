@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:exhaust_fan"
+        "recipes": "cityworld_cyberpunk:exhaust_fan"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

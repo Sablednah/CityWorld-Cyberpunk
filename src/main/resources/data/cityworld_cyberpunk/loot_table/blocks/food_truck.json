@@ -3,59 +3,51 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:food_truck",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:food_truck",
-              "properties": {
-                "half": "lower",
-                "part": "galley",
-                "back": "false",
-                "livery": "blue"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:food_truck",
+            "state": {
+              "half": "lower",
+              "part": "galley",
+              "back": "false",
+              "livery": "blue"
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:food_truck_red",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:food_truck",
-              "properties": {
-                "half": "lower",
-                "part": "galley",
-                "back": "false",
-                "livery": "red"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:food_truck",
+            "state": {
+              "half": "lower",
+              "part": "galley",
+              "back": "false",
+              "livery": "red"
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:food_truck_white",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:food_truck",
-              "properties": {
-                "half": "lower",
-                "part": "galley",
-                "back": "false",
-                "livery": "white"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:food_truck",
+            "state": {
+              "half": "lower",
+              "part": "galley",
+              "back": "false",
+              "livery": "white"
             }
-          ]
+          }
         }
       ]
     }

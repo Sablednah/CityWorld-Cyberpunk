@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:mirror_glass"
+        "recipes": "cityworld_cyberpunk:mirror_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

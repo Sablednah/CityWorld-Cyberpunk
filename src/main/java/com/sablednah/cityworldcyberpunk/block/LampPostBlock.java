@@ -1,7 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -26,8 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class LampPostBlock extends Block {
 
-    public static final MapCodec<LampPostBlock> CODEC = simpleCodec(LampPostBlock::new);
-
     public enum Part implements StringRepresentable {
         BASE, POLE, HEAD;
 
@@ -44,11 +40,6 @@ public class LampPostBlock extends Block {
     public LampPostBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(PART, Part.HEAD));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

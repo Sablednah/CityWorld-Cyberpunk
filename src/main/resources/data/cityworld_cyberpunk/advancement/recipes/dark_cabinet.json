@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:dark_cabinet"
+        "recipes": "cityworld_cyberpunk:dark_cabinet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

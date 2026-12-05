@@ -28,7 +28,7 @@ public final class FireEscapeBlocks {
     private static final UnaryOperator<BlockBehaviour.Properties> IRON = p -> p.mapColor(MapColor.METAL)
             .strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops();
     private static final UnaryOperator<BlockBehaviour.Properties> LADDER = p -> p.mapColor(MapColor.METAL)
-            .strength(1.5F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY);
+            .strength(1.5F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.POPPED);
 
     public static final DeferredBlock<LadderBlock> METAL_LADDER = add("metal_ladder",
             com.sablednah.cityworldcyberpunk.block.MetalLadderBlock::new, LADDER);

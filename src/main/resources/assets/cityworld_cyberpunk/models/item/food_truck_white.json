@@ -219,9 +219,7 @@
             16
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -244,9 +242,7 @@
             16
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -898,9 +894,7 @@
             14
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -1018,9 +1012,7 @@
             0
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -1079,9 +1071,7 @@
             0
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -1346,9 +1336,7 @@
             14
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -1612,9 +1600,7 @@
             16
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [
@@ -1637,9 +1623,7 @@
             16
           ]
         }
-      },
-      "shade": false,
-      "light_emission": 15
+      }
     },
     {
       "from": [

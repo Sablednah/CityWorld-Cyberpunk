@@ -9,11 +9,9 @@
           "name": "cityworld_cyberpunk:rusty_truss"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

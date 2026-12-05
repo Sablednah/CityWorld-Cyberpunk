@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:crt_terminal"
+        "recipes": "cityworld_cyberpunk:crt_terminal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

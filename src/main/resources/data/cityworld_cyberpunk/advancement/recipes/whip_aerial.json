@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:whip_aerial"
+        "recipes": "cityworld_cyberpunk:whip_aerial"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

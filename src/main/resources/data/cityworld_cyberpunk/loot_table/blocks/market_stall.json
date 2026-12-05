@@ -3,67 +3,57 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:market_stall",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:market_stall",
-              "properties": {
-                "half": "lower",
-                "color": "red"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:market_stall",
+            "state": {
+              "half": "lower",
+              "color": "red"
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:market_stall_blue",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:market_stall",
-              "properties": {
-                "half": "lower",
-                "color": "blue"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:market_stall",
+            "state": {
+              "half": "lower",
+              "color": "blue"
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:market_stall_green",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:market_stall",
-              "properties": {
-                "half": "lower",
-                "color": "green"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:market_stall",
+            "state": {
+              "half": "lower",
+              "color": "green"
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "cityworld_cyberpunk:market_stall_yellow",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "cityworld_cyberpunk:market_stall",
-              "properties": {
-                "half": "lower",
-                "color": "yellow"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_cyberpunk:market_stall",
+            "state": {
+              "half": "lower",
+              "color": "yellow"
             }
-          ]
+          }
         }
       ]
     }

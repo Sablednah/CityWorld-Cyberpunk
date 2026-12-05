@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:folding_table"
+        "recipes": "cityworld_cyberpunk:folding_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

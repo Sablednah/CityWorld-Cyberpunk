@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:satellite_dish"
+        "recipes": "cityworld_cyberpunk:satellite_dish"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

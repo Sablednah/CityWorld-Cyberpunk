@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:gunmetal_plating"
+        "recipes": "cityworld_cyberpunk:gunmetal_plating"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -9,11 +9,9 @@
           "name": "cityworld_cyberpunk:asphalt_half_line"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

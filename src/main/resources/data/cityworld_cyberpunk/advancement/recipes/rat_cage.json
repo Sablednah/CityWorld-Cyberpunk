@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:rat_cage"
+        "recipes": "cityworld_cyberpunk:rat_cage"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

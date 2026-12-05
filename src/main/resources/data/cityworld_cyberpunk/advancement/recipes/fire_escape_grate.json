@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:fire_escape_grate"
+        "recipes": "cityworld_cyberpunk:fire_escape_grate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

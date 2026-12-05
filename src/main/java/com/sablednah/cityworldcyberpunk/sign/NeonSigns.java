@@ -7,12 +7,15 @@ import com.sablednah.cityworldcyberpunk.CyberBlocks;
 import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SignItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SignText;
@@ -55,11 +58,13 @@ public final class NeonSigns {
     public static final DeferredBlock<NeonSignBlocks.WallHanging> WALL_HANGING_SIGN = CyberBlocks.BLOCKS.registerBlock(
             "neon_wall_hanging_sign", p -> new NeonSignBlocks.WallHanging(NEON, p), BOARD);
 
-    public static final DeferredItem<SignItem> SIGN_ITEM = CyberBlocks.ITEMS.registerItem("neon_sign",
-            p -> new SignItem(SIGN.get(), WALL_SIGN.get(), p), (Item.Properties p) -> p.stacksTo(16).useBlockDescriptionPrefix());
+    public static final DeferredItem<StandingAndWallBlockItem> SIGN_ITEM = CyberBlocks.ITEMS.registerItem("neon_sign",
+            // 26.x (26.3): SignItem is gone; a sign is the standing-or-wall item that attaches downward, with sign text
+            p -> new StandingAndWallBlockItem(SIGN.get(), WALL_SIGN.get(), net.minecraft.core.Direction.DOWN, p),
+            (Item.Properties p) -> p.stacksTo(16).useBlockDescriptionPrefix().signText());
     public static final DeferredItem<HangingSignItem> HANGING_SIGN_ITEM = CyberBlocks.ITEMS.registerItem("neon_hanging_sign",
             p -> new HangingSignItem(HANGING_SIGN.get(), WALL_HANGING_SIGN.get(), p),
-            (Item.Properties p) -> p.stacksTo(16).useBlockDescriptionPrefix());
+            (Item.Properties p) -> p.stacksTo(16).useBlockDescriptionPrefix().signText());
 
     public static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,
             CyberpunkMod.MODID);
@@ -85,6 +90,25 @@ public final class NeonSigns {
     static SignText litText(BlockPos pos) {
         long h = pos.asLong() * 0x9E3779B97F4A7C15L;
         DyeColor colour = TUBES[(int) Math.floorMod(h ^ (h >>> 29), (long) TUBES.length)];
-        return new SignText().setHasGlowingText(true).setColor(colour);
+        return SignText.EMPTY.withGlowingText(true).withColor(colour);
+    }
+
+    /**
+     * 26.x (26.3): a sign no longer asks its class for its first text (createDefaultSignText is gone): it starts
+     * with the empty text, and takes its text from its item's components as it is placed. So a neon sign is handed
+     * its components through this: where they hold no text for a face, that face's is the lit one.
+     */
+    static DataComponentGetter lit(DataComponentGetter from, BlockPos pos) {
+        return new DataComponentGetter() {
+            @Override
+            @SuppressWarnings("unchecked")
+            public <T> T get(DataComponentType<? extends T> type) {
+                T value = from.get(type);
+                if ((type == DataComponents.SIGN_TEXT_FRONT || type == DataComponents.SIGN_TEXT_BACK)
+                        && (value == null || SignText.EMPTY.equals(value)))
+                    return (T) litText(pos);
+                return value;
+            }
+        };
     }
 }

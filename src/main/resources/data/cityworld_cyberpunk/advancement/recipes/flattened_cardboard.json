@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:flattened_cardboard"
+        "recipes": "cityworld_cyberpunk:flattened_cardboard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

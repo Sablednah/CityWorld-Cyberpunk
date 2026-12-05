@@ -3,8 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -31,7 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class LatticeBlock extends RotatedPillarBlock {
 
-    public static final MapCodec<LatticeBlock> CODEC = simpleCodec(LatticeBlock::new);
     private static final Map<Direction, BooleanProperty> STUBS = Map.of(Direction.NORTH, BlockStateProperties.NORTH,
             Direction.EAST, BlockStateProperties.EAST, Direction.SOUTH, BlockStateProperties.SOUTH, Direction.WEST,
             BlockStateProperties.WEST, Direction.UP, BlockStateProperties.UP, Direction.DOWN, BlockStateProperties.DOWN);
@@ -43,11 +40,6 @@ public class LatticeBlock extends RotatedPillarBlock {
         for (BooleanProperty stub : STUBS.values())
             state = state.setValue(stub, false);
         registerDefaultState(state);
-    }
-
-    @Override
-    public MapCodec<? extends RotatedPillarBlock> codec() {
-        return CODEC;
     }
 
     @Override

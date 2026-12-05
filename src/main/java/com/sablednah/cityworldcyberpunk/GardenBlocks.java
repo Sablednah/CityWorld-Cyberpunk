@@ -22,7 +22,7 @@ public final class GardenBlocks {
     public static final DeferredBlock<DoorBlock> GLASS_DOOR = CyberBlocks.BLOCKS.registerBlock("glass_door",
             p -> new DoorBlock(BlockSetType.COPPER, p),
             p -> p.mapColor(MapColor.NONE).strength(1.5F).sound(SoundType.GLASS).noOcclusion()
-                    .pushReaction(PushReaction.DESTROY));
+                    .pushReaction(PushReaction.POPPED));
     public static final DeferredItem<BlockItem> GLASS_DOOR_ITEM = CyberBlocks.ITEMS.registerItem("glass_door",
             p -> new net.minecraft.world.item.DoubleHighBlockItem(GLASS_DOOR.get(), p.useBlockDescriptionPrefix()));
 

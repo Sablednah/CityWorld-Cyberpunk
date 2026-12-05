@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:stepping_stone"
+        "recipes": "cityworld_cyberpunk:stepping_stone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

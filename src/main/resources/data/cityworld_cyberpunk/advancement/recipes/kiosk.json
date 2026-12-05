@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:kiosk"
+        "recipes": "cityworld_cyberpunk:kiosk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

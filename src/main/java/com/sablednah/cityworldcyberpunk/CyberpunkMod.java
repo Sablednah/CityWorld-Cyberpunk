@@ -62,7 +62,8 @@ public class CyberpunkMod {
     }
 
     public CyberpunkMod(IEventBus modEventBus, net.neoforged.fml.ModContainer container) {
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, ServerOptions.SPEC);
+        // 26.x (26.3, FML 12): the config kinds were renamed; what was COMMON (this installation's, not sent to players) is LOCAL
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.LOCAL, ServerOptions.SPEC);
         LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         FireEscapeBlocks.init();

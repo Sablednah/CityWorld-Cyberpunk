@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:metal_desk"
+        "recipes": "cityworld_cyberpunk:metal_desk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,7 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -21,17 +19,11 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  */
 public class RoadMarkSlabBlock extends SlabBlock {
 
-    public static final MapCodec<RoadMarkSlabBlock> CODEC = simpleCodec(RoadMarkSlabBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public RoadMarkSlabBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    public MapCodec<? extends SlabBlock> codec() {
-        return CODEC;
     }
 
     @Override

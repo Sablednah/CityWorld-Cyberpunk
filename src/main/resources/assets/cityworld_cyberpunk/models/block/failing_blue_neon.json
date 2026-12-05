@@ -17,7 +17,6 @@
         16
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "down": {
           "texture": "#all",
@@ -43,7 +42,8 @@
           "texture": "#all",
           "cullface": "east"
         }
-      }
+      },
+      "shade_direction_override": "up"
     }
   ]
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:market_paving"
+        "recipes": "cityworld_cyberpunk:market_paving"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

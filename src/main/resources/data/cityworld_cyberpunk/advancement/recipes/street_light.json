@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:street_light"
+        "recipes": "cityworld_cyberpunk:street_light"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

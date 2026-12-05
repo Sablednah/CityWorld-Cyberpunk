@@ -9,11 +9,9 @@
           "name": "cityworld_cyberpunk:wall_vending_machine"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

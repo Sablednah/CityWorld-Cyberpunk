@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:wall_duct"
+        "recipes": "cityworld_cyberpunk:wall_duct"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

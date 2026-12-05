@@ -40,8 +40,8 @@ public final class HoloBlocks {
 
     public static final DeferredBlock<HologramBlock> HOLOGRAM = CyberBlocks.BLOCKS.registerBlock("hologram",
             HologramBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.1F).sound(SoundType.GLASS).noCollision()
-                    .noOcclusion().lightLevel(s -> 7).isViewBlocking((s, l, pos) -> false)
-                    .isSuffocating((s, l, pos) -> false).pushReaction(PushReaction.DESTROY));
+                    .noOcclusion().lightLevel(s -> 7).isViewBlocking((s, l, pos, box) -> false)
+                    .isSuffocating((s, l, pos) -> false).pushReaction(PushReaction.POPPED));
     public static final DeferredItem<HologramItem> HOLOGRAM_ITEM = CyberBlocks.ITEMS.registerItem("hologram",
             p -> new HologramItem(HOLOGRAM.get(), p.useBlockDescriptionPrefix()));
     /** Quartz and redstone: one plate makes one hologram and is used up. */
@@ -74,7 +74,7 @@ public final class HoloBlocks {
     public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.WetRootsBlock> WET_ROOTS = CyberBlocks.BLOCKS
             .registerBlock("wet_roots", com.sablednah.cityworldcyberpunk.block.WetRootsBlock::new,
                     p -> p.mapColor(MapColor.COLOR_GREEN).strength(1.0F, 3.0F).sound(SoundType.MANGROVE_ROOTS).noOcclusion()
-                            .isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
+                            .isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> WET_ROOTS_ITEM = CyberBlocks.ITEMS
             .registerSimpleBlockItem("wet_roots", WET_ROOTS);
 

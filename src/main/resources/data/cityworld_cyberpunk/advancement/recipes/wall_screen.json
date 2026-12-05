@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:wall_screen"
+        "recipes": "cityworld_cyberpunk:wall_screen"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

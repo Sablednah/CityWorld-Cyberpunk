@@ -1,7 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -41,8 +39,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class NeonSignBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<NeonSignBlock> CODEC = simpleCodec(NeonSignBlock::new);
-
     public static final int DESIGNS = com.sablednah.cityworldcyberpunk.CyberBlocks.SIGN_DESIGNS;
     public static final IntegerProperty DESIGN = IntegerProperty.create("design", 0, DESIGNS - 1);
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN,
@@ -57,11 +53,6 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(DESIGN, 0)
                 .setValue(UP, false).setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false).setValue(FAILING, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

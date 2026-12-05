@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:hover_car_executive"
+        "recipes": "cityworld_cyberpunk:hover_car_executive"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

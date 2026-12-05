@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:paving_slabs"
+        "recipes": "cityworld_cyberpunk:paving_slabs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:dark_concrete"
+        "recipes": "cityworld_cyberpunk:dark_concrete"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

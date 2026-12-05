@@ -24,7 +24,7 @@ public final class RatThings {
 
     public static final DeferredBlock<RatCageBlock> CAGE = CyberBlocks.BLOCKS.registerBlock("rat_cage", RatCageBlock::new,
             p -> p.mapColor(MapColor.METAL).strength(1.0F, 3.0F).sound(SoundType.LANTERN).noOcclusion()
-                    .isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
+                    .isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false));
     public static final DeferredItem<BlockItem> CAGE_ITEM = CyberBlocks.ITEMS.registerSimpleBlockItem("rat_cage", CAGE);
     public static final DeferredItem<Item> BED = CyberBlocks.ITEMS.registerSimpleItem("rat_bed");
     public static final DeferredItem<Item> TUBE = CyberBlocks.ITEMS.registerSimpleItem("rat_tube");

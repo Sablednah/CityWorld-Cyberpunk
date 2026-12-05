@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:patched_sheet_metal"
+        "recipes": "cityworld_cyberpunk:patched_sheet_metal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

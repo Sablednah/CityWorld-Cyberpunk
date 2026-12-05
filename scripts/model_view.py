@@ -135,7 +135,7 @@ def quads(name, dx=0, dy=0, dz=0, yrot=0):
                     if r:
                         n = rot_axis(n, r["axis"], r["angle"], (0, 0, 0))
                     n = rot_y(n, yrot, (0, 0, 0))
-                    shade = 1.0 if e.get("shade") is False else 0.62 + 0.38 * max(0.0, n[1]) + 0.12 * n[0] - 0.1 * abs(n[2])
+                    shade = 1.0 if e.get("shade") is False or e.get("shade_direction_override") else 0.62 + 0.38 * max(0.0, n[1]) + 0.12 * n[0] - 0.1 * abs(n[2])
                     out.append((corners, n, tuple(min(255, int(c * shade)) for c in rgba[:3])))
     return out
 

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:metal_locker"
+        "recipes": "cityworld_cyberpunk:metal_locker"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

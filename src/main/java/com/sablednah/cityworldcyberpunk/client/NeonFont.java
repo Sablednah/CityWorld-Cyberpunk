@@ -32,9 +32,11 @@ public final class NeonFont {
             return null;
         SignText done = STYLED.get(text);
         if (done == null) {
-            done = text;
+            // 26.x (26.3): a sign's text is immutable; its lines are changed on a mutable copy
+            SignText.Mutable lines = text.asMutable();
             for (int i = 0; i < SignText.LINES; i++)
-                done = done.setMessage(i, neon(text.getMessage(i, false)), neon(text.getMessage(i, true)));
+                lines.setLine(i, neon(text.getMessages(false).get(i)), neon(text.getMessages(true).get(i)));
+            done = lines.asImmutable();
             STYLED.put(text, done);
         }
         return done;

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:warning_light"
+        "recipes": "cityworld_cyberpunk:warning_light"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

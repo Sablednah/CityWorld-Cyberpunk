@@ -76,7 +76,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
             if (state.isInvisible)
                 return;
             collector.order(1).submitModel(models[state.mirrored ? 1 : 0][state.design], state, pose, RenderTypes.entityTranslucent(GLASS[state.design]), light,
-                    LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor, null);
+                    LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor);
         }
     }
 
@@ -102,7 +102,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
         if (state.hover != 0 || state.tilt != 0) {
             // here the car's nose is toward -z and up is +y: a turn about +x lifts the nose, so a dip is a turn back
             pose.translate(0, state.hover + 0.6F, 0);
-            pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-state.tilt));
+            pose.rotate(com.mojang.math.Axis.XP.rotationDegrees(-state.tilt));
             pose.translate(0, -0.6F, 0);
         }
     }

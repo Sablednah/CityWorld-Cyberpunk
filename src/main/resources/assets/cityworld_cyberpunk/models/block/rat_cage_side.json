@@ -18,7 +18,6 @@
         16,
         0.2
       ],
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#bars",
@@ -38,7 +37,8 @@
             16
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     }
   ]
 }

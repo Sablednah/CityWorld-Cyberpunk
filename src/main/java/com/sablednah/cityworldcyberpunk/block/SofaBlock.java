@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcyberpunk.entity.SeatEntity;
 
 import net.minecraft.core.BlockPos;
@@ -46,11 +45,6 @@ public class SofaBlock extends ClutterBlock {
         this.z1 = z1;
         this.seat = seat;
         registerDefaultState(defaultBlockState().setValue(SHAPE, StairsShape.STRAIGHT));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new SofaBlock(p, x0, y0, z0, x1, y1, z1, seat));
     }
 
     @Override

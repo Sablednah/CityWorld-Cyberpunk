@@ -297,7 +297,8 @@ def unlock(name, recipe):
     has = "has_" + key.split(":")[1].replace("/", "_")
     return {"parent": "minecraft:recipes/root",
             "criteria": {has: {"conditions": {"items": [{"items": key}]}, "trigger": "minecraft:inventory_changed"},
-                         "has_the_recipe": {"conditions": {"recipe": name}, "trigger": "minecraft:recipe_unlocked"}},
+                         # 26.3: the trigger's condition is "recipes" (it was "recipe")
+                         "has_the_recipe": {"conditions": {"recipes": name}, "trigger": "minecraft:recipe_unlocked"}},
             "requirements": [["has_the_recipe", has]],
             "rewards": {"recipes": [name]}}
 

@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcyberpunk.HoloBlocks;
 
 import net.minecraft.core.BlockPos;
@@ -21,15 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class StatuePlinthBlock extends BaseEntityBlock {
 
-    public static final MapCodec<StatuePlinthBlock> CODEC = simpleCodec(StatuePlinthBlock::new);
-
     public StatuePlinthBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:air_conditioner"
+        "recipes": "cityworld_cyberpunk:air_conditioner"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

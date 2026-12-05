@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:laptop"
+        "recipes": "cityworld_cyberpunk:laptop"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

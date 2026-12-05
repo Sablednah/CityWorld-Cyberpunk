@@ -1,7 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -20,16 +18,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class SearchlightBlock extends BaseEntityBlock {
 
-    public static final MapCodec<SearchlightBlock> CODEC = simpleCodec(SearchlightBlock::new);
     private static final VoxelShape SHAPE = Block.box(4, 8, 4, 12, 16, 12);
 
     public SearchlightBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

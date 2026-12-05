@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:asphalt_half_line"
+        "recipes": "cityworld_cyberpunk:asphalt_half_line"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:black_marble"
+        "recipes": "cityworld_cyberpunk:black_marble"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

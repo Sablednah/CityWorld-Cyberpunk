@@ -9,11 +9,9 @@
           "name": "cityworld_cyberpunk:sheet_fence_gate"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

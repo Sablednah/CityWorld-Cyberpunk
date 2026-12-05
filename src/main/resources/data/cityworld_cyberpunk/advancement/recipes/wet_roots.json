@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:wet_roots"
+        "recipes": "cityworld_cyberpunk:wet_roots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

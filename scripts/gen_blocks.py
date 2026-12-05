@@ -7,6 +7,8 @@ The textures are placeholders drawn by code: readable shapes and the right colou
 before anyone paints. Replace a PNG by hand and mark the block  "art": "hand"  below, and a re-run leaves it be.
 """
 import json
+
+import dialect
 import os
 import random
 
@@ -1375,7 +1377,7 @@ def write(path, obj):
         if isinstance(obj, str):
             f.write(obj)
         else:
-            json.dump(obj, f, indent=2)
+            json.dump(dialect.port(path, obj), f, indent=2)  # 26.3's forms: scripts/dialect.py
             f.write("\n")
 
 
@@ -1439,10 +1441,10 @@ def main():
         "metal": "p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()",
         "concrete": "p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()",
         "glass": "p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion()"
-                 ".isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false)",
+                 ".isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false)",
         "neon": "p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> %d)",
         "truss": "p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()"
-                 ".isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops()",
+                 ".isViewBlocking((s, l, pos, box) -> false).requiresCorrectToolForDrops()",
     }
     lines = []
     for b in BLOCKS:

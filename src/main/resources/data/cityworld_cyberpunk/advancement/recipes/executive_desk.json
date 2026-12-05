@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:executive_desk"
+        "recipes": "cityworld_cyberpunk:executive_desk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

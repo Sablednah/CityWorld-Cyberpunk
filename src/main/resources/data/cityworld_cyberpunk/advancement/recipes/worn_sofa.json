@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:worn_sofa"
+        "recipes": "cityworld_cyberpunk:worn_sofa"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -5,8 +5,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -58,7 +56,6 @@ public class KioskBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<KioskBlock> CODEC = simpleCodec(KioskBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Kind> KIND = EnumProperty.create("kind", Kind.class);
     /**
@@ -87,11 +84,6 @@ public class KioskBlock extends HorizontalDirectionalBlock {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER)
                 .setValue(KIND, Kind.NOODLE).setValue(LEFT, Side.WALL).setValue(RIGHT, Side.WALL).setValue(BACK, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

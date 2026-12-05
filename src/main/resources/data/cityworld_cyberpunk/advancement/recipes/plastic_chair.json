@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:plastic_chair"
+        "recipes": "cityworld_cyberpunk:plastic_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

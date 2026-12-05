@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:worn_sheet_fence"
+        "recipes": "cityworld_cyberpunk:worn_sheet_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

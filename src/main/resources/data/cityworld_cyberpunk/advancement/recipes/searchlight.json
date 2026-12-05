@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:searchlight"
+        "recipes": "cityworld_cyberpunk:searchlight"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

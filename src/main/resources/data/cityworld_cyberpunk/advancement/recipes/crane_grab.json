@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:crane_grab"
+        "recipes": "cityworld_cyberpunk:crane_grab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

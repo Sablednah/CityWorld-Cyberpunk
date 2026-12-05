@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_cyberpunk:grimy_concrete"
+        "recipes": "cityworld_cyberpunk:grimy_concrete"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
