@@ -18,6 +18,24 @@ import struct
 
 from PIL import Image
 
+
+# Vanilla's ladder and stair shapes, copied (1.21.11's models): a resource pack may replace minecraft:block/ladder or
+# minecraft:block/outer_stairs (the Yuushya pack makes the ladder a wooden 3D one, and ours wore its shape with our
+# picture cut across it: "ladders get a bit see through", owner 2026-12-05), and a model with one of those as its
+# parent takes the pack's shape. Our own elements are ours whatever pack is on.
+VANILLA_SHAPES = {"ladder": [{"from": [0, 0, 15.2], "to": [16, 16, 15.2], "shade": False, "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#texture"}, "south": {"uv": [16, 0, 0, 16], "texture": "#texture"}}}], "stairs": [{"from": [0, 0, 0], "to": [16, 8, 16], "faces": {"down": {"uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down"}, "up": {"uv": [0, 0, 16, 16], "texture": "#top"}, "north": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "north"}, "south": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "south"}, "west": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "west"}, "east": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "east"}}}, {"from": [8, 8, 0], "to": [16, 16, 16], "faces": {"up": {"uv": [8, 0, 16, 16], "texture": "#top", "cullface": "up"}, "north": {"uv": [0, 0, 8, 8], "texture": "#side", "cullface": "north"}, "south": {"uv": [8, 0, 16, 8], "texture": "#side", "cullface": "south"}, "west": {"uv": [0, 0, 16, 8], "texture": "#side"}, "east": {"uv": [0, 0, 16, 8], "texture": "#side", "cullface": "east"}}}], "inner_stairs": [{"from": [0, 0, 0], "to": [16, 8, 16], "faces": {"down": {"uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down"}, "up": {"uv": [0, 0, 16, 16], "texture": "#top"}, "north": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "north"}, "south": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "south"}, "west": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "west"}, "east": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "east"}}}, {"from": [8, 8, 0], "to": [16, 16, 16], "faces": {"up": {"uv": [8, 0, 16, 16], "texture": "#top", "cullface": "up"}, "north": {"uv": [0, 0, 8, 8], "texture": "#side", "cullface": "north"}, "south": {"uv": [8, 0, 16, 8], "texture": "#side", "cullface": "south"}, "west": {"uv": [0, 0, 16, 8], "texture": "#side"}, "east": {"uv": [0, 0, 16, 8], "texture": "#side", "cullface": "east"}}}, {"from": [0, 8, 8], "to": [8, 16, 16], "faces": {"up": {"uv": [0, 8, 8, 16], "texture": "#top", "cullface": "up"}, "north": {"uv": [8, 0, 16, 8], "texture": "#side"}, "south": {"uv": [0, 0, 8, 8], "texture": "#side", "cullface": "south"}, "west": {"uv": [8, 0, 16, 8], "texture": "#side", "cullface": "west"}}}], "outer_stairs": [{"from": [0, 0, 0], "to": [16, 8, 16], "faces": {"down": {"uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down"}, "up": {"uv": [0, 0, 16, 16], "texture": "#top"}, "north": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "north"}, "south": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "south"}, "west": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "west"}, "east": {"uv": [0, 8, 16, 16], "texture": "#side", "cullface": "east"}}}, {"from": [8, 8, 8], "to": [16, 16, 16], "faces": {"up": {"uv": [8, 8, 16, 16], "texture": "#top", "cullface": "up"}, "north": {"uv": [0, 0, 8, 8], "texture": "#side"}, "south": {"uv": [8, 0, 16, 8], "texture": "#side", "cullface": "south"}, "west": {"uv": [8, 0, 16, 8], "texture": "#side"}, "east": {"uv": [0, 0, 8, 8], "texture": "#side", "cullface": "east"}}}]}
+STAIRS_DISPLAY = {"gui": {"rotation": [30, 135, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]}, "head": {"rotation": [0, -90, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}, "thirdperson_lefthand": {"rotation": [75, -135, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]}}
+
+
+def own_shape(shape, textures, **extra):
+    """A block model with vanilla's `shape` as its own elements (parent minecraft:block/block: display only)."""
+    model = {"parent": "minecraft:block/block", "textures": dict(textures, particle=textures.get("particle", textures.get("side", textures.get("texture"))))}
+    if "stairs" in shape:
+        model["display"] = STAIRS_DISPLAY
+    model.update(extra)
+    model["elements"] = VANILLA_SHAPES[shape]
+    return model
+
 MODID = "cityworld_cyberpunk"
 # each piece's depth: the wide kind is two deep even where a piece (the drop ladder) fills only its outer row,
 # because the anchor is the back row's corner
@@ -217,9 +235,9 @@ def fire_escape(lang, write, assets, data):
         ids.append(bid)
 
     for bid, name in (("metal_ladder", "Metal Ladder"), ("rusty_metal_ladder", "Rusty Metal Ladder")):
-        write(os.path.join(assets, "models/block", bid + ".json"), {
-            "parent": "minecraft:block/ladder", "render_type": "minecraft:cutout",
-            "textures": {"particle": t(bid), "texture": t(bid)}})
+        write(os.path.join(assets, "models/block", bid + ".json"),
+              own_shape("ladder", {"particle": t(bid), "texture": t(bid)}, ambientocclusion=False,
+                        render_type="minecraft:cutout"))
         write(os.path.join(assets, "blockstates", bid + ".json"), {"variants": {
             f"facing={f}": ({"model": t(bid), "y": y} if y else {"model": t(bid)})
             for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
@@ -254,9 +272,9 @@ def fire_escape(lang, write, assets, data):
     loot("fire_escape_grate", "Fire Escape Grate")
 
     for kind in ("", "_inner", "_outer"):
-        write(os.path.join(assets, "models/block", f"fire_escape_stairs{kind}.json"), {
-            "parent": f"minecraft:block/{'stairs' if not kind else kind[1:] + '_stairs'}",
-            "render_type": "minecraft:cutout", "textures": {"bottom": g, "top": g, "side": g}})
+        write(os.path.join(assets, "models/block", f"fire_escape_stairs{kind}.json"),
+              own_shape("stairs" if not kind else kind[1:] + "_stairs", {"bottom": g, "top": g, "side": g},
+                        render_type="minecraft:cutout"))
     iron = Image.new("RGBA", (16, 16))
     rnd = random.Random("rail-iron")
     for y in range(16):
