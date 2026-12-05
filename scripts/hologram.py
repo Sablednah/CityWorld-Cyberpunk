@@ -247,8 +247,8 @@ def hologram(lang, write, assets, data):
                             light(2 + dx, top - 1 + dy, 2 + dz, leaves)
             light(2, top + 2, 2, leaves)
         size = (5, max(p[1] for p in cells) + 1, 5)
-        os.makedirs(os.path.join(data, MODID, "structure/holo"), exist_ok=True)
-        with gzip.GzipFile(os.path.join(data, MODID, "structure/holo", name + ".nbt"), "wb", mtime=0) as f:
+        os.makedirs(os.path.join(data, MODID, "structures/holo"), exist_ok=True)
+        with gzip.GzipFile(os.path.join(data, MODID, "structures/holo", name + ".nbt"), "wb", mtime=0) as f:
             f.write(fire_escape.template(cells, size, told))
     # A statue of someone who has played here, as a monument: a round stone plinth in the middle of a paved lot with
     # the emitter set in its top, where the figure stands (block/StatuePlinthBlockEntity). A schematic of the

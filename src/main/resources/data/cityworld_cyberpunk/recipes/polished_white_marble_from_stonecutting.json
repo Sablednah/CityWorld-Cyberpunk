@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_cyberpunk:white_marble"
+  },
+  "result": "cityworld_cyberpunk:polished_white_marble",
+  "count": 1
+}

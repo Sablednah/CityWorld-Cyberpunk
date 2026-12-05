@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "cityworld_cyberpunk:dark_concrete"
+    },
+    "B": {
+      "item": "minecraft:vine"
+    }
+  },
+  "result": {
+    "count": 8,
+    "item": "cityworld_cyberpunk:grimy_concrete"
+  }
+}

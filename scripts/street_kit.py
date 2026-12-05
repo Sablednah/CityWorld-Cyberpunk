@@ -277,7 +277,7 @@ def stalls(lang, write, assets, data):
                     for colour in STALL_COLOURS]}]})
     # stalls with a corner in them: three along the street and one or two back from an end, the arm's counter
     # facing out along the street (CityWorld 7.4 stands a template at a market spot; its canopies join as it lands)
-    out_dir = os.path.join(data, MODID, "structure/stall")
+    out_dir = os.path.join(data, MODID, "structures/stall")
     os.makedirs(out_dir, exist_ok=True)
     for colour in STALL_COLOURS:
         def both(cells, x, z, facing):
@@ -644,7 +644,7 @@ def kiosks(lang, write, assets, data):
                      el((4, 8, 4, 12, 10, 12), {"up": "#seat", "down": "#steel", "north": "#seat", "south": "#seat",
                                                 "west": "#seat", "east": "#seat"})]})
     # templates: a booth or a pair, their stools in front (the template's front row), for a market or a pavement
-    out_dir = os.path.join(data, MODID, "structure/kiosk")
+    out_dir = os.path.join(data, MODID, "structures/kiosk")
     os.makedirs(out_dir, exist_ok=True)
     stool = f"{MODID}:kiosk_stool[facing=north]"
     booth = lambda kind, half, facing="north": f"{MODID}:kiosk[facing={facing},half={half},kind={kind}]"
@@ -920,7 +920,7 @@ def trucks(lang, write, assets, data):
                                      "properties": {"half": "lower", "part": "galley", "back": "false",
                                                     "livery": livery}}]}
                     for livery in TRUCKS]}]})
-    out_dir = os.path.join(data, MODID, "structure/truck")
+    out_dir = os.path.join(data, MODID, "structures/truck")
     os.makedirs(out_dir, exist_ok=True)
     for livery in TRUCKS:
         cells = {}

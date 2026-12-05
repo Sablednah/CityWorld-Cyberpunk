@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "cityworld_cyberpunk:white_marble"
+    },
+    "B": {
+      "item": "minecraft:green_dye"
+    }
+  },
+  "result": {
+    "count": 8,
+    "item": "cityworld_cyberpunk:green_marble"
+  }
+}

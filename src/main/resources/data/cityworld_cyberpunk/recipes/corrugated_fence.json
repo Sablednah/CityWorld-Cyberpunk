@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "cityworld_cyberpunk:ribbed_steel"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "cityworld_cyberpunk:corrugated_fence"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Q",
+    "Q",
+    "S"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz_slab"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "cityworld_cyberpunk:plastic_chair"
+  }
+}

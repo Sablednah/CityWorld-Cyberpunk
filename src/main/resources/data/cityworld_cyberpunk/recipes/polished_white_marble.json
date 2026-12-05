@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MM",
+    "MM"
+  ],
+  "key": {
+    "M": {
+      "item": "cityworld_cyberpunk:white_marble"
+    }
+  },
+  "result": {
+    "count": 4,
+    "item": "cityworld_cyberpunk:polished_white_marble"
+  }
+}

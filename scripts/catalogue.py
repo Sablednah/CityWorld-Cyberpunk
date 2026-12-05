@@ -25,7 +25,7 @@ and .cut(item, count) adds a stonecutter's recipe from that item.
 """
 import glob, itertools, json, os, re, sys, zipfile
 
-import mc1211
+import mc1201
 
 MODID = "cityworld_cyberpunk"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -310,7 +310,7 @@ def game():
     """The game's items, item tags and crafting recipes, from the jar of the game's own files that the build keeps
     (NeoForge's jar beside it re-states some recipes with its shared tags, which take the same plain items and
     more; the game's own are what is checked against); None where the jar is not there."""
-    jars = glob.glob(os.path.join(ROOT, "build/moddev/artifacts/*-client-extra*.jar"))
+    jars = glob.glob(os.path.join(ROOT, "build/moddev/artifacts/*client-extra*.jar"))
     if not jars:
         return None
     items, tags, recipes = set(), {}, {}
@@ -320,10 +320,10 @@ def game():
             m = re.fullmatch(r"assets/minecraft/models/item/(\w+)\.json", n)
             if m:
                 items.add("minecraft:" + m.group(1))
-            m = re.fullmatch(r"data/minecraft/tags/item/([\w/]+)\.json", n)
+            m = re.fullmatch(r"data/minecraft/tags/items/([\w/]+)\.json", n)  # 1.20.1: tags/items
             if m:
                 tags["#minecraft:" + m.group(1)] = json.loads(z.read(n))["values"]
-            m = re.fullmatch(r"data/minecraft/recipe/(\w+)\.json", n)
+            m = re.fullmatch(r"data/minecraft/recipes/(\w+)\.json", n)  # 1.20.1: recipes
             if m:
                 recipes["minecraft:" + m.group(1)] = json.loads(z.read(n))
     return items, tags, recipes
@@ -430,13 +430,13 @@ def main():
     problems = [f"{i} is in the table {order.count(i)} times" for i in sorted(set(order)) if order.count(i) > 1]
     problems += [f"{i} is an item of the mod and not in the table" for i in have if i not in order]
     problems += [f"{i} is in the table and is no item of the mod" for i in order if i not in have]
-    recipe_dir = os.path.join(DATA, "recipe")
+    recipe_dir = os.path.join(DATA, "recipes")  # 1.20.1: the old folder names (scripts/mc1201.py)
     for item in kept:
         path = os.path.join(recipe_dir, item + ".json")
         if not os.path.exists(path):
             problems.append(f"{item} is marked as having its recipe written elsewhere, and has none")
         else:
-            written_elsewhere = mc1211.recipe_back(json.load(open(path)))  # 1.21.1: as the scripts wrote it
+            written_elsewhere = mc1201.recipe_back(json.load(open(path)))  # 1.20.1: as the scripts wrote it
             if written_elsewhere.get("type", "").startswith("minecraft:"):
                 written[f"{MODID}:{item}"] = written_elsewhere  # checked with the rest, written by its own script
         # and any more its script wrote beside it (<item>_<something>.json: a hover car and a dye)
@@ -444,7 +444,7 @@ def main():
             stem = os.path.basename(more)[:-5]
             if stem in order or "_from_stonecutting" in stem or f"{MODID}:{stem}" in written:
                 continue
-            written[f"{MODID}:{stem}"] = mc1211.recipe_back(json.load(open(more)))
+            written[f"{MODID}:{stem}"] = mc1201.recipe_back(json.load(open(more)))
             beside.append(stem)
     known = game()
     if known:
@@ -459,11 +459,11 @@ def main():
         if item in kept or item in beside:
             continue
         with open(os.path.join(recipe_dir, item + ".json"), "w") as f:
-            json.dump(mc1211.recipe(recipe), f, indent=2)  # 1.21.1: its ingredients as this line reads them
+            json.dump(mc1201.recipe(recipe), f, indent=2)  # 1.20.1: its ingredients and result as this line reads them
             f.write("\n")
         count += 1
     # the recipe book: every recipe, the ones other scripts write too, is unlocked by holding what it is made of
-    unlock_dir = os.path.join(DATA, "advancement/recipes")
+    unlock_dir = os.path.join(DATA, "advancements/recipes")
     os.makedirs(unlock_dir, exist_ok=True)
     wanted = set()
     for name, recipe in written.items():
@@ -471,7 +471,7 @@ def main():
         if found:
             wanted.add(name.split(":")[1] + ".json")
             with open(os.path.join(unlock_dir, name.split(":")[1] + ".json"), "w") as f:
-                json.dump(found, f, indent=2)
+                json.dump(mc1201.advancement(found), f, indent=2)  # 1.20.1: an item predicate's list
                 f.write("\n")
     for stale in set(os.listdir(unlock_dir)) - wanted:
         os.remove(os.path.join(unlock_dir, stale))

@@ -514,7 +514,7 @@ def billboards(lang, write, assets, data):
                                               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     # a billboard on legs, for a roof (CityWorld 7.4 stands a template at a roof spot): panels over two trusses
     import gzip
-    out = os.path.join(data, MODID, "structure/billboard")
+    out = os.path.join(data, MODID, "structures/billboard")
     os.makedirs(out, exist_ok=True)
     panel = f"{MODID}:billboard[facing=north]"
     post, rail = f"{MODID}:light_truss[axis=y]", f"{MODID}:light_truss[axis=x]"

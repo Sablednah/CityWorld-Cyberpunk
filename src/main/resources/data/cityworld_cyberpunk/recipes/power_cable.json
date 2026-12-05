@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "cityworld_cyberpunk:cable_spool"
+    }
+  },
+  "result": {
+    "count": 3,
+    "item": "cityworld_cyberpunk:power_cable"
+  }
+}

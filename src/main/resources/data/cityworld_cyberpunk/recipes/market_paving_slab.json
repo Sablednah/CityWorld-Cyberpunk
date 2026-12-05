@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "cityworld_cyberpunk:market_paving"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "cityworld_cyberpunk:market_paving_slab"
+  }
+}

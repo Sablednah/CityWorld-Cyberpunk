@@ -254,7 +254,7 @@ def wall_kit(lang, write, assets, data):
     # what a duct joins besides another duct
     write(os.path.join(data, MODID, "tags/block/duct_joins.json"), {"replace": False, "values": [
         f"{MODID}:{b}" for b in ("air_conditioner", "vent_box", "exhaust_fan", "vent_plate")]})
-    out = os.path.join(data, MODID, "structure/wall")
+    out = os.path.join(data, MODID, "structures/wall")
     os.makedirs(out, exist_ok=True)
     for name, cells in joined_pieces().items():
         size = tuple(max(c[i] for c in cells) + 1 for i in range(3))

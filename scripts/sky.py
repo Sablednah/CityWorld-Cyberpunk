@@ -29,7 +29,7 @@ def _save(data, name, cells, told=None):
     assert min(xs) >= 0 and min(ys) >= 0 and min(zs) >= 0, name
     size = (max(xs) + 1, max(ys) + 1, max(zs) + 1)
     assert size[0] <= 24 and size[2] <= 24, (name, size)
-    out = os.path.join(data, MODID, "structure/sky")
+    out = os.path.join(data, MODID, "structures/sky")
     os.makedirs(out, exist_ok=True)
     with gzip.GzipFile(os.path.join(out, name + ".nbt"), "wb", mtime=0) as f:
         f.write(fire_escape.template(cells, size, told))

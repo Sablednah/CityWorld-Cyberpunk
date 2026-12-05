@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    " I "
+  ],
+  "key": {
+    "N": {
+      "item": "cityworld_cyberpunk:pink_neon"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "cityworld_cyberpunk:pink_neon_sign"
+  }
+}

@@ -31,7 +31,7 @@ public abstract class VillagerModelMixin {
     @Final
     private ModelPart leftLeg;
 
-    // 1.21.1: the model is posed from the creature (any creature: a villager, a wandering trader, a witch's own
+    // 1.20.1 (as 1.21.1): the model is posed from the creature (any creature: a villager, a wandering trader, a witch's own
     // class of this model), not from a render state
     @Inject(method = "setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V", at = @At("TAIL"))
     private void cityworldCyberpunk$seated(Entity villager, float limbSwing, float limbSwingAmount, float ageInTicks,

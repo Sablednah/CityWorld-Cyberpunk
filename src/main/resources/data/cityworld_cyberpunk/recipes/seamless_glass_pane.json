@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "cityworld_cyberpunk:seamless_glass"
+    }
+  },
+  "result": {
+    "count": 16,
+    "item": "cityworld_cyberpunk:seamless_glass_pane"
+  }
+}

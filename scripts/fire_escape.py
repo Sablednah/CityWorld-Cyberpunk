@@ -312,7 +312,7 @@ def fire_escape(lang, write, assets, data):
           {"replace": False, "values": [f"{MODID}:metal_ladder", f"{MODID}:rusty_metal_ladder"]})
     write(os.path.join(data, "minecraft/tags/block/stairs.json"),
           {"replace": False, "values": [f"{MODID}:fire_escape_stairs", f"{MODID}:metal_bench"]})
-    out = os.path.join(data, MODID, "structure/fire_escape")
+    out = os.path.join(data, MODID, "structures/fire_escape")
     os.makedirs(out, exist_ok=True)
     for name, cells in pieces().items():
         with gzip.GzipFile(os.path.join(out, name + ".nbt"), "wb", mtime=0) as f:

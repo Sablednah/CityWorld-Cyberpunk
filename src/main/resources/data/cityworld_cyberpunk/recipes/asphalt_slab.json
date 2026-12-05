@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "cityworld_cyberpunk:asphalt"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "cityworld_cyberpunk:asphalt_slab"
+  }
+}

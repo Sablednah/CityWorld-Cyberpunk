@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "cityworld_cyberpunk:patched_sheet_metal"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "cityworld_cyberpunk:sheet_fence"
+  }
+}

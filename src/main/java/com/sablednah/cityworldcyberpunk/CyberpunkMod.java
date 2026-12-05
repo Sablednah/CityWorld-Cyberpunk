@@ -79,6 +79,7 @@ public class CyberpunkMod {
         // CyberBlockEntities.BIN, there being no event to add blocks to a type)
         CyberEntities.init(modEventBus);
         HoloBlocks.RECIPES.register(modEventBus);
+        CyberPaintings.PAINTINGS.register(modEventBus);
         CyberBlocks.BLOCKS.register(modEventBus);
         CyberBlocks.ITEMS.register(modEventBus);
         CyberBlockEntities.TYPES.register(modEventBus);

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "cityworld_cyberpunk:chainlink_fence_gate"
+    },
+    "B": {
+      "item": "minecraft:raw_iron"
+    }
+  },
+  "result": {
+    "count": 8,
+    "item": "cityworld_cyberpunk:rusty_chainlink_fence_gate"
+  }
+}

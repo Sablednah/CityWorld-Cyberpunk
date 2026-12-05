@@ -994,8 +994,8 @@ FURNITURE_TIERS = {"highrise": ["sleek"], "municipal": ["sleek", "worn"], "shopp
 
 
 def write(path, obj):
-    import mc1211  # 1.21.1: as gen_blocks.write
-    there = mc1211.convert(path, obj)
+    import mc1201  # 1.20.1: as gen_blocks.write
+    there = mc1201.convert(path, obj)
     if there is None:
         return
     path, obj = there

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cityworld_cyberpunk:old_tv"
+    },
+    {
+      "item": "cityworld_cyberpunk:old_tv"
+    },
+    {
+      "item": "cityworld_cyberpunk:old_tv"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "cityworld_cyberpunk:tv_stack"
+  }
+}
