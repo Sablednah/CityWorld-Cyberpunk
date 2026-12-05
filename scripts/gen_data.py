@@ -993,6 +993,11 @@ STATUES = ["carasamara", "joster", "judgement", "knife", "l88t", "richard", "sab
 FURNITURE_TIERS = {"highrise": ["sleek"], "municipal": ["sleek", "worn"], "shopping": ["sleek", "worn"],
                    "midrise": ["worn", "sleek"], "lowrise": ["worn"], "neighborhood": ["worn"],
                    "industrial": ["worn"], "construction": ["worn"]}
+# a pool a district draws in place of its tiers' (an empty one would fall back to the look's, which has it all):
+# the dented locker is fine in a flat or a works and looks wrong in a house (owner, 2026-12-05)
+HOUSE_STORAGE = ["#cityworld:furniture/cabinet", "sleek_cabinet", "grey_cabinet", "dark_cabinet"]
+DISTRICT_POOLS = {"neighborhood": {"furniture/cabinet": HOUSE_STORAGE,
+                                   "furniture/wardrobe": ["#cityworld:furniture/wardrobe"] + HOUSE_STORAGE[1:]}}
 
 
 def write(path, obj):
@@ -1037,7 +1042,10 @@ def main():
     for pool, values in pooled(["worn", "sleek"]).items():
         write(os.path.join(DATA, "cityworld/tags/block/look", SET, pool + ".json"), {"replace": False, "values": values})
     for district, tiers in FURNITURE_TIERS.items():
-        for pool, values in pooled(tiers).items():
+        pools = pooled(tiers)
+        for pool, ids in DISTRICT_POOLS.get(district, {}).items():
+            pools[pool] = [i if i.startswith("#") else f"{MODID}:{i}" for i in ids]
+        for pool, values in pools.items():
             write(os.path.join(DATA, "cityworld/tags/block/look", SET, "district", district, pool + ".json"),
                   {"replace": False, "values": values})
     # Holographic statues (owner, 2026-11-24: "statues, monuments and the 'player' schematics ... sometimes/often be
