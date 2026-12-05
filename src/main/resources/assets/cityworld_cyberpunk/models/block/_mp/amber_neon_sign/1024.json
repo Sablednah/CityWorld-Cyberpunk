@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/amber_4","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/amber_4"},"p1":{"parent":"cityworld_cyberpunk:block/sign/amber_edge_up"},"p2":{"parent":"cityworld_cyberpunk:block/sign/amber_edge_down"},"p3":{"parent":"cityworld_cyberpunk:block/sign/amber_edge_right"}}}

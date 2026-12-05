@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/cyan_11_failing","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/cyan_11_failing"},"p1":{"parent":"cityworld_cyberpunk:block/sign/cyan_edge_up"},"p2":{"parent":"cityworld_cyberpunk:block/sign/cyan_edge_left"}}}

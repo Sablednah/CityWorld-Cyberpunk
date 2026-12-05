@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/kiosk/noodle_lower_cr","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/noodle_lower_cr"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/noodle_lower_back"},"p2":{"parent":"cityworld_cyberpunk:block/kiosk/noodle_lower_left"},"p3":{"parent":"cityworld_cyberpunk:block/kiosk/noodle_lower_counter_right"}}}

@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/kiosk/tea_upper_cl_low","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/tea_upper_cl_low"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/tea_upper_canopy_left"},"p2":{"parent":"cityworld_cyberpunk:block/kiosk/tea_upper_canopy_right"}}}

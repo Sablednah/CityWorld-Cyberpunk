@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/blue_8","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/blue_8"},"p1":{"parent":"cityworld_cyberpunk:block/sign/blue_edge_down"},"p2":{"parent":"cityworld_cyberpunk:block/sign/blue_edge_left"},"p3":{"parent":"cityworld_cyberpunk:block/sign/blue_edge_right"}}}

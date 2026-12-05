@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/green_40","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/green_40"},"p1":{"parent":"cityworld_cyberpunk:block/sign/green_edge_down"},"p2":{"parent":"cityworld_cyberpunk:block/sign/green_edge_right"}}}

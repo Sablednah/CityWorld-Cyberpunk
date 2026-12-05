@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/amber_39_failing","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/amber_39_failing"},"p1":{"parent":"cityworld_cyberpunk:block/sign/amber_edge_left"},"p2":{"parent":"cityworld_cyberpunk:block/sign/amber_edge_right"}}}

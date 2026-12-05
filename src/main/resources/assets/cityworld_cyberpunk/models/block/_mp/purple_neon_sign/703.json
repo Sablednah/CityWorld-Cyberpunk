@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/purple_3_failing","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/purple_3_failing"},"p1":{"parent":"cityworld_cyberpunk:block/sign/purple_edge_down"},"p2":{"parent":"cityworld_cyberpunk:block/sign/purple_edge_right"}}}

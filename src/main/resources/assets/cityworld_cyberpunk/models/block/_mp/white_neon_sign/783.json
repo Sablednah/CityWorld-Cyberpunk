@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/white_32","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/white_32"},"p1":{"parent":"cityworld_cyberpunk:block/sign/white_edge_down"},"p2":{"parent":"cityworld_cyberpunk:block/sign/white_edge_left"}}}

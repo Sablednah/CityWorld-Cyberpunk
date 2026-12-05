@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/pink_20_failing","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/pink_20_failing"},"p1":{"parent":"cityworld_cyberpunk:block/sign/pink_edge_up"},"p2":{"parent":"cityworld_cyberpunk:block/sign/pink_edge_left"},"p3":{"parent":"cityworld_cyberpunk:block/sign/pink_edge_right"}}}

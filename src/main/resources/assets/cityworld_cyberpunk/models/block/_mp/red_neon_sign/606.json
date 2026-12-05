@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/red_45","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/red_45"},"p1":{"parent":"cityworld_cyberpunk:block/sign/red_edge_up"},"p2":{"parent":"cityworld_cyberpunk:block/sign/red_edge_down"}}}
