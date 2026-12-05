@@ -4,20 +4,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.QuadInstance;
 import com.sablednah.cityworldcyberpunk.block.HologramBlock;
 import com.sablednah.cityworldcyberpunk.block.HologramBlockEntity;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -54,20 +55,26 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         var level = hologram.getLevel();
         state.ticks = level == null || ClientOptions.steady() ? -1 : level.getGameTime();
         state.seed = pos.asLong();
-        var model = Minecraft.getInstance().getBlockRenderer().getBlockModel(shown);
+        // 26.x: block models are asked of the model manager's set, a model hands its parts to a list, and a quad's
+        // sprite is in its material
+        var models = Minecraft.getInstance().getModelManager().getBlockStateModelSet();
+        var model = models.get(shown);
         // the hologram block's own (never drawn) model carries the scan-line texture
-        for (BlockModelPart part : Minecraft.getInstance().getBlockRenderer().getBlockModel(hologram.getBlockState())
-                .collectParts(RandomSource.create(42L))) {
+        List<BlockStateModelPart> parts = new ArrayList<>();
+        models.get(hologram.getBlockState()).collectParts(RandomSource.create(42L), parts);
+        for (BlockStateModelPart part : parts) {
             List<BakedQuad> own = part.getQuads(Direction.UP);
             if (!own.isEmpty()) {
-                var sprite = own.get(0).sprite();
+                var sprite = own.get(0).materialInfo().sprite();
                 state.u0 = sprite.getU0();
                 state.u1 = sprite.getU1();
                 state.v0 = sprite.getV0();
                 state.v1 = sprite.getV1();
             }
         }
-        for (BlockModelPart part : model.collectParts(RandomSource.create(42L))) {
+        parts.clear();
+        model.collectParts(RandomSource.create(42L), parts);
+        for (BlockStateModelPart part : parts) {
             for (Direction side : Direction.values())
                 if (level == null || !(level.getBlockState(pos.relative(side)).getBlock() instanceof HologramBlock))
                     state.quads.addAll(part.getQuads(side));
@@ -95,8 +102,12 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         pose.translate(dx, 0, 0);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS), (p, vc) -> {
             // the block's own picture, see-through and only a little cooled: its colours are still its own
+            QuadInstance tint = new QuadInstance(); // 26.x: putBulkData's colour, light and overlay, as one object
+            tint.setColor(net.minecraft.util.ARGB.colorFromFloat(a * 0.9F, 0.8F, 0.94F, 1.0F));
+            tint.setLightCoords(0xF000F0);
+            tint.setOverlayCoords(OverlayTexture.NO_OVERLAY);
             for (BakedQuad quad : state.quads)
-                vc.putBulkData(p, quad, 0.8F, 0.94F, 1.0F, a * 0.9F, 0xF000F0, OverlayTexture.NO_OVERLAY);
+                vc.putBakedQuad(p, quad, tint);
             // and over it the light itself: bright scan lines that run level through every block of the thing,
             // laid on each face by where it is, so a statue's lines do not break at its blocks' edges
             if (state.u1 > state.u0)

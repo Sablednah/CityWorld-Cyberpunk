@@ -84,7 +84,6 @@ public class CyberpunkMod {
         TABS.register(modEventBus);
         CyberVillagers.POIS.register(modEventBus);
         CyberVillagers.PROFESSIONS.register(modEventBus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(CyberVillagers::onTrades);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Crowds::onTick);
     }
 }

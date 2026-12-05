@@ -136,7 +136,7 @@ public final class Trip {
             int out;
             if (ring != null) {
                 // on a roundabout: on round it, or off by this arm (not straight back out the way it came in)
-                int at = ringIndex(cx - ring.x, cz - ring.z);
+                int at = ringIndex(cx - ring.x(), cz - ring.z());
                 boolean arm = at % 2 == 0;
                 int outward = arm ? wayOf(RING[at][0], RING[at][1]) : -1;
                 boolean cameIn = !chunks.isEmpty() && outward >= 0 && chunks.get(chunks.size() - 1)[2] == (outward + 2) % 4;
@@ -145,7 +145,7 @@ public final class Trip {
                     out = outward;
                 } else {
                     int[] to = RING[Math.floorMod(at + keep, RING.length)];
-                    out = wayOf(ring.x + to[0] - cx, ring.z + to[1] - cz);
+                    out = wayOf(ring.x() + to[0] - cx, ring.z() + to[1] - cz);
                     if (!CityRoads.drivable(level, cx + WAYS[out][0], cz + WAYS[out][1], street))
                         return null; // a ring with a piece missing
                 }

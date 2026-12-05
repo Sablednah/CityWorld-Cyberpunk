@@ -8,6 +8,44 @@ from PIL import Image
 MODID = "cityworld_cyberpunk"
 
 
+# 26.x: what each kiosk's villager sells, level by level (a villager offers two from a level's list as it reaches
+# it). On 1.21.x this table is Java (CyberVillagers.onTrades, through NeoForge's VillagerTradesEvent); from 26.1 a
+# trade is a file in the game's villager_trade registry, a level's list a tag, and the pick of two a trade_set.
+# (kind, item, count, emeralds, most uses, villager xp[, potion])
+S, B = "sell", "buy"
+M = "minecraft:"
+TRADES = {
+    "noodle_vendor": [
+        [(S, M + "mushroom_stew", 1, 1, 12, 2), (B, M + "wheat", 20, 1, 16, 2), (S, M + "bread", 4, 1, 16, 1)],
+        [(S, M + "beetroot_soup", 1, 1, 12, 5), (B, M + "carrot", 22, 1, 16, 10), (S, M + "dried_kelp", 8, 1, 12, 5)],
+        [(S, M + "rabbit_stew", 1, 2, 12, 10), (B, M + "egg", 16, 1, 12, 20)],
+        [(S, M + "cooked_chicken", 6, 1, 16, 15), (B, M + "brown_mushroom", 10, 1, 12, 30)],
+        [(S, M + "golden_carrot", 3, 3, 12, 30), (S, M + "cake", 1, 4, 6, 30)],
+    ],
+    "tea_seller": [
+        [(S, M + "honey_bottle", 1, 1, 12, 2), (B, M + "sugar", 16, 1, 16, 2), (S, M + "sweet_berries", 8, 1, 16, 1)],
+        [(S, M + "potion", 1, 2, 8, 5, M + "swiftness"), (B, M + "glass_bottle", 9, 1, 16, 10)],
+        [(S, M + "milk_bucket", 1, 2, 8, 10), (S, M + "glow_berries", 6, 1, 12, 10)],
+        [(S, M + "potion", 1, 3, 8, 15, M + "night_vision"), (B, M + "honeycomb", 6, 1, 12, 30)],
+        [(S, M + "potion", 1, 5, 6, 30, M + "regeneration"), (S, M + "honey_block", 1, 4, 8, 30)],
+    ],
+    "newsagent": [
+        [(B, M + "paper", 24, 1, 16, 2), (S, M + "paper", 6, 1, 16, 1), (S, M + "book", 1, 2, 12, 2)],
+        [(S, M + "writable_book", 1, 3, 8, 5), (B, M + "ink_sac", 5, 1, 12, 10), (S, M + "painting", 2, 2, 12, 5)],
+        [(S, M + "map", 1, 3, 12, 10), (S, M + "lantern", 1, 2, 12, 10)],
+        [(S, M + "clock", 1, 4, 8, 15), (S, M + "compass", 1, 4, 8, 15)],
+        [(S, M + "name_tag", 1, 12, 6, 30), (S, "neon_hanging_sign", 2, 3, 8, 30)],
+    ],
+    "parts_dealer": [
+        [(B, M + "copper_ingot", 6, 1, 16, 2), (S, M + "redstone", 4, 1, 16, 1), (B, M + "iron_nugget", 18, 1, 16, 2)],
+        [(S, M + "repeater", 2, 2, 12, 5), (S, "cable_spool", 1, 2, 12, 5)],
+        [(S, M + "comparator", 1, 3, 12, 10), (S, "crt_terminal", 1, 4, 8, 10), (S, "cyan_neon_sign", 2, 2, 12, 10)],
+        [(S, "searchlight", 1, 6, 6, 15), (S, "laptop", 1, 5, 6, 15), (B, M + "quartz", 12, 1, 12, 30)],
+        [(S, "holographic_plate", 1, 8, 6, 30), (S, "billboard", 2, 3, 8, 30)],
+    ],
+}
+
+
 def villagers(lang, write, assets, data):
     """The kiosks' four professions (CyberVillagers.java): their names, the tag that lets a villager take the job,
     and an outfit each: a cap and an apron in the kiosk's colour, laid over the villager as a profession's is
@@ -38,6 +76,31 @@ def villagers(lang, write, assets, data):
             out = os.path.join(assets, f"textures/entity/{folder}/profession")
             os.makedirs(out, exist_ok=True)
             img.save(os.path.join(out, name + ".png"))
+    for name, levels in TRADES.items():
+        for level, offers in enumerate(levels, 1):
+            ids = []
+            for offer in offers:
+                kind, item, count, emeralds, most, xp = offer[:6]
+                iid = item if ":" in item else f"{MODID}:{item}"
+                short = iid.split(":")[1] + ("_" + offer[6].split(":")[1] if len(offer) > 6 else "")
+                def stack(i, n):
+                    return {"id": i, "count": n} if n != 1 else {"id": i}
+                if kind == "sell":      # emeralds for goods; NeoForge's old listing gave these a price multiplier of 1
+                    trade = {"wants": stack("minecraft:emerald", emeralds), "gives": stack(iid, count),
+                             "max_uses": most, "xp": xp, "reputation_discount": 1.0}
+                    tid = f"emerald_{short}"
+                else:                   # goods for emeralds
+                    trade = {"wants": stack(iid, count), "gives": stack("minecraft:emerald", emeralds),
+                             "max_uses": most, "xp": xp, "reputation_discount": 0.05}
+                    tid = f"{short}_emerald"
+                if len(offer) > 6:
+                    trade["given_item_modifiers"] = [{"function": "minecraft:set_potion", "id": offer[6]}]
+                write(os.path.join(data, f"{MODID}/villager_trade/{name}/{level}/{tid}.json"), trade)
+                ids.append(f"{MODID}:{name}/{level}/{tid}")
+            write(os.path.join(data, f"{MODID}/tags/villager_trade/{name}/level_{level}.json"), {"values": ids})
+            write(os.path.join(data, f"{MODID}/trade_set/{name}/level_{level}.json"),
+                  {"amount": 2.0, "random_sequence": f"{MODID}:trade_set/{name}/level_{level}",
+                   "trades": f"#{MODID}:{name}/level_{level}"})
     write(os.path.join(data, "minecraft/tags/point_of_interest_type/acquirable_job_site.json"),
           {"replace": False, "values": [f"{MODID}:kiosk_{kind}" for _t, _c, kind in trades.values()]})
 

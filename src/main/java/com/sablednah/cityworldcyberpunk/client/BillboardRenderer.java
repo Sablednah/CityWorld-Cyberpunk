@@ -4,13 +4,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity;
 
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -53,9 +53,10 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         state.x0 = state.bottom = 0;
         state.x1 = state.top = 1;
         var level = panel.getLevel();
-        if (level == null || !state.blockState.hasProperty(HorizontalDirectionalBlock.FACING))
+        var blockState = panel.getBlockState(); // 26.x: the render state's own copy is private
+        if (level == null || !blockState.hasProperty(HorizontalDirectionalBlock.FACING))
             return;
-        state.facing = state.blockState.getValue(HorizontalDirectionalBlock.FACING);
+        state.facing = blockState.getValue(HorizontalDirectionalBlock.FACING);
         int[] g = panel.group();
         int left = g[0], down = g[1], wide = g[2], high = g[3];
         BlockPos origin = panel.getBlockPos().relative(state.facing.getClockWise(), left).below(down);
@@ -183,7 +184,7 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
                 for (int pass = 0; pass < 2; pass++) // both ways round: whichever the pipeline keeps
                     for (int k = 0; k < 4; k++) {
                         float[] q = v[pass == 0 ? k : 3 - k];
-                        vc.addVertex(p, q[0], q[1], z).setColor(r, g, b, 255).setUv(q[2], q[3]).setLight(LightTexture.FULL_BRIGHT);
+                        vc.addVertex(p, q[0], q[1], z).setColor(r, g, b, 255).setUv(q[2], q[3]).setLight(LightCoordsUtil.FULL_BRIGHT);
                     }
             }
         });

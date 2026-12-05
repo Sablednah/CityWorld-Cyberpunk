@@ -4,8 +4,9 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
-import net.minecraft.client.renderer.blockentity.SignRenderer;
-import net.minecraft.client.renderer.blockentity.state.SignRenderState;
+import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
+import net.minecraft.client.renderer.blockentity.state.HangingSignRenderState;
+import net.minecraft.client.renderer.blockentity.state.StandingSignRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -16,13 +17,13 @@ public final class NeonSignRenderers {
     private NeonSignRenderers() {
     }
 
-    public static class Standing extends SignRenderer {
+    public static class Standing extends StandingSignRenderer { // 26.x: SignRenderer's new name, with a state of its own
         public Standing(BlockEntityRendererProvider.Context context) {
             super(context);
         }
 
         @Override
-        public void extractRenderState(SignBlockEntity sign, SignRenderState state, float partialTick, Vec3 camera,
+        public void extractRenderState(SignBlockEntity sign, StandingSignRenderState state, float partialTick, Vec3 camera,
                 ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
             super.extractRenderState(sign, state, partialTick, camera, crumbling);
             state.frontText = NeonFont.styled(state.frontText);
@@ -36,7 +37,7 @@ public final class NeonSignRenderers {
         }
 
         @Override
-        public void extractRenderState(SignBlockEntity sign, SignRenderState state, float partialTick, Vec3 camera,
+        public void extractRenderState(SignBlockEntity sign, HangingSignRenderState state, float partialTick, Vec3 camera,
                 ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
             super.extractRenderState(sign, state, partialTick, camera, crumbling);
             state.frontText = NeonFont.styled(state.frontText);

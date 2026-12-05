@@ -1,0 +1,18 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "gives": {
+    "id": "minecraft:potion"
+  },
+  "max_uses": 8,
+  "xp": 5,
+  "reputation_discount": 1.0,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:set_potion",
+      "id": "minecraft:swiftness"
+    }
+  ]
+}

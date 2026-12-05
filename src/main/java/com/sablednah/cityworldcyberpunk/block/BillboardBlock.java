@@ -99,8 +99,8 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
             if (level.getBlockEntity(origin) instanceof BillboardBlockEntity first) {
                 String line = address.strip();
                 first.setVideo(line.length() > 512 ? "" : line);
-                player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                        line.isEmpty() ? "This screen plays no video" : "This screen plays " + line), true);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(
+                        line.isEmpty() ? "This screen plays no video" : "This screen plays " + line));
             }
         }
         return InteractionResult.SUCCESS;

@@ -17,7 +17,9 @@ import net.minecraft.world.entity.ai.behavior.AcquirePoi;
 @Mixin(AcquirePoi.class)
 public abstract class AcquirePoiMixin {
 
-    @ModifyConstant(method = "lambda$create$8", constant = @Constant(longValue = 20L), require = 0)
+    // 26.x: the compiler numbers this game's lambdas the other way: the trigger is lambda$create$3 on 26.1 (read from
+    // the game's bytecode: the one static lambda in AcquirePoi that loads the long 20), lambda$create$8 on 1.21.11
+    @ModifyConstant(method = "lambda$create$3", constant = @Constant(longValue = 20L), require = 0)
     private static long cityworldCyberpunk$crowdPace(long ticks) {
         return ticks * Crowds.pace();
     }

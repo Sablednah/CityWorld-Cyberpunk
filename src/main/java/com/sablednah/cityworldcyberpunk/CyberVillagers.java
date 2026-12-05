@@ -1,15 +1,15 @@
 package com.sablednah.cityworldcyberpunk;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableSet;
 import com.sablednah.cityworldcyberpunk.block.KioskBlock;
 
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -18,15 +18,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.entity.npc.villager.VillagerTrades.ItemListing;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.neoforged.neoforge.common.BasicItemListing;
-import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
@@ -71,89 +64,19 @@ public final class CyberVillagers {
             PROFESSIONS.register(name, () -> new VillagerProfession(
                     Component.translatable("entity." + CyberpunkMod.MODID + ".villager." + name),
                     holder -> holder.is(site), holder -> holder.is(site), ImmutableSet.of(), ImmutableSet.of(),
-                    sound));
+                    sound, trades(name)));
         }
     }
 
-    private static ItemStack of(String id, int count) {
-        Identifier key = id.contains(":") ? Identifier.parse(id) : Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, id);
-        Item item = BuiltInRegistries.ITEM.getOptional(key).orElse(Items.AIR);
-        return new ItemStack(item, count);
-    }
-
-    private static void sell(List<ItemListing> to, int emeralds, ItemStack what, int most, int xp) {
-        if (!what.isEmpty())
-            to.add(new BasicItemListing(emeralds, what, most, xp));
-    }
-
-    private static void buy(List<ItemListing> to, ItemStack what, int emeralds, int most, int xp) {
-        if (!what.isEmpty())
-            to.add(new BasicItemListing(what, new ItemStack(Items.EMERALD, emeralds), most, xp, 0.05F));
-    }
-
-    /** What each sells, level by level (a villager offers two from a level's list as it reaches it). */
-    public static void onTrades(VillagerTradesEvent event) {
-        if (!event.getType().identifier().getNamespace().equals(CyberpunkMod.MODID))
-            return;
-        var t = event.getTrades();
-        List<ItemListing> one = t.get(1), two = t.get(2), three = t.get(3), four = t.get(4), five = t.get(5);
-        switch (event.getType().identifier().getPath()) {
-        case "noodle_vendor" -> {
-            sell(one, 1, new ItemStack(Items.MUSHROOM_STEW), 12, 2);
-            buy(one, new ItemStack(Items.WHEAT, 20), 1, 16, 2);
-            sell(one, 1, new ItemStack(Items.BREAD, 4), 16, 1);
-            sell(two, 1, new ItemStack(Items.BEETROOT_SOUP), 12, 5);
-            buy(two, new ItemStack(Items.CARROT, 22), 1, 16, 10);
-            sell(two, 1, new ItemStack(Items.DRIED_KELP, 8), 12, 5);
-            sell(three, 2, new ItemStack(Items.RABBIT_STEW), 12, 10);
-            buy(three, new ItemStack(Items.EGG, 16), 1, 12, 20);
-            sell(four, 1, new ItemStack(Items.COOKED_CHICKEN, 6), 16, 15);
-            buy(four, new ItemStack(Items.BROWN_MUSHROOM, 10), 1, 12, 30);
-            sell(five, 3, new ItemStack(Items.GOLDEN_CARROT, 3), 12, 30);
-            sell(five, 4, new ItemStack(Items.CAKE), 6, 30);
-        }
-        case "tea_seller" -> {
-            sell(one, 1, new ItemStack(Items.HONEY_BOTTLE), 12, 2);
-            buy(one, new ItemStack(Items.SUGAR, 16), 1, 16, 2);
-            sell(one, 1, new ItemStack(Items.SWEET_BERRIES, 8), 16, 1);
-            sell(two, 2, PotionContents.createItemStack(Items.POTION, Potions.SWIFTNESS), 8, 5);
-            buy(two, new ItemStack(Items.GLASS_BOTTLE, 9), 1, 16, 10);
-            sell(three, 2, new ItemStack(Items.MILK_BUCKET), 8, 10);
-            sell(three, 1, new ItemStack(Items.GLOW_BERRIES, 6), 12, 10);
-            sell(four, 3, PotionContents.createItemStack(Items.POTION, Potions.NIGHT_VISION), 8, 15);
-            buy(four, new ItemStack(Items.HONEYCOMB, 6), 1, 12, 30);
-            sell(five, 5, PotionContents.createItemStack(Items.POTION, Potions.REGENERATION), 6, 30);
-            sell(five, 4, new ItemStack(Items.HONEY_BLOCK), 8, 30);
-        }
-        case "newsagent" -> {
-            buy(one, new ItemStack(Items.PAPER, 24), 1, 16, 2);
-            sell(one, 1, new ItemStack(Items.PAPER, 6), 16, 1);
-            sell(one, 2, new ItemStack(Items.BOOK), 12, 2);
-            sell(two, 3, new ItemStack(Items.WRITABLE_BOOK), 8, 5);
-            buy(two, new ItemStack(Items.INK_SAC, 5), 1, 12, 10);
-            sell(two, 2, new ItemStack(Items.PAINTING, 2), 12, 5);
-            sell(three, 3, new ItemStack(Items.MAP), 12, 10);
-            sell(three, 2, new ItemStack(Items.LANTERN), 12, 10);
-            sell(four, 4, new ItemStack(Items.CLOCK), 8, 15);
-            sell(four, 4, new ItemStack(Items.COMPASS), 8, 15);
-            sell(five, 12, new ItemStack(Items.NAME_TAG), 6, 30);
-            sell(five, 3, of("neon_hanging_sign", 2), 8, 30);
-        }
-        default -> { // the parts dealer
-            buy(one, new ItemStack(Items.COPPER_INGOT, 6), 1, 16, 2);
-            sell(one, 1, new ItemStack(Items.REDSTONE, 4), 16, 1);
-            buy(one, new ItemStack(Items.IRON_NUGGET, 18), 1, 16, 2);
-            sell(two, 2, new ItemStack(Items.REPEATER, 2), 12, 5);
-            sell(two, 2, of("cable_spool", 1), 12, 5);
-            sell(three, 3, new ItemStack(Items.COMPARATOR), 12, 10);
-            sell(three, 4, of("crt_terminal", 1), 8, 10);
-            sell(three, 2, of("cyan_neon_sign", 2), 12, 10);
-            sell(four, 6, of("searchlight", 1), 6, 15);
-            sell(four, 5, of("laptop", 1), 6, 15);
-            buy(four, new ItemStack(Items.QUARTZ, 12), 1, 12, 30);
-            sell(five, 8, of("holographic_plate", 1), 6, 30);
-            sell(five, 3, of("billboard", 2), 8, 30);
-        }
-        }
+    // 26.x: what each sells is data now (the game's villager_trade and trade_set registries; NeoForge's
+    // VillagerTradesEvent is gone). The same table, level by level, is written by scripts/creatures.py to
+    // data/cityworld_cyberpunk/villager_trade, tags/villager_trade and trade_set; a villager still offers two
+    // from a level's list as it reaches it.
+    private static Int2ObjectMap<ResourceKey<TradeSet>> trades(String name) {
+        Int2ObjectMap<ResourceKey<TradeSet>> sets = new Int2ObjectOpenHashMap<>();
+        for (int level = 1; level <= 5; level++)
+            sets.put(level, ResourceKey.create(Registries.TRADE_SET,
+                    Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, name + "/level_" + level)));
+        return sets;
     }
 }

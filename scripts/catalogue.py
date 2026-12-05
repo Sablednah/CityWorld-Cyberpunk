@@ -310,6 +310,10 @@ def game():
     more; the game's own are what is checked against); None where the jar is not there."""
     jars = glob.glob(os.path.join(ROOT, "build/moddev/artifacts/*-client-extra*.jar"))
     if not jars:
+        # 26.x: the build keeps the game whole, code and files in one jar (minecraft-patched-<version>.jar)
+        jars = sorted(j for j in glob.glob(os.path.join(ROOT, "build/moddev/artifacts/minecraft-patched-*.jar"))
+                      if not j.endswith(("-merged.jar", "-sources.jar")))
+    if not jars:
         return None
     items, tags, recipes = set(), {}, {}
     with zipfile.ZipFile(jars[0]) as z:

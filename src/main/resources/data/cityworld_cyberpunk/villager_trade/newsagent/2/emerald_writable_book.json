@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 3
+  },
+  "gives": {
+    "id": "minecraft:writable_book"
+  },
+  "max_uses": 8,
+  "xp": 5,
+  "reputation_discount": 1.0
+}

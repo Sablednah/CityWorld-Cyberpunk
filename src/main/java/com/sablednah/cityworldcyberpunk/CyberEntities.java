@@ -85,7 +85,7 @@ public final class CyberEntities {
         // statues lol. Holograms are unhurtable but still die to kill commands")
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) -> {
-                    if (event.getEntity().getTags().contains(STATUE_TAG) && onPlinth(event.getEntity()))
+                    if (event.getEntity().entityTags().contains(STATUE_TAG) && onPlinth(event.getEntity()))
                         event.setCanceled(true);
                 });
         TYPES.register(modEventBus);

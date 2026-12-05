@@ -2,11 +2,13 @@ package com.sablednah.cityworldcyberpunk.block;
 
 import com.sablednah.cityworldcyberpunk.HoloBlocks;
 
-import net.minecraft.core.HolderLookup;
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -18,8 +20,13 @@ import net.minecraft.world.level.Level;
  */
 public class HologramRecipe extends CustomRecipe {
 
-    public HologramRecipe(CraftingBookCategory category) {
-        super(category);
+    // 26.x: a special recipe has no book category of its own any more (CustomRecipe answers MISC), and its
+    // serializer is a pair of codecs: this recipe has no fields, so both are the one instance.
+    public static final HologramRecipe INSTANCE = new HologramRecipe();
+    public static final MapCodec<HologramRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, HologramRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
+
+    private HologramRecipe() {
     }
 
     /** The slot holding the block to copy, or -1 unless the grid is exactly one plate and one block. */
@@ -45,7 +52,7 @@ public class HologramRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput input) {
         int slot = blockSlot(input);
         if (slot < 0)
             return ItemStack.EMPTY;

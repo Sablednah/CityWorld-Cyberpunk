@@ -189,8 +189,11 @@ public class HoverCarEntity extends Mob {
         // the same five dyes repaint the item on a crafting grid). A dye that is no paint, or the paint it wears
         // already, is not used up, and the click gets in as any other does.
         ItemStack held = player.getItemInHand(hand);
-        if (held.getItem() instanceof net.minecraft.world.item.DyeItem dye) {
-            int paint = PAINTS.indexOf(dye.getDyeColor().getName());
+        // 26.x: a dye's colour is a component of the stack (DataComponents.DYE), no longer a field of DyeItem
+        net.minecraft.world.item.DyeColor dye = held.getItem() instanceof net.minecraft.world.item.DyeItem
+                ? held.get(net.minecraft.core.component.DataComponents.DYE) : null;
+        if (dye != null) {
+            int paint = PAINTS.indexOf(dye.getName());
             if (paint >= 0 && paint != paint()) {
                 if (!level().isClientSide()) {
                     setPaint(paint);

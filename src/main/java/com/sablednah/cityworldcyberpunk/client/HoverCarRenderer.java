@@ -54,7 +54,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector,
-            net.minecraft.client.renderer.state.CameraRenderState camera) {
+            net.minecraft.client.renderer.state.level.CameraRenderState camera) {
         model = bodies[state.mirrored ? 1 : 0][state.design];
         super.submit(state, pose, collector, camera);
     }

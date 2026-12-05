@@ -8,7 +8,7 @@ import org.watermedia.api.player.MRL;
 import org.watermedia.api.player.MediaPlayer;
 import org.watermedia.api.player.PlayerAPI;
 
-import com.mojang.blaze3d.opengl.GlDevice;
+import com.mojang.blaze3d.opengl.GlTexture;
 import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
@@ -19,7 +19,6 @@ import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.blaze3d.validation.ValidationGpuDevice;
 
 /**
  * The one class that names WATERMeDIA (3.x: org.watermedia.api.player). Loaded only when that mod is installed
@@ -69,16 +68,16 @@ final class WaterMediaVideo {
             if (name <= 0 || w <= 0 || h <= 0)
                 return false;
             if (name != adopted || w != width || h != height) {
+                // 26.x: NeoForge's GlDevice.createExternalTexture is gone and the OpenGL device is no longer a public
+                // class, so the wrapping is done here (External, below); only ever on the OpenGL backend.
                 GpuDevice device = RenderSystem.getDevice();
-                if (device instanceof ValidationGpuDevice validation)
-                    device = validation.getRealDevice();
-                if (!(device instanceof GlDevice gl))
+                if (!"OpenGL".equals(device.getBackendName()))
                     return false;
                 if (textureView != null)
                     textureView.close();
-                texture = gl.createExternalTexture(GpuTexture.USAGE_TEXTURE_BINDING, "billboard video " + name,
-                        TextureFormat.RGBA8, w, h, 1, 1, name);
-                textureView = gl.createTextureView(texture);
+                texture = new External(GpuTexture.USAGE_TEXTURE_BINDING, "billboard video " + name,
+                        TextureFormat.RGBA8, w, h, name);
+                textureView = device.createTextureView(texture);
                 adopted = name;
                 width = w;
                 height = h;
@@ -93,6 +92,29 @@ final class WaterMediaVideo {
             textureView = null;
             texture = null;
             adopted = 0;
+        }
+    }
+
+    /**
+     * 26.x: an OpenGL texture that is somebody else's (WATERMeDIA's), for Minecraft's renderer to bind. Closing it,
+     * or the last view of it, never deletes the name: what NeoForge's external texture was on 1.21.x.
+     */
+    private static final class External extends GlTexture {
+        External(int usage, String label, TextureFormat format, int width, int height, int name) {
+            super(usage, label, format, width, height, 1, 1, name);
+        }
+
+        @Override
+        public void close() {
+            closed = true;
+        }
+
+        @Override
+        public void addViews() {
+        }
+
+        @Override
+        public void removeViews() {
         }
     }
 

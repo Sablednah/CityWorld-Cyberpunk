@@ -11,7 +11,6 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -52,7 +51,7 @@ public final class HoloBlocks {
             () -> new BlockEntityType<>(HologramBlockEntity::new, HOLOGRAM.get()));
 
     public static final Supplier<RecipeSerializer<HologramRecipe>> RECIPE = RECIPES.register("hologram",
-            () -> new CustomRecipe.Serializer<>(HologramRecipe::new));
+            () -> new RecipeSerializer<>(HologramRecipe.MAP_CODEC, HologramRecipe.STREAM_CODEC));
 
     /** Where a cable spool's cable started: the first bracket it was used on (block/CableSpoolItem). */
     public static final Supplier<DataComponentType<net.minecraft.core.BlockPos>> CABLE_START = COMPONENTS

@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.144'
     id 'idea'
 }
 
@@ -39,8 +39,8 @@ base {
     archivesName = mod_id
 }
 
-// Minecraft 26.x ships Java 25 to players.
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Minecraft 26.x ships Java 25 to players, and is built with it.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version

@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -54,7 +54,7 @@ public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlock
         // Light added to a bright sky is a white wedge: by day the beam is let down to a pale one
         state.show = 1F;
         if (light.getLevel() != null) {
-            float sun = Mth.cos((light.getLevel().getDayTime() % 24000L / 24000F - 0.25F) * Mth.TWO_PI); // 1 at noon
+            float sun = Mth.cos((Math.floorMod(light.getLevel().getOverworldClockTime(), 24000L) / 24000F - 0.25F) * Mth.TWO_PI); // 1 at noon
             state.show = 1F - 0.6F * Mth.clamp(sun * 2F + 0.5F, 0F, 1F);
         }
         if (light.getLevel() == null || ClientOptions.steady()) {

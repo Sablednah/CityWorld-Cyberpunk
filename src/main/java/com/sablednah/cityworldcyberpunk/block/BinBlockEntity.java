@@ -138,7 +138,7 @@ public class BinBlockEntity extends RandomizableContainerBlockEntity {
 
     private void sound(SoundEvent sound) {
         level.playSound(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.8, worldPosition.getZ() + 0.5, sound,
-                SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + (big() ? 0.75F : 1.0F));
+                SoundSource.BLOCKS, 0.5F, level.getRandom().nextFloat() * 0.1F + (big() ? 0.75F : 1.0F));
     }
 
     /** For the block's use: a can or dumpster opens its menu. */

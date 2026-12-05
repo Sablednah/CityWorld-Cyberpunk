@@ -72,7 +72,7 @@ public final class CityRoads {
         synchronized (KNOWN) {
             known = KNOWN.computeIfAbsent(level, l -> new ConcurrentHashMap<>());
         }
-        long key = ChunkPos.asLong(cx, cz);
+        long key = ChunkPos.pack(cx, cz);
         Kind kind = known.get(key);
         if (kind != null)
             return kind;

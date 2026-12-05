@@ -16,7 +16,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.BuiltInPackSource;
 import net.minecraft.server.packs.repository.KnownPack;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -102,8 +101,8 @@ public class CyberpunkClient {
             Pack pack = Pack.readMetaAndCreate(
                     new PackLocationInfo(id, Component.literal("CityWorld: Cyberpunk steady lights"), PackSource.BUILT_IN,
                             Optional.of(new KnownPack("neoforge", id, info.getVersion().toString()))),
-                    BuiltInPackSource.fromName(location -> new JarContentsPackResources(location,
-                            info.getOwningFile().getFile().getContents(), "resourcepacks/steady_lights")),
+                    new JarContentsPackResources.JarContentsResourcesSupplier(
+                            info.getOwningFile().getFile().getContents(), "resourcepacks/steady_lights"),
                     PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Pack.Position.TOP, true));
             if (pack == null) {
                 CyberpunkMod.LOGGER.warn("The steady-lights resource pack is missing from the jar");

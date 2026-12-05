@@ -66,6 +66,6 @@ public class CableSpoolItem extends Item {
 
     private static void say(Player player, String what) {
         if (player != null)
-            player.displayClientMessage(Component.translatable("item.cityworld_cyberpunk.cable_spool." + what), true);
+            player.sendOverlayMessage(Component.translatable("item.cityworld_cyberpunk.cable_spool." + what));
     }
 }
