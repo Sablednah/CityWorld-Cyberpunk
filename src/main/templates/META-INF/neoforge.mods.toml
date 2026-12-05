@@ -11,12 +11,11 @@ displayName="${mod_name}"
 # The owner's two marks (art/logo, 2026-12-03). Three keys, because the mod list changed shape in 26.2:
 #   iconFile   - the small square beside the name in the list (26.2+): the badge, at 256.
 #   bannerFile - the wide image in the info panel (26.2+): the wordmark, cut to its edge at 800 wide.
-#   logoFile   - what 1.21.x and 26.1 show in the info panel: the wordmark. REMOVE it on a 26.2+ line: NeoForge
-#                there stops at a warning screen for it (CityWorld's 26.2 and 26.3 templates have dropped it).
+#   logoFile   - what 1.21.x and 26.1 show in the info panel: the wordmark. NOT on this line: 26.2+ NeoForge
+#                stops at a "Warning while loading mods" screen when it is present.
 # Older loaders ignore the keys they do not know.
 iconFile="cityworld_cyberpunk_icon.png"
 bannerFile="cityworld_cyberpunk.png"
-logoFile="cityworld_cyberpunk.png"
 logoBlur=false
 iconBlur=false
 authors="${mod_authors}"

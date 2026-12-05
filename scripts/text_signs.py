@@ -1,9 +1,10 @@
 """The neon text signs: their textures, the neon font, block and item models, loot, tags and names.
 Called from gen_blocks.py (one run writes everything); the Java is hand-written in sign/ and client/.
 
-A sign here is vanilla's sign on a "wood" of its own (WoodType cityworld_cyberpunk:neon), so its pictures sit where
-the sign renderers look for a wood's: textures/entity/signs/neon.png and textures/entity/signs/hanging/neon.png, each
-laid out as the vanilla model's boxes unwrap (64 x 32), and textures/gui/hanging_signs/neon.png for the editor.
+A sign here is vanilla's sign on a "wood" of its own (WoodType cityworld_cyberpunk:neon). From 26.2 a sign's board is
+a block model on the game's sign templates, so its pictures are block textures (textures/block/neon_sign.png and
+neon_hanging_sign.png, 32 x 32, laid out as the templates read them), with textures/gui/signs/neon.png and
+textures/gui/hanging_signs/neon.png for the editor, which looks them up by the wood's name.
 The font is a bitmap of tube letters drawn from strokes below: one stroke weight, round ends, like bent glass.
 """
 import json
@@ -64,35 +65,54 @@ def pole(img, x0, y0, x1, y1):
             img.putpixel((x, y), POLE_LIT if (x - x0) % 2 == 0 else POLE)
 
 
+# 26.2: a sign's board is a block model (minecraft:block/template_sign_rot_0 and its kin) wearing one 32 x 32
+# picture from the block atlas, where 1.21.x and 26.1 had an entity model and a 64 x 32 sheet. The two pictures
+# below are laid out as those templates' faces read them (their "uv", doubled to pixels).
 def sign_texture():
-    """The standing/wall sign model: board box 24x12x2 at UV (0,0), stick 2x14x2 at UV (0,14)."""
-    img = Image.new("RGBA", (64, 32), CLEAR)
-    metal(img, 2, 0, 50, 2)       # top and bottom of the board
-    metal(img, 0, 2, 2, 14)       # its ends
-    metal(img, 26, 2, 28, 14)
-    face(img, 2, 2, 26, 14)       # front
-    face(img, 28, 2, 52, 14)      # back
-    pole(img, 2, 14, 6, 16)       # stick top/bottom
-    pole(img, 0, 16, 8, 30)       # stick sides
+    """The standing and wall sign: the board's top (0,0), front (0,2), end (24,2), back (0,16), other end (24,16)
+    and underside (0,28); the post's four sides at (28,0) (30,0) (28,16) (30,16) and its foot at (28,30)."""
+    img = Image.new("RGBA", (32, 32), CLEAR)
+    metal(img, 0, 0, 24, 2)       # top of the board
+    face(img, 0, 2, 24, 14)       # front
+    metal(img, 24, 2, 26, 14)     # an end
+    face(img, 0, 16, 24, 28)      # back
+    metal(img, 24, 16, 26, 28)    # the other end
+    metal(img, 0, 28, 24, 30)     # underside
+    pole(img, 28, 0, 32, 14)      # the post: two sides
+    pole(img, 28, 16, 32, 30)     # ...and the other two
+    pole(img, 28, 30, 30, 32)     # its foot
     return img
 
 
 def hanging_texture():
-    """The hanging sign model: bar 16x2x4 at UV (0,0), chains at (0,6) (6,6) and (14,6), board 14x10x2 at (0,12)."""
-    img = Image.new("RGBA", (64, 32), CLEAR)
-    metal(img, 4, 0, 36, 4)       # the bar: top, bottom
-    metal(img, 0, 4, 40, 6)       # and its sides
-    for x0 in (0, 6):             # the two straight hangers: a thin cable
-        for y in range(6, 12):
-            img.putpixel((x0 + 1, y), CABLE_LIT if y % 2 == 0 else CABLE)
+    """The hanging sign: the board's top (2,14), end (0,16), front (2,16), end (16,16), back (18,16) and underside
+    (2,26); the straight hangers at (22,7) and (28,8); the V of a sign hung under a narrow block at (20,0); the
+    wall form's bar: top (0,0), front (0,4), end (16,4), back (0,7), end (16,7), underside (0,9)."""
+    img = Image.new("RGBA", (32, 32), CLEAR)
+    metal(img, 0, 0, 16, 4)       # the bar: top
+    metal(img, 0, 4, 20, 6)       # its front and an end
+    metal(img, 0, 7, 20, 9)       # its back and the other end
+    metal(img, 0, 9, 16, 13)      # its underside
+    for x, y0, y1 in ((23, 7, 13), (29, 8, 12)):  # the straight hangers: a thin cable
+        for y in range(y0, y1):
+            img.putpixel((x, y), CABLE_LIT if y % 2 == 0 else CABLE)
     for i in range(6):            # the V hangers, from the board's corners to the bar's middle
-        img.putpixel((14 + i, 11 - i), CABLE_LIT if i % 2 == 0 else CABLE)
-        img.putpixel((25 - i, 11 - i), CABLE_LIT if i % 2 == 0 else CABLE)
-    metal(img, 2, 12, 30, 14)     # board top, bottom
-    metal(img, 0, 14, 2, 24)      # its ends
-    metal(img, 16, 14, 18, 24)
-    face(img, 2, 14, 16, 24)      # front
-    face(img, 18, 14, 32, 24)     # back
+        img.putpixel((20 + i, 5 - i), CABLE_LIT if i % 2 == 0 else CABLE)
+        img.putpixel((31 - i, 5 - i), CABLE_LIT if i % 2 == 0 else CABLE)
+    metal(img, 2, 14, 16, 16)     # board top
+    metal(img, 2, 26, 16, 28)     # ...and underside
+    metal(img, 0, 16, 2, 26)      # its ends
+    metal(img, 16, 16, 18, 26)
+    face(img, 2, 16, 16, 26)      # front
+    face(img, 18, 16, 32, 26)     # back
+    return img
+
+
+def sign_gui():
+    """The standing sign in its editor (26.2: textures/gui/signs/<wood>.png, 24 x 26: the board over its post)."""
+    img = Image.new("RGBA", (24, 26), CLEAR)
+    face(img, 0, 0, 24, 12)
+    pole(img, 11, 12, 13, 26)
     return img
 
 
@@ -259,9 +279,42 @@ def font():
     return sheet, lines
 
 
+def turned(model, y):
+    out = {"model": f"{MODID}:block/{model}"}
+    if y:
+        out["y"] = y
+    return out
+
+
+def sign_states(bid):
+    """26.2: a sign's blockstate file, as the game writes its own. A standing or hanging sign's sixteen turns are
+    four models (0, 22.5, 45 and 67.5 degrees) each turned by quarters; a wall form is one model turned to its wall."""
+    walls = {"south": 0, "west": 90, "north": 180, "east": 270}
+    if bid == "neon_wall_sign" or bid == "neon_wall_hanging_sign":
+        return {f"facing={f}": turned(bid, y) for f, y in walls.items()}
+    if bid == "neon_sign":
+        return {f"rotation={r}": turned(f"neon_sign_rot_{r % 4}", 90 * (r // 4)) for r in range(16)}
+    return {f"attached={str(a).lower()},rotation={r}":
+            turned(f"neon_hanging_sign{'_attached' if a else ''}_rot_{r % 4}", 90 * (r // 4))
+            for a in (False, True) for r in range(16)}
+
+
+def sign_models(item):
+    """The models of a sign item's two blocks, each with the game's template it is made on."""
+    if item == "neon_sign":
+        out = {f"neon_sign_rot_{n}": f"template_sign_rot_{n}" for n in range(4)}
+        out["neon_wall_sign"] = "template_wall_sign"
+        return out
+    out = {f"neon_hanging_sign_rot_{n}": f"template_hanging_sign_rot_{n}" for n in range(4)}
+    out.update({f"neon_hanging_sign_attached_rot_{n}": f"template_attached_hanging_sign_rot_{n}" for n in range(4)})
+    out["neon_wall_hanging_sign"] = "template_wall_hanging_sign"
+    return out
+
+
 def text_signs(lang, write, assets, data):
     tex = os.path.join(assets, "textures")
-    for path, img in (("entity/signs/neon.png", sign_texture()), ("entity/signs/hanging/neon.png", hanging_texture()),
+    for path, img in (("block/neon_sign.png", sign_texture()), ("block/neon_hanging_sign.png", hanging_texture()),
+                      ("gui/signs/neon.png", sign_gui()),
                       ("gui/hanging_signs/neon.png", hanging_gui()), ("item/neon_sign.png", sign_icon()),
                       ("item/neon_hanging_sign.png", hanging_icon())):
         os.makedirs(os.path.dirname(os.path.join(tex, path)), exist_ok=True)
@@ -277,7 +330,7 @@ def text_signs(lang, write, assets, data):
               "neon_hanging_sign": ("Neon Hanging Sign", "neon_hanging_sign"),
               "neon_wall_hanging_sign": ("Neon Wall Hanging Sign", "neon_hanging_sign")}
     for bid, (name, item) in blocks.items():
-        write(os.path.join(assets, "blockstates", bid + ".json"), {"variants": {"": {"model": f"{MODID}:block/{item}"}}})
+        write(os.path.join(assets, "blockstates", bid + ".json"), {"variants": sign_states(bid)})
         write(os.path.join(data, MODID, "loot_table/blocks", bid + ".json"), {
             "type": "minecraft:block",
             "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MODID}:{item}"}],
@@ -285,8 +338,10 @@ def text_signs(lang, write, assets, data):
         })
         lang[f"block.{MODID}.{bid}"] = name
     for item in ("neon_sign", "neon_hanging_sign"):
-        write(os.path.join(assets, "models/block", item + ".json"),
-              {"textures": {"particle": f"{MODID}:block/dark_metal_panel"}})
+        for model, parent in sign_models(item).items():
+            write(os.path.join(assets, "models/block", model + ".json"),
+                  {"parent": f"minecraft:block/{parent}",
+                   "textures": {"all": f"{MODID}:block/{item}", "particle": f"{MODID}:block/dark_metal_panel"}})
         write(os.path.join(assets, "models/item", item + ".json"),
               {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:item/{item}"}})
         write(os.path.join(assets, "items", item + ".json"),

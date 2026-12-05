@@ -8,12 +8,13 @@ import org.watermedia.api.player.MRL;
 import org.watermedia.api.player.MediaPlayer;
 import org.watermedia.api.player.PlayerAPI;
 
+import com.mojang.blaze3d.GpuFormat;
+import com.mojang.blaze3d.opengl.FrameBufferCache;
 import com.mojang.blaze3d.opengl.GlTexture;
 import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.TextureFormat;
 import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 
 import net.minecraft.client.Minecraft;
@@ -71,12 +72,12 @@ final class WaterMediaVideo {
                 // 26.x: NeoForge's GlDevice.createExternalTexture is gone and the OpenGL device is no longer a public
                 // class, so the wrapping is done here (External, below); only ever on the OpenGL backend.
                 GpuDevice device = RenderSystem.getDevice();
-                if (!"OpenGL".equals(device.getBackendName()))
+                if (!"OpenGL".equals(device.getDeviceInfo().backendName()))
                     return false;
                 if (textureView != null)
                     textureView.close();
                 texture = new External(GpuTexture.USAGE_TEXTURE_BINDING, "billboard video " + name,
-                        TextureFormat.RGBA8, w, h, name);
+                        GpuFormat.RGBA8_UNORM, w, h, name);
                 textureView = device.createTextureView(texture);
                 adopted = name;
                 width = w;
@@ -100,8 +101,9 @@ final class WaterMediaVideo {
      * or the last view of it, never deletes the name: what NeoForge's external texture was on 1.21.x.
      */
     private static final class External extends GlTexture {
-        External(int usage, String label, TextureFormat format, int width, int height, int name) {
-            super(usage, label, format, width, height, 1, 1, name);
+        External(int usage, String label, GpuFormat format, int width, int height, int name) {
+            // never drawn into, so the frame buffer cache it must be given is one of its own and stays empty
+            super(usage, label, format, width, height, 1, 1, name, new FrameBufferCache());
         }
 
         @Override

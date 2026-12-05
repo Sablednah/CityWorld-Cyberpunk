@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "cityworld_cyberpunk:block/neon_hanging_sign",
+    "particle": "cityworld_cyberpunk:block/dark_metal_panel"
+  }
+}

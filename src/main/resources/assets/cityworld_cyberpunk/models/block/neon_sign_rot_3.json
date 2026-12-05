@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_3",
+  "textures": {
+    "all": "cityworld_cyberpunk:block/neon_sign",
+    "particle": "cityworld_cyberpunk:block/dark_metal_panel"
+  }
+}

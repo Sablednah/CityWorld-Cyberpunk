@@ -94,7 +94,8 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         attributes.add(scale);
         tag.put("attributes", attributes);
         float yaw = 90F * Math.floorMod(h >>> 40, 4);
-        Entity made = EntityType.loadEntityRecursive(tag, server, EntitySpawnReason.TRIGGERED, EntityProcessor.NOP);
+        Entity made = EntityType.loadEntityRecursive(tag, server,
+                new net.minecraft.world.entity.EntitySpawnRequest(EntitySpawnReason.TRIGGERED, false), EntityProcessor.NOP);
         if (made == null)
             return;
         made.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, yaw, 0);

@@ -39,7 +39,7 @@ public final class NeonSigns {
     private NeonSigns() {
     }
 
-    /** The "wood" of the signs: its name picks the textures (entity/signs/neon, entity/signs/hanging/neon). */
+    /** The "wood" of the signs: its name picks the editor's pictures (gui/signs/neon, gui/hanging_signs/neon); 26.2+: the boards are block models. */
     public static final WoodType NEON = WoodType.register(new WoodType(CyberpunkMod.MODID + ":neon", BlockSetType.IRON,
             SoundType.METAL, SoundType.CHAIN, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN));
 

@@ -83,7 +83,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             state.wires[i * 6] = dx;
             state.wires[i * 6 + 1] = dy;
             state.wires[i * 6 + 2] = dz;
-            state.wires[i * 6 + 3] = level == null ? state.lightCoords : LevelRenderer.getLightCoords(level, farPos);
+            state.wires[i * 6 + 3] = level == null ? state.lightCoords : net.minecraft.util.LightCoordsUtil.getLightCoords(level, farPos);
             state.wires[i * 6 + 4] = bracket ? 1 : 0;
             state.wires[i * 6 + 5] = farFacing.get2DDataValue();
         }

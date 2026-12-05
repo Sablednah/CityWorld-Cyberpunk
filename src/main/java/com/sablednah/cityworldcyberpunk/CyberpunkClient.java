@@ -10,7 +10,6 @@ import com.sablednah.cityworldcyberpunk.client.NeonSignRenderers;
 import com.sablednah.cityworldcyberpunk.sign.NeonSigns;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -25,7 +24,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -64,10 +62,10 @@ public class CyberpunkClient {
                 event.registerLayerDefinition(design.glass(), design.glassMesh());
             }
         });
-        // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
         modEventBus.addListener(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent.class,
                 com.sablednah.cityworldcyberpunk.client.SeatedVillagers::register);
-        modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
+        // 26.x (26.2+): a sign's board is a block model now (blockstates and models written by scripts/text_signs.py), so
+        // there is no sign sheet for the neon "wood" to join
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
         modEventBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(
                 Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboards"), new BillboardAds()));
