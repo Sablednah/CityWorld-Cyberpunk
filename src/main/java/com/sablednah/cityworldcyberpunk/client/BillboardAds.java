@@ -27,7 +27,7 @@ import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.GsonHelper;
@@ -50,7 +50,7 @@ import net.neoforged.fml.loading.FMLPaths;
 public final class BillboardAds extends SimplePreparableReloadListener<List<BillboardAds.Loaded>> {
 
     /** One picture: its texture, a grid of frames each frameW by frameH, shown frameMs each. */
-    public record Ad(String name, Identifier texture, int frameW, int frameH, int columns, int rows, int frames, int frameMs) {
+    public record Ad(String name, ResourceLocation texture, int frameW, int frameH, int columns, int rows, int frames, int frameMs) {
         public float aspect() {
             return frameW / (float) frameH;
         }
@@ -62,7 +62,7 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
 
     private static final int MAX_FRAME = 256, MAX_GRID = 2048, MAX_FRAMES = 64, MAX_FILES = 48;
     private static volatile List<Ad> ads = List.of();
-    private static final List<Identifier> OWNED = new ArrayList<>();
+    private static final List<ResourceLocation> OWNED = new ArrayList<>();
 
     public static List<Ad> ads() {
         return ads;
@@ -131,7 +131,7 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
                 JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
                 int frames = Math.max(1, GsonHelper.getAsInt(json, "frames", 1));
                 int columns = Math.max(1, GsonHelper.getAsInt(json, "columns", 1));
-                Identifier texture = Identifier.parse(GsonHelper.getAsString(json, "texture"));
+                ResourceLocation texture = ResourceLocation.parse(GsonHelper.getAsString(json, "texture"));
                 out.add(new Loaded(new Ad(id.toString(), texture, GsonHelper.getAsInt(json, "frame_width"),
                         GsonHelper.getAsInt(json, "frame_height"), columns, (frames + columns - 1) / columns, frames,
                         Math.max(50, GsonHelper.getAsInt(json, "frame_ms", 100))), null));
@@ -194,7 +194,7 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
     @Override
     protected void apply(List<Loaded> loaded, ResourceManager resources, ProfilerFiller profiler) {
         var textures = Minecraft.getInstance().getTextureManager();
-        for (Identifier old : OWNED)
+        for (ResourceLocation old : OWNED)
             textures.release(old);
         OWNED.clear();
         List<Ad> out = new ArrayList<>();
@@ -202,9 +202,8 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
         for (Loaded one : loaded) {
             Ad ad = one.ad();
             if (one.image() != null) {
-                Identifier id = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboard_picture/" + n++);
-                String label = ad.name();
-                textures.register(id, new DynamicTexture(() -> "billboard " + label, one.image()));
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "billboard_picture/" + n++);
+                textures.register(id, new DynamicTexture(one.image()));
                 OWNED.add(id);
                 ad = new Ad(ad.name(), id, ad.frameW(), ad.frameH(), ad.columns(), ad.rows(), ad.frames(), ad.frameMs());
             }
@@ -307,7 +306,9 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
                 for (int px = 0; px < fw; px++) {
                     int argb = small.getRGB(px, py);
                     // a screen is never see-through: what a GIF leaves clear is black
-                    image.setPixel(ox + px, oy + py, (argb >>> 24) < 128 ? 0xFF000000 : argb | 0xFF000000);
+                    // (1.21.1: an image's pixels are set blue first on this line: red and blue change places)
+                    int abgr = (argb & 0xFF00FF00) | ((argb >> 16) & 0xFF) | ((argb & 0xFF) << 16);
+                    image.setPixelRGBA(ox + px, oy + py, (argb >>> 24) < 128 ? 0xFF000000 : abgr | 0xFF000000);
                 }
         }
         return new Loaded(new Ad(name, null, fw, fh, columns, rows, count, frameMs), image);

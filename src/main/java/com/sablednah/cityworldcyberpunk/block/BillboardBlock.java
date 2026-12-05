@@ -82,7 +82,7 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
      * page is the address, a URL or a file under the game folder; an empty first page takes the video away.
      */
     @Override
-    protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         String address;
         var writable = stack.get(net.minecraft.core.component.DataComponents.WRITABLE_BOOK_CONTENT);
@@ -92,7 +92,7 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
         else if (written != null)
             address = written.pages().isEmpty() ? "" : written.pages().get(0).raw().getString();
         else
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BillboardBlockEntity panel) {
             int[] g = panel.group();
             BlockPos origin = pos.relative(state.getValue(FACING).getClockWise(), g[0]).below(g[1]);
@@ -103,20 +103,20 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
                         line.isEmpty() ? "This screen plays no video" : "This screen plays " + line), true);
             }
         }
-        return InteractionResult.SUCCESS;
+        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
     /** The next picture: the screen's choice is kept by its bottom-left panel. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide())
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         if (level.getBlockEntity(pos) instanceof BillboardBlockEntity panel) {
             int[] g = panel.group();
             BlockPos origin = pos.relative(state.getValue(FACING).getClockWise(), g[0]).below(g[1]);
             if (level.getBlockEntity(origin) instanceof BillboardBlockEntity first)
                 first.step(player.isShiftKeyDown() ? -1 : 1);
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

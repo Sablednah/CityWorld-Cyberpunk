@@ -44,7 +44,7 @@ public final class NeonSigns {
             SoundType.METAL, SoundType.CHAIN, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN));
 
     private static final UnaryOperator<BlockBehaviour.Properties> BOARD = p -> p.mapColor(MapColor.COLOR_BLACK)
-            .forceSolidOn().noCollision().strength(1.0F).sound(SoundType.METAL).lightLevel(s -> 6);
+            .forceSolidOn().noCollission().strength(1.0F).sound(SoundType.METAL).lightLevel(s -> 6);
 
     public static final DeferredBlock<NeonSignBlocks.Standing> SIGN = CyberBlocks.BLOCKS.registerBlock("neon_sign",
             p -> new NeonSignBlocks.Standing(NEON, p), BOARD);
@@ -56,18 +56,18 @@ public final class NeonSigns {
             "neon_wall_hanging_sign", p -> new NeonSignBlocks.WallHanging(NEON, p), BOARD);
 
     public static final DeferredItem<SignItem> SIGN_ITEM = CyberBlocks.ITEMS.registerItem("neon_sign",
-            p -> new SignItem(SIGN.get(), WALL_SIGN.get(), p), (Item.Properties p) -> p.stacksTo(16).useBlockDescriptionPrefix());
+            p -> new SignItem(p, SIGN.get(), WALL_SIGN.get()), (Item.Properties p) -> p.stacksTo(16));
     public static final DeferredItem<HangingSignItem> HANGING_SIGN_ITEM = CyberBlocks.ITEMS.registerItem("neon_hanging_sign",
             p -> new HangingSignItem(HANGING_SIGN.get(), WALL_HANGING_SIGN.get(), p),
-            (Item.Properties p) -> p.stacksTo(16).useBlockDescriptionPrefix());
+            (Item.Properties p) -> p.stacksTo(16));
 
     public static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,
             CyberpunkMod.MODID);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonSignBlockEntity>> SIGN_ENTITY = TYPES.register(
-            "neon_sign", () -> new BlockEntityType<>(NeonSignBlockEntity::new, SIGN.get(), WALL_SIGN.get()));
+            "neon_sign", () -> BlockEntityType.Builder.of(NeonSignBlockEntity::new, SIGN.get(), WALL_SIGN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonHangingSignBlockEntity>> HANGING_SIGN_ENTITY =
             TYPES.register("neon_hanging_sign",
-                    () -> new BlockEntityType<>(NeonHangingSignBlockEntity::new, HANGING_SIGN.get(), WALL_HANGING_SIGN.get()));
+                    () -> BlockEntityType.Builder.of(NeonHangingSignBlockEntity::new, HANGING_SIGN.get(), WALL_HANGING_SIGN.get()).build(null));
 
     /** The items, for the creative tab. */
     public static List<DeferredItem<? extends Item>> items() {

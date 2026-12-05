@@ -11,14 +11,13 @@ import com.sablednah.cityworldcyberpunk.block.KioskBlock;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
-import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.entity.npc.villager.VillagerTrades.ItemListing;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -57,7 +56,7 @@ public final class CyberVillagers {
             KioskBlock.Kind kind = e.getKey();
             String name = e.getValue();
             ResourceKey<PoiType> site = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE,
-                    Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "kiosk_" + kind.getSerializedName()));
+                    ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "kiosk_" + kind.getSerializedName()));
             POIS.register("kiosk_" + kind.getSerializedName(),
                     () -> new PoiType(StreetKitBlocks.KIOSK.get().getStateDefinition().getPossibleStates().stream()
                             .filter(s -> s.getValue(KioskBlock.KIND) == kind && s.getValue(KioskBlock.HALF) == DoubleBlockHalf.LOWER)
@@ -68,15 +67,17 @@ public final class CyberVillagers {
             case NEWS -> SoundEvents.VILLAGER_WORK_LIBRARIAN;
             default -> SoundEvents.VILLAGER_WORK_TOOLSMITH;
             };
-            PROFESSIONS.register(name, () -> new VillagerProfession(
-                    Component.translatable("entity." + CyberpunkMod.MODID + ".villager." + name),
+            // 1.21.1: a profession is named by a word on this line, and the game makes the villager's title from
+            // the villager's own key and the profession's id: entity.minecraft.villager.cityworld_cyberpunk.<name>
+            // (scripts/creatures.py writes the titles under that key on this branch)
+            PROFESSIONS.register(name, () -> new VillagerProfession(name,
                     holder -> holder.is(site), holder -> holder.is(site), ImmutableSet.of(), ImmutableSet.of(),
                     sound));
         }
     }
 
     private static ItemStack of(String id, int count) {
-        Identifier key = id.contains(":") ? Identifier.parse(id) : Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, id);
+        ResourceLocation key = id.contains(":") ? ResourceLocation.parse(id) : ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, id);
         Item item = BuiltInRegistries.ITEM.getOptional(key).orElse(Items.AIR);
         return new ItemStack(item, count);
     }
@@ -93,11 +94,12 @@ public final class CyberVillagers {
 
     /** What each sells, level by level (a villager offers two from a level's list as it reaches it). */
     public static void onTrades(VillagerTradesEvent event) {
-        if (!event.getType().identifier().getNamespace().equals(CyberpunkMod.MODID))
+        ResourceLocation trade = BuiltInRegistries.VILLAGER_PROFESSION.getKey(event.getType());
+        if (!trade.getNamespace().equals(CyberpunkMod.MODID))
             return;
         var t = event.getTrades();
         List<ItemListing> one = t.get(1), two = t.get(2), three = t.get(3), four = t.get(4), five = t.get(5);
-        switch (event.getType().identifier().getPath()) {
+        switch (trade.getPath()) {
         case "noodle_vendor" -> {
             sell(one, 1, new ItemStack(Items.MUSHROOM_STEW), 12, 2);
             buy(one, new ItemStack(Items.WHEAT, 20), 1, 16, 2);

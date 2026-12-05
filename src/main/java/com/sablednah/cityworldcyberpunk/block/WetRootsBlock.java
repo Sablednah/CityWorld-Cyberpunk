@@ -3,14 +3,13 @@ package com.sablednah.cityworldcyberpunk.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.TriState;
+import net.neoforged.neoforge.common.util.TriState;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -62,7 +61,7 @@ public class WetRootsBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing,
             BlockState plant) {
-        return facing == Direction.UP && plant.getBlock() instanceof VegetationBlock ? TriState.TRUE : TriState.DEFAULT;
+        return facing == Direction.UP && plant.getBlock() instanceof BushBlock ? TriState.TRUE : TriState.DEFAULT;
     }
 
     /** Wet farmland to a crop, while it holds water. */

@@ -8,7 +8,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -47,8 +46,8 @@ public class MetalFenceBlock extends IronBarsBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
-        return withGates(super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbour, random), level, pos);
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+            net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+        return withGates(super.updateShape(state, direction, neighbour, level, pos, neighbourPos), level, pos);
     }
 }

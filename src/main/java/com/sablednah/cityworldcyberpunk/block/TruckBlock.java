@@ -18,7 +18,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -119,7 +118,7 @@ public class TruckBlock extends HorizontalDirectionalBlock {
         BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
         BlockPos pos = context.getClickedPos();
         Level level = context.getLevel();
-        if (pos.getY() >= level.getMaxY())
+        if (pos.getY() >= level.getMaxBuildHeight() - 1)
             return null;
         for (int along = 0; along < ALONG.length; along++)
             for (int row = 0; row < 2; row++)
@@ -148,8 +147,8 @@ public class TruckBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+            net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         // a cell whose neighbour in the truck is gone goes too, so breaking one takes the whole truck
         boolean lower = state.getValue(HALF) == DoubleBlockHalf.LOWER, back = state.getValue(BACK);
         Part part = state.getValue(PART);
@@ -178,8 +177,8 @@ public class TruckBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         Supplier<? extends Item> item = ITEMS.get(state.getValue(LIVERY));
-        return item == null ? super.getCloneItemStack(level, pos, state, includeData) : new ItemStack(item.get());
+        return item == null ? super.getCloneItemStack(level, pos, state) : new ItemStack(item.get());
     }
 }

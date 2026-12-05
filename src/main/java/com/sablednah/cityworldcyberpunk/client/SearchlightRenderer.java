@@ -3,15 +3,13 @@ package com.sablednah.cityworldcyberpunk.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.sablednah.cityworldcyberpunk.block.SearchlightBlockEntity;
 
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * A searchlight's beam: a cone of pale light from the lamp, leaning out from straight down and carried slowly round,
@@ -25,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
  * of the target all the time ... can it stay full length, but at the bottom fade to transparent"). So: always its
  * full length, through whatever is in its way, and a fade that is really drawn.</p>
  */
-public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlockEntity, SearchlightRenderer.State> {
+public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlockEntity> {
 
     private static final int SIDES = 12;
     /** How long the beam is, and how wide it is for each block of its length. */
@@ -34,22 +32,25 @@ public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlock
     private static final float[] ALONG = { 0F, 0.12F, 0.3F, 0.5F, 0.7F, 0.87F, 1F },
             BRIGHT = { 0.26F, 0.21F, 0.15F, 0.10F, 0.055F, 0.02F, 0F };
 
-    public static class State extends BlockEntityRenderState {
+    // 1.21.1: no render states on this line; the renderer keeps one of its own, filled and drawn from at once
+    // (see BillboardRenderer)
+    public static class State {
         /** How far round the beam has swung, in radians, and how far it leans from straight down. */
         float turn, lean;
         /** How much of its brightness shows: all of it by night, under half in full daylight. */
         float show = 1F;
     }
 
-    @Override
-    public State createRenderState() {
-        return new State();
-    }
+    private final State state = new State();
 
     @Override
-    public void extractRenderState(SearchlightBlockEntity light, State state, float partialTick, Vec3 camera,
-            ModelFeatureRenderer.CrumblingOverlay crumbling) {
-        BlockEntityRenderState.extractBase(light, state, crumbling);
+    public void render(SearchlightBlockEntity light, float partialTick, PoseStack pose, MultiBufferSource buffers, int packedLight,
+            int overlay) {
+        extractRenderState(light, state, partialTick);
+        submit(state, pose, buffers);
+    }
+
+    private void extractRenderState(SearchlightBlockEntity light, State state, float partialTick) {
         long own = Math.floorMod(light.getBlockPos().asLong() * 0x9E3779B97F4A7C15L >>> 40, 1000L);
         // Light added to a bright sky is a white wedge: by day the beam is let down to a pale one
         state.show = 1F;
@@ -67,15 +68,16 @@ public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlock
         }
     }
 
-    @Override
-    public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+    private void submit(State state, PoseStack pose, MultiBufferSource buffers) {
         float sin = Mth.sin(state.lean), cos = Mth.cos(state.lean);
         // the beam's line, and two directions square to it
         float dx = sin * Mth.cos(state.turn), dy = -cos, dz = sin * Mth.sin(state.turn);
         float ax = -Mth.sin(state.turn), az = Mth.cos(state.turn); // level, square to the lean
         float bx = dy * az, by = dz * ax - dx * az, bz = -dy * ax; // d x a
         float x0 = 0.5F, y0 = 0.55F, z0 = 0.5F, show = state.show;
-        collector.submitCustomGeometry(pose, RenderTypes.dragonRays(), (p, vc) -> {
+        {
+            PoseStack.Pose p = pose.last();
+            VertexConsumer vc = buffers.getBuffer(RenderType.dragonRays());
             for (int ring = 0; ring + 1 < ALONG.length; ring++) {
                 float d0 = ALONG[ring] * LENGTH, d1 = ALONG[ring + 1] * LENGTH;
                 // a narrow start at the lamp, so the cone has a mouth and not a point
@@ -95,7 +97,7 @@ public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlock
                         vc.addVertex(p, quad[v][0], quad[v][1], quad[v][2]).setColor(0.82F, 0.92F, 1.0F, alpha[v]);
                 }
             }
-        });
+        }
     }
 
     @Override

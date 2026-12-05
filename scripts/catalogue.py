@@ -25,6 +25,8 @@ and .cut(item, count) adds a stonecutter's recipe from that item.
 """
 import glob, itertools, json, os, re, sys, zipfile
 
+import mc1211
+
 MODID = "cityworld_cyberpunk"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ASSETS = os.path.join(ROOT, "src/main/resources/assets", MODID)
@@ -155,7 +157,7 @@ CATALOGUE = [
      + [(f"failing_{c}_neon", shapeless([f"@{c}_neon", "redstone_torch"])) for c in FAILING]
      + [(f"{c}_neon_sign", shaped(["NNN", "NNN", " I "], {"N": f"@{c}_neon", "I": "iron_nugget"}, 6)) for c, _ in NEON]
      + [("neon_sign", shaped(["GGG", "GGG", " S "], {"G": "glowstone", "S": "stick"}, 3)),
-        ("neon_hanging_sign", shaped(["C C", "GGG", "GGG"], {"G": "glowstone", "C": "iron_chain"}, 6))]),
+        ("neon_hanging_sign", shaped(["C C", "GGG", "GGG"], {"G": "glowstone", "C": "chain"}, 6))]),
     ("Lights", [
         ("warning_light", shaped(["G", "D", "I"], {"G": "red_stained_glass", "D": "glowstone_dust", "I": "iron_ingot"}, 2)),
         ("searchlight", KEPT),
@@ -196,10 +198,10 @@ CATALOGUE = [
         ("power_cable", shaped(["SSS"], {"S": "@cable_spool"}, 3)),
         ("festoon_bracket", shapeless(["@cable_bracket", "glowstone_dust"])),
         ("banner_bracket", shapeless(["@cable_bracket", "#wool"])),
-        ("crane_cable", shaped(["C", "C", "C"], {"C": "iron_chain"}, 3)),
-        ("crane_hook", shapeless(["iron_chain", "tripwire_hook"])),
-        ("crane_magnet", shaped(["C", "B"], {"C": "iron_chain", "B": "iron_block"})),
-        ("crane_grab", shaped([" C ", "B B", "B B"], {"C": "iron_chain", "B": "iron_bars"})),
+        ("crane_cable", shaped(["C", "C", "C"], {"C": "chain"}, 3)),
+        ("crane_hook", shapeless(["chain", "tripwire_hook"])),
+        ("crane_magnet", shaped(["C", "B"], {"C": "chain", "B": "iron_block"})),
+        ("crane_grab", shaped([" C ", "B B", "B B"], {"C": "chain", "B": "iron_bars"})),
     ]),
     ("Seats", [
         ("leather_sofa", shaped(["LLL", "WWW"], {"L": "leather", "W": "#planks"}, 2)),
@@ -314,7 +316,8 @@ def game():
     items, tags, recipes = set(), {}, {}
     with zipfile.ZipFile(jars[0]) as z:
         for n in z.namelist():
-            m = re.fullmatch(r"assets/minecraft/items/(\w+)\.json", n)
+            # 1.21.1: the game has no folder of item definitions on this line; its item models are the nearest list
+            m = re.fullmatch(r"assets/minecraft/models/item/(\w+)\.json", n)
             if m:
                 items.add("minecraft:" + m.group(1))
             m = re.fullmatch(r"data/minecraft/tags/item/([\w/]+)\.json", n)
@@ -422,7 +425,8 @@ def main():
                 for n, (source, count) in enumerate(recipe.cuts):
                     written[f"{MODID}:{item}_from_stonecutting" + ("" if n == 0 else str(n + 1))] = {
                         "type": "minecraft:stonecutting", "ingredient": full(source), "result": {"id": f"{MODID}:{item}", "count": count}}
-    have = sorted(f[:-5] for f in os.listdir(os.path.join(ASSETS, "items")))
+    # 1.21.1: an item is its item model on this line (there is no folder of item definitions)
+    have = sorted(f[:-5] for f in os.listdir(os.path.join(ASSETS, "models/item")))
     problems = [f"{i} is in the table {order.count(i)} times" for i in sorted(set(order)) if order.count(i) > 1]
     problems += [f"{i} is an item of the mod and not in the table" for i in have if i not in order]
     problems += [f"{i} is in the table and is no item of the mod" for i in order if i not in have]
@@ -432,7 +436,7 @@ def main():
         if not os.path.exists(path):
             problems.append(f"{item} is marked as having its recipe written elsewhere, and has none")
         else:
-            written_elsewhere = json.load(open(path))
+            written_elsewhere = mc1211.recipe_back(json.load(open(path)))  # 1.21.1: as the scripts wrote it
             if written_elsewhere.get("type", "").startswith("minecraft:"):
                 written[f"{MODID}:{item}"] = written_elsewhere  # checked with the rest, written by its own script
         # and any more its script wrote beside it (<item>_<something>.json: a hover car and a dye)
@@ -440,7 +444,7 @@ def main():
             stem = os.path.basename(more)[:-5]
             if stem in order or "_from_stonecutting" in stem or f"{MODID}:{stem}" in written:
                 continue
-            written[f"{MODID}:{stem}"] = json.load(open(more))
+            written[f"{MODID}:{stem}"] = mc1211.recipe_back(json.load(open(more)))
             beside.append(stem)
     known = game()
     if known:
@@ -455,7 +459,7 @@ def main():
         if item in kept or item in beside:
             continue
         with open(os.path.join(recipe_dir, item + ".json"), "w") as f:
-            json.dump(recipe, f, indent=2)
+            json.dump(mc1211.recipe(recipe), f, indent=2)  # 1.21.1: its ingredients as this line reads them
             f.write("\n")
         count += 1
     # the recipe book: every recipe, the ones other scripts write too, is unlocked by holding what it is made of

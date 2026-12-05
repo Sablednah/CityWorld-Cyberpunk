@@ -4,8 +4,7 @@ import com.sablednah.cityworldcyberpunk.CyberEntities;
 import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity;
 
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.decoration.Mannequin;
+import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
@@ -28,12 +27,12 @@ import snownee.jade.api.config.IPluginConfig;
 @WailaPlugin
 public class JadeStatues implements IWailaPlugin, IEntityComponentProvider {
 
-    private static final Identifier UID = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "statue");
+    private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "statue");
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerEntityComponent(this, HoloFigureEntity.class);
-        registration.registerEntityComponent(this, Mannequin.class);
+        // 1.21.1: no mannequin in this Minecraft; the figure of light is the one kind of statue there is
     }
 
     @Override
@@ -46,7 +45,7 @@ public class JadeStatues implements IWailaPlugin, IEntityComponentProvider {
     }
 
     @Override
-    public Identifier getUid() {
+    public ResourceLocation getUid() {
         return UID;
     }
 

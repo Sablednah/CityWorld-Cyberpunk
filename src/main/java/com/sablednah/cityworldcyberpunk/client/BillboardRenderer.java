@@ -4,18 +4,17 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Draws a billboard panel's piece of its screen's picture: the screen is the rectangle of panels this one is in
@@ -26,11 +25,15 @@ import net.minecraft.world.phys.Vec3;
  * sometimes glitch out"). Nothing changes faster than every four ticks (PLAN.md's rule); with "steady lights"
  * chosen nothing glitches and a screen holds its first frame.
  */
-public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEntity, BillboardRenderer.State> {
+public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEntity> {
 
-    public static class State extends BlockEntityRenderState {
+    // 1.21.1: the game has no render states on this line: a block entity is drawn straight from itself. The renderer
+    // keeps one state of its own, fills it from the panel as the later lines do (extractRenderState) and draws from
+    // it at once (submit), so both halves read as they do there.
+    public static class State {
+        BlockState blockState;
         Direction facing = Direction.NORTH;
-        Identifier texture;
+        ResourceLocation texture;
         float u0, v0, u1, v1;
         /** The part of the panel's face the picture covers: left and right, top and bottom, each 0 to 1. */
         float x0, x1 = 1, top = 1, bottom;
@@ -40,15 +43,17 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         boolean torn;
     }
 
-    @Override
-    public State createRenderState() {
-        return new State();
-    }
+    private final State state = new State();
 
     @Override
-    public void extractRenderState(BillboardBlockEntity panel, State state, float partialTick, Vec3 camera,
-            ModelFeatureRenderer.CrumblingOverlay crumbling) {
-        BlockEntityRenderState.extractBase(panel, state, crumbling);
+    public void render(BillboardBlockEntity panel, float partialTick, PoseStack pose, MultiBufferSource buffers, int light,
+            int overlay) {
+        extractRenderState(panel, state, partialTick);
+        submit(state, pose, buffers);
+    }
+
+    private void extractRenderState(BillboardBlockEntity panel, State state, float partialTick) {
+        state.blockState = panel.getBlockState();
         state.texture = null;
         state.x0 = state.bottom = 0;
         state.x1 = state.top = 1;
@@ -158,8 +163,7 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         }
     }
 
-    @Override
-    public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+    private void submit(State state, PoseStack pose, MultiBufferSource buffers) {
         if (state.texture == null)
             return;
         pose.pushPose();
@@ -169,7 +173,9 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
         pose.translate(-0.5F, 0, -0.5F);
         float z = 3F / 16F + 0.004F;
         int r = (int) (state.red * 255), g = (int) (state.green * 255), b = (int) (state.blue * 255);
-        collector.submitCustomGeometry(pose, RenderTypes.text(state.texture), (p, vc) -> {
+        {
+            PoseStack.Pose p = pose.last();
+            VertexConsumer vc = buffers.getBuffer(RenderType.text(state.texture));
             // someone in front of it (to the south) has west on their left: the picture's left edge. Whole, or
             // in four bands from the top when the picture is torn
             int bands = state.torn ? 4 : 1;
@@ -186,7 +192,7 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
                         vc.addVertex(p, q[0], q[1], z).setColor(r, g, b, 255).setUv(q[2], q[3]).setLight(LightTexture.FULL_BRIGHT);
                     }
             }
-        });
+        }
         pose.popPose();
     }
 

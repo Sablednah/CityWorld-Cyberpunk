@@ -71,12 +71,15 @@ public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock 
     static InteractionResult open(Level level, BlockPos pos, Player player) {
         if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof BinBlockEntity bin)
             player.openMenu(bin);
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
+    // 1.21.1: a block that goes drops what it holds and tells its neighbours here (later lines: the block entity's own
+    // leave-taking, and affectNeighborsAfterRemoval)
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
-        Containers.updateNeighboursAfterDestroy(state, level, pos);
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        Containers.dropContentsOnDestroy(state, newState, level, pos);
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
@@ -91,7 +94,7 @@ public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock 
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
     }
 }

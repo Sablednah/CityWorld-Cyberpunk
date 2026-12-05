@@ -6,11 +6,11 @@ import java.util.function.Supplier;
 import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import com.sablednah.cityworldcyberpunk.entity.HoverCarEntity;
 
-import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * A hover car, in one of three designs (owner, 2026-12-03, in place of the box it began as): the Commuter, the
@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
  * through it and not cut out by it. The meshes are the designs' Blockbench exports (HoverCarMeshes, written by
  * scripts/cars.py from art/models); its front is -z.
  */
-public class HoverCarModel extends EntityModel<HoverCarRenderer.State> {
+public class HoverCarModel extends HierarchicalModel<HoverCarEntity> {
 
     /** One design's layers: the body's and the glass's, and what builds each. */
     public record Layers(ModelLayerLocation body, Supplier<LayerDefinition> bodyMesh, ModelLayerLocation glass,
@@ -28,7 +28,7 @@ public class HoverCarModel extends EntityModel<HoverCarRenderer.State> {
     }
 
     private static Layers layers(String design, Supplier<LayerDefinition> body, Supplier<LayerDefinition> glass) {
-        Identifier id = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "hover_car_" + design);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "hover_car_" + design);
         return new Layers(new ModelLayerLocation(id, "main"), body, new ModelLayerLocation(id, "glass"), glass);
     }
 
@@ -48,7 +48,20 @@ public class HoverCarModel extends EntityModel<HoverCarRenderer.State> {
             layers("executive_mirrored", HoverCarMeshes::executiveBodyMirrored, HoverCarMeshes::executiveGlassMirrored),
             layers("outrider_mirrored", HoverCarMeshes::outriderBodyMirrored, HoverCarMeshes::outriderGlassMirrored));
 
+    private final ModelPart root;
+
     public HoverCarModel(ModelPart root) {
-        super(root);
+        this.root = root;
+    }
+
+    @Override
+    public ModelPart root() {
+        return root;
+    }
+
+    // 1.21.1: every model is asked to pose itself on this line; a car has no moving part
+    @Override
+    public void setupAnim(HoverCarEntity car, float limbSwing, float limbSwingAmount, float ageInTicks, float headYaw,
+            float headPitch) {
     }
 }

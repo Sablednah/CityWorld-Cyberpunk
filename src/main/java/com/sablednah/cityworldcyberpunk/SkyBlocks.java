@@ -25,8 +25,8 @@ public final class SkyBlocks {
     public static final DeferredItem<BlockItem> SEARCHLIGHT_ITEM = CyberBlocks.ITEMS.registerSimpleBlockItem("searchlight",
             SEARCHLIGHT);
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.SearchlightBlockEntity>> SEARCHLIGHT_ENTITY =
-            CyberBlockEntities.TYPES.register("searchlight", () -> new BlockEntityType<>(
-                    com.sablednah.cityworldcyberpunk.block.SearchlightBlockEntity::new, SEARCHLIGHT.get()));
+            CyberBlockEntities.TYPES.register("searchlight", () -> BlockEntityType.Builder.of(
+                    com.sablednah.cityworldcyberpunk.block.SearchlightBlockEntity::new, SEARCHLIGHT.get()).build(null));
 
     public static void init() {
         // the fields above register on class load

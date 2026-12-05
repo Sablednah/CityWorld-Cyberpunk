@@ -226,6 +226,10 @@ def paintings(lang, write, assets, data):
         img.save(os.path.join(tex, name + ".png"))
         if name in moving:
             write(os.path.join(tex, name + ".png.mcmeta"), {"animation": {"frametime": moving[name]}})
+        # 1.21.1: a painting's title and author are language keys on this line, not part of its file (write()
+        # leaves them out of the file: scripts/mc1211.py)
+        lang[f"painting.{MODID}.{name}.title"] = title
+        lang[f"painting.{MODID}.{name}.author"] = "CityWorld: Cyberpunk"
         write(os.path.join(data, MODID, "painting_variant", name + ".json"),
               {"asset_id": f"{MODID}:{name}", "width": sizes[name][0], "height": sizes[name][1],
                "title": {"text": title, "color": "yellow"}, "author": {"text": "CityWorld: Cyberpunk", "color": "gray"}})

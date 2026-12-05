@@ -1,7 +1,8 @@
 package com.sablednah.cityworldcyberpunk.entity;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
@@ -11,8 +12,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * A figure of light: a player's shape and skin, drawn blue and see-through (owner, 2026-11-27: "no way to override
@@ -23,8 +22,13 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class HoloFigureEntity extends Mob {
 
+    // 1.21.1: the game has no way of sending a profile as an entity's data on this line; the mod registers one
+    // (CyberEntities.PROFILE_DATA)
     private static final EntityDataAccessor<ResolvableProfile> PROFILE = SynchedEntityData.defineId(HoloFigureEntity.class,
-            EntityDataSerializers.RESOLVABLE_PROFILE);
+            com.sablednah.cityworldcyberpunk.CyberEntities.PROFILE_DATA.get());
+    /** Nobody's profile: neither a name nor an id. */
+    private static final ResolvableProfile NOBODY = new ResolvableProfile(java.util.Optional.empty(), java.util.Optional.empty(),
+            new com.mojang.authlib.properties.PropertyMap());
 
     public HoloFigureEntity(EntityType<? extends HoloFigureEntity> type, Level level) {
         super(type, level);
@@ -37,7 +41,7 @@ public class HoloFigureEntity extends Mob {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(PROFILE, ResolvableProfile.Static.EMPTY);
+        builder.define(PROFILE, NOBODY);
     }
 
     public ResolvableProfile profile() {
@@ -45,28 +49,30 @@ public class HoloFigureEntity extends Mob {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    public void addAdditionalSaveData(CompoundTag output) {
         super.addAdditionalSaveData(output);
-        output.store("profile", ResolvableProfile.CODEC, profile());
+        ResolvableProfile.CODEC.encodeStart(NbtOps.INSTANCE, profile()).result().ifPresent(tag -> output.put("profile", tag));
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    public void readAdditionalSaveData(CompoundTag input) {
         super.readAdditionalSaveData(input);
-        input.read("profile", ResolvableProfile.CODEC).ifPresent(profile -> entityData.set(PROFILE, profile));
+        if (input.contains("profile"))
+            ResolvableProfile.CODEC.parse(NbtOps.INSTANCE, input.get("profile")).result()
+                    .ifPresent(profile -> entityData.set(PROFILE, profile));
     }
 
     /** Light takes no harm, whatever the source: only its plinth takes it away (which discards it). */
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         // (but a figure whose plinth has gone from under it is put out by anything that bypasses invulnerability)
         return !com.sablednah.cityworldcyberpunk.CyberEntities.onPlinth(this)
-                && source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurtServer(level, source, amount);
+                && source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurt(source, amount);
     }
 
     /** ...and {@code /kill} does nothing to it (owner, 2026-11-27: "still die to kill commands"). */
     @Override
-    public void kill(ServerLevel level) {
+    public void kill() {
         if (!com.sablednah.cityworldcyberpunk.CyberEntities.onPlinth(this))
             discard();
     }
@@ -86,7 +92,7 @@ public class HoloFigureEntity extends Mob {
     }
 
     @Override
-    public boolean canBeCollidedWith(net.minecraft.world.entity.Entity entity) {
+    public boolean canBeCollidedWith() {
         return false; // light: walk through it
     }
 }

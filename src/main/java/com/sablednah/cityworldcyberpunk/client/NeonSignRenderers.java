@@ -1,16 +1,21 @@
 package com.sablednah.cityworldcyberpunk.client;
 
-import org.jspecify.annotations.Nullable;
+import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
-import net.minecraft.client.renderer.blockentity.state.SignRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.SignText;
 
-/** Vanilla's sign renderers, drawing the lines in the neon font. */
+/**
+ * Vanilla's sign renderers, drawing the lines in the neon font.
+ *
+ * <p><b>1.21.1:</b> a sign's text is drawn straight from the sign on this line (there is no render state to restyle
+ * on its way), by a method the game keeps to its own package: META-INF/accesstransformer.cfg opens it, and the text
+ * is restyled as it is handed on.</p>
+ */
 public final class NeonSignRenderers {
 
     private NeonSignRenderers() {
@@ -22,11 +27,9 @@ public final class NeonSignRenderers {
         }
 
         @Override
-        public void extractRenderState(SignBlockEntity sign, SignRenderState state, float partialTick, Vec3 camera,
-                ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
-            super.extractRenderState(sign, state, partialTick, camera, crumbling);
-            state.frontText = NeonFont.styled(state.frontText);
-            state.backText = NeonFont.styled(state.backText);
+        public void renderSignText(BlockPos pos, SignText text, PoseStack pose, MultiBufferSource buffers, int light, int lineHeight,
+                int maxWidth, boolean front) {
+            super.renderSignText(pos, NeonFont.styled(text), pose, buffers, light, lineHeight, maxWidth, front);
         }
     }
 
@@ -36,11 +39,9 @@ public final class NeonSignRenderers {
         }
 
         @Override
-        public void extractRenderState(SignBlockEntity sign, SignRenderState state, float partialTick, Vec3 camera,
-                ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
-            super.extractRenderState(sign, state, partialTick, camera, crumbling);
-            state.frontText = NeonFont.styled(state.frontText);
-            state.backText = NeonFont.styled(state.backText);
+        public void renderSignText(BlockPos pos, SignText text, PoseStack pose, MultiBufferSource buffers, int light, int lineHeight,
+                int maxWidth, boolean front) {
+            super.renderSignText(pos, NeonFont.styled(text), pose, buffers, light, lineHeight, maxWidth, front);
         }
     }
 }

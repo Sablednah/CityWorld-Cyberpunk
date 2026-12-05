@@ -24,7 +24,7 @@ public final class GardenBlocks {
             p -> p.mapColor(MapColor.NONE).strength(1.5F).sound(SoundType.GLASS).noOcclusion()
                     .pushReaction(PushReaction.DESTROY));
     public static final DeferredItem<BlockItem> GLASS_DOOR_ITEM = CyberBlocks.ITEMS.registerItem("glass_door",
-            p -> new net.minecraft.world.item.DoubleHighBlockItem(GLASS_DOOR.get(), p.useBlockDescriptionPrefix()));
+            p -> new net.minecraft.world.item.DoubleHighBlockItem(GLASS_DOOR.get(), p));
 
     public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.RakedSandBlock> RAKED_SAND = CyberBlocks.BLOCKS
             .registerBlock("raked_sand", com.sablednah.cityworldcyberpunk.block.RakedSandBlock::new,

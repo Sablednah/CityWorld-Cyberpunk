@@ -6,29 +6,31 @@ import com.sablednah.cityworldcyberpunk.block.CableBlockEntity;
 import com.sablednah.cityworldcyberpunk.block.CableBracketBlock;
 
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Draws a power cable from a bracket to the bracket its span names: a square tube along a hanging curve (a
  * parabola, which a short cable cannot be told from a catenary by), dropping more the longer it is, lit by the light
  * at each end. Thickness by the bracket's {@code size}.
  */
-public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, CableRenderer.State> {
+public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
 
     private static final int STEPS = 20;
     private static final float[] WIDTH = { 0.045F, 0.075F, 0.12F };
 
-    public static class State extends BlockEntityRenderState {
+    // 1.21.1: no render states on this line; the renderer keeps one of its own, filled and drawn from at once
+    // (see BillboardRenderer)
+    public static class State {
+        BlockState blockState;
+        /** The light at this bracket. */
+        int lightCoords;
         /** Each wire: dx, dy, dz, the far end's light, whether a bracket stands there (1/0), its facing (2D value). */
         int[] wires = new int[0];
         int size;
@@ -44,15 +46,18 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
     public CableRenderer() {
     }
 
-    @Override
-    public State createRenderState() {
-        return new State();
-    }
+    private final State state = new State();
 
     @Override
-    public void extractRenderState(CableBlockEntity cable, State state, float partialTick, Vec3 camera,
-            ModelFeatureRenderer.CrumblingOverlay crumbling) {
-        BlockEntityRenderState.extractBase(cable, state, crumbling);
+    public void render(CableBlockEntity cable, float partialTick, PoseStack pose, MultiBufferSource buffers, int light,
+            int overlay) {
+        extractRenderState(cable, state, light);
+        submit(state, pose, buffers);
+    }
+
+    private void extractRenderState(CableBlockEntity cable, State state, int light) {
+        state.blockState = cable.getBlockState();
+        state.lightCoords = light;
         int[] all = cable.spans();
         if (all == null) {
             state.wires = new int[0];
@@ -88,8 +93,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         }
     }
 
-    @Override
-    public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+    private void submit(State state, PoseStack pose, MultiBufferSource buffers) {
         int n = state.wires.length / 6;
         if (n == 0)
             return;
@@ -97,7 +101,9 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
         float out = 0.5F - 5F / 16F;
         // the wires of a bundle leave the bracket a little apart, so they read as several
         Direction side = state.facing.getClockWise();
-        collector.submitCustomGeometry(pose, RenderTypes.textBackground(), (p, vc) -> {
+        {
+            PoseStack.Pose p = pose.last();
+            VertexConsumer vc = buffers.getBuffer(RenderType.textBackground());
             for (int i = 0; i < n; i++) {
                 int dx = state.wires[i * 6], dy = state.wires[i * 6 + 1], dz = state.wires[i * 6 + 2];
                 boolean farBracket = state.wires[i * 6 + 4] == 1;
@@ -214,7 +220,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
                     }
                 }
             }
-        });
+        }
     }
 
     /** One face of a tube segment, between offsets a and b round the centre line, both ways round (no culling). */

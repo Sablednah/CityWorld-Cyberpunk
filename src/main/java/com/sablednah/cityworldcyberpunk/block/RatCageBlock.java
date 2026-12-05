@@ -20,7 +20,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -106,24 +105,24 @@ public class RatCageBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+            net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         return state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), neighbour.getBlock() instanceof RatCageBlock);
     }
 
     /** A bed or a tube, used on a cell that has none, goes into it. */
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         BooleanProperty fits = stack.is(RatThings.BED.get()) ? BED : stack.is(RatThings.TUBE.get()) ? TUBE : null;
         if (fits == null || state.getValue(fits))
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(fits, true), Block.UPDATE_ALL);
             if (!player.isCreative())
                 stack.shrink(1);
         }
-        return InteractionResult.SUCCESS;
+        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
     /** Sneaking, with an empty hand: a rat comes out of the cage. */
@@ -132,7 +131,7 @@ public class RatCageBlock extends Block {
         if (!player.isShiftKeyDown())
             return InteractionResult.PASS;
         if (level.isClientSide())
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         List<BlockPos> cage = cells(level, pos, 256);
         RatEntity nearest = null;
         for (RatEntity rat : level.getEntitiesOfClass(RatEntity.class, new AABB(pos).inflate(24), RatEntity::isCaged))
@@ -144,8 +143,8 @@ public class RatCageBlock extends Block {
         if (nearest.isOwnedBy(player) && RatEntity.perchedOn(player) == null)
             nearest.perchOn(player);
         else
-            nearest.snapTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
-        return InteractionResult.SUCCESS;
+            nearest.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     /** Every cell of the cage this cell belongs to: the cage blocks joined to it face to face, up to {@code most}. */

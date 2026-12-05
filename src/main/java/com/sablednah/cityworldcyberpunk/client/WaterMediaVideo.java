@@ -8,18 +8,13 @@ import org.watermedia.api.player.MRL;
 import org.watermedia.api.player.MediaPlayer;
 import org.watermedia.api.player.PlayerAPI;
 
-import com.mojang.blaze3d.opengl.GlDevice;
-import com.mojang.blaze3d.systems.GpuDevice;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.TextureFormat;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.blaze3d.validation.ValidationGpuDevice;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 /**
  * The one class that names WATERMeDIA (3.x: org.watermedia.api.player). Loaded only when that mod is installed
@@ -29,6 +24,9 @@ import net.neoforged.neoforge.client.blaze3d.validation.ValidationGpuDevice;
  *
  * <p>WATERMeDIA owns the OpenGL texture and may give a new one any frame, so each frame the current one is wrapped
  * as a texture Minecraft's renderer can bind (NeoForge's external texture: it never deletes the name).
+ *
+ * <p><b>1.21.1:</b> a texture of Minecraft's is an OpenGL name and no more on this line, so the wrapping is a
+ * texture that answers with WATERMeDIA's name for its own, and never makes or deletes one.</p>
  */
 final class WaterMediaVideo {
 
@@ -36,14 +34,14 @@ final class WaterMediaVideo {
     }
 
     /** What a screen draws this frame. */
-    record Playing(Identifier texture, int width, int height) {
+    record Playing(ResourceLocation texture, int width, int height) {
     }
 
     private static final int MOST = 3, IDLE_TICKS = 100;
 
     private static final class Video {
         final MRL mrl;
-        final Identifier id;
+        final ResourceLocation id;
         final Wrapped texture = new Wrapped();
         MediaPlayer player;
         boolean failed, registered;
@@ -51,7 +49,7 @@ final class WaterMediaVideo {
 
         Video(String address, int n) {
             mrl = PlayerAPI.mrl(address);
-            id = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboard_video/" + n);
+            id = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "billboard_video/" + n);
         }
     }
 
@@ -59,39 +57,43 @@ final class WaterMediaVideo {
     private static final class Wrapped extends AbstractTexture {
         private int adopted, width, height;
 
-        Wrapped() {
-            sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
-        }
-
         boolean update(MediaPlayer player) {
             int name = (int) player.texture();
             int w = player.width(), h = player.height();
             if (name <= 0 || w <= 0 || h <= 0)
                 return false;
             if (name != adopted || w != width || h != height) {
-                GpuDevice device = RenderSystem.getDevice();
-                if (device instanceof ValidationGpuDevice validation)
-                    device = validation.getRealDevice();
-                if (!(device instanceof GlDevice gl))
-                    return false;
-                if (textureView != null)
-                    textureView.close();
-                texture = gl.createExternalTexture(GpuTexture.USAGE_TEXTURE_BINDING, "billboard video " + name,
-                        TextureFormat.RGBA8, w, h, 1, 1, name);
-                textureView = gl.createTextureView(texture);
                 adopted = name;
                 width = w;
                 height = h;
+                // smooth, and its edge pixels held at the edge: as the later lines' sampler has it
+                GlStateManager._bindTexture(name);
+                GlStateManager._texParameter(3553, 10242, 33071); // GL_TEXTURE_2D, WRAP_S, CLAMP_TO_EDGE
+                GlStateManager._texParameter(3553, 10243, 33071); // WRAP_T
+                super.setFilter(true, false);
             }
             return true;
         }
 
+        /** WATERMeDIA's name, which is never this texture's to delete (the id of its own stays unassigned). */
+        @Override
+        public int getId() {
+            return adopted;
+        }
+
+        /** Smooth whatever is asked: the game asks every texture drawn as text to be sharp. */
+        @Override
+        public void setFilter(boolean blur, boolean mipmap) {
+            if (adopted > 0)
+                super.setFilter(true, false);
+        }
+
+        @Override
+        public void load(ResourceManager resources) {
+        }
+
         @Override
         public void close() {
-            if (textureView != null)
-                textureView.close();
-            textureView = null;
-            texture = null;
             adopted = 0;
         }
     }

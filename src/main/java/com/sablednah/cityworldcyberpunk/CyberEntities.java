@@ -5,6 +5,7 @@ import com.sablednah.cityworldcyberpunk.entity.RatEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -17,13 +18,16 @@ public final class CyberEntities {
     private CyberEntities() {
     }
 
-    public static final DeferredRegister.Entities TYPES = DeferredRegister.createEntities(CyberpunkMod.MODID);
+    // 1.21.1: the mod's own register of entity types (compat/Registers), which takes a builder as the later lines' does
+    public static final com.sablednah.cityworldcyberpunk.compat.Registers.Entities TYPES =
+            new com.sablednah.cityworldcyberpunk.compat.Registers.Entities(CyberpunkMod.MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<RatEntity>> RAT = TYPES.registerEntityType("rat",
             RatEntity::new, MobCategory.AMBIENT, builder -> builder.sized(0.45F, 0.3F).eyeHeight(0.2F).clientTrackingRange(8));
 
     public static final DeferredItem<SpawnEggItem> RAT_EGG = CyberBlocks.ITEMS.registerItem("rat_spawn_egg",
-            p -> new SpawnEggItem(p.spawnEgg(RAT.get())));
+            // 1.21.1: an egg is tinted in two colours on this line; this one wears a picture of its own, so both are white
+            p -> new DeferredSpawnEggItem(RAT, 0xFFFFFF, 0xFFFFFF, p));
 
     /** A hover car: two seats, no fuel (entity/HoverCarEntity). Its item stands one where it is used. */
     // Its place is sent to clients every tick it moves, not every third as a mob's is: a car driven by the server
@@ -37,14 +41,24 @@ public final class CyberEntities {
             carItem("hover_car", 0), carItem("hover_car_executive", 1), carItem("hover_car_outrider", 2));
 
     private static DeferredItem<com.sablednah.cityworldcyberpunk.entity.HoverCarItem> carItem(String id, int design) {
-        return CyberBlocks.ITEMS.registerItem(id, p -> new com.sablednah.cityworldcyberpunk.entity.HoverCarItem(
-                com.sablednah.cityworldcyberpunk.entity.HoverCarItem.of(p, HOVER_CAR.get(), design)));
+        return CyberBlocks.ITEMS.registerItem(id, p -> new com.sablednah.cityworldcyberpunk.entity.HoverCarItem(HOVER_CAR,
+                com.sablednah.cityworldcyberpunk.entity.HoverCarItem.of(p, design)));
     }
 
     /** A player's figure in light (entity/HoloFigureEntity): what a statue plinth stands when its statue is a hologram. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity>> HOLO_FIGURE =
             TYPES.registerEntityType("holo_figure", com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity::new, MobCategory.MISC,
                     builder -> builder.sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(16).updateInterval(20));
+
+    /**
+     * 1.21.1: how a profile is sent as an entity's data (the hologram figure's). The game has one of its own on later
+     * lines; here it is the mod's, in NeoForge's register of them.
+     */
+    public static final DeferredRegister<net.minecraft.network.syncher.EntityDataSerializer<?>> DATA = DeferredRegister
+            .create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, CyberpunkMod.MODID);
+    public static final DeferredHolder<net.minecraft.network.syncher.EntityDataSerializer<?>, net.minecraft.network.syncher.EntityDataSerializer<net.minecraft.world.item.component.ResolvableProfile>> PROFILE_DATA =
+            DATA.register("profile", () -> net.minecraft.network.syncher.EntityDataSerializer
+                    .forValueType(net.minecraft.world.item.component.ResolvableProfile.STREAM_CODEC));
 
     /** The rat's voice: sound events of the mod's own (assets sounds.json points them at the game's bat). */
     public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister
@@ -54,7 +68,7 @@ public final class CyberEntities {
 
     private static DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
-                net.minecraft.resources.Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, name)));
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, name)));
     }
 
     /**
@@ -89,6 +103,7 @@ public final class CyberEntities {
                         event.setCanceled(true);
                 });
         TYPES.register(modEventBus);
+        DATA.register(modEventBus);
         SOUNDS.register(modEventBus);
         modEventBus.addListener(EntityAttributeCreationEvent.class, event -> {
             event.put(RAT.get(), RatEntity.createAttributes().build());

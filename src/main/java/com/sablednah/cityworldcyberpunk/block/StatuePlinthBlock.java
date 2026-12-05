@@ -37,6 +37,14 @@ public class StatuePlinthBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
+    // 1.21.1: a block entity has no leave-taking of its own on this line; the block's is where the figure is taken down
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof StatuePlinthBlockEntity plinth)
+            plinth.takeDown();
+        super.onRemove(state, level, pos, newState, moved);
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new StatuePlinthBlockEntity(pos, state);

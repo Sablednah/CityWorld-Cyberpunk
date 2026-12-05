@@ -15,7 +15,8 @@ def villagers(lang, write, assets, data):
     trades = {"noodle_vendor": ("Noodle Vendor", (196, 44, 40), "noodle"), "tea_seller": ("Tea Seller", (58, 150, 96), "tea"),
               "newsagent": ("Newsagent", (70, 104, 168), "news"), "parts_dealer": ("Parts Dealer", (224, 150, 36), "parts")}
     for name, (title, colour, kind) in trades.items():
-        lang[f"entity.{MODID}.villager.{name}"] = title
+        # 1.21.1: the game makes a villager's title from the villager's own key and the profession's whole id
+        lang[f"entity.minecraft.villager.{MODID}.{name}"] = title
         img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
         dark = tuple(int(c * 0.7) for c in colour)
         pale = tuple(min(255, int(c * 1.25)) for c in colour)
@@ -155,8 +156,7 @@ def creatures(lang, write, assets, data):
                         "=": (int(r * 0.45), int(g * 0.45), int(b * 0.45), 255),
                         "g": (120, 200, 226, 255), "o": (80, 230, 255, 255), "h": (255, 250, 220, 255), "t": (255, 40, 40, 255)}[ch])
             icon.save(os.path.join(assets, f"textures/item/{item}_{paint}.png"))
-            write(os.path.join(assets, f"models/item/{item}_{paint}.json"),
-                  {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:item/{item}_{paint}"}})
+            # (1.21.1: no model to each paint, see below; the pictures are still drawn)
             cases.append({"when": {"id": f"{MODID}:hover_car", "Design": design, "Paint": paint},
                           "model": {"type": "minecraft:model", "model": f"{MODID}:item/{item}_{paint}"}})
             lang[f"item.{MODID}.{item}.{paint}"] = f"{paint.capitalize()} {name}"
@@ -166,12 +166,16 @@ def creatures(lang, write, assets, data):
                 "ingredients": [f"{MODID}:{item}", f"minecraft:{dye[paint]}"],
                 "result": {"id": f"{MODID}:{item}", "count": 1, "components": {
                     "minecraft:entity_data": {"id": f"{MODID}:hover_car", "Design": design, "Paint": paint}}}})
-        # one with no paint named is as it is stood: the first paint
-        write(os.path.join(assets, f"items/{item}.json"), {"model": {
-            "type": "minecraft:select", "property": "minecraft:component", "component": "minecraft:entity_data",
-            "cases": cases, "fallback": {"type": "minecraft:model", "model": f"{MODID}:item/{item}_{paints[0]}"}}})
+        # 1.21.1: an item's model cannot choose on a data component on this line (the later lines' "minecraft:select"
+        # on entity_data, whose cases are gathered above and not used here). Each design's item wears ONE picture,
+        # its first paint's, whatever paint it carries; its name still follows the paint.
+        write(os.path.join(assets, f"models/item/{item}.json"),
+              {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:item/{item}_{paints[0]}"}})
         lang[f"item.{MODID}.{item}"] = name
-    for stale in ("textures/item/hover_car.png", "models/item/hover_car.json"):
+    # 1.21.1: whether a living thing breathes under water is its type's tag on this line (HoverCarEntity)
+    write(os.path.join(data, "minecraft/tags/entity_type/can_breathe_under_water.json"),
+          {"replace": False, "values": [f"{MODID}:hover_car"]})
+    for stale in ("textures/item/hover_car.png",):
         if os.path.exists(os.path.join(assets, stale)):
             os.remove(os.path.join(assets, stale))
     write(os.path.join(data, MODID, "loot_table/entities/hover_car.json"), {"type": "minecraft:entity", "pools": []})

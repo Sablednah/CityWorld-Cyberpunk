@@ -10,11 +10,12 @@ import com.sablednah.cityworldcyberpunk.block.RatCageBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
@@ -36,13 +37,11 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * A rat (owner's brief: "alleys with dumpsters and garbage piles (rat mobs?)"). Wild, it harms nobody: it noses
@@ -61,7 +60,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class RatEntity extends TamableAnimal {
 
     public static final TagKey<Item> FOOD = TagKey.create(Registries.ITEM,
-            Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "rat_food"));
+            ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "rat_food"));
 
     private static final EntityDataAccessor<Boolean> STANDING = SynchedEntityData.defineId(RatEntity.class,
             EntityDataSerializers.BOOLEAN);
@@ -81,9 +80,9 @@ public class RatEntity extends TamableAnimal {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        // an animal's set, not a plain mob's: the tempt goal reads minecraft:tempt_range, and a rat without it stops
-        // the game the first tick it is tempted (met in the dev client, before it was ever shipped)
-        return net.minecraft.world.entity.animal.Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 4.0)
+        // (1.21.1: a plain mob's set. The later lines' tempt goal reads minecraft:tempt_range and needs an animal's
+        // set; this line has neither that attribute nor a set for animals, and its tempt goal reads none.)
+        return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 4.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3);
     }
 
@@ -125,7 +124,7 @@ public class RatEntity extends TamableAnimal {
                 living -> !isTame() && living instanceof Player player && !player.getMainHandItem().is(FOOD)
                         && !player.getOffhandItem().is(FOOD)));
         // ...and of the people of the city, who do not care for them (owner, 2026-11-27)
-        goalSelector.addGoal(6, new AvoidEntityGoal<>(this, net.minecraft.world.entity.npc.villager.AbstractVillager.class,
+        goalSelector.addGoal(6, new AvoidEntityGoal<>(this, net.minecraft.world.entity.npc.AbstractVillager.class,
                 4.0F, 1.2, 1.6, living -> !isTame()));
         goalSelector.addGoal(7, new FollowOwnerGoal(this, 1.3, 5.0F, 2.0F));
         goalSelector.addGoal(8, new StandUp(this));
@@ -164,7 +163,7 @@ public class RatEntity extends TamableAnimal {
                 } else
                     level().broadcastEntityEvent(this, (byte) 6);
             }
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level().isClientSide());
         }
         if (isTame() && isOwnedBy(player)) {
             if (!level().isClientSide()) {
@@ -178,7 +177,7 @@ public class RatEntity extends TamableAnimal {
                 } else if (!isCaged())
                     setOrderedToSit(!isOrderedToSit());
             }
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level().isClientSide());
         }
         return super.mobInteract(player, hand);
     }
@@ -220,7 +219,7 @@ public class RatEntity extends TamableAnimal {
         Player owner = perchOwner();
         entityData.set(PERCH, java.util.OptionalInt.empty());
         if (owner != null)
-            snapTo(owner.getX(), owner.getY(), owner.getZ(), owner.getYRot(), 0);
+            moveTo(owner.getX(), owner.getY(), owner.getZ(), owner.getYRot(), 0);
     }
 
     private void hold(Player owner) {
@@ -262,8 +261,8 @@ public class RatEntity extends TamableAnimal {
     }
 
     @Override
-    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
-        return isPerched() && source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || super.isInvulnerableTo(level, source);
+    public boolean isInvulnerableTo(DamageSource source) {
+        return isPerched() && source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || super.isInvulnerableTo(source);
     }
 
     @Override
@@ -319,20 +318,23 @@ public class RatEntity extends TamableAnimal {
             entityData.set(PERCH, java.util.OptionalInt.empty());
             setOrderedToSit(false);
             navigation.stop();
-            snapTo(cell.getX() + 0.5, cell.getY() + 0.07, cell.getZ() + 0.5, getYRot(), 0);
+            moveTo(cell.getX() + 0.5, cell.getY() + 0.07, cell.getZ() + 0.5, getYRot(), 0);
         }
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    public void addAdditionalSaveData(CompoundTag output) {
         super.addAdditionalSaveData(output);
-        output.storeNullable("Cage", BlockPos.CODEC, cage());
+        // (three ints, as the position's codec writes it on the other lines)
+        if (cage() != null)
+            output.putIntArray("Cage", new int[] { cage().getX(), cage().getY(), cage().getZ() });
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    public void readAdditionalSaveData(CompoundTag input) {
         super.readAdditionalSaveData(input);
-        entityData.set(CAGE, input.read("Cage", BlockPos.CODEC));
+        int[] cage = input.getIntArray("Cage"); // (empty where there is no such key)
+        entityData.set(CAGE, cage.length == 3 ? Optional.of(new BlockPos(cage[0], cage[1], cage[2])) : Optional.empty());
     }
 
     /** Up on its hind legs for a few seconds, looking about: any rat with nothing better to do. */

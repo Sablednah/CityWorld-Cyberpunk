@@ -4,7 +4,6 @@ import com.sablednah.cityworldcyberpunk.HoloBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -14,8 +13,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /** Which block a hologram shows. Saved as {@code shown}; CityWorld's wrapper writes {@code cityworld_wrapped}. */
 public class HologramBlockEntity extends BlockEntity {
@@ -39,21 +36,27 @@ public class HologramBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        shown = input.read("shown", BlockState.CODEC).or(() -> input.read("cityworld_wrapped", BlockState.CODEC))
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+        super.loadAdditional(input, registries);
+        shown = read(input, "shown").or(() -> read(input, "cityworld_wrapped"))
                 .filter(state -> !state.isAir() && !(state.getBlock() instanceof HologramBlock))
                 .orElse(Blocks.QUARTZ_BLOCK.defaultBlockState());
     }
 
-    @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        output.store("shown", BlockState.CODEC, shown);
+    /** A block state under a key, or nothing where the key is absent or what is there is no block state. */
+    private static java.util.Optional<BlockState> read(CompoundTag input, String key) {
+        return input.contains(key) ? BlockState.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, input.get(key)).result()
+                : java.util.Optional.empty();
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentGetter components) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+        super.saveAdditional(output, registries);
+        BlockState.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, shown).result().ifPresent(tag -> output.put("shown", tag));
+    }
+
+    @Override
+    protected void applyImplicitComponents(BlockEntity.DataComponentInput components) {
         super.applyImplicitComponents(components);
         BlockState state = components.get(HoloBlocks.SHOWN.get());
         if (state != null)
@@ -67,9 +70,9 @@ public class HologramBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void removeComponentsFromTag(ValueOutput output) {
+    public void removeComponentsFromTag(CompoundTag output) {
         super.removeComponentsFromTag(output);
-        output.discard("shown");
+        output.remove("shown");
     }
 
     @Override

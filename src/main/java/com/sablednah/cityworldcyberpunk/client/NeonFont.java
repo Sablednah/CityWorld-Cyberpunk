@@ -7,8 +7,7 @@ import java.util.WeakHashMap;
 import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FontDescription;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.SignText;
 
 /**
@@ -21,8 +20,7 @@ public final class NeonFont {
     private NeonFont() {
     }
 
-    public static final FontDescription FONT = new FontDescription.Resource(
-            Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "neon"));
+    public static final ResourceLocation FONT = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "neon");
 
     /** One restyled copy per sign text (a sign's text object lives as long as the text does). */
     private static final Map<SignText, SignText> STYLED = Collections.synchronizedMap(new WeakHashMap<>());
@@ -41,7 +39,7 @@ public final class NeonFont {
     }
 
     private static Component neon(Component line) {
-        return FontDescription.DEFAULT.equals(line.getStyle().getFont())
+        return net.minecraft.network.chat.Style.DEFAULT_FONT.equals(line.getStyle().getFont())
                 ? line.copy().withStyle(style -> style.withFont(FONT))
                 : line;
     }

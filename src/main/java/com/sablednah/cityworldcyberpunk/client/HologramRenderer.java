@@ -7,15 +7,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.sablednah.cityworldcyberpunk.block.HologramBlock;
 import com.sablednah.cityworldcyberpunk.block.HologramBlockEntity;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
@@ -23,31 +21,34 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.model.data.ModelData;
 
 /**
  * Draws a hologram: the model of the block it shows, see-through, blue and lit from within. It breathes slowly and
  * now and then jumps a hair sideways for a few ticks; with "Steady lights" on it does neither. A face against
  * another hologram is not drawn, so a statue of them is one shape and not a stack of glass boxes.
  */
-public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity, HologramRenderer.State> {
+public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity> {
 
-    public static class State extends BlockEntityRenderState {
+    // 1.21.1: no render states on this line; the renderer keeps one of its own, filled and drawn from at once
+    // (see BillboardRenderer)
+    public static class State {
         final List<BakedQuad> quads = new ArrayList<>();
         long ticks, seed;
         /** The scan-line sprite laid over every face: its corners in the block atlas. */
         float u0, u1, v0, v1;
     }
 
-    @Override
-    public State createRenderState() {
-        return new State();
-    }
+    private final State state = new State();
 
     @Override
-    public void extractRenderState(HologramBlockEntity hologram, State state, float partialTick, Vec3 camera,
-            ModelFeatureRenderer.CrumblingOverlay crumbling) {
-        BlockEntityRenderState.extractBase(hologram, state, crumbling);
+    public void render(HologramBlockEntity hologram, float partialTick, PoseStack pose, MultiBufferSource buffers, int light,
+            int overlay) {
+        extractRenderState(hologram, state);
+        submit(state, pose, buffers);
+    }
+
+    private void extractRenderState(HologramBlockEntity hologram, State state) {
         state.quads.clear();
         BlockState shown = hologram.shown();
         BlockPos pos = hologram.getBlockPos();
@@ -56,27 +57,26 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         state.seed = pos.asLong();
         var model = Minecraft.getInstance().getBlockRenderer().getBlockModel(shown);
         // the hologram block's own (never drawn) model carries the scan-line texture
-        for (BlockModelPart part : Minecraft.getInstance().getBlockRenderer().getBlockModel(hologram.getBlockState())
-                .collectParts(RandomSource.create(42L))) {
-            List<BakedQuad> own = part.getQuads(Direction.UP);
+        // (1.21.1: a model is asked for its quads side by side on this line, each time with the same dice, so a
+        // model that picks among several picks the same one for every side)
+        {
+            List<BakedQuad> own = Minecraft.getInstance().getBlockRenderer().getBlockModel(hologram.getBlockState())
+                    .getQuads(hologram.getBlockState(), Direction.UP, RandomSource.create(42L), ModelData.EMPTY, null);
             if (!own.isEmpty()) {
-                var sprite = own.get(0).sprite();
+                var sprite = own.get(0).getSprite();
                 state.u0 = sprite.getU0();
                 state.u1 = sprite.getU1();
                 state.v0 = sprite.getV0();
                 state.v1 = sprite.getV1();
             }
         }
-        for (BlockModelPart part : model.collectParts(RandomSource.create(42L))) {
-            for (Direction side : Direction.values())
-                if (level == null || !(level.getBlockState(pos.relative(side)).getBlock() instanceof HologramBlock))
-                    state.quads.addAll(part.getQuads(side));
-            state.quads.addAll(part.getQuads(null));
-        }
+        for (Direction side : Direction.values())
+            if (level == null || !(level.getBlockState(pos.relative(side)).getBlock() instanceof HologramBlock))
+                state.quads.addAll(model.getQuads(shown, side, RandomSource.create(42L), ModelData.EMPTY, null));
+        state.quads.addAll(model.getQuads(shown, null, RandomSource.create(42L), ModelData.EMPTY, null));
     }
 
-    @Override
-    public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+    private void submit(State state, PoseStack pose, MultiBufferSource buffers) {
         if (state.quads.isEmpty())
             return;
         float alpha = 0.5F, shift = 0;
@@ -93,7 +93,9 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         float a = alpha, dx = shift;
         pose.pushPose();
         pose.translate(dx, 0, 0);
-        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS), (p, vc) -> {
+        {
+            PoseStack.Pose p = pose.last();
+            VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS));
             // the block's own picture, see-through and only a little cooled: its colours are still its own
             for (BakedQuad quad : state.quads)
                 vc.putBulkData(p, quad, 0.8F, 0.94F, 1.0F, a * 0.9F, 0xF000F0, OverlayTexture.NO_OVERLAY);
@@ -101,9 +103,11 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
             // laid on each face by where it is, so a statue's lines do not break at its blocks' edges
             if (state.u1 > state.u0)
                 for (BakedQuad quad : state.quads) {
-                    Direction side = quad.direction();
+                    Direction side = quad.getDirection();
+                    int[] packed = quad.getVertices(); // (eight ints a corner, its place the first three)
                     for (int k = 0; k < 4; k++) {
-                        var at = quad.position(k);
+                        var at = new org.joml.Vector3f(Float.intBitsToFloat(packed[k * 8]), Float.intBitsToFloat(packed[k * 8 + 1]),
+                                Float.intBitsToFloat(packed[k * 8 + 2]));
                         float across = side.getAxis() == Direction.Axis.X ? at.z() : at.x();
                         float down = side.getAxis() == Direction.Axis.Y ? at.z() : 1 - at.y();
                         vc.addVertex(p, at.x(), at.y(), at.z()).setColor(0.8F, 0.95F, 1.0F, a)
@@ -113,7 +117,7 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
                                 .setNormal(p, side.getStepX(), side.getStepY(), side.getStepZ());
                     }
                 }
-        });
+        }
         pose.popPose();
     }
 }

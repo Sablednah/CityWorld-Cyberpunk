@@ -5,36 +5,20 @@ import com.sablednah.cityworldcyberpunk.entity.RatEntity;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
-public class RatRenderer extends MobRenderer<RatEntity, RatRenderer.State, RatModel> {
+// 1.21.1: no render state on this line. Whether a rat is up on its hind legs or curled up asleep is read from the
+// rat by its model as it is posed (RatModel.setupAnim).
+public class RatRenderer extends MobRenderer<RatEntity, RatModel> {
 
-    /** A rat as drawn: up on its hind legs, or curled up asleep, or neither. */
-    public static class State extends LivingEntityRenderState {
-        public boolean standing, curled;
-    }
-
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "textures/entity/rat.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "textures/entity/rat.png");
 
     public RatRenderer(EntityRendererProvider.Context context) {
         super(context, new RatModel(context.bakeLayer(RatModel.LAYER)), 0.2F);
     }
 
     @Override
-    public Identifier getTextureLocation(State state) {
+    public ResourceLocation getTextureLocation(RatEntity rat) {
         return TEXTURE;
-    }
-
-    @Override
-    public State createRenderState() {
-        return new State();
-    }
-
-    @Override
-    public void extractRenderState(RatEntity rat, State state, float partialTick) {
-        super.extractRenderState(rat, state, partialTick);
-        state.standing = rat.isStanding();
-        state.curled = rat.isCurled();
     }
 }

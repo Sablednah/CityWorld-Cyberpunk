@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.sablednah.cityworldcyberpunk.CyberEntities;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -23,8 +24,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import com.sablednah.cityworldcyberpunk.traffic.Trip;
@@ -112,17 +111,18 @@ public class HoverCarEntity extends Mob {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    public void addAdditionalSaveData(CompoundTag output) {
         super.addAdditionalSaveData(output);
         output.putString("Paint", PAINTS.get(paint()));
         output.putString("Design", DESIGNS.get(design()));
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    public void readAdditionalSaveData(CompoundTag input) {
         super.readAdditionalSaveData(input);
-        setPaint(Math.max(0, PAINTS.indexOf(input.getStringOr("Paint", PAINTS.get(0)))));
-        int design = DESIGNS.indexOf(input.getStringOr("Design", ""));
+        // (a key that is not there reads as "": no paint of that name, so the first; no design of that name, so its own)
+        setPaint(Math.max(0, PAINTS.indexOf(input.getString("Paint"))));
+        int design = DESIGNS.indexOf(input.getString("Design"));
         setDesign(design >= 0 ? design : ownDesign()); // (its own id is read before this)
     }
 
@@ -197,7 +197,7 @@ public class HoverCarEntity extends Mob {
                     held.consume(1, player);
                     playSound(net.minecraft.sounds.SoundEvents.DYE_USE, 1.0F, 1.0F);
                 }
-                return InteractionResult.SUCCESS;
+                return InteractionResult.sidedSuccess(level().isClientSide());
             }
         }
         if (player.isSecondaryUseActive() || getPassengers().size() >= 2)
@@ -207,8 +207,8 @@ public class HoverCarEntity extends Mob {
         // entering a car so it doesn't spin 90deg on entering it").
         if (!level().isClientSide() && player.startRiding(this)
                 && player instanceof net.minecraft.server.level.ServerPlayer rider)
-            rider.forceSetRotation(getYRot(), false, 0.0F, true); // the yaw set, the pitch as it is
-        return InteractionResult.SUCCESS;
+            com.sablednah.cityworldcyberpunk.compat.Turn.face(rider, getYRot()); // the yaw set, the pitch as it is
+        return InteractionResult.sidedSuccess(level().isClientSide());
     }
 
     @Override
@@ -267,18 +267,18 @@ public class HoverCarEntity extends Mob {
     private static final int GIVE_UP = 300;
 
     private com.sablednah.cityworldcyberpunk.traffic.Trip trip;
-    private net.minecraft.world.entity.npc.villager.Villager called;
+    private net.minecraft.world.entity.npc.Villager called;
     private int look = 200, waited, held, parked;
 
     private void traffic(ServerLevel level) {
         if (trip != null) {
-            if (!(getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager))
+            if (!(getFirstPassenger() instanceof net.minecraft.world.entity.npc.Villager))
                 trip = null; // the driver is gone (or a player took the wheel): the drive is over
             return;
         }
         if (isVehicle()) {
             // a villager aboard and no drive (the world was reloaded mid-drive): out they get
-            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider && ++parked > 60) {
+            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.Villager rider && ++parked > 60) {
                 rider.stopRiding();
                 parked = 0;
             }
@@ -314,7 +314,7 @@ public class HoverCarEntity extends Mob {
         if (!onGround()
                 || com.sablednah.cityworldcyberpunk.traffic.Trip.plan(level, this, random) == null)
             return;
-        var near = level.getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class,
+        var near = level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class,
                 getBoundingBox().inflate(CALL, 4, CALL),
                 v -> v.isAlive() && !v.isBaby() && !v.isPassenger() && !v.isSleeping() && !v.isTrading());
         if (near.isEmpty() || random.nextInt(2) != 0)
@@ -375,7 +375,7 @@ public class HoverCarEntity extends Mob {
             setRot(trip.parkedYaw, 0);
             yBodyRot = yHeadRot = getYRot();
             if (++parked > 20) {
-                if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider) {
+                if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.Villager rider) {
                     rider.stopRiding();
                     rider.teleportTo(getX() + trip.outX, getY() + 0.6, getZ() + trip.outZ);
                 }
@@ -443,7 +443,7 @@ public class HoverCarEntity extends Mob {
                 pulling = true;
                 return;
             }
-            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider)
+            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.Villager rider)
                 rider.stopRiding();
             trip = null;
             pulling = false;
@@ -544,7 +544,7 @@ public class HoverCarEntity extends Mob {
         }
         held = blocked ? held + 1 : 0;
         if (held > GIVE_UP || stuck > STUCK) {
-            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.villager.Villager rider)
+            if (getFirstPassenger() instanceof net.minecraft.world.entity.npc.Villager rider)
                 rider.stopRiding();
             trip = null;
             pulling = false;
@@ -611,7 +611,7 @@ public class HoverCarEntity extends Mob {
         // all the way down a straight street (owner, 2026-12-02: "car movement is a bit juddery"). The speed is
         // smoothed first, so a real gathering or losing of speed still tips it and the unevenness does not.
         paceO = pace;
-        pace += (along - pace) * (isLocalInstanceAuthoritative() ? PACE_EASE : PACE_EASE_SEEN);
+        pace += (along - pace) * (isControlledByLocalInstance() ? PACE_EASE : PACE_EASE_SEEN);
         float want = manned ? Mth.clamp((float) ((pace - paceO) * PITCH), -PITCH_MOST, PITCH_MOST) : 0;
         alongO = along;
         tilt += (want - tilt) * PITCH_EASE;
@@ -631,14 +631,16 @@ public class HoverCarEntity extends Mob {
     // ---- a thing, not a creature -------------------------------------------------------------------------------
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
+        if (level().isClientSide()) // 1.21.1: a blow is asked of both sides on this line; it is the server's to answer
+            return false;
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
-            return super.hurtServer(level, source, amount);
+            return super.hurt(source, amount);
         if (source.getEntity() instanceof Player player && source.getDirectEntity() == player) {
             // hit by hand: picked up, as a boat is
             ejectPassengers();
             if (!player.hasInfiniteMaterials())
-                spawnAtLocation(level, HoverCarItem.stack(design(), paint()));
+                spawnAtLocation(HoverCarItem.stack(design(), paint()));
             discard();
             return true;
         }
@@ -651,7 +653,7 @@ public class HoverCarEntity extends Mob {
     }
 
     @Override
-    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
         return false;
     }
 
@@ -675,8 +677,6 @@ public class HoverCarEntity extends Mob {
         return true;
     }
 
-    @Override
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
+    // 1.21.1: whether a living thing breathes under water is asked of its type's tag on this line, not of the thing
+    // (minecraft:can_breathe_under_water, to which scripts/creatures.py adds the car)
 }

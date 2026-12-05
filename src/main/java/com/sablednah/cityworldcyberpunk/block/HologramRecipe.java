@@ -64,7 +64,12 @@ public class HologramRecipe extends CustomRecipe {
     }
 
     @Override
-    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
+    public boolean canCraftInDimensions(int width, int height) {
+        return width * height >= 2; // 1.21.1: asked of every recipe on this line (a plate and a block)
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
         return HoloBlocks.RECIPE.get();
     }
 }

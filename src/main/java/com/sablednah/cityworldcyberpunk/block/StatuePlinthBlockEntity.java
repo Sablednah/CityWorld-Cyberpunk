@@ -5,7 +5,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -13,6 +12,7 @@ import com.sablednah.cityworldcyberpunk.HoloBlocks;
 import com.sablednah.cityworldcyberpunk.ServerOptions;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -20,21 +20,21 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityProcessor;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Stands the figure on a statue plinth, once: a mannequin with the profile of one of the world's players (everyone
  * with a player file in the save, and whoever is on now), picked by the plinth's position so the same plinth is
  * the same person. The client finds the skin from the profile's id, as it does for a player's head; nothing is
  * fetched here. Remembers the figure it stood, so it is taken down with the plinth and never stood twice.
+ *
+ * <p><b>1.21.1:</b> this Minecraft has no mannequin (it came later). A plinth whose statue would be a hologram
+ * stands the mod's figure of light as on the other lines; one whose statue would be solid stands NOTHING here
+ * (see {@link #serverTick}). What a solid statue should be on this line is the owner's to decide.</p>
  */
 public class StatuePlinthBlockEntity extends BlockEntity {
 
@@ -65,10 +65,13 @@ public class StatuePlinthBlockEntity extends BlockEntity {
 
         // some statues are holograms: the mod's own figure of light in place of the mannequin, by the plinth's position
         boolean hologram = Math.floorMod(h >>> 20, 1000) < ServerOptions.holographicStatues() * 1000;
+        // 1.21.1: no mannequin in this Minecraft, and nothing invented in its place: a solid statue's plinth stands
+        // empty (it is asked again every five seconds, and answers the same)
+        if (!hologram)
+            return;
         CompoundTag tag = new CompoundTag();
-        tag.putString("id", hologram ? "cityworld_cyberpunk:holo_figure" : "minecraft:mannequin");
-        if (hologram)
-            tag.putBoolean("NoAI", true);
+        tag.putString("id", "cityworld_cyberpunk:holo_figure");
+        tag.putBoolean("NoAI", true);
         CompoundTag profile = new CompoundTag();
         // the id and nothing else: a profile with an id AND a name counts as complete, is never looked up, and
         // wears a default skin (every statue of the owner while he was in the game, 2026-11-27)
@@ -88,16 +91,16 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         marks.add(net.minecraft.nbt.StringTag.valueOf(com.sablednah.cityworldcyberpunk.CyberEntities.STATUE_TAG));
         tag.put("Tags", marks);
         CompoundTag scale = new CompoundTag();
-        scale.putString("id", "minecraft:scale");
+        scale.putString("id", "minecraft:generic.scale"); // 1.21.1: the attribute's id on this line
         scale.putDouble("base", ServerOptions.statueSize());
         ListTag attributes = new ListTag();
         attributes.add(scale);
         tag.put("attributes", attributes);
         float yaw = 90F * Math.floorMod(h >>> 40, 4);
-        Entity made = EntityType.loadEntityRecursive(tag, server, EntitySpawnReason.TRIGGERED, EntityProcessor.NOP);
+        Entity made = EntityType.loadEntityRecursive(tag, server, entity -> entity);
         if (made == null)
             return;
-        made.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, yaw, 0);
+        made.moveTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, yaw, 0);
         made.setYHeadRot(yaw);
         made.setYBodyRot(yaw);
         if (online != null) {
@@ -132,9 +135,8 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         return out;
     }
 
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        super.preRemoveSideEffects(pos, state);
+    /** The plinth is going: its figure goes with it. (1.21.1: called from the block's onRemove.) */
+    public void takeDown() {
         if (figure != null && level instanceof ServerLevel server) {
             Entity stood = server.getEntity(figure);
             if (stood != null)
@@ -143,14 +145,15 @@ public class StatuePlinthBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        figure = input.read("figure", UUIDUtil.CODEC).orElse(null);
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+        super.loadAdditional(input, registries);
+        figure = input.hasUUID("figure") ? input.getUUID("figure") : null;
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        Optional.ofNullable(figure).ifPresent(id -> output.store("figure", UUIDUtil.CODEC, id));
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+        super.saveAdditional(output, registries);
+        if (figure != null)
+            output.putUUID("figure", figure); // (an int array, as the id's codec writes it on the other lines)
     }
 }

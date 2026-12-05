@@ -12,7 +12,6 @@ import com.sablednah.cityworldcyberpunk.sign.NeonSigns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
@@ -27,12 +26,12 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.resource.JarContentsPackResources;
+import net.minecraft.server.packs.PathPackResources;
 
 /** The client half: renderers, the signs' place on the sign sheet, billboard pictures and the steady-lights choice. */
 @Mod(value = CyberpunkMod.MODID, dist = Dist.CLIENT)
@@ -65,13 +64,14 @@ public class CyberpunkClient {
                 event.registerLayerDefinition(design.glass(), design.glassMesh());
             }
         });
+        // 1.21.1: a car's glass is drawn once every entity has been (client/HoverCarRenderer.drawGlass); and nothing
+        // is registered for a seated villager, whose model asks for itself (client/SeatedVillagers)
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderLevelStageEvent.class,
+                com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::drawGlass);
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
-        modEventBus.addListener(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent.class,
-                com.sablednah.cityworldcyberpunk.client.SeatedVillagers::register);
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
-        modEventBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(
-                Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboards"), new BillboardAds()));
+        modEventBus.addListener(RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(new BillboardAds()));
 
         // video on a billboard, only with a media mod installed: its players are let go when nobody is looking
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientTickEvent.Post.class,
@@ -99,11 +99,12 @@ public class CyberpunkClient {
                 return;
             var info = container.getModInfo();
             String id = "mod/" + CyberpunkMod.MODID + ":steady_lights";
+            // (1.21.1: a mod file hands out a path into itself on this line, and a pack is read from the path)
+            var folder = info.getOwningFile().getFile().findResource("resourcepacks/steady_lights");
             Pack pack = Pack.readMetaAndCreate(
                     new PackLocationInfo(id, Component.literal("CityWorld: Cyberpunk steady lights"), PackSource.BUILT_IN,
                             Optional.of(new KnownPack("neoforge", id, info.getVersion().toString()))),
-                    BuiltInPackSource.fromName(location -> new JarContentsPackResources(location,
-                            info.getOwningFile().getFile().getContents(), "resourcepacks/steady_lights")),
+                    BuiltInPackSource.fromName(location -> new PathPackResources(location, folder)),
                     PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Pack.Position.TOP, true));
             if (pack == null) {
                 CyberpunkMod.LOGGER.warn("The steady-lights resource pack is missing from the jar");

@@ -18,16 +18,16 @@ public final class CyberBlockEntities {
             CyberpunkMod.MODID);
 
     public static final Supplier<BlockEntityType<CableBlockEntity>> CABLE = TYPES.register("cable",
-            () -> new BlockEntityType<>(CableBlockEntity::new, CyberBlocks.CABLE_BRACKET.get(),
-                    StreetKitBlocks.FESTOON.get(), StreetKitBlocks.BANNER.get()));
+            () -> BlockEntityType.Builder.of(CableBlockEntity::new, CyberBlocks.CABLE_BRACKET.get(),
+                    StreetKitBlocks.FESTOON.get(), StreetKitBlocks.BANNER.get()).build(null));
 
     /** A garbage can's or a dumpster's contents (one type: the block says how big). */
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.BinBlockEntity>> BIN =
-            TYPES.register("bin", () -> new BlockEntityType<>(com.sablednah.cityworldcyberpunk.block.BinBlockEntity::new,
-                    CyberBlocks.GARBAGE_CAN.get(), CyberBlocks.DUMPSTER.get()));
+            TYPES.register("bin", () -> BlockEntityType.Builder.of(com.sablednah.cityworldcyberpunk.block.BinBlockEntity::new,
+                    CyberBlocks.GARBAGE_CAN.get(), CyberBlocks.DUMPSTER.get()).build(null));
 
     /** A billboard panel: its place in its screen, and the screen's stepped-on picture. */
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity>> BILLBOARD =
-            TYPES.register("billboard", () -> new BlockEntityType<>(
-                    com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity::new, StreetKitBlocks.BILLBOARD.get()));
+            TYPES.register("billboard", () -> BlockEntityType.Builder.of(
+                    com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity::new, StreetKitBlocks.BILLBOARD.get()).build(null));
 }

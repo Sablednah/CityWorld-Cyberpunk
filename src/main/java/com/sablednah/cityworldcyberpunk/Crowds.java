@@ -2,7 +2,7 @@ package com.sablednah.cityworldcyberpunk;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 

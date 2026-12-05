@@ -42,7 +42,7 @@ public class CyberpunkMod {
                         java.util.Set<net.minecraft.world.item.Item> shown = new java.util.HashSet<>();
                         for (String id : CyberOrder.ITEMS)
                             net.minecraft.core.registries.BuiltInRegistries.ITEM
-                                    .getOptional(net.minecraft.resources.Identifier.fromNamespaceAndPath(MODID, id))
+                                    .getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MODID, id))
                                     .ifPresent(item -> {
                                         if (shown.add(item))
                                             output.accept(item);

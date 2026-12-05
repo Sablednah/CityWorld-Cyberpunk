@@ -11,7 +11,6 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -40,19 +39,19 @@ public final class HoloBlocks {
             builder -> builder.persistent(BlockState.CODEC).networkSynchronized(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY)));
 
     public static final DeferredBlock<HologramBlock> HOLOGRAM = CyberBlocks.BLOCKS.registerBlock("hologram",
-            HologramBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.1F).sound(SoundType.GLASS).noCollision()
+            HologramBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.1F).sound(SoundType.GLASS).noCollission()
                     .noOcclusion().lightLevel(s -> 7).isViewBlocking((s, l, pos) -> false)
                     .isSuffocating((s, l, pos) -> false).pushReaction(PushReaction.DESTROY));
     public static final DeferredItem<HologramItem> HOLOGRAM_ITEM = CyberBlocks.ITEMS.registerItem("hologram",
-            p -> new HologramItem(HOLOGRAM.get(), p.useBlockDescriptionPrefix()));
+            p -> new HologramItem(HOLOGRAM.get(), p));
     /** Quartz and redstone: one plate makes one hologram and is used up. */
     public static final DeferredItem<Item> PLATE = CyberBlocks.ITEMS.registerSimpleItem("holographic_plate");
 
     public static final Supplier<BlockEntityType<HologramBlockEntity>> ENTITY = CyberBlockEntities.TYPES.register("hologram",
-            () -> new BlockEntityType<>(HologramBlockEntity::new, HOLOGRAM.get()));
+            () -> BlockEntityType.Builder.of(HologramBlockEntity::new, HOLOGRAM.get()).build(null));
 
     public static final Supplier<RecipeSerializer<HologramRecipe>> RECIPE = RECIPES.register("hologram",
-            () -> new CustomRecipe.Serializer<>(HologramRecipe::new));
+            () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(HologramRecipe::new));
 
     /** Where a cable spool's cable started: the first bracket it was used on (block/CableSpoolItem). */
     public static final Supplier<DataComponentType<net.minecraft.core.BlockPos>> CABLE_START = COMPONENTS
@@ -68,8 +67,8 @@ public final class HoloBlocks {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> PLINTH_ITEM = CyberBlocks.ITEMS
             .registerSimpleBlockItem("statue_plinth", PLINTH);
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity>> PLINTH_ENTITY =
-            CyberBlockEntities.TYPES.register("statue_plinth", () -> new BlockEntityType<>(
-                    com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity::new, PLINTH.get()));
+            CyberBlockEntities.TYPES.register("statue_plinth", () -> BlockEntityType.Builder.of(
+                    com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity::new, PLINTH.get()).build(null));
 
     /** A hydroponic bed (block/WetRootsBlock): crops grow on it, and it holds water. Here for want of a class of its own. */
     public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.WetRootsBlock> WET_ROOTS = CyberBlocks.BLOCKS

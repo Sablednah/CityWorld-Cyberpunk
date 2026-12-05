@@ -45,6 +45,9 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = project.neo_version
 
+    // 1.21.1: the neon signs' renderers override a method the game keeps to its package (see the file)
+    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
+
     if (project.parchment_minecraft_version?.trim() && project.parchment_mappings_version?.trim()) {
         parchment {
             minecraftVersion = project.parchment_minecraft_version
