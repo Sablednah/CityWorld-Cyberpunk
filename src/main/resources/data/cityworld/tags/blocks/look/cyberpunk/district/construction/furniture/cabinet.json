@@ -1,9 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#cityworld:furniture/cabinet",
-    "cityworld_cyberpunk:sleek_cabinet",
-    "cityworld_cyberpunk:grey_cabinet",
-    "cityworld_cyberpunk:dark_cabinet"
+    "cityworld_cyberpunk:metal_locker"
   ]
 }
