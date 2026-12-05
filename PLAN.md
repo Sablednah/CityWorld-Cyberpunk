@@ -1043,6 +1043,10 @@ advancement's item list).
 - Blocks: one `use()` that asks the item first and then the empty hand, as the later lines split it.
 - `AcquirePoi`'s lambda is named both ways in the mixin (`lambda$create$6`, shipped `m_257163_`): Mixin's processor
   cannot put a lambda in the refmap.
+- The eight neon signs, the market stall and the kiosk are `variants` over `forge:composite` models
+  (`models/block/_mp/`, about 13,000 small files), not multiparts: 1.20.1 bakes a multipart once per block state with
+  every part, which ran a 1.21.1 client out of memory (`scripts/mc1201.py`, as `mc1.21.1` `dd3d9f3`). Dev client on
+  this line: models baked with no errors, 878 MB of heap in use after a full GC at the title screen.
 
 ## 7. The world, as generated tonight
 
