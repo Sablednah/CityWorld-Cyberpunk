@@ -5,7 +5,9 @@
     "PPP"
   ],
   "key": {
-    "P": "minecraft:paper"
+    "P": {
+      "item": "minecraft:paper"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:flattened_cardboard",

@@ -6,7 +6,9 @@
     "BB"
   ],
   "key": {
-    "B": "minecraft:bricks"
+    "B": {
+      "item": "minecraft:bricks"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:market_paving",

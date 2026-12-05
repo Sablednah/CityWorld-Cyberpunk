@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:glass",
-    "B": "minecraft:lapis_lazuli"
+    "A": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:corporate_glass",

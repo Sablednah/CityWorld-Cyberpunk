@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "cityworld_cyberpunk:asphalt",
-    "minecraft:iron_trapdoor"
+    {
+      "item": "cityworld_cyberpunk:asphalt"
+    },
+    {
+      "item": "minecraft:iron_trapdoor"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:asphalt_manhole",

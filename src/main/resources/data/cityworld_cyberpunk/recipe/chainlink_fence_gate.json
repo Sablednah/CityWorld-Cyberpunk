@@ -6,8 +6,12 @@
     "SBS"
   ],
   "key": {
-    "B": "minecraft:iron_bars",
-    "S": "minecraft:string"
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:chainlink_fence_gate",

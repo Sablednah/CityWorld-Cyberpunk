@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:iron_ingot",
-    "B": "minecraft:iron_nugget"
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:iron_nugget"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:patched_sheet_metal",

@@ -6,7 +6,9 @@
     "MM"
   ],
   "key": {
-    "M": "cityworld_cyberpunk:white_marble"
+    "M": {
+      "item": "cityworld_cyberpunk:white_marble"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:polished_white_marble",

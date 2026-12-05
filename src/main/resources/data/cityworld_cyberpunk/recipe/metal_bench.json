@@ -6,8 +6,12 @@
     "I I"
   ],
   "key": {
-    "B": "minecraft:iron_bars",
-    "I": "minecraft:iron_ingot"
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:metal_bench",

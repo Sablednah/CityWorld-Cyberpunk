@@ -7,8 +7,12 @@
     "B"
   ],
   "key": {
-    "G": "minecraft:glowstone",
-    "B": "minecraft:iron_bars"
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:street_light",

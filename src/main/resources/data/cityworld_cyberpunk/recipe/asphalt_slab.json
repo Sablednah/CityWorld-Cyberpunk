@@ -5,7 +5,9 @@
     "AAA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:asphalt"
+    "A": {
+      "item": "cityworld_cyberpunk:asphalt"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:asphalt_slab",

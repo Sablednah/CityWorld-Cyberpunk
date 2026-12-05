@@ -7,8 +7,12 @@
     "S"
   ],
   "key": {
-    "Q": "minecraft:quartz_slab",
-    "S": "minecraft:stick"
+    "Q": {
+      "item": "minecraft:quartz_slab"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:plastic_chair",

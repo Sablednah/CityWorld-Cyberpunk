@@ -7,8 +7,12 @@
     "I"
   ],
   "key": {
-    "L": "minecraft:leather",
-    "I": "minecraft:iron_ingot"
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:office_chair",

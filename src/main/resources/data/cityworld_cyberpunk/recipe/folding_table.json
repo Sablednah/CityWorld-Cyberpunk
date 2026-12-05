@@ -6,8 +6,12 @@
     "S S"
   ],
   "key": {
-    "C": "minecraft:white_carpet",
-    "S": "minecraft:stick"
+    "C": {
+      "item": "minecraft:white_carpet"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:folding_table",

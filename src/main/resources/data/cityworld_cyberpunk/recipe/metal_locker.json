@@ -7,8 +7,12 @@
     "II"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "C": "minecraft:chest"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:metal_locker",

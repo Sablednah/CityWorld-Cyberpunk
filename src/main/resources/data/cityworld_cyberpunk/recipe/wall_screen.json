@@ -6,8 +6,12 @@
     "PRP"
   ],
   "key": {
-    "P": "minecraft:glass_pane",
-    "R": "minecraft:redstone"
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:wall_screen",

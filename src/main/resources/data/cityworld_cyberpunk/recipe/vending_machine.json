@@ -7,10 +7,18 @@
     "ICI"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "P": "minecraft:glass_pane",
-    "R": "minecraft:redstone",
-    "C": "minecraft:chest"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:vending_machine",

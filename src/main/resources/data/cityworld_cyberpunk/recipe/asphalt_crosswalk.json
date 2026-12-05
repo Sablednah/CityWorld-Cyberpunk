@@ -7,8 +7,12 @@
     "AWA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:asphalt",
-    "W": "minecraft:white_dye"
+    "A": {
+      "item": "cityworld_cyberpunk:asphalt"
+    },
+    "W": {
+      "item": "minecraft:white_dye"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:asphalt_crosswalk",

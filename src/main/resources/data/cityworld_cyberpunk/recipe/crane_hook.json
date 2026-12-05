@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:iron_chain",
-    "minecraft:tripwire_hook"
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:tripwire_hook"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:crane_hook",

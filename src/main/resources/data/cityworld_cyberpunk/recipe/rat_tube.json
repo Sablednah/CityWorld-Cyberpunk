@@ -7,7 +7,9 @@
     "GGG"
   ],
   "key": {
-    "G": "minecraft:glass_pane"
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:rat_tube",

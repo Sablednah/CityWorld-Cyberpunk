@@ -7,8 +7,12 @@
     " I "
   ],
   "key": {
-    "N": "cityworld_cyberpunk:purple_neon",
-    "I": "minecraft:iron_nugget"
+    "N": {
+      "item": "cityworld_cyberpunk:purple_neon"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:purple_neon_sign",

@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "cityworld_cyberpunk:asphalt_slab",
-    "cityworld_cyberpunk:sidewalk_step"
+    {
+      "item": "cityworld_cyberpunk:asphalt_slab"
+    },
+    {
+      "item": "cityworld_cyberpunk:sidewalk_step"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:asphalt_slab_kerb",

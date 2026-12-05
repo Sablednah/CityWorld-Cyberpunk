@@ -7,7 +7,9 @@
     "SSS"
   ],
   "key": {
-    "S": "minecraft:smooth_stone"
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:statue_plinth",

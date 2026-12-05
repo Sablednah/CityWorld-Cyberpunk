@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:glass",
-    "B": "minecraft:coal"
+    "A": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "minecraft:coal"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:smoked_glass",

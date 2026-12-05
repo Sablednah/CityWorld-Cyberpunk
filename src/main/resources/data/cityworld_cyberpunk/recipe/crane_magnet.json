@@ -6,8 +6,12 @@
     "B"
   ],
   "key": {
-    "C": "minecraft:iron_chain",
-    "B": "minecraft:iron_block"
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:crane_magnet",

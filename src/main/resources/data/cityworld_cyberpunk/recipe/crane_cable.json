@@ -7,7 +7,9 @@
     "C"
   ],
   "key": {
-    "C": "minecraft:iron_chain"
+    "C": {
+      "item": "minecraft:chain"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:crane_cable",

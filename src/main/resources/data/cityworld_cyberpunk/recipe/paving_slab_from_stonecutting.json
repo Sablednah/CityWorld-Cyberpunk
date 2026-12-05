@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_cyberpunk:paving_slabs",
+  "ingredient": {
+    "item": "cityworld_cyberpunk:paving_slabs"
+  },
   "result": {
     "id": "cityworld_cyberpunk:paving_slab",
     "count": 2

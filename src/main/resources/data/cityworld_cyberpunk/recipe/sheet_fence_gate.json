@@ -6,8 +6,12 @@
     "SPS"
   ],
   "key": {
-    "P": "cityworld_cyberpunk:patched_sheet_metal",
-    "S": "minecraft:stick"
+    "P": {
+      "item": "cityworld_cyberpunk:patched_sheet_metal"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:sheet_fence_gate",

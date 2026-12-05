@@ -1,13 +1,5 @@
 {
   "asset_id": "cityworld_cyberpunk:oranges_1x1",
   "width": 1,
-  "height": 1,
-  "title": {
-    "text": "Three Small Suns",
-    "color": "yellow"
-  },
-  "author": {
-    "text": "CityWorld: Cyberpunk",
-    "color": "gray"
-  }
+  "height": 1
 }

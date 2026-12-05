@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:glass",
-    "B": "minecraft:iron_ingot"
+    "A": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:mirror_glass",

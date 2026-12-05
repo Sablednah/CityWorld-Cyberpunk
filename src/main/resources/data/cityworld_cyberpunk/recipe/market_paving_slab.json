@@ -5,7 +5,9 @@
     "PPP"
   ],
   "key": {
-    "P": "cityworld_cyberpunk:market_paving"
+    "P": {
+      "item": "cityworld_cyberpunk:market_paving"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:market_paving_slab",

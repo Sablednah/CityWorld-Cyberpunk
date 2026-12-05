@@ -7,10 +7,18 @@
     "B B"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "P": "minecraft:glass_pane",
-    "S": "minecraft:smoker",
-    "B": "minecraft:black_concrete"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "S": {
+      "item": "minecraft:smoker"
+    },
+    "B": {
+      "item": "minecraft:black_concrete"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:food_truck",

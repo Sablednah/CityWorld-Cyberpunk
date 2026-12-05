@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:ribbed_steel",
-    "B": "minecraft:raw_iron"
+    "A": {
+      "item": "cityworld_cyberpunk:ribbed_steel"
+    },
+    "B": {
+      "item": "minecraft:raw_iron"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:rusted_ribbed_steel",

@@ -7,9 +7,15 @@
     " S "
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "G": "minecraft:glowstone",
-    "S": "cityworld_cyberpunk:seamless_glass"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "S": {
+      "item": "cityworld_cyberpunk:seamless_glass"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:searchlight",

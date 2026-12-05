@@ -6,9 +6,15 @@
     "IBI"
   ],
   "key": {
-    "R": "minecraft:hanging_roots",
-    "I": "minecraft:iron_ingot",
-    "B": "minecraft:bucket"
+    "R": {
+      "item": "minecraft:hanging_roots"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:wet_roots",

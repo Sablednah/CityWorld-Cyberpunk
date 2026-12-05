@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_cyberpunk:leather_sofa",
-    "minecraft:gravel"
+    {
+      "item": "cityworld_cyberpunk:leather_sofa"
+    },
+    {
+      "item": "minecraft:gravel"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:worn_sofa",

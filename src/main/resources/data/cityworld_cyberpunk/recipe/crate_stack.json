@@ -7,8 +7,12 @@
     "WSW"
   ],
   "key": {
-    "W": "#minecraft:planks",
-    "S": "minecraft:stick"
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:crate_stack",

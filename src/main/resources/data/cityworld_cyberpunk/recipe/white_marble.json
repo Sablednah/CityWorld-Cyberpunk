@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:calcite",
-    "B": "minecraft:quartz"
+    "A": {
+      "item": "minecraft:calcite"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:white_marble",

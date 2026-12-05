@@ -6,7 +6,9 @@
     "GGG"
   ],
   "key": {
-    "G": "cityworld_cyberpunk:seamless_glass"
+    "G": {
+      "item": "cityworld_cyberpunk:seamless_glass"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:seamless_glass_pane",

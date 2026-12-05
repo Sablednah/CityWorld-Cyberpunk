@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:blackstone",
-    "B": "minecraft:quartz"
+    "A": {
+      "item": "minecraft:blackstone"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:black_marble",

@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:gray_concrete",
-    "B": "minecraft:chest"
+    "A": {
+      "item": "minecraft:gray_concrete"
+    },
+    "B": {
+      "item": "minecraft:chest"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:dark_cabinet",

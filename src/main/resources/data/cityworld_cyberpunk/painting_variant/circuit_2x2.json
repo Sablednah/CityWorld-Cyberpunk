@@ -1,13 +1,5 @@
 {
   "asset_id": "cityworld_cyberpunk:circuit_2x2",
   "width": 2,
-  "height": 2,
-  "title": {
-    "text": "Board, Large",
-    "color": "yellow"
-  },
-  "author": {
-    "text": "CityWorld: Cyberpunk",
-    "color": "gray"
-  }
+  "height": 2
 }

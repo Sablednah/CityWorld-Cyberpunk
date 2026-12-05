@@ -7,8 +7,12 @@
     "II"
   ],
   "key": {
-    "G": "cityworld_cyberpunk:seamless_glass",
-    "I": "minecraft:iron_ingot"
+    "G": {
+      "item": "cityworld_cyberpunk:seamless_glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:glass_door",

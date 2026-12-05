@@ -7,8 +7,12 @@
     " S "
   ],
   "key": {
-    "G": "minecraft:glowstone",
-    "S": "minecraft:stick"
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:neon_sign",

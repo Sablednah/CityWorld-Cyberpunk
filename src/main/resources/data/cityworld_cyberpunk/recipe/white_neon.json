@@ -7,9 +7,15 @@
     "PPP"
   ],
   "key": {
-    "P": "minecraft:glass_pane",
-    "G": "minecraft:glowstone_dust",
-    "D": "minecraft:white_dye"
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "D": {
+      "item": "minecraft:white_dye"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:white_neon",

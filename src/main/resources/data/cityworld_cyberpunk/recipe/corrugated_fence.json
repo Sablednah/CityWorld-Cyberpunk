@@ -6,7 +6,9 @@
     "RRR"
   ],
   "key": {
-    "R": "cityworld_cyberpunk:ribbed_steel"
+    "R": {
+      "item": "cityworld_cyberpunk:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:corrugated_fence",

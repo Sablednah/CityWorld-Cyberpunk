@@ -6,8 +6,12 @@
     "SRS"
   ],
   "key": {
-    "R": "cityworld_cyberpunk:ribbed_steel",
-    "S": "minecraft:stick"
+    "R": {
+      "item": "cityworld_cyberpunk:ribbed_steel"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:corrugated_fence_gate",

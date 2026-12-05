@@ -7,8 +7,12 @@
     " B "
   ],
   "key": {
-    "B": "minecraft:iron_bars",
-    "R": "minecraft:redstone"
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:exhaust_fan",

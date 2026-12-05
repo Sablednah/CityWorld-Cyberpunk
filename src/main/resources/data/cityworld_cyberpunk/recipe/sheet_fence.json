@@ -6,7 +6,9 @@
     "PPP"
   ],
   "key": {
-    "P": "cityworld_cyberpunk:patched_sheet_metal"
+    "P": {
+      "item": "cityworld_cyberpunk:patched_sheet_metal"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:sheet_fence",

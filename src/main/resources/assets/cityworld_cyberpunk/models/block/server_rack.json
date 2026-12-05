@@ -87,7 +87,6 @@
         16,
         2
       ],
-      "light_emission": 15,
       "shade": false,
       "faces": {
         "north": {
@@ -99,6 +98,10 @@
             16
           ]
         }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -112,7 +115,6 @@
         26,
         2
       ],
-      "light_emission": 15,
       "shade": false,
       "faces": {
         "north": {
@@ -124,6 +126,10 @@
             10
           ]
         }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     }
   ]

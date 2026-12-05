@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:sheet_fence",
-    "B": "minecraft:raw_iron"
+    "A": {
+      "item": "cityworld_cyberpunk:sheet_fence"
+    },
+    "B": {
+      "item": "minecraft:raw_iron"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:rusty_sheet_fence",

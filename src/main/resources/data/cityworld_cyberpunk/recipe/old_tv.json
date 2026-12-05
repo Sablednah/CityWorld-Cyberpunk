@@ -7,9 +7,15 @@
     "WRW"
   ],
   "key": {
-    "W": "#minecraft:planks",
-    "P": "minecraft:glass_pane",
-    "R": "minecraft:redstone"
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:old_tv",

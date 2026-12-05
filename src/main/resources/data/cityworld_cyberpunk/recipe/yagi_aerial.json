@@ -7,8 +7,12 @@
     " S "
   ],
   "key": {
-    "N": "minecraft:iron_nugget",
-    "S": "minecraft:stick"
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:yagi_aerial",

@@ -6,7 +6,9 @@
     "OO"
   ],
   "key": {
-    "O": "minecraft:obsidian"
+    "O": {
+      "item": "minecraft:obsidian"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:obsidian_panel",

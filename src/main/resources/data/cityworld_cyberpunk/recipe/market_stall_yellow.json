@@ -7,9 +7,15 @@
     "WWW"
   ],
   "key": {
-    "C": "minecraft:yellow_wool",
-    "S": "minecraft:stick",
-    "W": "#minecraft:planks"
+    "C": {
+      "item": "minecraft:yellow_wool"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:market_stall_yellow",

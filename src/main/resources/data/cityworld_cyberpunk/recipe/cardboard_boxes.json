@@ -6,7 +6,9 @@
     "PP"
   ],
   "key": {
-    "P": "minecraft:paper"
+    "P": {
+      "item": "minecraft:paper"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:cardboard_boxes",

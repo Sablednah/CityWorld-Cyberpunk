@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:dark_concrete",
-    "B": "minecraft:brown_dye"
+    "A": {
+      "item": "cityworld_cyberpunk:dark_concrete"
+    },
+    "B": {
+      "item": "minecraft:brown_dye"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:stained_concrete",

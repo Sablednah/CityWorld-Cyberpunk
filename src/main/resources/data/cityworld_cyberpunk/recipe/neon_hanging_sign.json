@@ -7,8 +7,12 @@
     "GGG"
   ],
   "key": {
-    "G": "minecraft:glowstone",
-    "C": "minecraft:iron_chain"
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:neon_hanging_sign",

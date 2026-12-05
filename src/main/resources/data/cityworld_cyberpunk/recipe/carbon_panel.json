@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:coal",
-    "B": "minecraft:iron_ingot"
+    "A": {
+      "item": "minecraft:coal"
+    },
+    "B": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:carbon_panel",

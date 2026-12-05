@@ -7,10 +7,18 @@
     "CCC"
   ],
   "key": {
-    "G": "minecraft:glass",
-    "R": "minecraft:redstone_block",
-    "C": "minecraft:copper_block",
-    "I": "minecraft:iron_block"
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:hover_car",

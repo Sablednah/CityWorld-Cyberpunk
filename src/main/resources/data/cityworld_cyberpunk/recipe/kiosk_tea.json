@@ -7,9 +7,15 @@
     "III"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "P": "minecraft:glass_pane",
-    "X": "minecraft:glass_bottle"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "X": {
+      "item": "minecraft:glass_bottle"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:kiosk_tea",

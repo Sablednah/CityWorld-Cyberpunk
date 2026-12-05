@@ -7,8 +7,12 @@
     "B B"
   ],
   "key": {
-    "C": "minecraft:iron_chain",
-    "B": "minecraft:iron_bars"
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:crane_grab",

@@ -7,8 +7,12 @@
     "CCC"
   ],
   "key": {
-    "C": "minecraft:copper_ingot",
-    "S": "minecraft:stick"
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:cable_spool",

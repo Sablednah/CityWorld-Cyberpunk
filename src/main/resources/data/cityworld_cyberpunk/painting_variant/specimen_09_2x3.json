@@ -1,13 +1,5 @@
 {
   "asset_id": "cityworld_cyberpunk:specimen_09_2x3",
   "width": 2,
-  "height": 3,
-  "title": {
-    "text": "Specimen 09",
-    "color": "yellow"
-  },
-  "author": {
-    "text": "CityWorld: Cyberpunk",
-    "color": "gray"
-  }
+  "height": 3
 }

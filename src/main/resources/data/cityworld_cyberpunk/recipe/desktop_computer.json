@@ -6,8 +6,12 @@
     "K"
   ],
   "key": {
-    "T": "cityworld_cyberpunk:crt_terminal",
-    "K": "minecraft:heavy_weighted_pressure_plate"
+    "T": {
+      "item": "cityworld_cyberpunk:crt_terminal"
+    },
+    "K": {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:desktop_computer",

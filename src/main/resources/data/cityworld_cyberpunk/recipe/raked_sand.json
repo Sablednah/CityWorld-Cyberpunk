@@ -5,7 +5,9 @@
     "SSS"
   ],
   "key": {
-    "S": "minecraft:sand"
+    "S": {
+      "item": "minecraft:sand"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:raked_sand",

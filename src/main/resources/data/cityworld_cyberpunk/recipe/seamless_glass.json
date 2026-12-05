@@ -6,7 +6,9 @@
     "GG"
   ],
   "key": {
-    "G": "minecraft:glass"
+    "G": {
+      "item": "minecraft:glass"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:seamless_glass",

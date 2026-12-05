@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_cyberpunk:cable_bracket",
-    "#minecraft:wool"
+    {
+      "item": "cityworld_cyberpunk:cable_bracket"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:banner_bracket",

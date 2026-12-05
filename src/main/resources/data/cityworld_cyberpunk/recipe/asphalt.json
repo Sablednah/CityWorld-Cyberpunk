@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:gravel",
-    "B": "minecraft:coal"
+    "A": {
+      "item": "minecraft:gravel"
+    },
+    "B": {
+      "item": "minecraft:coal"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:asphalt",

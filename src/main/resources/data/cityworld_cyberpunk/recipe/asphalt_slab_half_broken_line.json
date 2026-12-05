@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:asphalt_slab",
-    "B": "minecraft:bone_meal"
+    "A": {
+      "item": "cityworld_cyberpunk:asphalt_slab"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:asphalt_slab_half_broken_line",

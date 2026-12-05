@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:white_marble",
-    "B": "minecraft:green_dye"
+    "A": {
+      "item": "cityworld_cyberpunk:white_marble"
+    },
+    "B": {
+      "item": "minecraft:green_dye"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:green_marble",

@@ -6,7 +6,9 @@
     "NNN"
   ],
   "key": {
-    "N": "minecraft:iron_nugget"
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:garbage_can",

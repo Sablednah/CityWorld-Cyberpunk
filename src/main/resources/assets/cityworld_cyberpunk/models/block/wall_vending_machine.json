@@ -50,12 +50,15 @@
         15,
         10
       ],
-      "light_emission": 15,
       "shade": false,
       "faces": {
         "north": {
           "texture": "#front"
         }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     }
   ]

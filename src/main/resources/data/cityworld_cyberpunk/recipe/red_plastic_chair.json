@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_cyberpunk:plastic_chair",
-    "minecraft:red_dye"
+    {
+      "item": "cityworld_cyberpunk:plastic_chair"
+    },
+    {
+      "item": "minecraft:red_dye"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:red_plastic_chair",

@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_cyberpunk:blue_neon",
-    "minecraft:redstone_torch"
+    {
+      "item": "cityworld_cyberpunk:blue_neon"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:failing_blue_neon",

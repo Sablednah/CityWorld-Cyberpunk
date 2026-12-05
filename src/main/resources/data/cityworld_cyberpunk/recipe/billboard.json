@@ -7,9 +7,15 @@
     "III"
   ],
   "key": {
-    "P": "minecraft:glass_pane",
-    "R": "minecraft:redstone",
-    "I": "minecraft:iron_ingot"
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:billboard",

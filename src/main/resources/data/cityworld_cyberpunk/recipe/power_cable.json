@@ -5,7 +5,9 @@
     "SSS"
   ],
   "key": {
-    "S": "cityworld_cyberpunk:cable_spool"
+    "S": {
+      "item": "cityworld_cyberpunk:cable_spool"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:power_cable",

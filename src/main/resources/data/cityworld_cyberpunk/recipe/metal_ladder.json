@@ -7,7 +7,9 @@
     "B B"
   ],
   "key": {
-    "B": "minecraft:iron_bars"
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:metal_ladder",

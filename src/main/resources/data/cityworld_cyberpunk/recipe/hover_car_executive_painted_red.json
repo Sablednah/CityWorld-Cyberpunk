@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_cyberpunk:hover_car_executive",
-    "minecraft:red_dye"
+    {
+      "item": "cityworld_cyberpunk:hover_car_executive"
+    },
+    {
+      "item": "minecraft:red_dye"
+    }
   ],
   "result": {
     "id": "cityworld_cyberpunk:hover_car_executive",

@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:iron_ingot",
-    "B": "minecraft:black_dye"
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:black_dye"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:dark_metal_panel",

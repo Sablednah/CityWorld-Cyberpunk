@@ -1,13 +1,5 @@
 {
   "asset_id": "cityworld_cyberpunk:tunnel_car_2x1",
   "width": 2,
-  "height": 1,
-  "title": {
-    "text": "Inbound",
-    "color": "yellow"
-  },
-  "author": {
-    "text": "CityWorld: Cyberpunk",
-    "color": "gray"
-  }
+  "height": 1
 }

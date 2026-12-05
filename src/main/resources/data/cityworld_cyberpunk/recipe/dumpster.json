@@ -6,8 +6,12 @@
     "III"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "D": "minecraft:green_dye"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "D": {
+      "item": "minecraft:green_dye"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:dumpster",

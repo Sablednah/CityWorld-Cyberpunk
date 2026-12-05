@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "cityworld_cyberpunk:dark_concrete",
-    "B": "minecraft:vine"
+    "A": {
+      "item": "cityworld_cyberpunk:dark_concrete"
+    },
+    "B": {
+      "item": "minecraft:vine"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:grimy_concrete",

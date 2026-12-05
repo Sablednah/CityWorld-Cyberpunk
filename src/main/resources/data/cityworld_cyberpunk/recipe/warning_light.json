@@ -7,9 +7,15 @@
     "I"
   ],
   "key": {
-    "G": "minecraft:red_stained_glass",
-    "D": "minecraft:glowstone_dust",
-    "I": "minecraft:iron_ingot"
+    "G": {
+      "item": "minecraft:red_stained_glass"
+    },
+    "D": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:warning_light",

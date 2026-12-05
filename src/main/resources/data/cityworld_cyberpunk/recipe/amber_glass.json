@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:glass",
-    "B": "minecraft:honeycomb"
+    "A": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "minecraft:honeycomb"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:amber_glass",

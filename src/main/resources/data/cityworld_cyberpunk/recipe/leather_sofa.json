@@ -6,8 +6,12 @@
     "WWW"
   ],
   "key": {
-    "L": "minecraft:leather",
-    "W": "#minecraft:planks"
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:leather_sofa",

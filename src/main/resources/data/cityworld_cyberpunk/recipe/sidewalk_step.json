@@ -5,7 +5,9 @@
     "SSS"
   ],
   "key": {
-    "S": "minecraft:smooth_stone_slab"
+    "S": {
+      "item": "minecraft:smooth_stone_slab"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:sidewalk_step",

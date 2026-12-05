@@ -1,7 +1,6 @@
 {
   "pack": {
     "description": "CityWorld: Cyberpunk - steady lights",
-    "min_format": 75,
-    "max_format": 75
+    "pack_format": 34
   }
 }

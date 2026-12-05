@@ -6,8 +6,12 @@
     "I I"
   ],
   "key": {
-    "P": "minecraft:glass_pane",
-    "I": "minecraft:iron_ingot"
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:glass_table",

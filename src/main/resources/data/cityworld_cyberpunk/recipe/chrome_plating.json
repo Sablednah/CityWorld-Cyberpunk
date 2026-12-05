@@ -7,8 +7,12 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:iron_ingot",
-    "B": "minecraft:quartz"
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    }
   },
   "result": {
     "id": "cityworld_cyberpunk:chrome_plating",
