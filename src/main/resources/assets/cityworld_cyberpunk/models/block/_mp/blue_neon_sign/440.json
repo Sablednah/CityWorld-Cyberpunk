@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/blue_21","loader":"neoforge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/blue_21"},"p1":{"parent":"cityworld_cyberpunk:block/sign/blue_edge_up"},"p2":{"parent":"cityworld_cyberpunk:block/sign/blue_edge_right"}}}

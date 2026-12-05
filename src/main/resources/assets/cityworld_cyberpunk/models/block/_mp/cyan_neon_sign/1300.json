@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/cyan_5_failing","loader":"neoforge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/cyan_5_failing"},"p1":{"parent":"cityworld_cyberpunk:block/sign/cyan_edge_up"},"p2":{"parent":"cityworld_cyberpunk:block/sign/cyan_edge_down"},"p3":{"parent":"cityworld_cyberpunk:block/sign/cyan_edge_left"}}}

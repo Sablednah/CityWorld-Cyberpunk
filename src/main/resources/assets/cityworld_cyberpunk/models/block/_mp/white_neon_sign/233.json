@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/sign/white_15_failing","loader":"neoforge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/sign/white_15_failing"},"p1":{"parent":"cityworld_cyberpunk:block/sign/white_edge_up"},"p2":{"parent":"cityworld_cyberpunk:block/sign/white_edge_left"},"p3":{"parent":"cityworld_cyberpunk:block/sign/white_edge_right"}}}
