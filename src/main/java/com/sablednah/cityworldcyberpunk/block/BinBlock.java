@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** A garbage can: nine slots under a lid that lifts while it is open. */
 public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
-    public static final MapCodec<BinBlock> CODEC = simpleCodec(BinBlock::new);
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 14, 13);
 
@@ -38,10 +36,6 @@ public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock 
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -54,7 +48,7 @@ public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock 
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
@@ -63,7 +57,6 @@ public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock 
         return new BinBlockEntity(pos, state);
     }
 
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return open(level, pos, player);
     }
@@ -77,24 +70,41 @@ public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock 
     // 1.21.1: a block that goes drops what it holds and tells its neighbours here (later lines: the block entity's own
     // leave-taking, and affectNeighborsAfterRemoval)
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        Containers.dropContentsOnDestroy(state, newState, level, pos);
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        dropContents(state, newState, level, pos);
         super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof BinBlockEntity bin)
             bin.recheckOpen();
     }
 
     @Override
-    protected boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
+    }
+
+    /** 1.20.1: what the later lines' Containers.dropContentsOnDestroy does: a block that goes drops what it held. */
+    static void dropContents(BlockState state, BlockState newState, Level level, BlockPos pos) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof net.minecraft.world.Container container) {
+            Containers.dropContents(level, pos, container);
+            level.updateNeighbourForOutputSignal(pos, state.getBlock());
+        }
     }
 }

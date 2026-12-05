@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcyberpunk.client;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * The client's own choices. One so far, named for what it does: steady lights. Some of the city's lights flicker and
@@ -12,10 +12,10 @@ public final class ClientOptions {
     private ClientOptions() {
     }
 
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue STEADY_LIGHTS;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue STEADY_LIGHTS;
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         STEADY_LIGHTS = builder
                 .comment("Steady lights: no flickering tubes, blinking lamps or faulty screens, and billboards hold one frame.",
                         "For anyone a flashing light troubles. Changing it reloads the game's resources.")

@@ -3,8 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import com.sablednah.cityworldcyberpunk.HoloBlocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -36,8 +34,8 @@ public class HologramBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         shown = read(input, "shown").or(() -> read(input, "cityworld_wrapped"))
                 .filter(state -> !state.isAir() && !(state.getBlock() instanceof HologramBlock))
                 .orElse(Blocks.QUARTZ_BLOCK.defaultBlockState());
@@ -50,34 +48,17 @@ public class HologramBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         BlockState.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, shown).result().ifPresent(tag -> output.put("shown", tag));
     }
 
-    @Override
-    protected void applyImplicitComponents(BlockEntity.DataComponentInput components) {
-        super.applyImplicitComponents(components);
-        BlockState state = components.get(HoloBlocks.SHOWN.get());
-        if (state != null)
-            shown = state;
-    }
+    // (1.20.1: an item's BlockEntityTag is loaded into the placed block entity by the game, so a hologram item's
+    // block arrives through load above; there are no data components to apply)
 
     @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
-        components.set(HoloBlocks.SHOWN.get(), shown);
-    }
-
-    @Override
-    public void removeComponentsFromTag(CompoundTag output) {
-        super.removeComponentsFromTag(output);
-        output.remove("shown");
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

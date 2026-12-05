@@ -5,7 +5,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,7 +59,6 @@ public class StallBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<StallBlock> CODEC = simpleCodec(StallBlock::new);
     /**
      * A stall behind this one that faces sideways (an L's other arm): this one's counter runs back to meet it, and
      * stops flush with its face where nothing joins on that side. Left is the west side of a stall facing north.
@@ -91,10 +89,6 @@ public class StallBlock extends HorizontalDirectionalBlock {
                 .setValue(WEST, false).setValue(CORNER, Corner.NONE).setValue(FRONT, Corner.NONE));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -147,7 +141,7 @@ public class StallBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         boolean lower = state.getValue(HALF) == DoubleBlockHalf.LOWER;
         // the other half gone: this one goes too (it drops nothing; the half that was broken dropped the item)
@@ -158,18 +152,18 @@ public class StallBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(HALF) == DoubleBlockHalf.UPPER ? CANOPY : COUNTER.get(state.getValue(FACING));
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         Supplier<? extends Item> item = ITEMS.get(state.getValue(COLOUR));
         return item == null ? super.getCloneItemStack(level, pos, state) : new ItemStack(item.get());
     }
 
     @Override
-    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
         BlockState out = super.rotate(state, rotation);
         for (Direction d : Direction.Plane.HORIZONTAL)
             out = out.setValue(side(rotation.rotate(d)), state.getValue(side(d)));
@@ -177,7 +171,7 @@ public class StallBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         for (Direction d : Direction.Plane.HORIZONTAL)
             out = out.setValue(side(mirror.mirror(d)), state.getValue(side(d)));

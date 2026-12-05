@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,7 +39,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class NeonSignBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<NeonSignBlock> CODEC = simpleCodec(NeonSignBlock::new);
 
     public static final int DESIGNS = com.sablednah.cityworldcyberpunk.CyberBlocks.SIGN_DESIGNS;
     public static final IntegerProperty DESIGN = IntegerProperty.create("design", 0, DESIGNS - 1);
@@ -58,10 +56,6 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
                 .setValue(UP, false).setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false).setValue(FAILING, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -93,13 +87,12 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         return joined(state, level, pos);
     }
 
     /** An empty hand steps a placed sign to its next design. */
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hit) {
         if (!level.isClientSide())
@@ -108,12 +101,21 @@ public class NeonSignBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(FACING)) {
             case SOUTH -> SOUTH;
             case WEST -> WEST;
             case EAST -> EAST;
             default -> NORTH;
         };
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
     }
 }

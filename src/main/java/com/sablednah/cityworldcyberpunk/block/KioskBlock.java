@@ -5,7 +5,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -57,7 +56,6 @@ public class KioskBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<KioskBlock> CODEC = simpleCodec(KioskBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Kind> KIND = EnumProperty.create("kind", Kind.class);
     /**
@@ -88,10 +86,6 @@ public class KioskBlock extends HorizontalDirectionalBlock {
                 .setValue(KIND, Kind.NOODLE).setValue(LEFT, Side.WALL).setValue(RIGHT, Side.WALL).setValue(BACK, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -146,7 +140,7 @@ public class KioskBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         boolean lower = state.getValue(HALF) == DoubleBlockHalf.LOWER;
         if (direction == (lower ? Direction.UP : Direction.DOWN)
@@ -156,18 +150,18 @@ public class KioskBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return (state.getValue(HALF) == DoubleBlockHalf.UPPER ? UPPER : LOWER).get(state.getValue(FACING));
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         Supplier<? extends Item> item = ITEMS.get(state.getValue(KIND));
         return item == null ? super.getCloneItemStack(level, pos, state) : new ItemStack(item.get());
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return mirror == net.minecraft.world.level.block.Mirror.NONE ? out
                 : out.setValue(LEFT, state.getValue(RIGHT)).setValue(RIGHT, state.getValue(LEFT));

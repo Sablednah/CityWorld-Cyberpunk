@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class VentPlateBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<VentPlateBlock> CODEC = simpleCodec(VentPlateBlock::new);
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN,
             LEFT = BooleanProperty.create("left"), RIGHT = BooleanProperty.create("right");
 
@@ -35,10 +33,6 @@ public class VentPlateBlock extends HorizontalDirectionalBlock {
                 .setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -69,13 +63,13 @@ public class VentPlateBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         return joined(state, level, pos);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return box(state.getValue(FACING), 0, 0, 14, 16, 16, 16);
     }
 

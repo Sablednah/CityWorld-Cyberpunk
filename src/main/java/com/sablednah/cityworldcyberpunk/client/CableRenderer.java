@@ -230,9 +230,9 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
         float[][] c = { { px[i] + ax, py[i] + ay, pz[i] + az }, { px[i] + bx, py[i] + by, pz[i] + bz },
                 { px[j] + bx, py[j] + by, pz[j] + bz }, { px[j] + ax, py[j] + ay, pz[j] + az } };
         for (int k = 0; k < 4; k++)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(shade, shade, shade * 1.1F, 1.0F).uv2(light).endVertex();
         for (int k = 3; k >= 0; k--)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(shade, shade, shade * 1.1F, 1.0F).uv2(light).endVertex();
     }
 
     private static float[] rgb(int hex) {
@@ -278,10 +278,10 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
                 { cx + ux * b + wx * (swing1 + proud), y1, cz + uz * b + wz * (swing1 + proud) },
                 { cx + ux * a + wx * (swing1 + proud), y1, cz + uz * a + wz * (swing1 + proud) } };
         for (int k = 0; k < 4; k++)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(colour[0], colour[1], colour[2], 1.0F).setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(colour[0], colour[1], colour[2], 1.0F).uv2(light).endVertex();
         for (int k = 3; k >= 0; k--)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(colour[0] * 0.82F, colour[1] * 0.82F, colour[2] * 0.82F, 1.0F)
-                    .setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(colour[0] * 0.82F, colour[1] * 0.82F, colour[2] * 0.82F, 1.0F)
+                    .uv2(light).endVertex();
     }
 
     /** A festoon's bulbs: warm white first, then the colours a mixed string runs through. */
@@ -303,14 +303,11 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
             for (int pass = 0; pass < 2; pass++)
                 for (int k = 0; k < 4; k++) {
                     int[] v = f[pass == 0 ? k : 3 - k];
-                    vc.addVertex(p, cx[v[0]], cy[v[1]], cz[v[2]]).setColor(red, green, blue, 1.0F).setLight(light);
+                    vc.vertex(p.pose(), cx[v[0]], cy[v[1]], cz[v[2]]).color(red, green, blue, 1.0F).uv2(light).endVertex();
                 }
     }
 
-    @Override
-    public AABB getRenderBoundingBox(CableBlockEntity cable) {
-        return cable.renderBox();
-    }
+    // (1.20.1: a block entity's render box is the block entity's to say: see its getRenderBoundingBox)
 
     @Override
     public int getViewDistance() {

@@ -9,9 +9,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import com.sablednah.cityworldcyberpunk.compat.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.compat.DeferredItem;
 
 /**
  * Things for a pet rat (owner, 2026-11-29; their models and data are scripts/creatures.py's): the cage block, and
@@ -30,7 +30,7 @@ public final class RatThings {
     public static final DeferredItem<Item> TUBE = CyberBlocks.ITEMS.registerSimpleItem("rat_tube");
 
     public static void init() {
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RatThings::onPunch);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(RatThings::onPunch);
     }
 
     /**

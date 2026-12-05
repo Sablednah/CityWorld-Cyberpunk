@@ -19,14 +19,14 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 // 1.21.1: no render state on this line. What the later lines copy into one (design, paint, hover, tilt, mirrored)
 // is read from the car as it is drawn.
 public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarModel> {
 
     private static ResourceLocation skin(String design, String paint) {
-        return ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "textures/entity/hover_car/" + design + "_" + paint + ".png");
+        return new ResourceLocation(CyberpunkMod.MODID, "textures/entity/hover_car/" + design + "_" + paint + ".png");
     }
 
     /** A design's five paints, and its glass. */
@@ -104,7 +104,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarModel>
             pose.last().pose().set(pane.pose());
             pose.last().normal().set(pane.normal());
             pane.model().renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(pane.texture())), pane.light(),
-                    pane.overlay(), -1);
+                    pane.overlay(), 1, 1, 1, 1);
         }
         LATER.clear();
         buffers.endLastBatch();
@@ -112,8 +112,8 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarModel>
 
     /** Manned, it rides off the ground and pitches about its middle (HoverCarEntity, "hovering"). */
     @Override
-    protected void setupRotations(HoverCarEntity car, PoseStack pose, float bob, float bodyRot, float partialTick, float scale) {
-        super.setupRotations(car, pose, bob, bodyRot, partialTick, scale);
+    protected void setupRotations(HoverCarEntity car, PoseStack pose, float bob, float bodyRot, float partialTick) {
+        super.setupRotations(car, pose, bob, bodyRot, partialTick);
         float hover = car.hover(partialTick), tilt = car.tilt(partialTick);
         if (hover != 0 || tilt != 0) {
             // here the car's nose is toward -z and up is +y: a turn about +x lifts the nose, so a dip is a turn back

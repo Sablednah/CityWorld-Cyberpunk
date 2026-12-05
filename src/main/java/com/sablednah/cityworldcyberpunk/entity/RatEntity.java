@@ -60,7 +60,7 @@ import net.minecraft.world.level.Level;
 public class RatEntity extends TamableAnimal {
 
     public static final TagKey<Item> FOOD = TagKey.create(Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "rat_food"));
+            new ResourceLocation(CyberpunkMod.MODID, "rat_food"));
 
     private static final EntityDataAccessor<Boolean> STANDING = SynchedEntityData.defineId(RatEntity.class,
             EntityDataSerializers.BOOLEAN);
@@ -79,6 +79,11 @@ public class RatEntity extends TamableAnimal {
         super(type, level);
     }
 
+    @Override
+    protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions size) {
+        return 0.2F; // (1.20.1: the later lines' type builder says this, eyeHeight)
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         // (1.21.1: a plain mob's set. The later lines' tempt goal reads minecraft:tempt_range and needs an animal's
         // set; this line has neither that attribute nor a set for animals, and its tempt goal reads none.)
@@ -87,12 +92,12 @@ public class RatEntity extends TamableAnimal {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(STANDING, false);
-        builder.define(CURLED, false);
-        builder.define(CAGE, Optional.empty());
-        builder.define(PERCH, java.util.OptionalInt.empty());
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(STANDING, false);
+        entityData.define(CURLED, false);
+        entityData.define(CAGE, Optional.empty());
+        entityData.define(PERCH, java.util.OptionalInt.empty());
     }
 
     @Override
@@ -117,7 +122,7 @@ public class RatEntity extends TamableAnimal {
                 return !isTame() && super.canUse();
             }
         });
-        goalSelector.addGoal(4, new TemptGoal(this, 1.1, stack -> stack.is(FOOD), false));
+        goalSelector.addGoal(4, new TemptGoal(this, 1.1, net.minecraft.world.item.crafting.Ingredient.of(FOOD), false));
         goalSelector.addGoal(5, new AvoidEntityGoal<>(this, Cat.class, 10.0F, 1.4, 1.9));
         // a wild rat keeps clear of people, unless one is holding out something to eat
         goalSelector.addGoal(6, new AvoidEntityGoal<>(this, Player.class, 5.0F, 1.2, 1.7,
@@ -126,7 +131,7 @@ public class RatEntity extends TamableAnimal {
         // ...and of the people of the city, who do not care for them (owner, 2026-11-27)
         goalSelector.addGoal(6, new AvoidEntityGoal<>(this, net.minecraft.world.entity.npc.AbstractVillager.class,
                 4.0F, 1.2, 1.6, living -> !isTame()));
-        goalSelector.addGoal(7, new FollowOwnerGoal(this, 1.3, 5.0F, 2.0F));
+        goalSelector.addGoal(7, new FollowOwnerGoal(this, 1.3, 5.0F, 2.0F, false));
         goalSelector.addGoal(8, new StandUp(this));
         goalSelector.addGoal(9, new NoseInRubbish(this));
         goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 1.0));
@@ -156,7 +161,7 @@ public class RatEntity extends TamableAnimal {
         if (!isTame() && held.is(FOOD)) {
             usePlayerItem(player, hand, held);
             if (!level().isClientSide()) {
-                if (random.nextInt(3) == 0 && !net.neoforged.neoforge.event.EventHooks.onAnimalTame(this, player)) {
+                if (random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, player)) {
                     tame(player);
                     navigation.stop();
                     level().broadcastEntityEvent(this, (byte) 7);

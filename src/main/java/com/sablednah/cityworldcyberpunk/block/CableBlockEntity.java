@@ -3,7 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import com.sablednah.cityworldcyberpunk.CyberBlockEntities;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -75,8 +74,8 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         // (1.21.1: a key that is not there reads as an empty array, which the lengths below turn away as well)
         int[] one = input.getIntArray(SPAN), all = input.getIntArray(SPANS);
         span = one.length == 3 ? one : null;
@@ -84,8 +83,8 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         if (span != null)
             output.putIntArray(SPAN, span);
         if (spans != null)
@@ -93,8 +92,8 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override
@@ -112,5 +111,11 @@ public class CableBlockEntity extends BlockEntity {
         for (int i = 0; i + 2 < all.length; i += 3)
             box = box.minmax(new AABB(pos.offset(all[i], all[i + 1], all[i + 2])));
         return box.inflate(1, 3, 1);
+    }
+
+    /** 1.20.1: what a renderer may draw of this block entity, for the game to cull by (client/CableRenderer). */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return renderBox();
     }
 }

@@ -1,0 +1,9 @@
+{
+  "_comment": "Forge 1.20.1 ONLY. Forge injects no pack metadata for a mod, and Minecraft drops a pack without it: without this file the mod's whole datapack and resource pack are discarded (CityWorld's 1.20.1 line learned this). pack_format 15 is 1.20.1's data pack format.",
+  "pack": {
+    "description": "CityWorld: Cyberpunk",
+    "pack_format": 15,
+    "forge:resource_pack_format": 15,
+    "forge:data_pack_format": 15
+  }
+}

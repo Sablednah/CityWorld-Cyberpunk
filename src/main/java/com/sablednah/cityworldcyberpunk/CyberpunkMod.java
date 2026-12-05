@@ -8,10 +8,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import com.sablednah.cityworldcyberpunk.compat.DeferredHolder;
+import com.sablednah.cityworldcyberpunk.compat.DeferredRegister;
 
 /**
  * CityWorld: Cyberpunk (working title) — a gritty cyberpunk city for CityWorld.
@@ -42,7 +42,7 @@ public class CyberpunkMod {
                         java.util.Set<net.minecraft.world.item.Item> shown = new java.util.HashSet<>();
                         for (String id : CyberOrder.ITEMS)
                             net.minecraft.core.registries.BuiltInRegistries.ITEM
-                                    .getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MODID, id))
+                                    .getOptional(new net.minecraft.resources.ResourceLocation(MODID, id))
                                     .ifPresent(item -> {
                                         if (shown.add(item))
                                             output.accept(item);
@@ -61,8 +61,12 @@ public class CyberpunkMod {
         }
     }
 
-    public CyberpunkMod(IEventBus modEventBus, net.neoforged.fml.ModContainer container) {
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, ServerOptions.SPEC);
+    // 1.20.1 (Forge 47): FML hands a mod's constructor nothing; the bus and the loading context are asked for. And a mod
+    // has one @Mod class, so the client half is started from here (CyberpunkClient.init) on a client only.
+    public CyberpunkMod() {
+        IEventBus modEventBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON,
+                ServerOptions.SPEC);
         LOGGER.info("CityWorld: Cyberpunk {} initialising", BuildInfo.describe());
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         FireEscapeBlocks.init();
@@ -71,11 +75,9 @@ public class CyberpunkMod {
         GardenBlocks.init();
         SkyBlocks.init();
         RatThings.init();
-        // cabinets and lockers are bins by another shape: the bin's block entity takes them as its own
-        modEventBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, event -> CyberBlocks.STORAGE
-                .forEach(block -> event.modify(CyberBlockEntities.BIN.get(), block.get())));
+        // (cabinets and lockers are bins by another shape: on 1.20.1 the bin's block entity type names them itself,
+        // CyberBlockEntities.BIN, there being no event to add blocks to a type)
         CyberEntities.init(modEventBus);
-        HoloBlocks.COMPONENTS.register(modEventBus);
         HoloBlocks.RECIPES.register(modEventBus);
         CyberBlocks.BLOCKS.register(modEventBus);
         CyberBlocks.ITEMS.register(modEventBus);
@@ -84,7 +86,9 @@ public class CyberpunkMod {
         TABS.register(modEventBus);
         CyberVillagers.POIS.register(modEventBus);
         CyberVillagers.PROFESSIONS.register(modEventBus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(CyberVillagers::onTrades);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Crowds::onTick);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CyberVillagers::onTrades);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Crowds::onTick);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            CyberpunkClient.init(modEventBus);
     }
 }

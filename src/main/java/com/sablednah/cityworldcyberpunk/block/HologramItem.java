@@ -18,7 +18,7 @@ public class HologramItem extends BlockItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        BlockState shown = stack.get(HoloBlocks.SHOWN.get());
+        BlockState shown = HoloBlocks.shown(stack);
         return shown == null ? super.getName(stack)
                 : Component.translatable("block.cityworld_cyberpunk.hologram.of", shown.getBlock().getName());
     }

@@ -12,7 +12,6 @@ import com.sablednah.cityworldcyberpunk.HoloBlocks;
 import com.sablednah.cityworldcyberpunk.ServerOptions;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -140,14 +139,14 @@ public class StatuePlinthBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         figure = input.hasUUID("figure") ? input.getUUID("figure") : null;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         if (figure != null)
             output.putUUID("figure", figure); // (an int array, as the id's codec writes it on the other lines)
     }

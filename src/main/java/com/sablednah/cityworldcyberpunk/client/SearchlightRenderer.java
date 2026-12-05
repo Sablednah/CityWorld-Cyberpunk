@@ -77,7 +77,7 @@ public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlock
         float x0 = 0.5F, y0 = 0.55F, z0 = 0.5F, show = state.show;
         {
             PoseStack.Pose p = pose.last();
-            VertexConsumer vc = buffers.getBuffer(RenderType.dragonRays());
+            VertexConsumer vc = buffers.getBuffer(BeamRenderType.BEAM); // 1.20.1: the dragon rays' render type, built here
             for (int ring = 0; ring + 1 < ALONG.length; ring++) {
                 float d0 = ALONG[ring] * LENGTH, d1 = ALONG[ring + 1] * LENGTH;
                 // a narrow start at the lamp, so the cone has a mouth and not a point
@@ -92,18 +92,16 @@ public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlock
                     }
                     float near = BRIGHT[ring] * show, far = BRIGHT[ring + 1] * show;
                     float[] alpha = { near, near, far, far };
-                    // each panel as two triangles, and again wound the other way: seen from outside and from within
-                    for (int v : new int[] { 0, 1, 2, 0, 2, 3, 3, 2, 0, 2, 1, 0 })
-                        vc.addVertex(p, quad[v][0], quad[v][1], quad[v][2]).setColor(0.82F, 0.92F, 1.0F, alpha[v]);
+                    // each panel as a quad, and again wound the other way: seen from outside and from within (1.20.1:
+                    // quads, where the later lines' rays are triangles)
+                    for (int v : new int[] { 0, 1, 2, 3, 3, 2, 1, 0 })
+                        vc.vertex(p.pose(), quad[v][0], quad[v][1], quad[v][2]).color(0.82F, 0.92F, 1.0F, alpha[v]).endVertex();
                 }
             }
         }
     }
 
-    @Override
-    public AABB getRenderBoundingBox(SearchlightBlockEntity light) {
-        return new AABB(light.getBlockPos()).inflate(LENGTH);
-    }
+    // (1.20.1: a block entity's render box is the block entity's to say: see its getRenderBoundingBox)
 
     @Override
     public int getViewDistance() {

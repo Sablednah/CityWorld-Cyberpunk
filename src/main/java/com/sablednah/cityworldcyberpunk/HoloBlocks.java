@@ -7,9 +7,7 @@ import com.sablednah.cityworldcyberpunk.block.HologramBlockEntity;
 import com.sablednah.cityworldcyberpunk.block.HologramItem;
 import com.sablednah.cityworldcyberpunk.block.HologramRecipe;
 
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
@@ -18,9 +16,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.compat.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.compat.DeferredItem;
+import com.sablednah.cityworldcyberpunk.compat.DeferredRegister;
 
 /** Holograms: the block, its item, the plate that makes one, and the crafting rule (block/Hologram*.java); and the
  * cable spool, which shares the data-component register. */
@@ -29,14 +27,23 @@ public final class HoloBlocks {
     private HoloBlocks() {
     }
 
-    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister
-            .createDataComponents(Registries.DATA_COMPONENT_TYPE, CyberpunkMod.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER,
             CyberpunkMod.MODID);
 
-    /** The block a hologram item shows (and its block entity, once placed). */
-    public static final Supplier<DataComponentType<BlockState>> SHOWN = COMPONENTS.registerComponentType("shown",
-            builder -> builder.persistent(BlockState.CODEC).networkSynchronized(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY)));
+    /**
+     * The block a hologram item shows (and its block entity, once placed). 1.20.1: no data components; it is the
+     * item's {@code BlockEntityTag.shown}, which the game hands the placed block entity itself.
+     */
+    public static BlockState shown(net.minecraft.world.item.ItemStack stack) {
+        net.minecraft.nbt.CompoundTag tag = net.minecraft.world.item.BlockItem.getBlockEntityData(stack);
+        return tag == null || !tag.contains("shown") ? null
+                : BlockState.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("shown")).result().orElse(null);
+    }
+
+    public static void show(net.minecraft.world.item.ItemStack stack, BlockState state) {
+        BlockState.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, state).result()
+                .ifPresent(tag -> stack.getOrCreateTagElement("BlockEntityTag").put("shown", tag));
+    }
 
     public static final DeferredBlock<HologramBlock> HOLOGRAM = CyberBlocks.BLOCKS.registerBlock("hologram",
             HologramBlock::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.1F).sound(SoundType.GLASS).noCollission()
@@ -53,10 +60,19 @@ public final class HoloBlocks {
     public static final Supplier<RecipeSerializer<HologramRecipe>> RECIPE = RECIPES.register("hologram",
             () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(HologramRecipe::new));
 
-    /** Where a cable spool's cable started: the first bracket it was used on (block/CableSpoolItem). */
-    public static final Supplier<DataComponentType<net.minecraft.core.BlockPos>> CABLE_START = COMPONENTS
-            .registerComponentType("cable_start", builder -> builder.persistent(net.minecraft.core.BlockPos.CODEC)
-                    .networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC));
+    /** Where a cable spool's cable started: the first bracket it was used on (block/CableSpoolItem). 1.20.1: in the
+     * item's tag, {@code cable_start}. */
+    public static net.minecraft.core.BlockPos cableStart(net.minecraft.world.item.ItemStack stack) {
+        return stack.getTag() != null && stack.getTag().contains("cable_start")
+                ? net.minecraft.nbt.NbtUtils.readBlockPos(stack.getTag().getCompound("cable_start")) : null;
+    }
+
+    public static void cableStart(net.minecraft.world.item.ItemStack stack, net.minecraft.core.BlockPos pos) {
+        if (pos == null)
+            stack.removeTagKey("cable_start");
+        else
+            stack.getOrCreateTag().put("cable_start", net.minecraft.nbt.NbtUtils.writeBlockPos(pos));
+    }
     public static final DeferredItem<com.sablednah.cityworldcyberpunk.block.CableSpoolItem> CABLE_SPOOL = CyberBlocks.ITEMS
             .registerItem("cable_spool", com.sablednah.cityworldcyberpunk.block.CableSpoolItem::new);
 

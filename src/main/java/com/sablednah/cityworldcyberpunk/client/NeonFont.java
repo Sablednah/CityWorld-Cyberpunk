@@ -20,7 +20,7 @@ public final class NeonFont {
     private NeonFont() {
     }
 
-    public static final ResourceLocation FONT = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "neon");
+    public static final ResourceLocation FONT = new ResourceLocation(CyberpunkMod.MODID, "neon");
 
     /** One restyled copy per sign text (a sign's text object lives as long as the text does). */
     private static final Map<SignText, SignText> STYLED = Collections.synchronizedMap(new WeakHashMap<>());

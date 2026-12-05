@@ -21,7 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelData;
 
 /**
  * Draws a hologram: the model of the block it shows, see-through, blue and lit from within. It breathes slowly and
@@ -98,7 +98,7 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
             VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS));
             // the block's own picture, see-through and only a little cooled: its colours are still its own
             for (BakedQuad quad : state.quads)
-                vc.putBulkData(p, quad, 0.8F, 0.94F, 1.0F, a * 0.9F, 0xF000F0, OverlayTexture.NO_OVERLAY);
+                vc.putBulkData(p, quad, 0.8F, 0.94F, 1.0F, a * 0.9F, 0xF000F0, OverlayTexture.NO_OVERLAY, false);
             // and over it the light itself: bright scan lines that run level through every block of the thing,
             // laid on each face by where it is, so a statue's lines do not break at its blocks' edges
             if (state.u1 > state.u0)
@@ -110,11 +110,11 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
                                 Float.intBitsToFloat(packed[k * 8 + 2]));
                         float across = side.getAxis() == Direction.Axis.X ? at.z() : at.x();
                         float down = side.getAxis() == Direction.Axis.Y ? at.z() : 1 - at.y();
-                        vc.addVertex(p, at.x(), at.y(), at.z()).setColor(0.8F, 0.95F, 1.0F, a)
-                                .setUv(Mth.lerp(Mth.clamp(across, 0, 1), state.u0, state.u1),
+                        vc.vertex(p.pose(), at.x(), at.y(), at.z()).color(0.8F, 0.95F, 1.0F, a)
+                                .uv(Mth.lerp(Mth.clamp(across, 0, 1), state.u0, state.u1),
                                         Mth.lerp(Mth.clamp(down, 0, 1), state.v0, state.v1))
-                                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0)
-                                .setNormal(p, side.getStepX(), side.getStepY(), side.getStepZ());
+                                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0)
+                                .normal(p.normal(), side.getStepX(), side.getStepY(), side.getStepZ()).endVertex();
                     }
                 }
         }

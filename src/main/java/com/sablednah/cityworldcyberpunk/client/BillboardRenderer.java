@@ -189,7 +189,7 @@ public class BillboardRenderer implements BlockEntityRenderer<BillboardBlockEnti
                 for (int pass = 0; pass < 2; pass++) // both ways round: whichever the pipeline keeps
                     for (int k = 0; k < 4; k++) {
                         float[] q = v[pass == 0 ? k : 3 - k];
-                        vc.addVertex(p, q[0], q[1], z).setColor(r, g, b, 255).setUv(q[2], q[3]).setLight(LightTexture.FULL_BRIGHT);
+                        vc.vertex(p.pose(), q[0], q[1], z).color(r, g, b, 255).uv(q[2], q[3]).uv2(LightTexture.FULL_BRIGHT).endVertex();
                     }
             }
         }

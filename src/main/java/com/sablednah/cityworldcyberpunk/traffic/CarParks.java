@@ -63,7 +63,7 @@ final class CarParks {
     private static boolean free(ServerLevel level, Entity car, int cx, int cz, int row, int bay, int stand) {
         double x = cx * 16 + BAY[bay], z = cz * 16 + ROW[row];
         AABB box = new AABB(x - 1.2, stand + 0.2, z - 2.2, x + 1.2, stand + 1.7, z + 2.2);
-        return level.noBlockCollision(null, box)
+        return com.sablednah.cityworldcyberpunk.compat.Blocked.none(level, box)
                 && level.getEntities(car, box, e -> e.isPickable() || e instanceof LivingEntity).isEmpty();
     }
 

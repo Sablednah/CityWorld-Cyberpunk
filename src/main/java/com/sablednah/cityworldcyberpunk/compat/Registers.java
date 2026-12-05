@@ -10,13 +10,9 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * 1.21.1: the registers as the rest of the mod calls them. On this Minecraft line NeoForge's block register takes a
+ * 1.21.1 and 1.20.1: the registers as the rest of the mod calls them. On this Minecraft line NeoForge's block register takes a
  * block's properties ready made, not a function that fills them in, and has no register of entity types with a
  * builder; the mod's code (written for 1.21.11) uses both forms throughout, so they are supplied here and every
  * registration reads as it does on the other lines.

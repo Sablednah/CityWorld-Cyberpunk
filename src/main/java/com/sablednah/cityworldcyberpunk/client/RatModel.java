@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
 public class RatModel extends HierarchicalModel<RatEntity> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "rat"), "main");
+            new ResourceLocation(CyberpunkMod.MODID, "rat"), "main");
 
     private final ModelPart root, body, head, tail;
     private final ModelPart[] feet = new ModelPart[4];

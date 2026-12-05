@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -21,7 +20,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  */
 public class RoadMarkSlabBlock extends SlabBlock {
 
-    public static final MapCodec<RoadMarkSlabBlock> CODEC = simpleCodec(RoadMarkSlabBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public RoadMarkSlabBlock(BlockBehaviour.Properties properties) {
@@ -29,10 +27,6 @@ public class RoadMarkSlabBlock extends SlabBlock {
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    public MapCodec<? extends SlabBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -51,12 +45,12 @@ public class RoadMarkSlabBlock extends SlabBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 }

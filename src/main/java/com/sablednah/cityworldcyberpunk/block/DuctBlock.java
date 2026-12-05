@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcyberpunk.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,13 +26,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class DuctBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<DuctBlock> CODEC = simpleCodec(DuctBlock::new);
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN,
             LEFT = BooleanProperty.create("left"), RIGHT = BooleanProperty.create("right");
     /** What a duct joins besides another duct on its wall (data: block tag cityworld_cyberpunk:duct_joins). */
     public static final net.minecraft.tags.TagKey<Block> JOINS = net.minecraft.tags.TagKey.create(
             net.minecraft.core.registries.Registries.BLOCK,
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cityworld_cyberpunk", "duct_joins"));
+            new net.minecraft.resources.ResourceLocation("cityworld_cyberpunk", "duct_joins"));
 
     public DuctBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -41,10 +39,6 @@ public class DuctBlock extends HorizontalDirectionalBlock {
                 .setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -76,13 +70,13 @@ public class DuctBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         return joined(state, level, pos);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         // the duct's whole cross through the block, against its wall
         VoxelShape upright = box(state.getValue(FACING), 5, 0, 9, 11, 16, 16);
         VoxelShape across = box(state.getValue(FACING), 0, 5, 9, 16, 11, 16);

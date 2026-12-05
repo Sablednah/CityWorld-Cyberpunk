@@ -86,17 +86,17 @@ public class GrateBlock extends Block {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return OUTLINE[rails(state)];
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return COLLISION[rails(state)];
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         BlockState out = state;
         for (Direction d : Direction.Plane.HORIZONTAL)
             out = out.setValue(rail(rotation.rotate(d)), state.getValue(rail(d)));
@@ -104,7 +104,7 @@ public class GrateBlock extends Block {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = state;
         for (Direction d : Direction.Plane.HORIZONTAL)
             out = out.setValue(rail(mirror.mirror(d)), state.getValue(rail(d)));
@@ -133,15 +133,26 @@ public class GrateBlock extends Block {
         return stack.getItem() == FireEscapeBlocks.RAILING.get().asItem();
     }
 
-    @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (!isRailing(stack))
-            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             level.setBlock(pos, state.cycle(rail(nearestEdge(pos, hit))), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.6F, 1.2F);
         }
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult withItem = useItemOn(player.getItemInHand(hand), state, level, pos,
+                player, hand, hit);
+        if (withItem != com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+            return withItem.result();
+        return net.minecraft.world.InteractionResult.PASS;
     }
 }

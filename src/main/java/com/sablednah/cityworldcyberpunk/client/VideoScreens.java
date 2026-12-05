@@ -9,7 +9,6 @@ import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.neoforged.fml.ModList;
 
 /**
  * Video on a billboard, through a media mod when the player has one installed (WATERMeDIA): the seam the renderer
@@ -38,7 +37,7 @@ public final class VideoScreens {
 
     private static boolean media() {
         if (media == null)
-            media = ModList.get().isLoaded("watermedia");
+            media = false; // 1.20.1: no media mod is built against on this line (client/WaterMediaVideo)
         return media;
     }
 

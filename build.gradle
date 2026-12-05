@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.147'
     id 'idea'
 }
 
@@ -27,26 +27,15 @@ sourceSets.main.resources {
     exclude("src/generated/**/.cache")
 }
 
-repositories {
-    // WATERMeDIA, to compile the optional video support against: never bundled, never required
-    exclusiveContent {
-        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
-        filter { includeGroup 'maven.modrinth' }
-    }
-}
-
 base {
     archivesName = mod_id
 }
 
-// Minecraft 26.x ships Java 25 to players.
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Minecraft 1.20.1 ships Java 17 to players.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-neoForge {
-    version = project.neo_version
-
-    // 1.21.1: the neon signs' renderers override a method the game keeps to its package (see the file)
-    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
+legacyForge {
+    version = project.forge_version
 
     if (project.parchment_minecraft_version?.trim() && project.parchment_mappings_version?.trim()) {
         parchment {
@@ -114,15 +103,17 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+// 1.20.1 (Forge 47): mixins are named in the jar's manifest (MixinConfigs), not in mods.toml, and their targets
+// are remapped to the game's SRG names through a refmap the annotation processor writes at compile time.
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
 dependencies {
-    // Compiles against nothing but NeoForge: everything CityWorld needs from this mod is data it reads.
-    // The one exception is optional: a billboard plays video through WATERMeDIA when the player has installed it
-    // (client/WaterMediaVideo is the only class that names it, and is loaded only then). Its licence is its own
-    // (source-available, non-commercial): this mod never ships it.
-    compileOnly "maven.modrinth:watermedia:${watermedia_version}"
-    // ...and Jade, as optional and as unbundled: client/JadeStatues is the only class that names it, and only
-    // Jade loads it (by its annotation). With it a statue shows no hearts in Jade's tooltip.
-    compileOnly "maven.modrinth:jade:${jade_version}"
+    // Compiles against nothing but Forge: everything CityWorld needs from this mod is data it reads.
+    // 1.20.1: no optional integrations (WATERMeDIA and Jade are not built against on this line; PLAN.md "1.20.1").
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 // ---------------------------------------------------------------------------
@@ -154,10 +145,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            neo_version_range      : neo_version_range,
-            watermedia_version_range: watermedia_version_range,
-            jade_version_range     : jade_version_range,
+            forge_version_range    : forge_version_range,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
@@ -175,7 +163,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     into "build/generated/sources/modMetadata"
 }
 sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
+legacyForge.ideSyncTask generateModMetadata
 
 tasks.named('jar', Jar) {
     manifest {
@@ -185,6 +173,7 @@ tasks.named('jar', Jar) {
                 "Build-Commit"          : buildCommit,
                 "Build-Branch"          : buildBranch,
                 "Build-Time"            : buildTime,
+                "MixinConfigs"          : "${mod_id}.mixins.json".toString(),
         ])
     }
 }

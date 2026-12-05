@@ -32,7 +32,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.fml.loading.FMLPaths;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 /**
  * The pictures a billboard can show, read when resources load (F3+T reads them again):
@@ -131,7 +131,7 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
                 JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
                 int frames = Math.max(1, GsonHelper.getAsInt(json, "frames", 1));
                 int columns = Math.max(1, GsonHelper.getAsInt(json, "columns", 1));
-                ResourceLocation texture = ResourceLocation.parse(GsonHelper.getAsString(json, "texture"));
+                ResourceLocation texture = new ResourceLocation(GsonHelper.getAsString(json, "texture"));
                 out.add(new Loaded(new Ad(id.toString(), texture, GsonHelper.getAsInt(json, "frame_width"),
                         GsonHelper.getAsInt(json, "frame_height"), columns, (frames + columns - 1) / columns, frames,
                         Math.max(50, GsonHelper.getAsInt(json, "frame_ms", 100))), null));
@@ -202,7 +202,7 @@ public final class BillboardAds extends SimplePreparableReloadListener<List<Bill
         for (Loaded one : loaded) {
             Ad ad = one.ad();
             if (one.image() != null) {
-                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "billboard_picture/" + n++);
+                ResourceLocation id = new ResourceLocation(CyberpunkMod.MODID, "billboard_picture/" + n++);
                 textures.register(id, new DynamicTexture(one.image()));
                 OWNED.add(id);
                 ad = new Ad(ad.name(), id, ad.frameW(), ad.frameH(), ad.columns(), ad.rows(), ad.frames(), ad.frameMs());

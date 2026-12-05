@@ -22,7 +22,7 @@ public final class NeonSignBlocks {
 
     public static class Standing extends StandingSignBlock {
         public Standing(WoodType type, BlockBehaviour.Properties properties) {
-            super(type, properties);
+            super(properties, type); // (1.20.1: properties first)
         }
 
         @Override
@@ -38,7 +38,7 @@ public final class NeonSignBlocks {
 
     public static class Wall extends WallSignBlock {
         public Wall(WoodType type, BlockBehaviour.Properties properties) {
-            super(type, properties);
+            super(properties, type); // (1.20.1: properties first)
         }
 
         @Override
@@ -54,7 +54,7 @@ public final class NeonSignBlocks {
 
     public static class Ceiling extends CeilingHangingSignBlock {
         public Ceiling(WoodType type, BlockBehaviour.Properties properties) {
-            super(type, properties);
+            super(properties, type); // (1.20.1: properties first)
         }
 
         @Override
@@ -70,7 +70,7 @@ public final class NeonSignBlocks {
 
     public static class WallHanging extends WallHangingSignBlock {
         public WallHanging(WoodType type, BlockBehaviour.Properties properties) {
-            super(type, properties);
+            super(properties, type); // (1.20.1: properties first)
         }
 
         @Override

@@ -21,12 +21,12 @@ import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.neoforged.neoforge.common.BasicItemListing;
-import net.neoforged.neoforge.event.village.VillagerTradesEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.common.BasicItemListing;
+import net.minecraftforge.event.village.VillagerTradesEvent;
+import com.sablednah.cityworldcyberpunk.compat.DeferredRegister;
 
 /**
  * A kiosk is a villager's job (owner, 2026-12-01: "is there a way to make kiosks job blocks for villagers? so they
@@ -56,7 +56,7 @@ public final class CyberVillagers {
             KioskBlock.Kind kind = e.getKey();
             String name = e.getValue();
             ResourceKey<PoiType> site = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE,
-                    ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "kiosk_" + kind.getSerializedName()));
+                    new ResourceLocation(CyberpunkMod.MODID, "kiosk_" + kind.getSerializedName()));
             POIS.register("kiosk_" + kind.getSerializedName(),
                     () -> new PoiType(StreetKitBlocks.KIOSK.get().getStateDefinition().getPossibleStates().stream()
                             .filter(s -> s.getValue(KioskBlock.KIND) == kind && s.getValue(KioskBlock.HALF) == DoubleBlockHalf.LOWER)
@@ -77,7 +77,7 @@ public final class CyberVillagers {
     }
 
     private static ItemStack of(String id, int count) {
-        ResourceLocation key = id.contains(":") ? ResourceLocation.parse(id) : ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, id);
+        ResourceLocation key = id.contains(":") ? new ResourceLocation(id) : new ResourceLocation(CyberpunkMod.MODID, id);
         Item item = BuiltInRegistries.ITEM.getOptional(key).orElse(Items.AIR);
         return new ItemStack(item, count);
     }
@@ -118,13 +118,13 @@ public final class CyberVillagers {
             sell(one, 1, new ItemStack(Items.HONEY_BOTTLE), 12, 2);
             buy(one, new ItemStack(Items.SUGAR, 16), 1, 16, 2);
             sell(one, 1, new ItemStack(Items.SWEET_BERRIES, 8), 16, 1);
-            sell(two, 2, PotionContents.createItemStack(Items.POTION, Potions.SWIFTNESS), 8, 5);
+            sell(two, 2, PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.SWIFTNESS), 8, 5);
             buy(two, new ItemStack(Items.GLASS_BOTTLE, 9), 1, 16, 10);
             sell(three, 2, new ItemStack(Items.MILK_BUCKET), 8, 10);
             sell(three, 1, new ItemStack(Items.GLOW_BERRIES, 6), 12, 10);
-            sell(four, 3, PotionContents.createItemStack(Items.POTION, Potions.NIGHT_VISION), 8, 15);
+            sell(four, 3, PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.NIGHT_VISION), 8, 15);
             buy(four, new ItemStack(Items.HONEYCOMB, 6), 1, 12, 30);
-            sell(five, 5, PotionContents.createItemStack(Items.POTION, Potions.REGENERATION), 6, 30);
+            sell(five, 5, PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.REGENERATION), 6, 30);
             sell(five, 4, new ItemStack(Items.HONEY_BLOCK), 8, 30);
         }
         case "newsagent" -> {

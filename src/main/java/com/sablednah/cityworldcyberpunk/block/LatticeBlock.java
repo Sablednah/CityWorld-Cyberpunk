@@ -3,7 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,7 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class LatticeBlock extends RotatedPillarBlock {
 
-    public static final MapCodec<LatticeBlock> CODEC = simpleCodec(LatticeBlock::new);
     private static final Map<Direction, BooleanProperty> STUBS = Map.of(Direction.NORTH, BlockStateProperties.NORTH,
             Direction.EAST, BlockStateProperties.EAST, Direction.SOUTH, BlockStateProperties.SOUTH, Direction.WEST,
             BlockStateProperties.WEST, Direction.UP, BlockStateProperties.UP, Direction.DOWN, BlockStateProperties.DOWN);
@@ -44,10 +42,6 @@ public class LatticeBlock extends RotatedPillarBlock {
         registerDefaultState(state);
     }
 
-    @Override
-    public MapCodec<? extends RotatedPillarBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -73,13 +67,13 @@ public class LatticeBlock extends RotatedPillarBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         return state.setValue(STUBS.get(direction), meets(state, direction, neighbour));
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.computeIfAbsent(state, s -> {
             VoxelShape shape = switch (s.getValue(AXIS)) {
             case X -> Block.box(0, 4, 4, 16, 12, 12);

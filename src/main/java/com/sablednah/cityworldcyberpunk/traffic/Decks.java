@@ -92,7 +92,7 @@ final class Decks {
             return false;
         Vec3 at = park.at(BAY[bay], deck, BAY_ROW);
         AABB box = new AABB(at.x - 1.2, at.y + 0.2, at.z - 2.2, at.x + 1.2, at.y + 1.7, at.z + 2.2);
-        return level.noBlockCollision(null, box)
+        return com.sablednah.cityworldcyberpunk.compat.Blocked.none(level, box)
                 && level.getEntities(car, box, e -> e.isPickable() || e instanceof LivingEntity).isEmpty();
     }
 

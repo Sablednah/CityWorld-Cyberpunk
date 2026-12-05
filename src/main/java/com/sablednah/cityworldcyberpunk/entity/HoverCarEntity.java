@@ -61,8 +61,14 @@ public class HoverCarEntity extends Mob {
 
     public HoverCarEntity(EntityType<? extends HoverCarEntity> type, Level level) {
         super(type, level);
+        setMaxUpStep(1.1F); // (1.20.1: a step height of its own, where the later lines give it an attribute)
         if (!level.isClientSide())
             setDesign(ownDesign());
+    }
+
+    @Override
+    protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions size) {
+        return 1.4F; // (1.20.1: the later lines' type builder says this, eyeHeight)
     }
 
     /**
@@ -76,15 +82,15 @@ public class HoverCarEntity extends Mob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.42)
-                .add(Attributes.STEP_HEIGHT, 1.1).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0); // (its step height: setMaxUpStep, 1.20.1)
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PAINT, 0);
-        builder.define(DESIGN, 0);
-        builder.define(WHEEL_LEFT, true); // most worlds drive on the right: so until the server says
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(PAINT, 0);
+        entityData.define(DESIGN, 0);
+        entityData.define(WHEEL_LEFT, true); // most worlds drive on the right: so until the server says
     }
 
     /** Whether its wheel, and so its driver, is on its left. */
@@ -194,7 +200,8 @@ public class HoverCarEntity extends Mob {
             if (paint >= 0 && paint != paint()) {
                 if (!level().isClientSide()) {
                     setPaint(paint);
-                    held.consume(1, player);
+                    if (!player.getAbilities().instabuild)
+                        held.shrink(1); // (1.20.1)
                     playSound(net.minecraft.sounds.SoundEvents.DYE_USE, 1.0F, 1.0F);
                 }
                 return InteractionResult.sidedSuccess(level().isClientSide());
@@ -216,15 +223,17 @@ public class HoverCarEntity extends Mob {
         return getPassengers().size() < 2;
     }
 
-    @Override
-    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+    // 1.20.1: no attachment points on this line; positionRider below puts the rider at this point, with the rider's own
+    // riding offset (a player's is -0.35 here, where the later lines lower a player 0.6: so a player's seat is 0.25
+    // lower in this method than on those lines, and sits at the same height)
+    private Vec3 seatOf(Entity passenger) {
         // two seats abreast, the driver behind the wheel: on the left where the world drives on the right
         // (on the seats, inside: the model's are half a block either side of its middle and half a block back)
         float side = (getPassengers().indexOf(passenger) <= 0) == wheelLeft() ? 0.5F : -0.5F;
         // A player is set down by the game with their hips at the seat. A villager is not (the game stands one up
         // in whatever it rides), and is a head taller sitting: theirs is put so they sit as deep as the roof asks,
         // a little way into the cushion (client/SeatedVillagers bends their legs).
-        double seat = passenger instanceof Player ? 0.5 : -0.27;
+        double seat = passenger instanceof Player ? 0.25 : -0.27;
         return new Vec3(side, seat + hover(0), -0.5).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
 
@@ -238,7 +247,10 @@ public class HoverCarEntity extends Mob {
      */
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
-        super.positionRider(passenger, move);
+        if (!hasPassenger(passenger))
+            return;
+        Vec3 seat = seatOf(passenger);
+        move.accept(passenger, getX() + seat.x, getY() + seat.y + passenger.getMyRidingOffset(), getZ() + seat.z);
         if (passenger instanceof Player || !(passenger instanceof LivingEntity rider))
             return;
         rider.setYBodyRot(getYRot());
@@ -639,7 +651,7 @@ public class HoverCarEntity extends Mob {
         if (source.getEntity() instanceof Player player && source.getDirectEntity() == player) {
             // hit by hand: picked up, as a boat is
             ejectPassengers();
-            if (!player.hasInfiniteMaterials())
+            if (!player.getAbilities().instabuild)
                 spawnAtLocation(HoverCarItem.stack(design(), paint()));
             discard();
             return true;

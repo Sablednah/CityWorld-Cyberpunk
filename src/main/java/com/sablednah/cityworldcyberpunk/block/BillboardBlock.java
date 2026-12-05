@@ -3,7 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BillboardBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
-    public static final MapCodec<BillboardBlock> CODEC = simpleCodec(BillboardBlock::new);
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
     static {
         SHAPES.put(Direction.NORTH, Block.box(0, 0, 13, 16, 16, 16));
@@ -46,10 +44,6 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -68,7 +62,7 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
     }
 
@@ -81,18 +75,24 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
      * A book used on a screen gives it a video to play (for a client with a media mod: WATERMeDIA): the book's first
      * page is the address, a URL or a file under the game folder; an empty first page takes the video away.
      */
-    @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         String address;
-        var writable = stack.get(net.minecraft.core.component.DataComponents.WRITABLE_BOOK_CONTENT);
-        var written = stack.get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
-        if (writable != null)
-            address = writable.pages().isEmpty() ? "" : writable.pages().get(0).raw();
-        else if (written != null)
-            address = written.pages().isEmpty() ? "" : written.pages().get(0).raw().getString();
-        else
-            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // (1.20.1: a book's pages are its tag's "pages", plain text in a book and quill, a text component's JSON in a
+        // signed book)
+        var pages = stack.getTag() == null ? null : stack.getTag().getList("pages", net.minecraft.nbt.Tag.TAG_STRING);
+        if (stack.is(net.minecraft.world.item.Items.WRITABLE_BOOK))
+            address = pages == null || pages.isEmpty() ? "" : pages.getString(0);
+        else if (stack.is(net.minecraft.world.item.Items.WRITTEN_BOOK)) {
+            String first = pages == null || pages.isEmpty() ? "" : pages.getString(0);
+            net.minecraft.network.chat.Component page = null;
+            try {
+                page = net.minecraft.network.chat.Component.Serializer.fromJson(first);
+            } catch (RuntimeException notJson) {
+            }
+            address = page == null ? first : page.getString();
+        } else
+            return com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BillboardBlockEntity panel) {
             int[] g = panel.group();
             BlockPos origin = pos.relative(state.getValue(FACING).getClockWise(), g[0]).below(g[1]);
@@ -103,11 +103,10 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
                         line.isEmpty() ? "This screen plays no video" : "This screen plays " + line), true);
             }
         }
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
     /** The next picture: the screen's choice is kept by its bottom-left panel. */
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide())
             return InteractionResult.sidedSuccess(level.isClientSide());
@@ -118,5 +117,18 @@ public class BillboardBlock extends HorizontalDirectionalBlock implements Entity
                 first.step(player.isShiftKeyDown() ? -1 : 1);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult withItem = useItemOn(player.getItemInHand(hand), state, level, pos,
+                player, hand, hit);
+        if (withItem != com.sablednah.cityworldcyberpunk.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+            return withItem.result();
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
     }
 }

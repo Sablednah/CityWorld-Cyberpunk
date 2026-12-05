@@ -1,4 +1,4 @@
-# CityWorld: Cyberpunk (working title) -- neoforge.mods.toml (values are expanded from gradle.properties at build time).
+# CityWorld: Cyberpunk (working title) -- mods.toml (1.20.1 Forge; values are expanded from gradle.properties at build time).
 # EDIT THIS TEMPLATE, never the generated copy under build/.
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
@@ -13,9 +13,7 @@ displayName="${mod_name}"
 #   bannerFile - the wide image in the info panel (26.2+): the wordmark, cut to its edge at 800 wide.
 #   logoFile   - what 1.21.x and 26.1 show in the info panel: the wordmark. REMOVE it on a 26.2+ line: NeoForge
 #                there stops at a warning screen for it (CityWorld's 26.2 and 26.3 templates have dropped it).
-# Older loaders ignore the keys they do not know.
-iconFile="cityworld_cyberpunk_icon.png"
-bannerFile="cityworld_cyberpunk.png"
+# 1.20.1's mod list shows logoFile only, so the other two are left out here.
 logoFile="cityworld_cyberpunk.png"
 logoBlur=false
 iconBlur=false
@@ -24,20 +22,19 @@ description='''
 ${mod_description}
 '''
 
-# One mixin, client only: the villager model, so a villager in a hover car sits (mixin/VillagerModelMixin).
-[[mixins]]
-config="${mod_id}.mixins.json"
+# 1.20.1: the mixins are named in the jar's manifest (MixinConfigs, build.gradle), not here: Forge 47 reads no
+# [[mixins]] table.
 
 [[dependencies.${mod_id}]]
-    modId="neoforge"
-    type="required"
-    versionRange="${neo_version_range}"
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
-    type="required"
+    mandatory=true
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
@@ -46,26 +43,10 @@ config="${mod_id}.mixins.json"
 # after it so this pack's files win where both ship one.
 [[dependencies.${mod_id}]]
     modId="cityworld"
-    type="required"
+    mandatory=true
     versionRange="[7.3,)"
     ordering="AFTER"
     side="BOTH"
-
-# Optional, client only: with Jade installed a statue shows no hearts in its tooltip. Never needed, never bundled.
-[[dependencies.${mod_id}]]
-    modId="jade"
-    type="optional"
-    versionRange="${jade_version_range}"
-    ordering="NONE"
-    side="CLIENT"
-
-# Optional, client only: with WATERMeDIA installed a billboard can play video. Never needed, never bundled.
-[[dependencies.${mod_id}]]
-    modId="watermedia"
-    type="optional"
-    versionRange="${watermedia_version_range}"
-    ordering="AFTER"
-    side="CLIENT"
 
 # CityWorld's Customize screen for this mod's world type (CityWorld 7.4 reads this: its screen is otherwise only
 # on its own world types). The style stays as the world type has it.

@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
+import com.sablednah.cityworldcyberpunk.compat.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.compat.DeferredItem;
 
 /**
  * The street kit's blocks with a class of their own (scripts/street_kit.py writes their models, states and loot):

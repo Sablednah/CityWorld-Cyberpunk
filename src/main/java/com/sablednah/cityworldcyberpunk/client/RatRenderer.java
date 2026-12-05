@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 // rat by its model as it is posed (RatModel.setupAnim).
 public class RatRenderer extends MobRenderer<RatEntity, RatModel> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "textures/entity/rat.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(CyberpunkMod.MODID, "textures/entity/rat.png");
 
     public RatRenderer(EntityRendererProvider.Context context) {
         super(context, new RatModel(context.bakeLayer(RatModel.LAYER)), 0.2F);

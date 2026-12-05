@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcyberpunk;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /** The world's choices (config/cityworld_cyberpunk-common.toml), named for what they do. */
 public final class ServerOptions {
@@ -8,15 +8,15 @@ public final class ServerOptions {
     private ServerOptions() {
     }
 
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue PLAYER_STATUES;
-    public static final ModConfigSpec.DoubleValue STATUE_SIZE;
-    public static final ModConfigSpec.DoubleValue HOLOGRAPHIC_STATUES;
-    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> STATUE_PLAYERS;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue PLAYER_STATUES;
+    public static final ForgeConfigSpec.DoubleValue STATUE_SIZE;
+    public static final ForgeConfigSpec.DoubleValue HOLOGRAPHIC_STATUES;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> STATUE_PLAYERS;
     /** The mod's own two: who ported CityWorld and who wrote it. */
     private static final java.util.List<String> FOUNDERS = java.util.List.of("Sablednah", "echurchill");
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         PLAYER_STATUES = builder
                 .comment("Player statues: a statue plinth in the city carries a giant figure of someone who has played in this world,",
                         "wearing their skin and named for them. Off: plinths stand empty.")
@@ -32,7 +32,7 @@ public final class ServerOptions {
                 .comment("Players who have statues here besides those who have played in this world, by Minecraft name.",
                         "(So a new world's statues are not all of its one player.)")
                 .translation("cityworld_cyberpunk.configuration.statuePlayers")
-                .defineListAllowEmpty("statuePlayers", FOUNDERS, () -> "", name -> name instanceof String s
+                .defineListAllowEmpty("statuePlayers", FOUNDERS, name -> name instanceof String s
                         && s.matches("[A-Za-z0-9_]{1,16}"));
         SPEC = builder.build();
     }

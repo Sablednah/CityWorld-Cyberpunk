@@ -23,10 +23,18 @@ public class BenchBlock extends StairBlock {
         super(base, properties);
     }
 
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         // (a stair faces the way it climbs, which is the bench's back: the sitter looks the other way)
         return state.getValue(HALF) == Half.BOTTOM
                 ? SeatEntity.sit(level, pos, player, 0.5, state.getValue(FACING).getOpposite()) : InteractionResult.PASS;
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
     }
 }

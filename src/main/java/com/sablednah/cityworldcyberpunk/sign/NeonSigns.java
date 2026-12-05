@@ -20,10 +20,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.compat.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.compat.DeferredHolder;
+import com.sablednah.cityworldcyberpunk.compat.DeferredItem;
+import com.sablednah.cityworldcyberpunk.compat.DeferredRegister;
 
 /**
  * Neon signs: a dark board of metal and black glass whose text is lit neon from the start, in the neon font, in one

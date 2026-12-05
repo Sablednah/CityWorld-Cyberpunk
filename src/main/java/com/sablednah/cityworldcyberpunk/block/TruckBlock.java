@@ -5,7 +5,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -61,7 +60,6 @@ public class TruckBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<TruckBlock> CODEC = simpleCodec(TruckBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     public static final EnumProperty<Livery> LIVERY = EnumProperty.create("livery", Livery.class);
@@ -89,10 +87,6 @@ public class TruckBlock extends HorizontalDirectionalBlock {
                 .setValue(PART, Part.GALLEY).setValue(LIVERY, Livery.BLUE).setValue(BACK, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -147,7 +141,7 @@ public class TruckBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         // a cell whose neighbour in the truck is gone goes too, so breaking one takes the whole truck
         boolean lower = state.getValue(HALF) == DoubleBlockHalf.LOWER, back = state.getValue(BACK);
@@ -160,7 +154,7 @@ public class TruckBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape shape = (state.getValue(BACK) ? REAR_ROW : FRONT).get(state.getValue(FACING));
         // the upper cells stand half a block past their own top: the truck is two and a half high
         return state.getValue(HALF) == DoubleBlockHalf.UPPER ? TALL.computeIfAbsent(shape, s -> {
@@ -172,12 +166,12 @@ public class TruckBlock extends HorizontalDirectionalBlock {
     private static final Map<VoxelShape, VoxelShape> TALL = new java.util.concurrent.ConcurrentHashMap<>();
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return state.getValue(BACK) ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         Supplier<? extends Item> item = ITEMS.get(state.getValue(LIVERY));
         return item == null ? super.getCloneItemStack(level, pos, state) : new ItemStack(item.get());
     }

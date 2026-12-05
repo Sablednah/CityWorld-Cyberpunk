@@ -3,7 +3,6 @@ package com.sablednah.cityworldcyberpunk.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.neoforged.neoforge.common.util.TriState;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -53,15 +52,17 @@ public class WetRootsBlock extends Block implements SimpleWaterloggedBlock {
      * rained on every deck below it. Owner, 2026-11-28: "can we stop leaking".) A bucket still fills and empties it.
      */
     @Override
-    protected FluidState getFluidState(BlockState state) {
+    public FluidState getFluidState(BlockState state) {
         return Fluids.EMPTY.defaultFluidState();
     }
 
     /** Soil to anything that grows upward out of soil. */
     @Override
-    public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing,
-            BlockState plant) {
-        return facing == Direction.UP && plant.getBlock() instanceof BushBlock ? TriState.TRUE : TriState.DEFAULT;
+    public boolean canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing,
+            net.minecraftforge.common.IPlantable plantable) {
+        // (1.20.1: yes or no, where the later lines can answer "as the game would"; the game's own answer for this
+        // block, not being farmland, is no)
+        return facing == Direction.UP && plantable.getPlant(level, soilPosition.relative(facing)).getBlock() instanceof BushBlock;
     }
 
     /** Wet farmland to a crop, while it holds water. */

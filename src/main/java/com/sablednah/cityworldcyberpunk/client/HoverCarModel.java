@@ -28,7 +28,7 @@ public class HoverCarModel extends HierarchicalModel<HoverCarEntity> {
     }
 
     private static Layers layers(String design, Supplier<LayerDefinition> body, Supplier<LayerDefinition> glass) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CyberpunkMod.MODID, "hover_car_" + design);
+        ResourceLocation id = new ResourceLocation(CyberpunkMod.MODID, "hover_car_" + design);
         return new Layers(new ModelLayerLocation(id, "main"), body, new ModelLayerLocation(id, "glass"), glass);
     }
 

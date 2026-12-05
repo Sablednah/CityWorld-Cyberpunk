@@ -143,7 +143,7 @@ public final class CityRoads {
      * thing a spawn file put there, something a player built.)
      */
     public static boolean clear(ServerLevel level, double x0, double z0, double x1, double z1, int stand, double half) {
-        return level.noBlockCollision(null, new net.minecraft.world.phys.AABB(Math.min(x0, x1) - half, stand + 0.2,
+        return com.sablednah.cityworldcyberpunk.compat.Blocked.none(level, new net.minecraft.world.phys.AABB(Math.min(x0, x1) - half, stand + 0.2,
                 Math.min(z0, z1) - half, Math.max(x0, x1) + half, stand + 1.7, Math.max(z0, z1) + half));
     }
 
