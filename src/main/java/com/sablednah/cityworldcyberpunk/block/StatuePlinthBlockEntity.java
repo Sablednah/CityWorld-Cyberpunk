@@ -32,9 +32,8 @@ import net.minecraft.world.level.storage.LevelResource;
  * the same person. The client finds the skin from the profile's id, as it does for a player's head; nothing is
  * fetched here. Remembers the figure it stood, so it is taken down with the plinth and never stood twice.
  *
- * <p><b>1.21.1:</b> this Minecraft has no mannequin (it came later). A plinth whose statue would be a hologram
- * stands the mod's figure of light as on the other lines; one whose statue would be solid stands NOTHING here
- * (see {@link #serverTick}). What a solid statue should be on this line is the owner's to decide.</p>
+ * <p><b>1.21.1:</b> this Minecraft has no mannequin (it came later), so every plinth stands the mod's figure of
+ * light, on the owner's word (2026-12-05).</p>
  */
 public class StatuePlinthBlockEntity extends BlockEntity {
 
@@ -63,12 +62,8 @@ public class StatuePlinthBlockEntity extends BlockEntity {
         String name = who == null ? named.get(pick - known.size()) : null;
         ServerPlayer online = who == null ? null : server.getServer().getPlayerList().getPlayer(who);
 
-        // some statues are holograms: the mod's own figure of light in place of the mannequin, by the plinth's position
-        boolean hologram = Math.floorMod(h >>> 20, 1000) < ServerOptions.holographicStatues() * 1000;
-        // 1.21.1: no mannequin in this Minecraft, and nothing invented in its place: a solid statue's plinth stands
-        // empty (it is asked again every five seconds, and answers the same)
-        if (!hologram)
-            return;
+        // 1.21.1: no mannequin in this Minecraft, so every statue is the mod's figure of light (owner, 2026-12-05:
+        // "in 1.21.1 all holograms"); the holographicStatues option has nothing to choose between here
         CompoundTag tag = new CompoundTag();
         tag.putString("id", "cityworld_cyberpunk:holo_figure");
         tag.putBoolean("NoAI", true);
