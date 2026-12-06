@@ -82,7 +82,15 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarModel>
                 float limbSwingAmount, float partialTick, float ageInTicks, float headYaw, float headPitch) {
             if (car.isInvisible())
                 return;
-            LATER.add(new Pane(models[car.wheelLeft() ? 1 : 0][car.design()], GLASS[car.design()],
+            HoverCarModel glass = models[car.wheelLeft() ? 1 : 0][car.design()];
+            if (Shaders.active()) {
+                // a shader pack draws see-through things in a pass of its own, after the solid ones, and draws every
+                // entity again for its shadows with another camera: a pane noted then lands in the sky, so draw now
+                glass.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(GLASS[car.design()])), light,
+                        LivingEntityRenderer.getOverlayCoords(car, 0.0F), 1, 1, 1, 1);
+                return;
+            }
+            LATER.add(new Pane(glass, GLASS[car.design()],
                     new Matrix4f(pose.last().pose()), new Matrix3f(pose.last().normal()), light,
                     LivingEntityRenderer.getOverlayCoords(car, 0.0F)));
         }
