@@ -31,8 +31,8 @@ repo/
 /.apisrc/
 **/src/generated/**/.cache/
 
-### Store screenshots (uploaded by hand) ###
-/screenshots/
+### Store screenshots: the README's pictures are in git (screenshots/), anything else for the store goes in store-shots/ ###
+/store-shots/
 
 ### Dev server logs ###
 server.log
