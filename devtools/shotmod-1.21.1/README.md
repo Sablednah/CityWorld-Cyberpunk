@@ -8,16 +8,16 @@ Never shipped; nothing here goes into the mod's jar.
 
 ## Build, set up, run
 
-    export JAVA_HOME=/mnt/d/Repos/sable/CityWorld-ReForged/tools/jdk21 PATH=$JAVA_HOME/bin:$PATH
+    export JAVA_HOME=/path/to/jdk21 PATH=$JAVA_HOME/bin:$PATH
     cd devtools/shotmod-1.21.1
     ../../gradlew build                     # compile check (the dev run loads the classes, no jar needed)
-    ./setup.sh                              # mods, options.txt, a world (see below)
+    ./setup.sh <save folder>                # mods, options.txt, a world (see below)
     ./showroom.py run/shots.txt 200 600 yt yuushya:water_dispenser yuushya:package_0 'yuushya:vending_machine_blue_v!tall'
     DISPLAY=:0 ../../gradlew runClient -PquickPlay=probe > client.log 2>&1 &
     # wait for "CWSHOTS: complete" in client.log (several minutes in software GL), look at run/screenshots/,
     # then kill the client by PID (below)
 
-`setup.sh [save folder]` copies into `run/` (all git-ignored):
+`setup.sh <save folder>` copies into `run/` (all git-ignored):
 
 - `run/mods/`: the NEWEST `cityworld-*+mc1.21.1.jar` by time from CityWorld's `mc1.21.1` worktree
   `build/libs` (the file name's version is not bumped between releases, so it goes by time; override the

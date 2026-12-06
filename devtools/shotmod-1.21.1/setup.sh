@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
 # Prepares run/ for the 1.21.1 screenshot client: mods, options.txt and a world. Safe to re-run.
-#   ./setup.sh [save folder]      default: the owner's 1.21.1 instance's "New World (17)"
+#   ./setup.sh <save folder>      a 1.21.1 world to copy in as the save "probe"
+# CITYWORLD_LIBS / CITYWORLD_RUNMODS: where CityWorld's 1.21.1 jar and its test mods are (default: a CityWorld
+# ReForged checkout beside this repo, its mc1.21.1 worktree in CityWorld-ReForged-worktrees/).
 # Jars and the world are copied, never moved; nothing is written outside run/.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 run="$here/run"
-cw_libs="${CITYWORLD_LIBS:-/mnt/d/Repos/sable/CityWorld-ReForged-worktrees/mc1.21.1/build/libs}"
-cw_mods="${CITYWORLD_RUNMODS:-/mnt/d/Repos/sable/CityWorld-ReForged-worktrees/mc1.21.1/run/mods}"
-save="${1:-/mnt/d/minecraft/Instances/1.21.1/saves/New World (17)}"
+# the folder that holds this checkout (one more up when it is a worktree in a folder of its own)
+repos="$(cd "$here/../../.." && pwd)"
+[ -d "$repos/CityWorld-ReForged-worktrees" ] || repos="$(cd "$repos/.." && pwd)"
+cw_libs="${CITYWORLD_LIBS:-$repos/CityWorld-ReForged-worktrees/mc1.21.1/build/libs}"
+cw_mods="${CITYWORLD_RUNMODS:-$repos/CityWorld-ReForged-worktrees/mc1.21.1/run/mods}"
+save="${1:?give a 1.21.1 save folder to copy in}"
 
 mkdir -p "$run/mods" "$run/saves" "$run/screenshots"
 

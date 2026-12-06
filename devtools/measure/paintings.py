@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """paintings.py <probe dir>: paintings saved with the generated chunks, by variant."""
-import collections, glob, re, sys
-sys.path.insert(0, '/mnt/d/Repos/sable/CityWorld-ReForged-worktrees/hooks-7.4/scripts')
+import os, collections, glob, re, sys
+sys.path.insert(0, os.environ.get('CITYWORLD_SCRIPTS', os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    '..', '..', '..', 'CityWorld-ReForged', 'scripts')))  # CityWorld's region_dump.py
 import region_dump as rd
 probe = sys.argv[1]
 kinds = collections.Counter(); where = {}

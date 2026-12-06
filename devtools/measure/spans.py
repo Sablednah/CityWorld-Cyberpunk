@@ -3,7 +3,8 @@
 A wire is one far end in a bracket's block entity (cityworld_spans); "street" is one 15 or more blocks long on the
 level, which only a wire across a street is (a gap is 8 at most, a drape 8)."""
 import collections, glob, os, re, sys
-sys.path.insert(0, '/mnt/d/Repos/sable/CityWorld-ReForged-worktrees/hooks-7.4/scripts')
+sys.path.insert(0, os.environ.get('CITYWORLD_SCRIPTS', os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    '..', '..', '..', 'CityWorld-ReForged', 'scripts')))  # CityWorld's region_dump.py
 import region_dump as rd
 d, log = sys.argv[1], sys.argv[2]
 grid = {}
