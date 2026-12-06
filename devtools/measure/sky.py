@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """sky.py <probe dir> <log with SURVEY districts>: giant holograms (by what their cells show) and searchlights
 (patrol craft) in a probe's chunks, by district."""
-import sys, collections, re, glob
-sys.path.insert(0,'/mnt/d/Repos/sable/CityWorld-ReForged-worktrees/hooks-7.4/scripts')
+import os, sys, collections, re, glob
+sys.path.insert(0, os.environ.get('CITYWORLD_SCRIPTS', os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    '..', '..', '..', 'CityWorld-ReForged', 'scripts')))  # CityWorld's region_dump.py
 import region_dump as rd
 probe, log = sys.argv[1], sys.argv[2]
 grid={}
