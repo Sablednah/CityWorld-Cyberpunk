@@ -1,0 +1,19 @@
+{
+  "block": "cityworld_cyberpunk:graffiti",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "alley",
+  "odds": 0.5,
+  "count": 1,
+  "count_max": 2,
+  "row": 2,
+  "lift": 1
+}
