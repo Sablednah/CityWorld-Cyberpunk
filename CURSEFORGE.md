@@ -67,7 +67,8 @@ its furniture, power lines and traffic lights mix in, as in any CityWorld city).
 This mod is the worked example of CityWorld 7.4's datapack hooks. Every block is the mod's own, but how those blocks
 are used, and how the city is shaped, goes through CityWorld's public hooks: a world look, palettes and pools by
 district, spawn files that dress walls, alleys, pavements and roofs, building kinds, shop kinds, wraps, airborne
-craft, vehicles and look swaps. Read how on CityWorld's wiki, and the mod's own data in its
-[source](https://github.com/Sablednah/CityWorld-Cyberpunk).
+craft, vehicles and look swaps. CityWorld's wiki walks through it file by file in
+[Make a city of your own](https://github.com/Sablednah/CityWorld-ReForged/wiki/Make-a-City-of-Your-Own), and the
+mod's own data is in its [source](https://github.com/Sablednah/CityWorld-Cyberpunk).
 
 GPL-3.0-only, like CityWorld.

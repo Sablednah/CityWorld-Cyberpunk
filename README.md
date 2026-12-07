@@ -99,7 +99,9 @@ More pictures are in [`screenshots/`](screenshots).
 
 Everything this mod puts in the city is data, under `src/main/resources/data/cityworld_cyberpunk/cityworld/`: a world
 look, palettes by district, spawn files for the wall kit and street dressing, building kinds, shop kinds, wraps,
-airborne craft, vehicles and look swaps. Each format is documented on CityWorld's wiki:
+airborne craft, vehicles and look swaps. Each format is documented on CityWorld's wiki, and
+[Make a city of your own](https://github.com/Sablednah/CityWorld-ReForged/wiki/Make-a-City-of-Your-Own) walks through
+this mod's files one by one:
 [Building Palettes](https://github.com/Sablednah/CityWorld-ReForged/wiki/Building-Palettes),
 [Building Kinds](https://github.com/Sablednah/CityWorld-ReForged/wiki/Building-Kinds),
 [Custom Schematics](https://github.com/Sablednah/CityWorld-ReForged/wiki/Custom-Schematics) and
