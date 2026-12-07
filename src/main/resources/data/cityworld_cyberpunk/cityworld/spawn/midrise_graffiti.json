@@ -1,0 +1,15 @@
+{
+  "block": "cityworld_cyberpunk:graffiti",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "midrise",
+    "shopping"
+  ],
+  "at": "facade:1-2",
+  "odds": 0.15,
+  "count": 1,
+  "count_max": 1,
+  "row": 2
+}

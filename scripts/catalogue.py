@@ -241,6 +241,8 @@ CATALOGUE = [
         ("rubbish_bags", shapeless(["black_wool", "string"], 2)),
         ("cardboard_boxes", shaped(["PP", "PP"], {"P": "paper"}, 2)),
         ("flattened_cardboard", shaped(["PPP"], {"P": "paper"}, 3)),
+        # a spray can's worth: paint on paper, any of the dozen tags as it lands on the wall
+        ("graffiti", shapeless(["paper", "magenta_dye", "lime_dye", "light_blue_dye"], 4)),
         ("crate_stack", shaped(["WSW", "S S", "WSW"], {"W": "#planks", "S": "stick"}, 2)),
     ]),
     ("Gardens and statues", [

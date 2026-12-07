@@ -1,0 +1,16 @@
+{
+  "block": "cityworld_cyberpunk:graffiti",
+  "styles": [
+    "cyberpunk"
+  ],
+  "districts": [
+    "lowrise",
+    "industrial"
+  ],
+  "at": "facade:1-3",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 1,
+  "row": 3,
+  "stack": 2
+}
