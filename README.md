@@ -37,6 +37,7 @@ button opens CityWorld's own settings, so every CityWorld option still works.
   or pictures, or video (see below).
 - Wall kit up every building: fire escapes with drop ladders, air conditioners, ducts and vents, satellite dishes
   and aerials, and wires.
+- Graffiti on the slums' walls and down the alleys: a dozen tags.
 - Cables, banners, flags and festoon lights strung across the streets, and between buildings in industry.
 - Market streets and market squares, with stalls whose canopies join, kiosks (tea, noodles, news, parts) and food
   trucks.
