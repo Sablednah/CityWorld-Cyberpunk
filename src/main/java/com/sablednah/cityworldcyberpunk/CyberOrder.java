@@ -189,6 +189,7 @@ public final class CyberOrder {
             "rubbish_bags",
             "cardboard_boxes",
             "flattened_cardboard",
+            "graffiti",
             "crate_stack",
             // Gardens and statues
             "raked_sand",
