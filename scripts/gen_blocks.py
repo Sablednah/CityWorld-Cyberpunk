@@ -481,6 +481,9 @@ CLUTTER = [
     dict(id="crane_magnet", name="Lifting Magnet", box=(1, 2, 1, 15, 16, 15), light=0, own_model=True),
     dict(id="crane_grab", name="Crane Grab", box=(1, 1, 1, 15, 16, 15), light=0, own_model=True),
     dict(id="warning_light", name="Warning Light", box=(5, 0, 5, 11, 10, 11), light=7, own_model=True),
+    # graffiti (owner, 2026-12-07): a plate a hair thick on its wall, one of a dozen tags by where it stands; the
+    # textures, models and blockstate are graffiti.py's
+    dict(id="graffiti", name="Graffiti", box=(0, 0, 15.5, 16, 16, 16), light=0, own_model=True),
     dict(id="kiosk_stool", name="Stool", box=(4, 0, 4, 12, 10, 12), light=0, own_model=True, kind="seat", seat=10),
 ]
 
@@ -491,6 +494,7 @@ import hologram
 import creatures
 import garden
 import sky
+import graffiti
 CLUTTER += furniture.FURNITURE
 
 
@@ -1429,7 +1433,7 @@ def main():
                 + billboards.billboards(lang, write, ASSETS, DATA) + flicker(lang)
                 + furniture.furniture(lang, write, ASSETS, DATA) + paintings.paintings(lang, write, ASSETS, DATA) + hologram.hologram(lang, write, ASSETS, DATA)
                 + creatures.creatures(lang, write, ASSETS, DATA) + garden.garden(lang, write, ASSETS, DATA)
-                + sky.sky(lang, write, ASSETS, DATA))
+                + sky.sky(lang, write, ASSETS, DATA) + graffiti.graffiti(lang, write, ASSETS, DATA))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
