@@ -1,0 +1,192 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_00"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_01"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_02"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_03"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_04"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_05"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_06"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_07"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_08"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_09"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_10"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_11"
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_00",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_01",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_02",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_03",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_04",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_05",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_06",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_07",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_08",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_09",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_10",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_11",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_00",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_01",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_02",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_03",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_04",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_05",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_06",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_07",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_08",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_09",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_10",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_11",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_00",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_01",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_02",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_03",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_04",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_05",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_06",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_07",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_08",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_09",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_10",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/graffiti/tag_11",
+        "y": 270
+      }
+    ]
+  }
+}

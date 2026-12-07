@@ -230,6 +230,7 @@ public final class CyberBlocks {
         clutter("crane_magnet", 0, 1, 2, 1, 15, 16, 15);
         clutter("crane_grab", 0, 1, 1, 1, 15, 16, 15);
         clutter("warning_light", 7, 5, 0, 5, 11, 10, 11);
+        clutter("graffiti", 0, 0, 0, 15.5, 16, 16, 16);
         seat("kiosk_stool", 0, 10, 4, 0, 4, 12, 10, 12);
         seat("plastic_chair", 0, 9.5, 3, 0, 3, 13, 9.5, 13);
         seat("red_plastic_chair", 0, 9.5, 3, 0, 3, 13, 9.5, 13);

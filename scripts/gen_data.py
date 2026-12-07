@@ -289,7 +289,12 @@ SETTINGS = {
                  # too please"): one district in twenty-five
                  "streetAirships": 0.04,
                  # no field left fallow: an empty glasshouse (owner, 2026-11-30: "skip fallow for cyberpunk")
-                 "fallowFields": False},
+                 "fallowFields": False,
+                 # overhead lines (with a mod's poles: Yuushya's) in midrise too: CityWorld keeps them out of the
+                 # districts that bury their cables, and midrise is a third of this city, so lines looked sporadic
+                 # (owner, 2026-12-07: "saw 1 powerline on its own"; measured 17% of straight streets with one)
+                 "utilityPoleDistricts": ["neighborhood", "farm", "lowrise", "industrial", "construction", "outland",
+                                          "midrise"]},
         # in clumps two districts (320 blocks) a side, so a quarter of towers reads as one
         "districtGrain": 2,
         # neglected, not ruined: in the worst of the sprawl the odd building has fallen in (cities.districtRuin)
@@ -305,13 +310,15 @@ SETTINGS = {
     },
     # hover cars are light (one small mob each), so more of them are parked than CityWorld's cautious default of
     # one a car-park chunk and one a district's kerbs, which was set for Immersive Vehicles' heavy ones. (With
-    # one of the big vehicle mods installed as well, these numbers park its vehicles too.)
+    # one of the big vehicle mods installed as well, these numbers park its vehicles too.) At the kerbs: every
+    # district tries for ten (owner, 2026-12-07: "raise the cyberpunk kerb cars, too rare"; three at 0.6 left 21
+    # in 32 districts of his save, and villagers drive some of them off).
     # a crowded city: someone tried for on every road chunk (CityWorld's "People on streets: Many"; one chunk in
     # four as shipped). The streets want people, and so does the traffic: a hover car calls a villager who is
     # near (owner, 2026-12-01: "more villagers ... would help as well ... yes also set the defaults as you said")
     "spawns": {"residents": {"streets": 1.0}},
     "roads": {"skybridges": True, "vehicles": {"enabled": True, "carParkVehicles": 3, "oddsOfParkedVehicle": 0.6,
-                                               "streetVehicles": 3, "oddsOfStreetVehicle": 0.6}},
+                                               "streetVehicles": 10, "oddsOfStreetVehicle": 1.0}},
     # a ruin smoulders in a spot or two rather than burning from end to end (decay.oddsOfDecayFire; CityWorld's
     # default is about one rubble pile in four)
     "decay": {"oddsOfDecayFire": 0.03},
@@ -658,6 +665,15 @@ SPAWNS = {
     # behind every cell of a stack, so none stands against a park's low wall or a kerb any more)
     "slum_girders": spawn(f"{MODID}:rusty_truss", "facade:2", ["lowrise", "industrial", "construction"], 0.35, 1, 2,
                           stack=6),
+    # graffiti (owner, 2026-12-07: "more in the cyberpunk slums ... our own graffiti ... even without yuu"): the
+    # mod's flat tags, a run of them along a ground-floor wall (each block a tag of the dozen by where it stands), in
+    # the alleys a pair at head height, and a little on the midrise streets
+    "slum_graffiti": spawn(f"{MODID}:graffiti", "facade:1-3", ["lowrise", "industrial", "neighborhood"], 0.6, 1, 3,
+                           row=4),
+    "slum_graffiti_high": spawn(f"{MODID}:graffiti", "facade:1-3", ["lowrise", "industrial"], 0.3, 1, 1, row=3,
+                                stack=2),
+    "alley_graffiti": spawn(f"{MODID}:graffiti", "alley", SPRAWL, 0.5, 1, 2, row=2, lift=1),
+    "midrise_graffiti": spawn(f"{MODID}:graffiti", "facade:1-2", ["midrise", "shopping"], 0.15, 1, 1, row=2),
     "alley_boxes": spawn(f"{MODID}:cardboard_boxes[boxes=*,crumpled=*,rotation=*]", "alley", SPRAWL, 0.5, 1, 3),
     # pavements: machines and stalls
     "street_vending": spawn(f"{MODID}:vending_machine", "sidewalk", ["midrise", "lowrise", "highrise"], 0.2, 1, 2),
