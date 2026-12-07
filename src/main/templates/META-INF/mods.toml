@@ -44,7 +44,7 @@ ${mod_description}
 [[dependencies.${mod_id}]]
     modId="cityworld"
     mandatory=true
-    versionRange="[7.3,)"
+    versionRange="[7.4,)"
     ordering="AFTER"
     side="BOTH"
 
