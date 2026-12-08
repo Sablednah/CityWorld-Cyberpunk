@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -17,10 +18,28 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+
 /** Which block a hologram shows. Saved as {@code shown}; CityWorld's wrapper writes {@code cityworld_wrapped}. */
 public class HologramBlockEntity extends BlockEntity {
 
     private BlockState shown = Blocks.QUARTZ_BLOCK.defaultBlockState();
+
+    /**
+     * 26.3 writes a block state as {@code {id, properties}}; the mod's structure templates (and any block entity
+     * saved by an older game) carry {@code {Name, Properties}}, which 26.3's codec refuses, and the hologram fell
+     * back to quartz. Read either.
+     */
+    private static final Codec<BlockState> LEGACY = CompoundTag.CODEC.comapFlatMap(tag -> {
+        if (!tag.contains("Name"))
+            return DataResult.error(() -> "no Name");
+        CompoundTag modern = new CompoundTag();
+        modern.putString("id", tag.getStringOr("Name", ""));
+        tag.getCompound("Properties").ifPresent(props -> modern.put("properties", props));
+        return BlockState.CODEC.parse(NbtOps.INSTANCE, modern);
+    }, state -> (CompoundTag) BlockState.CODEC.encodeStart(NbtOps.INSTANCE, state).getOrThrow());
+    private static final Codec<BlockState> SHOWN = Codec.withAlternative(BlockState.CODEC, LEGACY);
 
     public HologramBlockEntity(BlockPos pos, BlockState state) {
         super(HoloBlocks.ENTITY.get(), pos, state);
@@ -41,7 +60,7 @@ public class HologramBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        shown = input.read("shown", BlockState.CODEC).or(() -> input.read("cityworld_wrapped", BlockState.CODEC))
+        shown = input.read("shown", SHOWN).or(() -> input.read("cityworld_wrapped", SHOWN))
                 .filter(state -> !state.isAir() && !(state.getBlock() instanceof HologramBlock))
                 .orElse(Blocks.QUARTZ_BLOCK.defaultBlockState());
     }
