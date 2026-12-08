@@ -1,5 +1,9 @@
 # CityWorld: Cyberpunk — the plan
 
+> **Status, 2026-12-08: RELEASED as CityWorld: Cyberpunk 1.0.0** on all six lines (tag `v1.0.0`, CurseForge project
+> 1859853, needs CityWorld 7.4.0+). Every hook below shipped in CityWorld 7.4.0; "local", "hooks-7.4" and "1.21.11
+> only" in the dated sections are as they stood when written. The release record is in CityWorld's `CLAUDE.md`.
+
 Started 2026-11-23, the night of the 7.3.0 release. GPL-3.0-only. This file is the living plan: your brief, what the research says, who owns what,
 which CityWorld hooks exist and which are missing, the build order, and the running list of obstacles.
 
@@ -174,7 +178,7 @@ the furniture pools, data map and vocabulary; `cityworld:spawn`; schematics from
 options (district family, odds, `Biome:`, driveways); schematic fit-outs; the vehicle registry; loot tables;
 naming; the structure switches; the find/lot API.
 
-**Built so far** (CityWorld branch `hooks-7.4`, local, for 7.4; 1.21.11 only until it is ported):
+**Built** (on CityWorld branch `hooks-7.4`; all shipped in CityWorld 7.4.0 on six lines):
 
 1. **A look per world type** (`world.look`): a world whose settings name a look reads
    `#cityworld:palette/look/<look>/<part>` first, and a spawn file that lists the look under `styles` applies to
