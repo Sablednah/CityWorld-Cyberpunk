@@ -64,7 +64,7 @@ More pictures are in [`screenshots/`](screenshots).
 
 ## Requirements
 
-- **CityWorld ReForged 7.4 or newer**: the mod uses the hooks that release adds.
+- **CityWorld ReForged 7.5 or newer**: the mod uses the hooks 7.4 added, and its worlds are made the 7.5 way (highways cross deep water in glass tubes on the sea bed).
 - One of these:
 
   | Minecraft | Loader | Branch |
