@@ -47,7 +47,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="cityworld"
     type="required"
-    versionRange="[7.4,)"
+    versionRange="[7.5,)"
     ordering="AFTER"
     side="BOTH"
 

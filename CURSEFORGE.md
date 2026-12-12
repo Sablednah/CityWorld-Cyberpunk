@@ -9,7 +9,7 @@ cables and flags strung over the road, corporate pyramids, holograms, and hover 
 Pick **CityWorld: Cyberpunk** as the World Type on the Create World screen. Its **Customize** button opens CityWorld's
 own settings, so every CityWorld option still works.
 
-**Needs CityWorld ReForged 7.4 or newer.** For Minecraft 1.21.11, 1.21.1, 26.1, 26.2 and 26.3 on NeoForge, and 1.20.1
+**Needs CityWorld ReForged 7.5 or newer.** For Minecraft 1.21.11, 1.21.1, 26.1, 26.2 and 26.3 on NeoForge, and 1.20.1
 on Forge: pick the file for your version.
 
 ## The city
