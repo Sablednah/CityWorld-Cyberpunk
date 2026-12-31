@@ -19,7 +19,7 @@ import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.blaze3d.validation.ValidationGpuDevice;
+import com.sablednah.cityworldcyberpunk.platform.client.ExternalTexture;
 
 /**
  * The one class that names WATERMeDIA (3.x: org.watermedia.api.player). Loaded only when that mod is installed
@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.blaze3d.validation.ValidationGpuDevice;
  * be unbearable); let go a few seconds after the last screen showing it leaves view.
  *
  * <p>WATERMeDIA owns the OpenGL texture and may give a new one any frame, so each frame the current one is wrapped
- * as a texture Minecraft's renderer can bind (NeoForge's external texture: it never deletes the name).
+ * as a texture Minecraft's renderer can bind (platform/client/ExternalTexture: it never deletes the name).
  */
 final class WaterMediaVideo {
 
@@ -70,13 +70,11 @@ final class WaterMediaVideo {
                 return false;
             if (name != adopted || w != width || h != height) {
                 GpuDevice device = RenderSystem.getDevice();
-                if (device instanceof ValidationGpuDevice validation)
-                    device = validation.getRealDevice();
                 if (!(device instanceof GlDevice gl))
                     return false;
                 if (textureView != null)
                     textureView.close();
-                texture = gl.createExternalTexture(GpuTexture.USAGE_TEXTURE_BINDING, "billboard video " + name,
+                texture = new ExternalTexture(GpuTexture.USAGE_TEXTURE_BINDING, "billboard video " + name,
                         TextureFormat.RGBA8, w, h, 1, 1, name);
                 textureView = gl.createTextureView(texture);
                 adopted = name;

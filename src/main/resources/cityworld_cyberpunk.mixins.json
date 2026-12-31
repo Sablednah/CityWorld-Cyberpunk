@@ -1,12 +1,34 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "com.sablednah.cityworldcyberpunk.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "AcquirePoiMixin"
+    "AbstractArrowMixin",
+    "AbstractBoatMixin",
+    "AbstractMinecartMixin",
+    "AcquirePoiMixin",
+    "BoosterRailMixin",
+    "BoosterRailNewMixin",
+    "CropBlockMixin",
+    "EntityMixin",
+    "FloatGoalMixin",
+    "FoxFloatGoalMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "PlantsMixin",
+    "PlayerMixin",
+    "PoiTypesInvoker",
+    "PoweredRailBlockMixin",
+    "SwimMixin"
   ],
   "client": [
-    "VillagerModelMixin"
+    "VillagerModelMixin",
+    "client.EntityRendererMixin",
+    "client.FogRendererMixin",
+    "client.LivingEntityRendererMixin",
+    "client.LocalPlayerMixin",
+    "client.PackRepositoryMixin"
   ],
   "injectors": {
     "defaultRequire": 1

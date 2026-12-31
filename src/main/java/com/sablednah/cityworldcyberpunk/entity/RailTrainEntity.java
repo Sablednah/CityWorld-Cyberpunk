@@ -353,7 +353,7 @@ public class RailTrainEntity extends AbstractMinecart {
         BlockState state = level().getBlockState(pos);
         if (!BaseRailBlock.isRail(state))
             return null;
-        RailShape shape = ((BaseRailBlock) state.getBlock()).getRailDirection(state, level(), pos, this);
+        RailShape shape = state.getValue(((BaseRailBlock) state.getBlock()).getShapeProperty());
         Pair<Vec3i, Vec3i> ends = exits(shape);
         Vec3i a = ends.getFirst(), b = ends.getSecond();
         double x = b.getX() - a.getX(), z = b.getZ() - a.getZ(), length = Math.sqrt(x * x + z * z);

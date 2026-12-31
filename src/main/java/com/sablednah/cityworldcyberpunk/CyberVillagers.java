@@ -25,9 +25,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.neoforged.neoforge.common.BasicItemListing;
-import net.neoforged.neoforge.event.village.VillagerTradesEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.BasicItemListing;
+import com.sablednah.cityworldcyberpunk.platform.VillagerTradesEvent;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /**
  * A kiosk is a villager's job (owner, 2026-12-01: "is there a way to make kiosks job blocks for villagers? so they

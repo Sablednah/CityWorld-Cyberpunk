@@ -17,7 +17,7 @@ import net.minecraft.world.entity.ai.behavior.AcquirePoi;
 @Mixin(AcquirePoi.class)
 public abstract class AcquirePoiMixin {
 
-    @ModifyConstant(method = "lambda$create$8", constant = @Constant(longValue = 20L), require = 0)
+    @ModifyConstant(method = "method_46885", constant = @Constant(longValue = 20L), require = 0)
     private static long cityworldCyberpunk$crowdPace(long ticks) {
         return ticks * Crowds.pace();
     }

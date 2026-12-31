@@ -2,9 +2,8 @@ package com.sablednah.cityworldcyberpunk.client;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.function.Supplier;
 
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -26,11 +25,10 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.DelegateBlockStateModel;
+import com.sablednah.cityworldcyberpunk.platform.IEventBus;
+import com.sablednah.cityworldcyberpunk.platform.ModList;
+import com.sablednah.cityworldcyberpunk.platform.client.DelegateBlockStateModel;
+import com.sablednah.cityworldcyberpunk.platform.client.PlainModels;
 
 /**
  * Our raised track, bent along a run that Slash Rails has smoothed.
@@ -81,33 +79,22 @@ public final class SmoothTrack {
             LOGGER.info("This Slash Rails is not one CityWorld: Cyberpunk knows ({}): smoothed track is drawn flat", e.toString());
             return;
         }
-        Map<BlockState, BlockStateModel> plain = new HashMap<>();
-        modBus.addListener(EventPriority.HIGHEST, ModelEvent.ModifyBakingResult.class, event -> {
-            plain.clear();
-            for (var track : List.of(RailBlocks.MAGLEV_RAIL, RailBlocks.MAGLEV_BOOSTER, RailBlocks.MONORAIL, RailBlocks.MONORAIL_BOOSTER))
-                for (BlockState state : track.get().getStateDefinition().getPossibleStates()) {
-                    BlockStateModel model = event.getBakingResult().blockStateModels().get(state);
-                    if (model != null)
-                        plain.put(state, model);
-                }
-        });
-        modBus.addListener(EventPriority.LOWEST, ModelEvent.ModifyBakingResult.class, event -> {
-            for (BlockState state : plain.keySet()) {
-                BlockState along = state.setValue(((BaseRailBlock) state.getBlock()).getShapeProperty(), RailShape.NORTH_SOUTH);
-                event.getBakingResult().blockStateModels().computeIfPresent(state,
-                        (s, model) -> new Bent(model, plain.get(along), runs));
-            }
+        var tracks = List.of(RailBlocks.MAGLEV_RAIL.get(), RailBlocks.MAGLEV_BOOSTER.get(), RailBlocks.MONORAIL.get(),
+                RailBlocks.MONORAIL_BOOSTER.get());
+        PlainModels.over(state -> tracks.contains(state.getBlock()), (state, model) -> {
+            BlockState along = state.setValue(((BaseRailBlock) state.getBlock()).getShapeProperty(), RailShape.NORTH_SOUTH);
+            return new Bent(model, () -> PlainModels.of(along), runs);
         });
     }
 
     /** One of our tracks: the straight model bent along its run's curve, or whatever it was where there is no run. */
     private static final class Bent extends DelegateBlockStateModel {
 
-        private final BlockStateModel straight;
+        private final Supplier<BlockStateModel> straight;
         private final Runs runs;
         private volatile boolean failed;
 
-        Bent(BlockStateModel delegate, BlockStateModel straight, Runs runs) {
+        Bent(BlockStateModel delegate, Supplier<BlockStateModel> straight, Runs runs) {
             super(delegate);
             this.straight = straight;
             this.runs = runs;
@@ -139,7 +126,7 @@ public final class SmoothTrack {
                 boolean open = !(Boolean) runs.closed().invoke(run);
                 boolean first = open && index == 0, last = open && index == (Integer) runs.size().invoke(run) - 1;
                 List<BakedQuad> out = new ArrayList<>();
-                for (BlockModelPart part : straight.collectParts(random)) {
+                for (BlockModelPart part : straight.get().collectParts(random)) {
                     List<BakedQuad> quads = new ArrayList<>(part.getQuads(null));
                     for (Direction side : Direction.values())
                         quads.addAll(part.getQuads(side));
@@ -152,7 +139,7 @@ public final class SmoothTrack {
                                 out.add(piece.lay(quad));
                     }
                 }
-                return new Track(out, straight.particleIcon());
+                return new Track(out, straight.get().particleIcon());
             } catch (ReflectiveOperationException | RuntimeException e) {
                 failed = true;
                 LOGGER.warn("Slash Rails would not say how the track at {} runs: it is drawn flat", pos, e);
@@ -218,7 +205,7 @@ public final class SmoothTrack {
                 side = Direction.getApproximateNearest(out.x * way, 0, out.z * way);
             }
             return new BakedQuad(p[0], p[1], p[2], p[3], uv[0], uv[1], uv[2], uv[3], quad.tintIndex(), side, quad.sprite(),
-                    quad.shade(), quad.lightEmission(), quad.bakedNormals(), quad.bakedColors(), quad.hasAmbientOcclusion());
+                    quad.shade(), quad.lightEmission());
         }
 
         /** Corner {@code i}'s place in the picture: this piece's share of the way from the block's one end to its other. */

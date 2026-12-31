@@ -98,7 +98,6 @@ public class SearchlightRenderer implements BlockEntityRenderer<SearchlightBlock
         });
     }
 
-    @Override
     public AABB getRenderBoundingBox(SearchlightBlockEntity light) {
         return new AABB(light.getBlockPos()).inflate(LENGTH);
     }

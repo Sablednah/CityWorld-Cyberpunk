@@ -9,7 +9,7 @@ import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import com.sablednah.cityworldcyberpunk.block.BillboardBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.neoforged.fml.ModList;
+import com.sablednah.cityworldcyberpunk.platform.ModList;
 
 /**
  * Video on a billboard, through a media mod when the player has one installed (WATERMeDIA): the seam the renderer

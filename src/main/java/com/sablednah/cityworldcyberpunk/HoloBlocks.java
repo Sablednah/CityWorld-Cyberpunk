@@ -19,9 +19,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /** Holograms: the block, its item, the plate that makes one, and the crafting rule (block/Hologram*.java); and the
  * cable spool, which shares the data-component register. */
@@ -49,7 +49,7 @@ public final class HoloBlocks {
     public static final DeferredItem<Item> PLATE = CyberBlocks.ITEMS.registerSimpleItem("holographic_plate");
 
     public static final Supplier<BlockEntityType<HologramBlockEntity>> ENTITY = CyberBlockEntities.TYPES.register("hologram",
-            () -> new BlockEntityType<>(HologramBlockEntity::new, HOLOGRAM.get()));
+            () -> com.sablednah.cityworldcyberpunk.platform.BlockEntityTypes.of(HologramBlockEntity::new, HOLOGRAM.get()));
 
     public static final Supplier<RecipeSerializer<HologramRecipe>> RECIPE = RECIPES.register("hologram",
             () -> new CustomRecipe.Serializer<>(HologramRecipe::new));
@@ -68,7 +68,7 @@ public final class HoloBlocks {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> PLINTH_ITEM = CyberBlocks.ITEMS
             .registerSimpleBlockItem("statue_plinth", PLINTH);
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity>> PLINTH_ENTITY =
-            CyberBlockEntities.TYPES.register("statue_plinth", () -> new BlockEntityType<>(
+            CyberBlockEntities.TYPES.register("statue_plinth", () -> com.sablednah.cityworldcyberpunk.platform.BlockEntityTypes.of(
                     com.sablednah.cityworldcyberpunk.block.StatuePlinthBlockEntity::new, PLINTH.get()));
 
     /** A hydroponic bed (block/WetRootsBlock): crops grow on it, and it holds water. Here for want of a class of its own. */
