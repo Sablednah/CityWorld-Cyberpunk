@@ -124,7 +124,9 @@ public class RailTrainRenderer extends AbstractMinecartRenderer<RailTrainEntity,
                 OverlayTexture.NO_OVERLAY, state.outlineColor, null);
         // the windows, see-through, after every solid thing: so whoever rides is seen through them and not cut
         // out by them (as the hover car's glass is drawn)
-        collector.order(1).submitModel(kind.glass, state, pose, RenderTypes.entityTranslucent(kind.skin), state.lightCoords,
+        // (this pass of the game's because it writes no depth: water, ice and stained glass are drawn after it, and with
+        // entityTranslucent none of them was to be seen through a window)
+        collector.order(1).submitModel(kind.glass, state, pose, RenderTypes.bannerPattern(kind.skin), state.lightCoords,
                 OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor, null);
         pose.popPose();
     }
