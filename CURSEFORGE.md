@@ -9,8 +9,24 @@ cables and flags strung over the road, corporate pyramids, holograms, and hover 
 Pick **CityWorld: Cyberpunk** as the World Type on the Create World screen. Its **Customize** button opens CityWorld's
 own settings, so every CityWorld option still works.
 
-**Needs CityWorld ReForged 7.5 or newer.** For Minecraft 1.21.11, 1.21.1, 26.1, 26.2 and 26.3 on NeoForge, and 1.20.1
-on Forge: pick the file for your version.
+**Needs CityWorld ReForged 8.2 or newer.** For Minecraft 1.20.1, 1.21.1, 1.21.11, 26.1, 26.2 and 26.3, on NeoForge (Forge
+on 1.20.1) and on Fabric: pick the file for your version and loader. The mod goes on the server and on every player's
+computer.
+
+## New in 1.1.0
+
+- **Maglev railways and a monorail subway.** CityWorld's railways are laid with maglev track on dark viaducts, and its
+  subways with a lit monorail beam. The trains have doors that open at the platform, couple up and drive by hand or by
+  themselves, stopping at each station.
+- **Rooms that make sense.** Kitchens, bathrooms, offices, shops, police cells, warehouses and factories are fitted out
+  in two looks: black gloss with lit edges uptown, patched and rusted in the slums. The executive apartments are laid
+  out afresh, one large home to a floor.
+- **Roads for each district**, with lit kerbs, worn streets with potholes, neon speed and stop signs, and charging posts at
+  the filling stations.
+- **Drums of glowing chemicals, cash machines, parked and wrecked hover cars, strip lights** and parcel lockers.
+- **On Fabric** for the first time.
+
+The new rooms and roads need a new world, or land you haven't explored yet.
 
 ## The city
 
@@ -37,8 +53,11 @@ on Forge: pick the file for your version.
 - **Hover cars** in three designs and five paints. Craft one, or dye one to repaint it, and ride it like a horse.
   Villagers drive them by day and night: down the street, round roundabouts, in and out of car parks and up the
   ramps of multi-storeys, keeping to the side of the road your world drives on.
+- **Trains.** Put a maglev or metro train on its track, sit in front and drive it. Sneak and use couples a car on or
+  takes it off; the jump key switches the automatic mode, which waits at each station and turns back at the end of the line.
 - **Rats.** Tame one with food, have it ride on your shoulder, keep it in a cage that joins up into a run.
-- **Furniture you can use:** sofas and chairs to sit on; cabinets, lockers and bins to store things in.
+- **Furniture you can use:** sofas and chairs to sit on; cabinets, lockers and bins to store things in. The cash machines
+  show your balance with [SableCraft Standards](https://www.curseforge.com/minecraft/mc-mods/sablecraft-standards) installed.
 - **Kiosk jobs.** A jobless villager takes a kiosk and becomes a Noodle Vendor, Tea Seller, Newsagent or Parts
   Dealer, with trades to match.
 - Over sixty paintings, and a recipe for every block and item, all in the mod's own creative tab.
@@ -58,13 +77,14 @@ on Forge: pick the file for your version.
 - **Statue players** (server): whose skins the holographic statues wear.
 
 **Optional mods:** Jade (statues show no health bar), WATERMeDIA (video), Yuushya Townscape (1.21.1, 26.1, 1.20.1:
-its furniture, power lines and traffic lights mix in, as in any CityWorld city).
+its furniture, power lines and traffic lights mix in, as in any CityWorld city). For a modern city instead of a neon one there
+is [CityWorld: City Kit](https://www.curseforge.com/minecraft/mc-mods/cityworld-citykit); both can be installed together.
 
 ![Holographic trees and a koi over a park](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/holo-koi-and-trees.jpg)
 
 ## For modders and pack makers
 
-This mod is the worked example of CityWorld 7.4's datapack hooks. Every block is the mod's own, but how those blocks
+This mod is the worked example of CityWorld's datapack hooks. Every block is the mod's own, but how those blocks
 are used, and how the city is shaped, goes through CityWorld's public hooks: a world look, palettes and pools by
 district, spawn files that dress walls, alleys, pavements and roofs, building kinds, shop kinds, wraps, airborne
 craft, vehicles and look swaps. CityWorld's wiki walks through it file by file in
