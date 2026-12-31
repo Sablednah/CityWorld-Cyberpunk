@@ -20,6 +20,13 @@ BASE="https://minecraft.curseforge.com"
 
 JAR="${1:?usage: curseforge-upload.sh <jar> <minecraft-version> <changelog-file> [release-type]}"
 MC_VERSION="${2:?missing minecraft version, e.g. 26.2}"
+# A Fabric jar carries its loader after the Minecraft version: cityworld_cyberpunk-1.1.0+mc1.21.1-fabric.jar gives the workflow
+# "1.21.1-fabric". The Minecraft version is the part before the dash, and the loader is the part after it; with no
+# dash the loader follows from the Minecraft version, as it always has (below). The rule is CityWorld ReForged's.
+LOADER_SUFFIX=""
+case "$MC_VERSION" in
+    *-*) LOADER_SUFFIX="${MC_VERSION#*-}"; MC_VERSION="${MC_VERSION%%-*}" ;;
+esac
 CHANGELOG_FILE="${3:?missing changelog file}"
 RELEASE_TYPE="${4:-release}"
 
@@ -49,15 +56,23 @@ if [ -z "$MC_ID" ]; then
     exit 1
 fi
 
-# The modloader tag, so the file is filtered correctly on the site. CityWorld's 1.20.x line is
-# MinecraftForge; every later line is NeoForge. Keyed off the Minecraft version because that is the
-# only thing the workflow passes — it reads it from the jar's +mc suffix.
-case "$MC_VERSION" in
-    1.20.*) LOADER_NAME="Forge" ;;
-    *)      LOADER_NAME="NeoForge" ;;
+# The modloader tag, so the file is filtered correctly on the site: Forge for 1.20.x, NeoForge for the rest.
+# A jar that says its loader in the name (the Fabric lines) wins: keyed off the Minecraft version alone, a Fabric jar
+# would go up as NeoForge. An unknown suffix stops the upload rather than guess.
+case "$LOADER_SUFFIX" in
+    fabric) LOADER=Fabric ;;
+    "")
+        case "$MC_VERSION" in
+            1.20.*) LOADER=Forge ;;
+            *)      LOADER=NeoForge ;;
+        esac
+        ;;
+    *)
+        echo "!! Unknown loader '$LOADER_SUFFIX' in the jar's version '$MC_VERSION-$LOADER_SUFFIX'." >&2
+        exit 1 ;;
 esac
-LOADER_ID="$(jq -r --arg l "$LOADER_NAME" 'map(select(.name == $l)) | .[0].id // empty' <<<"$VERSIONS_JSON")"
-[ -n "$LOADER_ID" ] || echo "!! Warning: no '$LOADER_NAME' modloader tag found; uploading without it." >&2
+LOADER_ID="$(jq -r --arg l "$LOADER" 'map(select(.name == $l)) | .[0].id // empty' <<<"$VERSIONS_JSON")"
+[ -n "$LOADER_ID" ] || echo "!! Warning: no '$LOADER' modloader tag found; uploading without it." >&2
 
 # CurseForge rejects an upload that names no environment ("You must select at least one version from
 # the environment group of versions"). CityWorld needs both sides: the server generates the world,
@@ -87,12 +102,14 @@ JAVA_ID="$(jq -r --arg j "Java $JAVA_VERSION" 'map(select(.name == $j)) | .[0].i
 [ -n "$JAVA_ID" ] || echo "!! Warning: CurseForge does not list 'Java $JAVA_VERSION'; uploading without a Java tag." >&2
 
 GAME_VERSIONS="[$MC_ID${LOADER_ID:+,$LOADER_ID},$CLIENT_ID,$SERVER_ID${JAVA_ID:+,$JAVA_ID}]"
-echo "   Minecraft $MC_VERSION = $MC_ID${LOADER_ID:+, $LOADER_NAME = $LOADER_ID}, Client = $CLIENT_ID, Server = $SERVER_ID${JAVA_ID:+, Java $JAVA_VERSION = $JAVA_ID}"
+echo "   Minecraft $MC_VERSION = $MC_ID${LOADER_ID:+, $LOADER = $LOADER_ID}, Client = $CLIENT_ID, Server = $SERVER_ID${JAVA_ID:+, Java $JAVA_VERSION = $JAVA_ID}"
 
 # "CityWorld: Cyberpunk 1.0.0 / MC 26.2" reads better in the file list than the raw filename. The file keeps its name.
 MOD_VERSION="$(basename "$JAR" .jar | sed -n 's/^cityworld_cyberpunk-\(.*\)+mc.*$/\1/p')"
 if [ -n "$MOD_VERSION" ]; then
     DISPLAY_NAME="CityWorld: Cyberpunk $MOD_VERSION / MC $MC_VERSION"
+    # Two jars of one Minecraft version must not read the same in the file list.
+    [ "$LOADER" = "Fabric" ] && DISPLAY_NAME="$DISPLAY_NAME (Fabric)"
 else
     DISPLAY_NAME="$(basename "$JAR" .jar)"
 fi
@@ -102,6 +119,8 @@ fi
 # requiredDependency, optionalDependency, embeddedLibrary, incompatible and tool.
 # Override for a one-off with CURSEFORGE_RELATIONS='{"projects":[...]}', or empty to send none.
 DEFAULT_RELATIONS='{"projects":[{"slug":"cityworld-reforged","type":"requiredDependency"},{"slug":"watermedia","type":"optionalDependency"}]}'
+# A Fabric jar needs Fabric API as well.
+[ "$LOADER" = "Fabric" ] && DEFAULT_RELATIONS="$(jq -c '.projects += [{"slug":"fabric-api","type":"requiredDependency"}]' <<<"$DEFAULT_RELATIONS")"
 RELATIONS="${CURSEFORGE_RELATIONS-$DEFAULT_RELATIONS}"
 
 METADATA="$(jq -n \

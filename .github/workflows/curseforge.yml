@@ -1,7 +1,8 @@
 name: Publish to CurseForge
 
 # Publishing a GitHub release publishes to CurseForge too. Every jar attached to the release is
-# uploaded, with the Minecraft version read from its filename (cityworld_cyberpunk-1.0.0+mc26.2.jar) and the
+# uploaded, with the Minecraft version read from its filename (cityworld_cyberpunk-1.0.0+mc26.2.jar; a Fabric
+# jar's +mc26.2-fabric gives "26.2-fabric", which the upload script splits into version and loader) and the
 # release body used as the changelog.
 #
 # Setup, once:
@@ -34,7 +35,7 @@ on:
         default: false
         type: boolean
       only:
-        description: Upload only jars whose name contains this (e.g. mc26.2) — for testing
+        description: Upload only the jar whose name ends in this (e.g. mc26.2, or mc1.21.1 which does not match mc1.21.11)
         required: false
         type: string
 
@@ -98,7 +99,8 @@ jobs:
               echo "::warning::Cannot read a Minecraft version from $(basename "$jar") — skipping it."
               continue
             fi
-            if [ -n "$ONLY" ] && [[ "$(basename "$jar")" != *"$ONLY"* ]]; then
+            # Suffix match, not substring: "mc1.21.1" must not also take mc1.21.11.
+            if [ -n "$ONLY" ] && [[ "$(basename "$jar" .jar)" != *"+$ONLY" ]]; then
               echo "Skipping $(basename "$jar") — does not match '$ONLY'."
               continue
             fi
