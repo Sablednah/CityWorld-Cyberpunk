@@ -18,9 +18,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /** Holograms: the block, its item, the plate that makes one, and the crafting rule (block/Hologram*.java); and the
  * cable spool, which shares the data-component register. */

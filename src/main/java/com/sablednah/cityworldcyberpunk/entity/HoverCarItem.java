@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredSpawnEggItem;
 
 /**
  * A hover car in the hand: one item to each design (owner, 2026-12-04: "split the car recipes into 3 one for each

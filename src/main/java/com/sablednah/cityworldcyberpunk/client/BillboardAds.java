@@ -32,7 +32,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.fml.loading.FMLPaths;
+import com.sablednah.cityworldcyberpunk.platform.FMLPaths;
 
 /**
  * The pictures a billboard can show, read when resources load (F3+T reads them again):

@@ -11,8 +11,8 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.sablednah.cityworldcyberpunk.platform.PacketDistributor;
+import com.sablednah.cityworldcyberpunk.platform.IPayloadContext;
 
 /**
  * A cash machine's screen: the balance (or that there is no bank here), a button that buys an emerald where the

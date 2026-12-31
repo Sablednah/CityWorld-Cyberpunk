@@ -21,7 +21,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 /**
  * Draws a hologram: the model of the block it shows, see-through, blue and lit from within. It breathes slowly and
@@ -61,7 +60,7 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         // model that picks among several picks the same one for every side)
         {
             List<BakedQuad> own = Minecraft.getInstance().getBlockRenderer().getBlockModel(hologram.getBlockState())
-                    .getQuads(hologram.getBlockState(), Direction.UP, RandomSource.create(42L), ModelData.EMPTY, null);
+                    .getQuads(hologram.getBlockState(), Direction.UP, RandomSource.create(42L));
             if (!own.isEmpty()) {
                 var sprite = own.get(0).getSprite();
                 state.u0 = sprite.getU0();
@@ -72,8 +71,8 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         }
         for (Direction side : Direction.values())
             if (level == null || !(level.getBlockState(pos.relative(side)).getBlock() instanceof HologramBlock))
-                state.quads.addAll(model.getQuads(shown, side, RandomSource.create(42L), ModelData.EMPTY, null));
-        state.quads.addAll(model.getQuads(shown, null, RandomSource.create(42L), ModelData.EMPTY, null));
+                state.quads.addAll(model.getQuads(shown, side, RandomSource.create(42L)));
+        state.quads.addAll(model.getQuads(shown, null, RandomSource.create(42L)));
     }
 
     private void submit(State state, PoseStack pose, MultiBufferSource buffers) {

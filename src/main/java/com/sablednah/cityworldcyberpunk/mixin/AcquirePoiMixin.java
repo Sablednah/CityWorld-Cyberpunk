@@ -19,7 +19,7 @@ public abstract class AcquirePoiMixin {
 
     // 1.21.1: the trigger is lambda$create$6 on this line (so the game's own names for 1.21.1 have it, and so the
     // compiled class reads: the one lambda of the eleven that holds the twenty)
-    @ModifyConstant(method = "lambda$create$6", constant = @Constant(longValue = 20L), require = 0)
+    @ModifyConstant(method = "method_46885", constant = @Constant(longValue = 20L), require = 0)
     private static long cityworldCyberpunk$crowdPace(long ticks) {
         return ticks * Crowds.pace();
     }

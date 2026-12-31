@@ -382,7 +382,6 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
                 }
     }
 
-    @Override
     public AABB getRenderBoundingBox(CableBlockEntity cable) {
         return cable.renderBox();
     }

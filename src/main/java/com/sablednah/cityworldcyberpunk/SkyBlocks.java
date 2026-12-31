@@ -6,8 +6,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
 
 /**
  * What the mod puts in the sky (its templates and data are scripts/sky.py's): the searchlight a patrol craft

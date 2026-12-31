@@ -10,10 +10,10 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredHolder;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /**
  * 1.21.1: the registers as the rest of the mod calls them. On this Minecraft line NeoForge's block register takes a
@@ -58,7 +58,7 @@ public final class Registers {
 
         public <E extends Entity> DeferredHolder<EntityType<?>, EntityType<E>> registerEntityType(String name,
                 EntityType.EntityFactory<E> factory, MobCategory category, UnaryOperator<EntityType.Builder<E>> builder) {
-            return register(name, () -> builder.apply(EntityType.Builder.of(factory, category)).build(name));
+            return register(name, () -> builder.apply(EntityType.Builder.of(factory, category)).build());
         }
     }
 }

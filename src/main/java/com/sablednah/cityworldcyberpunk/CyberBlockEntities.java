@@ -6,7 +6,7 @@ import com.sablednah.cityworldcyberpunk.block.CableBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /** The mod's block entities. */
 public final class CyberBlockEntities {

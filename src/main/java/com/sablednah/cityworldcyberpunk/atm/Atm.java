@@ -14,9 +14,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.sablednah.cityworldcyberpunk.platform.PacketDistributor;
+import com.sablednah.cityworldcyberpunk.platform.RegisterPayloadHandlersEvent;
+import com.sablednah.cityworldcyberpunk.platform.IPayloadContext;
 
 /**
  * The server's half of a cash machine (owner's brief, 2026-12-26: "an ATM that lets people read their Standards
