@@ -52,11 +52,13 @@ public final class LateGlass {
             return;
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         PoseStack pose = new PoseStack();
+        // (this pass of the game's because it writes no depth: the level's water, ice and stained glass are drawn after this
+        // stage, and with entityTranslucent none of them was to be seen through a window)
         for (Pane pane : LATER) {
             pane.posed().run();
             pose.last().pose().set(pane.pose());
             pose.last().normal().set(pane.normal());
-            pane.model().renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(pane.texture())), pane.light(),
+            pane.model().renderToBuffer(pose, buffers.getBuffer(RenderType.entityNoOutline(pane.texture())), pane.light(),
                     pane.overlay(), -1);
         }
         LATER.clear();
