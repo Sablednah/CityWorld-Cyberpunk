@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:gloss_photocopier",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:worn_photocopier",
+    "count": 1
+  }
+}

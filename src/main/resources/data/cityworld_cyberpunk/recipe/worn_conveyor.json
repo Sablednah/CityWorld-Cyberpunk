@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:gloss_conveyor",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:worn_conveyor",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:gloss_round_clothes_rail",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:worn_round_clothes_rail",
+    "count": 1
+  }
+}

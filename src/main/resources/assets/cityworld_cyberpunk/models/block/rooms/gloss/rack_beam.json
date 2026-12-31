@@ -1,0 +1,350 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "post": "cityworld_cyberpunk:block/rooms/gloss/rack_post",
+    "brace": "cityworld_cyberpunk:block/rooms/gloss/rack_brace",
+    "beam": "cityworld_cyberpunk:block/rooms/gloss/rack_beam",
+    "mesh": "cityworld_cyberpunk:block/rooms/gloss/rack_mesh",
+    "steel": "cityworld_cyberpunk:block/rooms/gloss/rack_steel",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/rack_post"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        12,
+        0.5
+      ],
+      "to": [
+        16,
+        15.5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "west": {
+          "texture": "#beam"
+        },
+        "east": {
+          "texture": "#beam"
+        },
+        "up": {
+          "texture": "#beam"
+        },
+        "down": {
+          "texture": "#beam"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        14
+      ],
+      "to": [
+        16,
+        15.5,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "west": {
+          "texture": "#beam"
+        },
+        "east": {
+          "texture": "#beam"
+        },
+        "up": {
+          "texture": "#beam"
+        },
+        "down": {
+          "texture": "#beam"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15.5,
+        0.5
+      ],
+      "to": [
+        16,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#mesh"
+        },
+        "down": {
+          "texture": "#mesh"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        14.5,
+        2
+      ],
+      "to": [
+        4.25,
+        15.5,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "from": [
+        11.75,
+        14.5,
+        2
+      ],
+      "to": [
+        13.0,
+        15.5,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        0.46
+      ],
+      "to": [
+        16.0,
+        14.0,
+        0.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        2.04
+      ],
+      "to": [
+        16.0,
+        14.0,
+        2.04
+      ],
+      "faces": {
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        -0.04,
+        13.0,
+        0.5
+      ],
+      "to": [
+        -0.04,
+        14.0,
+        2.0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            0.5,
+            2.0,
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        16.04,
+        13.0,
+        0.5
+      ],
+      "to": [
+        16.04,
+        14.0,
+        2.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            14.0,
+            2.0,
+            15.5,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        13.96
+      ],
+      "to": [
+        16.0,
+        14.0,
+        13.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        15.54
+      ],
+      "to": [
+        16.0,
+        14.0,
+        15.54
+      ],
+      "faces": {
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        -0.04,
+        13.0,
+        14.0
+      ],
+      "to": [
+        -0.04,
+        14.0,
+        15.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            14.0,
+            2.0,
+            15.5,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        16.04,
+        13.0,
+        14.0
+      ],
+      "to": [
+        16.04,
+        14.0,
+        15.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            0.5,
+            2.0,
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

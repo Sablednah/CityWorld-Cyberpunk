@@ -1,0 +1,1372 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_r_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_bonnet_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_commuter_burnt_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_pod_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/wrecked_hover_car_outrider_grown_glass_r_back",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

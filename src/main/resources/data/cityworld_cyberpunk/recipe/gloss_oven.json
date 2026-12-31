@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "minecraft:smoker"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_oven",
+    "count": 1
+  }
+}

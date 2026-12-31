@@ -1,0 +1,143 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "car": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass",
+    "particle": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_doorless_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        -5.8521,
+        14.41715,
+        4.89871
+      ],
+      "to": [
+        -4.9146,
+        18.16715,
+        12.39871
+      ],
+      "faces": {
+        "west": {
+          "texture": "#car",
+          "uv": [
+            6.5,
+            10.0,
+            8.5,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          -5.38335,
+          16.29215,
+          8.64871
+        ],
+        "x": 2.86241,
+        "y": -18.0,
+        "z": 0.0
+      }
+    },
+    {
+      "from": [
+        -6.34399,
+        18.09224,
+        7.81882
+      ],
+      "to": [
+        -5.40649,
+        21.84224,
+        12.50632
+      ],
+      "faces": {
+        "west": {
+          "texture": "#car",
+          "uv": [
+            8.5,
+            10.0,
+            9.75,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          -5.87524,
+          19.96724,
+          10.16257
+        ],
+        "x": 2.86241,
+        "y": -18.0,
+        "z": 0.0
+      }
+    },
+    {
+      "from": [
+        -6.83587,
+        21.76734,
+        10.73892
+      ],
+      "to": [
+        -5.89837,
+        25.51734,
+        12.61392
+      ],
+      "faces": {
+        "west": {
+          "texture": "#car",
+          "uv": [
+            9.75,
+            10.0,
+            10.25,
+            12.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          -6.36712,
+          23.64234,
+          11.67642
+        ],
+        "x": 2.86241,
+        "y": -18.0,
+        "z": 0.0
+      }
+    },
+    {
+      "from": [
+        -4.55108,
+        12.50535,
+        12.32225
+      ],
+      "to": [
+        22.63642,
+        27.50535,
+        13.25975
+      ],
+      "faces": {
+        "north": {
+          "texture": "#car",
+          "uv": [
+            0.0,
+            0.0,
+            7.25,
+            8.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.04267,
+          20.00535,
+          12.791
+        ],
+        "x": 32.86248,
+        "y": -18.0,
+        "z": 0.0
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

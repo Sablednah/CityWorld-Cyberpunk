@@ -12,5 +12,6 @@
   "count_max": 1,
   "stack": 4,
   "per": 40,
-  "whole": true
+  "whole": true,
+  "group": "dressing/duct"
 }

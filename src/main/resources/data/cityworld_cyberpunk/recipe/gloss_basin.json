@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    " P "
+  ],
+  "key": {
+    "P": "minecraft:polished_blackstone",
+    "B": "minecraft:bucket"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_basin",
+    "count": 1
+  }
+}

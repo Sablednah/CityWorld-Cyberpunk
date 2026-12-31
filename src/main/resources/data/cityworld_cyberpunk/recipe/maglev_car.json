@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "IMI",
+    "AAA"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "M": "minecraft:minecart",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:maglev_car",
+    "count": 1
+  }
+}

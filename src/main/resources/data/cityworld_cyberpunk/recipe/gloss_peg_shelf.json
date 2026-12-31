@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CNC",
+    "CNC"
+  ],
+  "key": {
+    "C": "minecraft:black_concrete",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_peg_shelf",
+    "count": 2
+  }
+}

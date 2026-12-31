@@ -37,6 +37,7 @@ button opens CityWorld's own settings, so every CityWorld option still works.
   or pictures, or video (see below).
 - Wall kit up every building: fire escapes with drop ladders, air conditioners, ducts and vents, satellite dishes
   and aerials, and wires.
+- Graffiti on the slums' walls and down the alleys: a dozen tags.
 - Cables, banners, flags and festoon lights strung across the streets, and between buildings in industry.
 - Market streets and market squares, with stalls whose canopies join, kiosks (tea, noodles, news, parts) and food
   trucks.
@@ -85,7 +86,7 @@ More pictures are in [`screenshots/`](screenshots).
 
 ## Options
 
-- **Steady lights** (client, in the mod's config screen): no flickering tubes, blinking lamps or glitching screens,
+- **Steady lights** (client, in the mod's config screen; on 1.20.1 in `config/cityworld_cyberpunk-client.toml`): no flickering tubes, blinking lamps or glitching screens,
   and billboards hold one frame. Turn it on if flashing lights bother you.
 - **Statue players** (server): whose skins the holographic statues wear. Default: Sablednah and echurchill.
 - **Your own adverts:** put GIF, PNG or JPG files in `config/cityworld_cyberpunk/billboards/` and press F3+T (or
@@ -98,7 +99,9 @@ More pictures are in [`screenshots/`](screenshots).
 
 Everything this mod puts in the city is data, under `src/main/resources/data/cityworld_cyberpunk/cityworld/`: a world
 look, palettes by district, spawn files for the wall kit and street dressing, building kinds, shop kinds, wraps,
-airborne craft, vehicles and look swaps. Each format is documented on CityWorld's wiki:
+airborne craft, vehicles and look swaps. Each format is documented on CityWorld's wiki, and
+[Make a city of your own](https://github.com/Sablednah/CityWorld-ReForged/wiki/Make-a-City-of-Your-Own) walks through
+this mod's files one by one:
 [Building Palettes](https://github.com/Sablednah/CityWorld-ReForged/wiki/Building-Palettes),
 [Building Kinds](https://github.com/Sablednah/CityWorld-ReForged/wiki/Building-Kinds),
 [Custom Schematics](https://github.com/Sablednah/CityWorld-ReForged/wiki/Custom-Schematics) and

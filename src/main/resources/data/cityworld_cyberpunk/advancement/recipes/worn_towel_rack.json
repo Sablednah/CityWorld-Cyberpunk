@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gloss_towel_rack": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cityworld_cyberpunk:gloss_towel_rack"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cityworld_cyberpunk:worn_towel_rack"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gloss_towel_rack"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cityworld_cyberpunk:worn_towel_rack"
+    ]
+  }
+}

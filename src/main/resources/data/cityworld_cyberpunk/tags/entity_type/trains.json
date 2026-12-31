@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:maglev_train",
+    "cityworld_cyberpunk:maglev_car",
+    "cityworld_cyberpunk:metro_train",
+    "cityworld_cyberpunk:metro_car",
+    {
+      "id": "cityworld_citykit:metro_train",
+      "required": false
+    },
+    {
+      "id": "cityworld_citykit:metro_car",
+      "required": false
+    },
+    {
+      "id": "cityworld_citykit:mainline_train",
+      "required": false
+    },
+    {
+      "id": "cityworld_citykit:mainline_car",
+      "required": false
+    },
+    {
+      "id": "choochoo:locomotive",
+      "required": false
+    },
+    {
+      "id": "choochoo:passenger_cart",
+      "required": false
+    }
+  ]
+}

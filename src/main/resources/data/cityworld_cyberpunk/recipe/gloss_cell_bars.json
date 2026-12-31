@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "NNN"
+  ],
+  "key": {
+    "B": "minecraft:iron_bars",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_cell_bars",
+    "count": 3
+  }
+}

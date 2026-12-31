@@ -21,10 +21,15 @@ import net.minecraft.world.phys.AABB;
  */
 public class CableBlockEntity extends BlockEntity {
 
-    public static final String SPAN = "cityworld_span", SPANS = "cityworld_spans";
+    public static final String SPAN = "cityworld_span", SPANS = "cityworld_spans", BROKEN = "cityworld_broken";
     private int[] span;
     /** Every wire from this bracket, three ints (dx, dy, dz) each; CityWorld's {@code fan} writes several. */
     private int[] spans;
+    /** Which of the wires have parted, one int each: 0 whole, else how far along, in hundredths (CityWorld 8.2, in a ruin). */
+    private int[] broken;
+    /** Clear air under this bracket and under each far one, looked at now and then by the client that draws them. */
+    private int[] rooms;
+    private long roomsAt = Long.MIN_VALUE;
 
     public CableBlockEntity(BlockPos pos, BlockState state) {
         super(CyberBlockEntities.CABLE.get(), pos, state);
@@ -40,9 +45,40 @@ public class CableBlockEntity extends BlockEntity {
         return spans != null ? spans : span;
     }
 
+    /** Where the wire parted, in hundredths of its length from this bracket, or 0: it still hangs. */
+    public int brokenAt(int wire) {
+        return broken == null || wire >= broken.length ? 0 : broken[wire];
+    }
+
+    public boolean anyBroken() {
+        if (broken != null)
+            for (int b : broken)
+                if (b != 0)
+                    return true;
+        return false;
+    }
+
+    /** Clear air under this bracket (wire -1) or under the far end of a wire. */
+    public int room(int wire) {
+        int[] all = spans();
+        if (level == null || all == null)
+            return 0;
+        long now = level.getGameTime();
+        if (rooms == null || rooms.length != 1 + all.length / 3 || now - roomsAt > 100 || now < roomsAt) {
+            int[] seen = new int[1 + all.length / 3];
+            seen[0] = CableBreak.room(level, getBlockPos());
+            for (int i = 0; i * 3 + 2 < all.length; i++)
+                seen[1 + i] = CableBreak.room(level, getBlockPos().offset(all[i * 3], all[i * 3 + 1], all[i * 3 + 2]));
+            rooms = seen;
+            roomsAt = now;
+        }
+        return rooms[1 + wire];
+    }
+
     public void setSpan(int[] span) {
         this.span = span == null || span.length != 3 ? null : span.clone();
         this.spans = null;
+        this.broken = null;
         setChanged();
     }
 
@@ -67,6 +103,7 @@ public class CableBlockEntity extends BlockEntity {
     public void clearSpans() {
         span = null;
         spans = null;
+        broken = null;
         changed();
     }
 
@@ -81,6 +118,8 @@ public class CableBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         span = input.getIntArray(SPAN).filter(a -> a.length == 3).orElse(null);
         spans = input.getIntArray(SPANS).filter(a -> a.length >= 3 && a.length % 3 == 0).orElse(null);
+        broken = input.getIntArray(BROKEN).orElse(null);
+        rooms = null;
     }
 
     @Override
@@ -90,6 +129,8 @@ public class CableBlockEntity extends BlockEntity {
             output.putIntArray(SPAN, span);
         if (spans != null)
             output.putIntArray(SPANS, spans);
+        if (broken != null)
+            output.putIntArray(BROKEN, broken);
     }
 
     @Override
@@ -111,6 +152,7 @@ public class CableBlockEntity extends BlockEntity {
             return box;
         for (int i = 0; i + 2 < all.length; i += 3)
             box = box.minmax(new AABB(pos.offset(all[i], all[i + 1], all[i + 2])));
-        return box.inflate(1, 3, 1);
+        // (a broken one's ends hang well below both)
+        return anyBroken() ? box.inflate(1, 3, 1).expandTowards(0, -8, 0) : box.inflate(1, 3, 1);
     }
 }

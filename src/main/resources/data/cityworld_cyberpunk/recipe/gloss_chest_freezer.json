@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "ICI",
+    "IPI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:chest",
+    "P": "minecraft:packed_ice"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_chest_freezer",
+    "count": 1
+  }
+}

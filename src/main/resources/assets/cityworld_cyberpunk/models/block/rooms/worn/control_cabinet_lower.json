@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "case": "cityworld_cyberpunk:block/rooms/worn/cabinet_grey",
+    "low": "cityworld_cyberpunk:block/rooms/worn/cabinet_low",
+    "plinth": "cityworld_cyberpunk:block/rooms/worn/unit_plinth",
+    "plain": "cityworld_cyberpunk:block/rooms/worn/room_swatches",
+    "black": "cityworld_cyberpunk:block/rooms/worn/black_gloss",
+    "chrome": "cityworld_cyberpunk:block/rooms/worn/chrome",
+    "vent": "cityworld_cyberpunk:block/rooms/worn/chiller_grille",
+    "high0": "cityworld_cyberpunk:block/rooms/worn/cabinet_high_0",
+    "high1": "cityworld_cyberpunk:block/rooms/worn/cabinet_high_1",
+    "high2": "cityworld_cyberpunk:block/rooms/worn/cabinet_high_2",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/cabinet_grey"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        4.5
+      ],
+      "to": [
+        16,
+        1.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plinth"
+        },
+        "south": {
+          "texture": "#plinth"
+        },
+        "west": {
+          "texture": "#plinth"
+        },
+        "east": {
+          "texture": "#plinth"
+        },
+        "up": {
+          "texture": "#plinth"
+        },
+        "down": {
+          "texture": "#plinth"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1.5,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        0.25,
+        1.75,
+        3.5
+      ],
+      "to": [
+        15.75,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#low"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        13.25,
+        11,
+        3
+      ],
+      "to": [
+        14,
+        16,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chrome"
+        },
+        "west": {
+          "texture": "#chrome"
+        },
+        "east": {
+          "texture": "#chrome"
+        },
+        "down": {
+          "texture": "#chrome"
+        }
+      }
+    }
+  ]
+}

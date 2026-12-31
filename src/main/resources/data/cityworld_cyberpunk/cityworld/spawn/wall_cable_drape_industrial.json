@@ -14,5 +14,6 @@
   "run": "drape",
   "fan": 2,
   "spread": 6,
-  "per": 24
+  "per": 24,
+  "group": "dressing/cable"
 }

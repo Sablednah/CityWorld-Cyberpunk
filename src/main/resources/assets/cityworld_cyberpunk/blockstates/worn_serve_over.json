@@ -1,0 +1,381 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "goods": "meat"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_0"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_1"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "goods": "fish"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_0"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_1"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "goods": "dairy"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_0"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_1"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "goods": "meat"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_0",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_1",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "goods": "fish"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_0",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_1",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "goods": "dairy"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_0",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_1",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "goods": "meat"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_0",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_1",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "goods": "fish"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_0",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_1",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "goods": "dairy"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_0",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_1",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "goods": "meat"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_0",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_meat_1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "goods": "fish"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_0",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_fish_1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "goods": "dairy"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_0",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_dairy_1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/serve_over_glass_right",
+        "y": 270
+      }
+    }
+  ]
+}

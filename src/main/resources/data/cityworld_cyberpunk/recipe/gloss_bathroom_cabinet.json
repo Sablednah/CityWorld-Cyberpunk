@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NGN",
+    "NCN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_bathroom_cabinet",
+    "count": 1
+  }
+}

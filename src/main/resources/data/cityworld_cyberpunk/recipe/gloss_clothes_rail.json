@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "WWW",
+    "N N"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_clothes_rail",
+    "count": 2
+  }
+}

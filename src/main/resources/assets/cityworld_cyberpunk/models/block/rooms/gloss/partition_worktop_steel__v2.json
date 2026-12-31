@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_cyberpunk:block/rooms/gloss/partition_worktop_steel",
+  "textures": {
+    "top": "cityworld_cyberpunk:block/furniture/steel_worn_2",
+    "particle": "cityworld_cyberpunk:block/furniture/steel_worn_2"
+  }
+}

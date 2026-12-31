@@ -13,5 +13,6 @@
   "at": "facade:2-4",
   "odds": 0.35,
   "count": 1,
-  "count_max": 2
+  "count_max": 2,
+  "group": "dressing/junction_box"
 }

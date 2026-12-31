@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:rail",
+    "B": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:monorail",
+    "count": 8
+  }
+}

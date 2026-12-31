@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "NRN",
+    " C "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "C": "minecraft:black_concrete",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_conference_phone",
+    "count": 1
+  }
+}

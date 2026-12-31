@@ -48,6 +48,8 @@ public class CyberpunkClient {
                     context -> new com.sablednah.cityworldcyberpunk.client.SearchlightRenderer());
             event.registerEntityRenderer(CyberEntities.RAT.get(), com.sablednah.cityworldcyberpunk.client.RatRenderer::new);
             event.registerEntityRenderer(CyberEntities.HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::new);
+            for (var train : CyberEntities.TRAINS.values())
+                event.registerEntityRenderer(train.get(), com.sablednah.cityworldcyberpunk.client.RailTrainRenderer::new);
             event.registerEntityRenderer(CyberEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
             event.registerEntityRenderer(CyberEntities.HOLO_FIGURE.get(), com.sablednah.cityworldcyberpunk.client.HoloFigureRenderer::new);
             event.registerBlockEntityRenderer(HoloBlocks.ENTITY.get(),
@@ -64,9 +66,20 @@ public class CyberpunkClient {
                 event.registerLayerDefinition(design.glass(), design.glassMesh());
             }
         });
+        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
+            for (var kind : com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind.values())
+                event.registerLayerDefinition(com.sablednah.cityworldcyberpunk.client.RailTrainModel.layer(kind),
+                        () -> com.sablednah.cityworldcyberpunk.client.RailTrainModel.mesh(kind));
+        });
+        // our raised track along a run Slash Rails has smoothed, which it would draw flat
+        com.sablednah.cityworldcyberpunk.client.SmoothTrack.register(modEventBus);
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
         modEventBus.addListener(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent.class,
                 com.sablednah.cityworldcyberpunk.client.SeatedVillagers::register);
+        // the server's "show this cash machine" message puts up its screen
+        modEventBus.addListener(net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent.class,
+                event -> event.register(com.sablednah.cityworldcyberpunk.atm.AtmPayloads.Open.TYPE,
+                        com.sablednah.cityworldcyberpunk.client.AtmScreen::open));
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
         modEventBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(
@@ -83,6 +96,7 @@ public class CyberpunkClient {
         // swapped for still ones by a resource pack inside this jar, laid over everything while the choice is on
         // and gone when it is off; the screens' renderer reads the same choice.
         container.registerConfig(ModConfig.Type.CLIENT, ClientOptions.SPEC);
+        com.sablednah.cityworldcyberpunk.client.ChemicalLooks.init(modEventBus);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modEventBus.addListener(ModConfigEvent.Loading.class, event -> ClientOptions.changed());
         modEventBus.addListener(ModConfigEvent.Reloading.class, event -> {

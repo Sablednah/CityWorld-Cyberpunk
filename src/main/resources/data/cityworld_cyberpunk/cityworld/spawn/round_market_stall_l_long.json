@@ -21,5 +21,6 @@
   "count_max": 1,
   "lots": [
     "RoundaboutMarket"
-  ]
+  ],
+  "group": "dressing/market"
 }

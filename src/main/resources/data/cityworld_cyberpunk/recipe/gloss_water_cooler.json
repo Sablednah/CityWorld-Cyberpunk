@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G",
+    "B",
+    "I"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "B": "minecraft:water_bucket",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_water_cooler",
+    "count": 1
+  }
+}

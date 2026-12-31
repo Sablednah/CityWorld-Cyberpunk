@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_cyberpunk:roadsign_rod",
+  "result": {
+    "id": "cityworld_cyberpunk:steep_descent",
+    "count": 1
+  }
+}

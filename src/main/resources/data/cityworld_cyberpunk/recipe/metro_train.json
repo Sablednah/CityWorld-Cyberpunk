@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:metro_car",
+    "minecraft:redstone_block"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:metro_train",
+    "count": 1
+  }
+}

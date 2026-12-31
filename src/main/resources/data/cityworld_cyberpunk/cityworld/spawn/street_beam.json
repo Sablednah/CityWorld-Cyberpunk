@@ -18,5 +18,6 @@
     "RoadLot"
   ],
   "row": 24,
-  "run": "across"
+  "run": "across",
+  "group": "dressing/girder"
 }

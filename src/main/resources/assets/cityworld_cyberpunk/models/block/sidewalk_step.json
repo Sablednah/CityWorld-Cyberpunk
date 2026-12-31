@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "front": "cityworld_cyberpunk:block/clutter/kerb",
-    "side": "cityworld_cyberpunk:block/clutter/kerb",
+    "kerb": "cityworld_cyberpunk:block/clutter/kerb",
     "top": "cityworld_cyberpunk:block/clutter/kerb_top",
+    "lit": "cityworld_cyberpunk:block/strip_cyan",
     "particle": "cityworld_cyberpunk:block/clutter/kerb"
   },
   "elements": [
@@ -20,22 +20,56 @@
       ],
       "faces": {
         "north": {
-          "texture": "#front"
+          "texture": "#kerb"
         },
         "south": {
-          "texture": "#side"
+          "texture": "#kerb"
         },
         "west": {
-          "texture": "#side"
+          "texture": "#kerb"
         },
         "east": {
-          "texture": "#side"
+          "texture": "#kerb"
         },
         "up": {
           "texture": "#top"
         },
         "down": {
           "texture": "#top"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7.2,
+        4.2
+      ],
+      "to": [
+        16,
+        8.04,
+        5.04
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "south": {
+          "texture": "#lit",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#lit",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     }

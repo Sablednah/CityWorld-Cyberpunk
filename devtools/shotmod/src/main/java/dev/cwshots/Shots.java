@@ -189,6 +189,43 @@ public class Shots {
                                 : net.minecraft.client.CameraType.FIRST_PERSON);
             } else if (s.equals("where")) { // the player's place and what they ride, to the log
                 System.out.println("CWSHOTS: at " + mc.player.position() + " riding " + mc.player.getVehicle());
+            } else if (s.startsWith("press ")) { // press <part of a button's label>: on the screen that is up
+                String want = s.substring(6).trim().toLowerCase(java.util.Locale.ROOT);
+                boolean pressed = false;
+                if (mc.screen != null)
+                    for (var child : mc.screen.children())
+                        if (child instanceof net.minecraft.client.gui.components.AbstractButton button && button.active
+                                && button.getMessage().getString().toLowerCase(java.util.Locale.ROOT).contains(want)) {
+                            System.out.println("CWSHOTS: pressing \"" + button.getMessage().getString() + "\"");
+                            button.onPress(new net.minecraft.client.input.InputWithModifiers() {
+                                @Override
+                                public int input() {
+                                    return 0;
+                                }
+
+                                @Override
+                                public int modifiers() {
+                                    return 0;
+                                }
+                            });
+                            pressed = true;
+                            break;
+                        }
+                if (!pressed)
+                    System.out.println("CWSHOTS: no button \"" + want + "\" on " + mc.screen);
+            } else if (s.startsWith("near ")) { // near <part of a type id> <blocks>: every such entity round the player, to the log
+                String[] p = s.split(" ");
+                double reach = Double.parseDouble(p[2]);
+                List<net.minecraft.world.entity.Entity> found = new ArrayList<>();
+                for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering())
+                    if (e.distanceTo(mc.player) <= reach && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                            .getKey(e.getType()).toString().contains(p[1]))
+                        found.add(e);
+                found.sort(java.util.Comparator.comparingDouble(e -> e.distanceTo(mc.player)));
+                for (net.minecraft.world.entity.Entity e : found)
+                    System.out.println("CWSHOTS: near " + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                            .getKey(e.getType()).getPath() + " " + e.position() + " yaw " + e.getYRot());
+                System.out.println("CWSHOTS: near " + p[1] + ": " + found.size() + " within " + reach);
             } else if (s.equals("quit")) {
                 done = true;
                 System.out.println("CWSHOTS: complete");

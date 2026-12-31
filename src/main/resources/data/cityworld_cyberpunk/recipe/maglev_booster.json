@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:powered_rail",
+    "B": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:maglev_booster",
+    "count": 8
+  }
+}
