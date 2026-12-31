@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "holes": "cityworld_cyberpunk:block/rooms/worn/peg_board",
+    "white": "cityworld_cyberpunk:block/rooms/worn/shelf_white",
+    "chrome": "cityworld_cyberpunk:block/rooms/worn/chrome",
+    "plain": "cityworld_cyberpunk:block/rooms/worn/room_swatches",
+    "toys": "cityworld_cyberpunk:block/rooms/worn/peg_toys",
+    "gadgets": "cityworld_cyberpunk:block/rooms/worn/peg_gadgets",
+    "seeds": "cityworld_cyberpunk:block/rooms/worn/peg_seeds",
+    "snacks": "cityworld_cyberpunk:block/rooms/worn/peg_snacks",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/peg_board"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        0.75,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white"
+        },
+        "south": {
+          "texture": "#white"
+        },
+        "west": {
+          "texture": "#white"
+        },
+        "east": {
+          "texture": "#white"
+        },
+        "up": {
+          "texture": "#white"
+        },
+        "down": {
+          "texture": "#white"
+        }
+      }
+    }
+  ]
+}

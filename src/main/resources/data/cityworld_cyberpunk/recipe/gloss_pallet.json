@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "N N"
+  ],
+  "key": {
+    "S": "#minecraft:wooden_slabs",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_pallet",
+    "count": 2
+  }
+}

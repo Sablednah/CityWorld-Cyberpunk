@@ -16,5 +16,6 @@
   "lift": 7,
   "run": "span",
   "fan": 3,
-  "spread": 2
+  "spread": 2,
+  "group": "dressing/cable"
 }

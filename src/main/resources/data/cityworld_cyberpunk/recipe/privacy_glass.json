@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:glass",
+    "B": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:privacy_glass",
+    "count": 8
+  }
+}

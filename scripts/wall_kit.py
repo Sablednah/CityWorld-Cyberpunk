@@ -159,7 +159,7 @@ def boxes(write, assets):
            el((10, 2, 11.5), (10.75, 14, 12.25), "metal"),
            el((7.5, 6, 11), (9.5, 8, 13), "base")], cutout=True)
     # a Yagi: mast, a boom pointing out from the wall, and elements across it, longest at the back
-    yagi = [el((7.5, 0, 12), (8.5, 12, 13), "metal"), el((7.5, 11, 1), (8.5, 12, 15), "metal")]
+    yagi = [el((7.5, 1, 12), (8.5, 11, 13), "metal"), el((7.5, 11, 1), (8.5, 12, 15), "metal")]
     for z, half in ((14, 6.5), (11, 5.5), (8, 4.5), (5, 4), (2, 3.5)):
         yagi.append(el((8 - half, 12, z), (8 + half, 12.6, z + 0.6), "metal"))
     yagi.append(el((6, 0, 11), (10, 1, 15), "base"))

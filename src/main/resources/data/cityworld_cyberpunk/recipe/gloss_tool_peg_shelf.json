@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:gloss_peg_shelf",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_tool_peg_shelf",
+    "count": 1
+  }
+}

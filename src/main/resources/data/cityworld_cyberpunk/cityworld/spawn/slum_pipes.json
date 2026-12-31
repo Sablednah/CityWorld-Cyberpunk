@@ -12,5 +12,6 @@
   "odds": 0.5,
   "count": 1,
   "count_max": 2,
-  "row": 6
+  "row": 6,
+  "group": "dressing/pipe"
 }

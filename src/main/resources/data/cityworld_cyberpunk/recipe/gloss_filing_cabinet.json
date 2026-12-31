@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "II",
+    "CI",
+    "II"
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_filing_cabinet",
+    "count": 1
+  }
+}

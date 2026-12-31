@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_cyberpunk:worn_asphalt",
+  "result": {
+    "id": "cityworld_cyberpunk:worn_asphalt_slab",
+    "count": 2
+  }
+}

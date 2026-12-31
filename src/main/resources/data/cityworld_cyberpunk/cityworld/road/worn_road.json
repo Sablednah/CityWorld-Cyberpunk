@@ -1,0 +1,19 @@
+{
+  "where": {
+    "looks": [
+      "cyberpunk"
+    ],
+    "tiers": [
+      "main"
+    ],
+    "districts": [
+      "industrial",
+      "neighborhood"
+    ]
+  },
+  "surface": {
+    "cityworld_cyberpunk:worn_asphalt": 10,
+    "cityworld_cyberpunk:worn_asphalt_pothole": 1,
+    "cityworld_cyberpunk:worn_asphalt_crack": 1
+  }
+}

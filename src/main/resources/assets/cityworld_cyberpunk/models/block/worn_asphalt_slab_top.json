@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "cityworld_cyberpunk:block/worn_asphalt",
+    "top": "cityworld_cyberpunk:block/worn_asphalt",
+    "side": "cityworld_cyberpunk:block/worn_asphalt"
+  }
+}

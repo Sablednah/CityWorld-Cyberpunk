@@ -29,7 +29,8 @@
     },
     {
       "when": {
-        "north": "true"
+        "north": "true",
+        "axis": "x|y"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/light_truss_stub_north"
@@ -37,7 +38,8 @@
     },
     {
       "when": {
-        "south": "true"
+        "south": "true",
+        "axis": "x|y"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/light_truss_stub_south"
@@ -45,7 +47,8 @@
     },
     {
       "when": {
-        "west": "true"
+        "west": "true",
+        "axis": "y|z"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/light_truss_stub_west"
@@ -53,7 +56,8 @@
     },
     {
       "when": {
-        "east": "true"
+        "east": "true",
+        "axis": "y|z"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/light_truss_stub_east"
@@ -61,7 +65,8 @@
     },
     {
       "when": {
-        "down": "true"
+        "down": "true",
+        "axis": "x|z"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/light_truss_stub_down"
@@ -69,7 +74,8 @@
     },
     {
       "when": {
-        "up": "true"
+        "up": "true",
+        "axis": "x|z"
       },
       "apply": {
         "model": "cityworld_cyberpunk:block/light_truss_stub_up"

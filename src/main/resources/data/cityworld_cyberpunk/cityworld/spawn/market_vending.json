@@ -10,5 +10,6 @@
   "at": "market",
   "odds": 0.15,
   "count": 1,
-  "count_max": 0
+  "count_max": 0,
+  "group": "dressing/vending"
 }

@@ -1,0 +1,152 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tub": "cityworld_cyberpunk:block/rooms/gloss/freezer_tub",
+    "lining": "cityworld_cyberpunk:block/rooms/gloss/freezer_lining",
+    "rim": "cityworld_cyberpunk:block/rooms/gloss/shelf_white",
+    "plinth": "cityworld_cyberpunk:block/rooms/gloss/unit_plinth",
+    "alu": "cityworld_cyberpunk:block/rooms/gloss/office_alu",
+    "frozen": "cityworld_cyberpunk:block/rooms/gloss/frozen_foods",
+    "plain": "cityworld_cyberpunk:block/rooms/gloss/room_swatches",
+    "grille": "cityworld_cyberpunk:block/rooms/gloss/chiller_grille",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/freezer_tub"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        1.5,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#plinth"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        1.5,
+        1
+      ],
+      "to": [
+        16,
+        13.5,
+        15
+      ],
+      "faces": {
+        "east": {
+          "texture": "#tub"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        4,
+        2.5
+      ],
+      "to": [
+        16,
+        13.5,
+        13.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        13.5,
+        2.75
+      ],
+      "to": [
+        16,
+        14.75,
+        13.25
+      ],
+      "faces": {
+        "west": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        13.5,
+        0.75
+      ],
+      "to": [
+        16,
+        14.75,
+        2.75
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        13.5,
+        13.25
+      ],
+      "to": [
+        16,
+        14.75,
+        15.25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "from": [
+        16.04,
+        10.0,
+        1.0
+      ],
+      "to": [
+        16.04,
+        12.0,
+        15.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#tub",
+          "uv": [
+            1.0,
+            4.0,
+            15.0,
+            6.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_lower_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/worn/clothes_rail_upper_right",
+        "y": 270
+      }
+    }
+  ]
+}

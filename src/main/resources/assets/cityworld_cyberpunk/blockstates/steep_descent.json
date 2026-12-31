@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/steep_descent"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/steep_descent",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/steep_descent",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/steep_descent",
+      "y": 270
+    }
+  }
+}

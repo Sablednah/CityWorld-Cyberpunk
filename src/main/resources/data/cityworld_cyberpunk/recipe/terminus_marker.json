@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:dark_concrete",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:terminus_marker",
+    "count": 1
+  }
+}

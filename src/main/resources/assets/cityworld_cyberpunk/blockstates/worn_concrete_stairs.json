@@ -1,0 +1,548 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "top",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "top",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "top",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "top",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "top",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "top",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "top",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "top",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "top",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "top",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "top",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "top",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "top",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "top",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "top",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "top",
+        "shape": "straight"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "top",
+        "shape": "inner_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "top",
+        "shape": "inner_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_inner",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "top",
+        "shape": "outer_left"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "top",
+        "shape": "outer_right"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_outer",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "straight",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "straight",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "straight",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "straight",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "straight",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "straight",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "left": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "right": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/worn_concrete_stairs_rail_right",
+        "y": 270
+      }
+    }
+  ]
+}

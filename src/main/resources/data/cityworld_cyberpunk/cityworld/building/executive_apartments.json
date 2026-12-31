@@ -21,10 +21,7 @@
     "ground_height": 6
   },
   "walls": {
-    "inset": [
-      1,
-      2
-    ],
+    "inset": 1,
     "flat": true,
     "rounded": true,
     "corners": [
@@ -75,10 +72,10 @@
   },
   "interior": {
     "ground": [
-      "cityworld:lounges"
+      "cityworld:lobby"
     ],
     "floors": [
-      "cityworld:flats"
+      "cityworld:grand_flats"
     ],
     "layout": "walls"
   }
