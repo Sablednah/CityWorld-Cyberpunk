@@ -26,6 +26,8 @@ it, see-through parts are drawn solid and neon loses some of its glow.
   the filling stations.
 - **Drums of glowing chemicals, cash machines, parked and wrecked hover cars, strip lights** and parcel lockers.
 - **On Fabric** for the first time.
+- **Mended:** water, ice and glass no longer vanish when you look through a hover car's windows, the seamless glass
+  pane's icon is no longer a white square on 1.21.11, and on 26.3 rain no longer falls through the mod's blocks.
 
 The new rooms and roads need a new world, or land you haven't explored yet.
 
