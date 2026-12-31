@@ -1,0 +1,190 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_0"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_1"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_2"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_lid"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_0",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_1",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_2",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_lid",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_0",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_1",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_2",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_lid",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_0",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_1",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_2",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_lid",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/chest_freezer_right",
+        "y": 270
+      }
+    }
+  ]
+}

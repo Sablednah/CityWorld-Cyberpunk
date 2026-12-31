@@ -1,1 +1,1 @@
-{"parent":"cityworld_cyberpunk:block/kiosk/news_lower","loader":"neoforge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/news_lower"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/news_lower_back"},"p2":{"parent":"cityworld_cyberpunk:block/kiosk/news_lower_left"}}}
+{"parent":"cityworld_cyberpunk:block/kiosk/news_lower_cr__v2","loader":"neoforge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/news_lower_cr__v2"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/news_lower_counter_right__v2"}}}

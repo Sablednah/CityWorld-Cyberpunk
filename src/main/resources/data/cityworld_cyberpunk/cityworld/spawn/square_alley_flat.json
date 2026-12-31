@@ -9,5 +9,6 @@
   "at": "alley",
   "odds": 0.8,
   "count": 1,
-  "count_max": 4
+  "count_max": 4,
+  "group": "dressing/rubbish"
 }

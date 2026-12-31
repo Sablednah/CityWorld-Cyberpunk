@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:gloss_goods_shelf",
+    "cityworld_cyberpunk:gloss_peg_shelf",
+    "cityworld_cyberpunk:worn_goods_shelf",
+    "cityworld_cyberpunk:worn_peg_shelf"
+  ]
+}

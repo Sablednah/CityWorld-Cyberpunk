@@ -13,5 +13,6 @@
   "count": 1,
   "count_max": 3,
   "lift": 5,
-  "run": "span"
+  "run": "span",
+  "group": "dressing/festoon"
 }

@@ -1,0 +1,412 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "cityworld_cyberpunk:block/rooms/gloss/cooler_front",
+    "body": "cityworld_cyberpunk:block/rooms/gloss/cooler_white",
+    "water": "cityworld_cyberpunk:block/rooms/gloss/cooler_water",
+    "cap": "cityworld_cyberpunk:block/rooms/gloss/cooler_cap",
+    "plain": "cityworld_cyberpunk:block/rooms/gloss/room_swatches",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/cooler_front"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        1,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap"
+        },
+        "south": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        1,
+        4.5
+      ],
+      "to": [
+        11.5,
+        9.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water"
+        },
+        "south": {
+          "texture": "#water"
+        },
+        "west": {
+          "texture": "#water"
+        },
+        "east": {
+          "texture": "#water"
+        },
+        "up": {
+          "texture": "#water"
+        },
+        "down": {
+          "texture": "#water"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        9.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        10,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water"
+        },
+        "south": {
+          "texture": "#water"
+        },
+        "west": {
+          "texture": "#water"
+        },
+        "east": {
+          "texture": "#water"
+        },
+        "up": {
+          "texture": "#water"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        1.0,
+        4.46
+      ],
+      "to": [
+        11.5,
+        9.5,
+        4.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water",
+          "uv": [
+            4.5,
+            6.5,
+            11.5,
+            15.0
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        4.5,
+        1.0,
+        11.54
+      ],
+      "to": [
+        11.5,
+        9.5,
+        11.54
+      ],
+      "faces": {
+        "south": {
+          "texture": "#water",
+          "uv": [
+            4.5,
+            6.5,
+            11.5,
+            15.0
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        4.46,
+        1.0,
+        4.5
+      ],
+      "to": [
+        4.46,
+        9.5,
+        11.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#water",
+          "uv": [
+            4.5,
+            6.5,
+            11.5,
+            15.0
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        11.54,
+        1.0,
+        4.5
+      ],
+      "to": [
+        11.54,
+        9.5,
+        11.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#water",
+          "uv": [
+            4.5,
+            6.5,
+            11.5,
+            15.0
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        4.5,
+        9.54,
+        4.5
+      ],
+      "to": [
+        11.5,
+        9.54,
+        11.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#water",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        4.5,
+        0.96,
+        4.5
+      ],
+      "to": [
+        11.5,
+        0.96,
+        11.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#water",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.5,
+        9.5,
+        5.46
+      ],
+      "to": [
+        10.5,
+        10.0,
+        5.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water",
+          "uv": [
+            5.5,
+            6.0,
+            10.5,
+            6.5
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.5,
+        9.5,
+        10.54
+      ],
+      "to": [
+        10.5,
+        10.0,
+        10.54
+      ],
+      "faces": {
+        "south": {
+          "texture": "#water",
+          "uv": [
+            5.5,
+            6.0,
+            10.5,
+            6.5
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.46,
+        9.5,
+        5.5
+      ],
+      "to": [
+        5.46,
+        10.0,
+        10.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#water",
+          "uv": [
+            5.5,
+            6.0,
+            10.5,
+            6.5
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        10.54,
+        9.5,
+        5.5
+      ],
+      "to": [
+        10.54,
+        10.0,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#water",
+          "uv": [
+            5.5,
+            6.0,
+            10.5,
+            6.5
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.5,
+        10.04,
+        5.5
+      ],
+      "to": [
+        10.5,
+        10.04,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#water",
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ]
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

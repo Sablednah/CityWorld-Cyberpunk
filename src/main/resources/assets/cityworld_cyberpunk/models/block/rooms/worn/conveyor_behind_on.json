@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "belt": "cityworld_cyberpunk:block/rooms/worn/conveyor_belt",
+    "frame": "cityworld_cyberpunk:block/rooms/worn/conveyor_frame",
+    "roller": "cityworld_cyberpunk:block/rooms/worn/conveyor_roller",
+    "black": "cityworld_cyberpunk:block/rooms/worn/black_gloss",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/conveyor_belt"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        15,
+        14
+      ],
+      "to": [
+        13.5,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#belt"
+        },
+        "down": {
+          "texture": "#belt"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        12.75,
+        14
+      ],
+      "to": [
+        13.5,
+        13.25,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#belt"
+        },
+        "down": {
+          "texture": "#belt"
+        }
+      }
+    }
+  ]
+}

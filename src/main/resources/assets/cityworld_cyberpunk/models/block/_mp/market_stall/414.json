@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/stall/post_left_upper","loader":"neoforge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/stall/post_left_upper"},"p1":{"parent":"cityworld_cyberpunk:block/stall/post_right_upper"},"p2":{"parent":"cityworld_cyberpunk:block/stall/green_frame"}}}

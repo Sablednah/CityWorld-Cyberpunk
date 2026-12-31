@@ -13,5 +13,6 @@
   "at": "facade:2-14",
   "odds": 0.25,
   "count": 1,
-  "count_max": 2
+  "count_max": 2,
+  "group": "dressing/air_conditioner"
 }

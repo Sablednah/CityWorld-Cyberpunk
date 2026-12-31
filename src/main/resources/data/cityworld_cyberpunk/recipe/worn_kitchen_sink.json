@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cityworld_cyberpunk:gloss_kitchen_sink"
+    },
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:worn_kitchen_sink",
+    "count": 1
+  }
+}

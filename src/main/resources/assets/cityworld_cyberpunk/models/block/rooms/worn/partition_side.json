@@ -1,0 +1,110 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "fabric": "cityworld_cyberpunk:block/rooms/worn/partition_fabric",
+    "alu": "cityworld_cyberpunk:block/rooms/worn/office_alu",
+    "plinth": "cityworld_cyberpunk:block/rooms/worn/unit_plinth",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/partition_fabric"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        0,
+        0
+      ],
+      "to": [
+        8.5,
+        1.5,
+        7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#plinth"
+        },
+        "east": {
+          "texture": "#plinth"
+        },
+        "up": {
+          "texture": "#plinth"
+        },
+        "down": {
+          "texture": "#plinth"
+        }
+      }
+    },
+    {
+      "from": [
+        7.25,
+        1.5,
+        0
+      ],
+      "to": [
+        8.75,
+        22.5,
+        7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#fabric",
+          "uv": [
+            0,
+            0,
+            7,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fabric",
+          "uv": [
+            9,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#fabric"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        22.5,
+        0
+      ],
+      "to": [
+        9,
+        24,
+        7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#alu",
+          "uv": [
+            0,
+            0,
+            7,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#alu",
+          "uv": [
+            9,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#alu"
+        },
+        "down": {
+          "texture": "#alu"
+        }
+      }
+    }
+  ]
+}

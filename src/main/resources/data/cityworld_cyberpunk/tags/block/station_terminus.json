@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:terminus_marker",
+    {
+      "id": "cityworld_citykit:terminus_marker",
+      "required": false
+    },
+    "minecraft:gold_block"
+  ]
+}

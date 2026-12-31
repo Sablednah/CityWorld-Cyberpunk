@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "cityworld_cyberpunk:dark_concrete"
+    }
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:lit_concrete_platform",
+    "count": 4
+  }
+}

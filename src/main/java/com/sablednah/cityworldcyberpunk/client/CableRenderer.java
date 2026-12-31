@@ -2,8 +2,10 @@ package com.sablednah.cityworldcyberpunk.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.sablednah.cityworldcyberpunk.StreetKitBlocks;
 import com.sablednah.cityworldcyberpunk.block.CableBlockEntity;
 import com.sablednah.cityworldcyberpunk.block.CableBracketBlock;
+import com.sablednah.cityworldcyberpunk.block.CableBreak;
 
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -33,6 +35,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
         int lightCoords;
         /** Each wire: dx, dy, dz, the far end's light, whether a bracket stands there (1/0), its facing (2D value). */
         int[] wires = new int[0];
+        /** For each wire that has parted: where, in hundredths, and the clear air under its two brackets; null: all whole. */
+        int[] broken;
         int size;
         Direction facing = Direction.NORTH;
         /** A string of lights: a thin wire with a bulb every block or so. */
@@ -44,6 +48,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
     }
 
     public CableRenderer() {
+        CableBreak.steady = ClientOptions::steady;
     }
 
     private final State state = new State();
@@ -64,8 +69,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
             return;
         }
         state.size = state.blockState.hasProperty(CableBracketBlock.SIZE) ? state.blockState.getValue(CableBracketBlock.SIZE) : 0;
-        state.festoon = state.blockState.is(com.sablednah.cityworldcyberpunk.StreetKitBlocks.FESTOON.get());
-        state.banner = state.blockState.is(com.sablednah.cityworldcyberpunk.StreetKitBlocks.BANNER.get());
+        state.festoon = state.blockState.is(StreetKitBlocks.FESTOON.get());
+        state.banner = state.blockState.is(StreetKitBlocks.BANNER.get());
         state.ticks = cable.getLevel() == null || ClientOptions.steady() ? -1 : cable.getLevel().getGameTime();
         state.seed = cable.getBlockPos().asLong();
         state.facing = state.blockState.hasProperty(HorizontalDirectionalBlock.FACING)
@@ -90,6 +95,15 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
             state.wires[i * 6 + 3] = level == null ? state.lightCoords : LevelRenderer.getLightColor(level, farPos);
             state.wires[i * 6 + 4] = bracket ? 1 : 0;
             state.wires[i * 6 + 5] = farFacing.get2DDataValue();
+        }
+        state.broken = null;
+        if (!state.banner && cable.anyBroken()) {
+            state.broken = new int[n * 3];
+            for (int i = 0; i < n; i++)
+                if ((state.broken[i * 3] = cable.brokenAt(i)) != 0) {
+                    state.broken[i * 3 + 1] = cable.room(-1);
+                    state.broken[i * 3 + 2] = cable.room(i);
+                }
         }
     }
 
@@ -133,6 +147,16 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
                     nz = (ex - sx) / run * w;
                 }
                 int near = state.lightCoords, far = state.wires[i * 6 + 3];
+                if (state.broken != null && state.broken[i * 3] != 0) {
+                    // it has parted: an end hangs from each bracket, and where none was written at the far side the
+                    // stub is fixed to the wall itself
+                    hang(vc, p, state, i, false, length, sx, sy, sz, state.facing, w, near);
+                    hang(vc, p, state, i, true, length, dx + 0.5F - farFacing.getStepX() * out, ey, dz + 0.5F - farFacing.getStepZ() * out,
+                            farFacing, w, far);
+                    if (!farBracket)
+                        cube(vc, p, ex, ey, ez, 0.09F, far);
+                    continue;
+                }
                 float[] px = new float[STEPS + 1], py = new float[STEPS + 1], pz = new float[STEPS + 1];
                 for (int k = 0; k <= STEPS; k++) {
                     float t = k / (float) STEPS;
@@ -221,6 +245,57 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
                 }
             }
         }
+    }
+
+    /** One loose end of a cable that has parted, from its bracket's tip: out a little and down, swaying, its strands frayed. */
+    private static void hang(VertexConsumer vc, PoseStack.Pose p, State state, int wire, boolean farEnd, float length, float x, float y,
+            float z, Direction facing, float w, int light) {
+        float drop = CableBreak.drop(state.seed, wire, farEnd, length, state.broken[wire * 3], state.broken[wire * 3 + (farEnd ? 2 : 1)]);
+        int steps = Math.max(5, Math.round(drop * 3));
+        Direction side = facing.getClockWise();
+        // it stirs a little in the wind, its foot the most; still with steady lights
+        double turn = (state.ticks < 0 ? 0 : state.ticks % 6000) / 23.0 + Math.floorMod(state.seed * 31 + wire * 17L + (farEnd ? 7 : 0), 628) / 100.0;
+        float sway = state.ticks < 0 ? 0 : 0.035F * (float) Math.sin(turn), swing = state.ticks < 0 ? 0 : 0.02F * (float) Math.cos(turn * 0.7);
+        float[] px = new float[steps + 1], py = new float[steps + 1], pz = new float[steps + 1];
+        for (int k = 0; k <= steps; k++) {
+            float down = drop * k / steps, away = CableBreak.out(down) + swing * down, over = sway * down;
+            px[k] = x + facing.getStepX() * away + side.getStepX() * over;
+            py[k] = y - down;
+            pz[k] = z + facing.getStepZ() * away + side.getStepZ() * over;
+        }
+        float nx = side.getStepX() * w, nz = side.getStepZ() * w, ox = facing.getStepX() * w, oz = facing.getStepZ() * w;
+        for (int k = 0; k < steps; k++) {
+            quad(vc, p, px, py, pz, k, -nx + ox, 0, -nz + oz, nx + ox, 0, nz + oz, 0.13F, light);
+            quad(vc, p, px, py, pz, k, -nx - ox, 0, -nz - oz, nx - ox, 0, nz - oz, 0.05F, light);
+            quad(vc, p, px, py, pz, k, nx + ox, 0, nz + oz, nx - ox, 0, nz - oz, 0.09F, light);
+            quad(vc, p, px, py, pz, k, -nx + ox, 0, -nz + oz, -nx - ox, 0, -nz - oz, 0.09F, light);
+        }
+        if (state.festoon) // its bulbs hang with it, and none is lit
+            for (float down = 0.6F; down < drop - 0.2F; down += 0.9F)
+                cube(vc, p, x + facing.getStepX() * (CableBreak.out(down) + swing * down) + side.getStepX() * (sway * down + 0.07F), y - down,
+                        z + facing.getStepZ() * (CableBreak.out(down) + swing * down) + side.getStepZ() * (sway * down + 0.07F), 0.065F, light,
+                        0.20F, 0.18F, 0.15F);
+        // the copper showing at the end: four strands, each its own way
+        for (int strand = 0; strand < 4; strand++) {
+            float[] to = CableBreak.strand(state.seed, wire, farEnd, strand);
+            float bx = px[steps], by = py[steps], bz = pz[steps];
+            float cx = bx + side.getStepX() * to[0] + facing.getStepX() * to[2], cy = by - to[1],
+                    cz = bz + side.getStepZ() * to[0] + facing.getStepZ() * to[2];
+            float t = 0.011F;
+            wisp(vc, p, bx, by, bz, cx, cy, cz, side.getStepX() * t, side.getStepZ() * t, light);
+            wisp(vc, p, bx, by, bz, cx, cy, cz, facing.getStepX() * t, facing.getStepZ() * t, light);
+        }
+    }
+
+    /** A strand of bare copper: a flat ribbon from a to b, so wide each way, seen from both sides. */
+    private static void wisp(VertexConsumer vc, PoseStack.Pose p, float ax, float ay, float az, float bx, float by, float bz, float wx,
+            float wz, int light) {
+        float[][] c = { { ax - wx, ay, az - wz }, { ax + wx, ay, az + wz }, { bx + wx, by, bz + wz }, { bx - wx, by, bz - wz } };
+        for (int pass = 0; pass < 2; pass++)
+            for (int k = 0; k < 4; k++) {
+                float[] v = c[pass == 0 ? k : 3 - k];
+                vc.addVertex(p, v[0], v[1], v[2]).setColor(0.78F, 0.45F, 0.20F, 1.0F).setLight(light);
+            }
     }
 
     /** One face of a tube segment, between offsets a and b round the centre line, both ways round (no culling). */

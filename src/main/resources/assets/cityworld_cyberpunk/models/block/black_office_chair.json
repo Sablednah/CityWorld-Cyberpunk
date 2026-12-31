@@ -118,55 +118,55 @@
         "north": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.0,
+            7.0,
+            12.0,
+            9.0
           ]
         },
         "south": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.0,
+            7.0,
+            12.0,
+            9.0
           ]
         },
         "west": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.0,
+            7.0,
+            12.0,
+            9.0
           ]
         },
         "east": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.0,
+            7.0,
+            12.0,
+            9.0
           ]
         },
         "up": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.0,
+            3.5,
+            12.0,
+            12.5
           ]
         },
         "down": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.0,
+            3.5,
+            12.0,
+            12.5
           ]
         }
       }
@@ -186,55 +186,55 @@
         "north": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.5,
+            3.25,
+            11.5,
+            12.75
           ]
         },
         "south": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.5,
+            3.25,
+            11.5,
+            12.75
           ]
         },
         "west": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.75,
+            3.25,
+            8.25,
+            12.75
           ]
         },
         "east": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.75,
+            3.25,
+            8.25,
+            12.75
           ]
         },
         "up": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.5,
+            7.25,
+            11.5,
+            8.75
           ]
         },
         "down": {
           "texture": "#leather_black",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            3.5,
+            7.25,
+            11.5,
+            8.75
           ]
         }
       }

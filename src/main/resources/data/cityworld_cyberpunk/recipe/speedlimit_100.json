@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_cyberpunk:roadsign_rod"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:speedlimit_100",
+    "count": 1
+  }
+}

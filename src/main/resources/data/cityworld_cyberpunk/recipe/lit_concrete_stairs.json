@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C  ",
+    "CC ",
+    "CCG"
+  ],
+  "key": {
+    "C": {
+      "item": "cityworld_cyberpunk:dark_concrete"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    }
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:lit_concrete_stairs",
+    "count": 4
+  }
+}

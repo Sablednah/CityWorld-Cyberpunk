@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_cyberpunk:block/rooms/worn/partition_back_steel_south",
+  "textures": {
+    "top": "cityworld_cyberpunk:block/furniture/steel_worn_3",
+    "particle": "cityworld_cyberpunk:block/furniture/steel_worn_3"
+  }
+}

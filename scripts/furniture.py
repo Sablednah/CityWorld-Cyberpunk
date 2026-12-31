@@ -64,6 +64,8 @@ FURNITURE_POOLS = {
         "furniture/cabinet": ["metal_locker"],
         "furniture/wardrobe": ["metal_locker"],
         "furniture/computer": ["crt_terminal", "desktop_computer"],
+        # what lies packed in a building to let (CityWorld 8.2: Support/FitVacant throws how many and which way)
+        "furniture/moving_box": ["cardboard_boxes"],
         "decor/desk": ["#cityworld:decor/desk", "crt_terminal", "desktop_computer"],
         "decor/floor": ["#cityworld:decor/floor", "crate_stack", "tv_stack"],
         # a television stands on something (it was a floor piece: "tv on the floor")
@@ -79,12 +81,21 @@ FURNITURE_POOLS = {
         "furniture/drawer": ["sleek_cabinet", "grey_cabinet", "dark_cabinet"],
         "furniture/wardrobe": ["sleek_cabinet", "grey_cabinet", "dark_cabinet"],
         "furniture/computer": ["workstation", "laptop"],
+        "furniture/moving_box": ["cardboard_boxes"],
         "decor/desk": ["#cityworld:decor/desk", "workstation", "laptop"],
         "decor/floor": ["#cityworld:decor/floor", "server_rack"],
         "decor/surface": ["#cityworld:decor/surface", "laptop"],
         "decor/wall": ["#cityworld:decor/wall", "wall_screen"],
     },
 }
+
+# ...and what a bathroom, a kitchen and a shop are fitted out with (scripts/rooms.py), each tier in its own look
+# and the stairs of its stairwells (scripts/halls.py)
+import halls  # noqa: E402
+import rooms  # noqa: E402
+for _tier, _look in (("worn", "worn"), ("sleek", "gloss")):
+    for _pool, _ids in {**rooms.pools(_look), **halls.pools(_look)}.items():
+        FURNITURE_POOLS[_tier][_pool] = FURNITURE_POOLS[_tier].get(_pool, []) + _ids
 
 
 # a composite cabinet's colours: its panel, the line between its panels, its door pulls
@@ -313,11 +324,25 @@ def _texture(kind):
     return img
 
 
-def box(b, tex, glow=False, faces=S6, uv=None, whole=False, **named):
+# the quilted leather's seam runs down the middle of its picture: the point of it every cushion's face is centred on
+QUILT = (7.5, 8)
+
+
+def middle_of(f, b, about):
+    """The part of a picture the face `f` of a box shows at the picture's own scale, about the point `about` of it. (The
+    whole of it was squeezed on to each face: the front of a seat two pixels high was sixteen rows crushed into two.
+    The owner, 2026-12-29, of the City Kit's sofa: "squished textures - and alignment off?")"""
+    dx, dy, dz = (b[i + 3] - b[i] for i in range(3))
+    size = (dx, dz) if f in ("up", "down") else (dx, dy) if f in ("north", "south") else (dz, dy)
+    lo = [min(max(a - n / 2, 0), 16 - n) for a, n in zip(about, size)]
+    return [lo[0], lo[1], lo[0] + size[0], lo[1] + size[1]]
+
+
+def box(b, tex, glow=False, faces=S6, uv=None, about=None, **named):
     """An element with one texture on every face (or on `faces`), and others by face name: north="#screen".
-    `whole`: the whole picture on each face, squeezed to it (a cushion's seams then sit in its middle, whatever
-    its size: cut to the face, a seat thirteen deep had its cross off to one side)."""
-    out = {f: dict({"texture": named.get(f, tex)}, **({"uv": [0, 0, 16, 16]} if whole else {})) for f in faces}
+    `about`: each face shows the picture about that point of it, at its own scale (a cushion's seams then sit in its
+    middle, whatever its size: cut to the face, a seat thirteen deep had its cross off to one side)."""
+    out = {f: dict({"texture": named.get(f, tex)}, **({"uv": middle_of(f, b, about)} if about else {})) for f in faces}
     for f, t in named.items():
         out[f] = {"texture": t}
     if uv:
@@ -358,9 +383,9 @@ def models():
                                            ("leather_sofa", "leather", "chrome", [(1, 3), (14, 3), (1, 13), (14, 13)], 14),
                                            ("black_leather_sofa", "leather_black", "chrome",
                                             [(1, 3), (14, 3), (1, 13), (14, 13)], 14)):
-        # leather is quilted: the whole picture on each cushion, its seams in the cushion's middle
-        quilt = cloth.startswith("leather")
-        cushion = lambda b, t: box(b, t, whole=quilt)
+        # leather is quilted: its seam in the middle of each cushion
+        quilt = QUILT if cloth.startswith("leather") else None
+        cushion = lambda b, t: box(b, t, about=quilt)
         # straight, and turning a corner (block/SofaBlock): "left" is the side the front turns to clockwise (east,
         # for this model's north-facing front): an inner corner has a second back along that side, an outer corner
         # no back but a post at the far one
@@ -375,7 +400,8 @@ def models():
                           cushion((0.5, 6, 2, 13, 8, 12), "#" + cloth) if east else cushion((3, 6, 2, 15.5, 8, 12), "#" + cloth)]
             elif shape.startswith("_outer"):
                 parts += [cushion((0, 6, 12, 3, high, 15), "#" + cloth) if east else cushion((13, 6, 12, 16, high, 15), "#" + cloth),
-                          cushion((0.5, 6, 2, 15.5, 8, 15), "#" + cloth)]
+                          # (its back edge a hair in from the post's: on one plane they flicker)
+                          cushion((0.5, 6, 2, 15.5, 8, 14.95), "#" + cloth)]
             else:
                 parts += [cushion((0.5, 6, 2, 15.5, 8, 12), "#" + cloth), cushion((0, 6, 12, 16, high, 15), "#" + cloth)]
             m[bid + shape] = ([cloth, under], None, parts)
@@ -420,8 +446,8 @@ def models():
     for bid, hide in (("office_chair", "leather"), ("black_office_chair", "leather_black")):
         m[bid] = ([hide, "chrome", "black_gloss"], None,
                   [box((3, 0, 7.5, 13, 1, 8.5), "#black_gloss"), box((7.5, 0, 3, 8.5, 1, 13), "#black_gloss"),
-                   box((7.25, 1, 7.25, 8.75, 7, 8.75), "#chrome"), box((3.5, 7, 3.5, 12.5, 9, 12.5), "#" + hide, whole=True),
-                   box((4, 9.5, 11.5, 12, 19, 13), "#" + hide, whole=True), box((7.5, 9, 12.2, 8.5, 10, 13.2), "#chrome"),
+                   box((7.25, 1, 7.25, 8.75, 7, 8.75), "#chrome"), box((3.5, 7, 3.5, 12.5, 9, 12.5), "#" + hide, about=QUILT),
+                   box((4, 9.5, 11.5, 12, 19, 13), "#" + hide, about=QUILT), box((7.5, 9, 12.2, 8.5, 10, 13.2), "#chrome"),
                    box((2.5, 9, 5, 3.5, 12, 11), "#black_gloss"), box((12.5, 9, 5, 13.5, 12, 11), "#black_gloss")])
     m["glass_table"] = (["glass_top", "chrome"], "minecraft:translucent",
                         legs("#chrome", 15) + [box((1, 14, 1.2, 15, 15, 1.8), "#chrome"),

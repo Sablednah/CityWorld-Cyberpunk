@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "cityworld_cyberpunk:block/rooms/gloss/table_walnut",
+    "edge": "cityworld_cyberpunk:block/rooms/gloss/table_edge",
+    "leg": "cityworld_cyberpunk:block/rooms/gloss/table_leg",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/table_walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0.75,
+        0,
+        0.75
+      ],
+      "to": [
+        2.75,
+        14,
+        2.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leg"
+        },
+        "south": {
+          "texture": "#leg"
+        },
+        "west": {
+          "texture": "#leg"
+        },
+        "east": {
+          "texture": "#leg"
+        },
+        "down": {
+          "texture": "#leg"
+        }
+      }
+    }
+  ]
+}

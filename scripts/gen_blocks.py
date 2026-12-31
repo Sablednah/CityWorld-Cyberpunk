@@ -14,7 +14,15 @@ from PIL import Image
 
 import fire_escape
 import wall_kit
+import rail_kit
 import street_kit
+import halls
+import hover_shells
+import chemicals
+import roadside
+import rooms
+import strip_lights
+import trains
 import billboards
 import text_signs
 
@@ -23,6 +31,14 @@ PKG = "com/sablednah/cityworldcyberpunk"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ASSETS = os.path.join(ROOT, "src/main/resources/assets", MODID)
 DATA = os.path.join(ROOT, "src/main/resources/data")
+JAVA = os.path.join(ROOT, "src/main/java/com/sablednah/cityworldcyberpunk")
+# the City Kit's eight chemicals, as this look has them: a name, a tint, the colour a map shows
+CHEMICALS = {
+    "green": ("Green", (120, 255, 60), "COLOR_LIGHT_GREEN"), "yellow": ("Yellow", (255, 240, 60), "COLOR_YELLOW"),
+    "orange": ("Orange", (255, 150, 40), "COLOR_ORANGE"), "red": ("Red", (255, 56, 64), "COLOR_RED"),
+    "pink": ("Pink", (255, 96, 200), "COLOR_MAGENTA"), "purple": ("Purple", (186, 92, 255), "COLOR_PURPLE"),
+    "blue": ("Blue", (56, 104, 255), "COLOR_BLUE"), "cyan": ("Cyan", (70, 240, 255), "COLOR_CYAN"),
+}
 
 # kind: metal | concrete | glass | neon.  light: block light level.  The palette roles are what the datapack's
 # tags use the block for (see scripts/gen_data.py); nothing here knows about CityWorld.
@@ -55,6 +71,13 @@ BLOCKS = [
     # -- streets: the road is the kit CityWorld finds by name from its surface (asphalt -> asphalt_manhole ...)
     dict(id="asphalt", name="Asphalt", kind="concrete", draw="asphalt", base=(30, 31, 34)),
     dict(id="asphalt_manhole", name="Asphalt Manhole", kind="metal", draw="manhole", base=(30, 31, 34)),
+    # -- the railway: what a train in automatic mode stops over (entity/RailTrainEntity; scripts/trains.py's STOPS).
+    # CityWorld lays one under the rail at every stop of this look's worlds (gen_data.py's POOLS): the bed's own
+    # dark concrete with a line of the track's light let into it, cyan where a train goes on, amber where it turns
+    dict(id="station_marker", name="Guideway Stop Marker", kind="concrete", draw="stopmark", base=(54, 55, 58),
+         mark=(80, 235, 255)),
+    dict(id="terminus_marker", name="Guideway Terminus Marker", kind="concrete", draw="stopmark", base=(54, 55, 58),
+         mark=(255, 150, 40), barred=True),
     dict(id="paving_slabs", name="Paving Slabs", kind="concrete", draw="paving", base=(92, 94, 98)),
     dict(id="market_paving", name="Market Paving", kind="concrete", draw="setts", base=(84, 70, 66)),
     # -- municipal: marble for the civic buildings (owner: "sometimes a nice marble look")
@@ -171,6 +194,18 @@ def texture(block):
             x = rnd.randrange(16)
             for y in range(rnd.randint(3, 12)):
                 px[y][x] = mix(px[y][x], streak, 0.55 - y * 0.03)
+    elif draw == "stopmark":
+        noise(7)
+        dim = mix(base, block["mark"], 0.7)
+        for i in range(3, 13):  # a square of light let into the concrete (and at a terminus a bar across it)
+            for (x, y) in ((i, 3), (i, 12), (3, i), (12, i)):
+                px[y][x] = dim
+        for i in range(6, 10):
+            for j in range(6, 10):
+                px[j][i] = block["mark"]
+        if block.get("barred"):
+            for i in range(3, 13):
+                px[7][i] = px[8][i] = block["mark"]
     elif draw == "tiles":
         noise(5)
         for y in range(16):
@@ -463,10 +498,7 @@ CLUTTER = [
     # "the crate lines don't line up ... full block textures on something SLIGHTLY smaller than a block").
     dict(id="crate_stack", name="Crate Stack", box=(1, 0, 1, 15, 13, 15), light=0,
          front="crate", side="crate", top="crate", whole=True),
-    # the road kit's kerb: a lip in the road cell against the sidewalk (facing = toward the sidewalk), named as
-    # CityWorld looks for it: <namespace>:sidewalk_step
-    dict(id="sidewalk_step", name="Kerb", box=(0, 0, 0, 16, 8, 5), light=0,
-         front="kerb", side="kerb", top="kerb_top"),
+    # (the road kit's kerb, sidewalk_step, is scripts/halls.py's: it turns corners)
     dict(id="flattened_cardboard", name="Flattened Cardboard", box=(1, 0, 1, 15, 1, 15), light=0,
          front="cardboard", side="cardboard", top="cardboard_flat"),
     # pipes and cables: a pipe runs along its wall (a row), a cable away from it (a row run across, to the far wall)
@@ -645,14 +677,6 @@ def clutter_texture(kind):
         for y in range(10, 14):
             for x in range(3, 13):
                 px[y][x] = (40, 200, 255) if x % 3 else (16, 16, 22)
-    elif kind in ("kerb", "kerb_top"):
-        fill((150, 150, 146), 7)
-        for x in range(16):
-            px[0][x] = shade((150, 150, 146), 22)
-        if kind == "kerb":
-            for x in range(0, 16, 8):
-                for y in range(16):
-                    px[y][x] = (96, 96, 94)
     elif kind in ("cardboard", "cardboard_flat", "cardboard_crumpled"):
         base = (164, 124, 78)
         fill(base, 8)
@@ -748,8 +772,9 @@ def clutter(lang):
                       "down": dict({"texture": "#top"}, **uv)},
         }
         elements = [element]
-        if c.get("glow_front"):  # the lit front as its own full-bright element, a hair proud of the box
-            elements.append({"from": [x0, y0, z0 - 0.01], "to": [x1, y1, z0], "light_emission": 15, "shade": False,
+        if c.get("glow_front"):  # the lit front as its own full-bright element, a hair proud of the box (a hundredth of
+            # a pixel is too little: across a street the game cannot tell the two apart, and the front flickers)
+            elements.append({"from": [x0, y0, z0 - 0.06], "to": [x1, y1, z0], "light_emission": 15, "shade": False,
                              "faces": {"north": front}})
         write(os.path.join(ASSETS, "models/block", bid + ".json"), {
             "parent": "minecraft:block/block",
@@ -1024,8 +1049,9 @@ def bin_inside(x0, z0, x1, z1, top, fill_top, open_sides=()):
                     fill_top, z1 - 1), {"up": "#inside"})]
     walls = {"north": ((x0, fill_top, z0, x1, top, z0 + 1), "south"),
              "south": ((x0, fill_top, z1 - 1, x1, top, z1), "north"),
-             "west": ((x0, fill_top, z0, x0 + 1, top, z1), "east"),
-             "east": ((x1 - 1, fill_top, z0, x1, top, z1), "west")}
+             # (between those two, not on under them: their top edges fought for one plane)
+             "west": ((x0, fill_top, z0 + 1, x0 + 1, top, z1 - 1), "east"),
+             "east": ((x1 - 1, fill_top, z0 + 1, x1, top, z1 - 1), "west")}
     for side, (box, inward) in walls.items():
         if side not in open_sides:
             els.append(element(box, {inward: "#wall", "up": "#wall"}))
@@ -1086,7 +1112,7 @@ def shaped(lang):
             "parent": "minecraft:block/block",
             "textures": {"front": c(front), "side": c("vending_side"), "particle": c("vending_side")},
             "elements": [element((1, 0, 5, 15, top, 16), faces),
-                         element((1, 0, 4.99, 15, top, 5), {"north": "#front"}, glow=True)]})
+                         element((1, 0, 4.94, 15, top, 5), {"north": "#front"}, glow=True)]})
     variants = {}
     for facing, rot in FACINGS:
         for half in ("lower", "upper"):
@@ -1332,7 +1358,7 @@ def flicker(lang):
     ids = []
     steady = os.path.join(ROOT, "src/main/resources/resourcepacks/steady_lights")
     write(os.path.join(steady, "pack.mcmeta"), {"pack": {
-        "description": "CityWorld: Cyberpunk - steady lights", "pack_format": 34}})  # 1.21.1: its format, by one number
+        "description": "CityWorld: Cyberpunk - steady lights", "min_format": 75, "max_format": 75}})
     still = os.path.join(steady, "assets", MODID, "textures/block")
     os.makedirs(os.path.join(still, "clutter"), exist_ok=True)
     for colour, beat in FAILING:
@@ -1374,12 +1400,6 @@ def flicker(lang):
 
 
 def write(path, obj):
-    # 1.21.1: every file on its way to disk is put the way this line of the game reads it (scripts/mc1211.py)
-    import mc1211
-    there = mc1211.convert(path, obj)
-    if there is None:
-        return
-    path, obj = there
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         if isinstance(obj, str):
@@ -1407,8 +1427,7 @@ def main():
         if b["kind"] == "truss":
             model["render_type"] = "minecraft:cutout"
         if b["kind"] == "neon":
-            # full-bright faces whatever the light around them (model "light_emission", Minecraft 1.21.2+; on
-            # this branch write() turns it into NeoForge's own key for the same: scripts/mc1211.py)
+            # full-bright faces whatever the light around them (model "light_emission", Minecraft 1.21.2+)
             model = {
                 "parent": "minecraft:block/block",
                 "textures": {"all": f"{MODID}:block/{bid}", "particle": f"{MODID}:block/{bid}"},
@@ -1433,7 +1452,17 @@ def main():
                 + billboards.billboards(lang, write, ASSETS, DATA) + flicker(lang)
                 + furniture.furniture(lang, write, ASSETS, DATA) + paintings.paintings(lang, write, ASSETS, DATA) + hologram.hologram(lang, write, ASSETS, DATA)
                 + creatures.creatures(lang, write, ASSETS, DATA) + garden.garden(lang, write, ASSETS, DATA)
-                + sky.sky(lang, write, ASSETS, DATA) + graffiti.graffiti(lang, write, ASSETS, DATA))
+                + sky.sky(lang, write, ASSETS, DATA) + graffiti.graffiti(lang, write, ASSETS, DATA)
+                + rail_kit.rail_kit(lang, write, ASSETS, DATA)
+                + strip_lights.strip_lights(lang, write, ASSETS, DATA) + trains.trains(lang, write, ASSETS, DATA)
+                + rooms.rooms(lang, write, ASSETS, DATA) + halls.halls(lang, write, ASSETS, DATA)
+                + hover_shells.hover_shells(lang, write, ASSETS, DATA)
+                + roadside.roadside(lang, write, ASSETS, DATA))
+    # the coloured liquids of a works' vats and silos (scripts/chemicals.py, brought from the City Kit): brighter here, and
+    # each lights its tank; which pools they are in is gen_data.py's (this look's own)
+    chemicals.write_all(write, ASSETS, DATA, JAVA, MODID, "com.sablednah.cityworldcyberpunk", "ServerOptions", colours=CHEMICALS,
+                        light=7, pools=(), main_class="CyberpunkMod", blocks_class="CyberBlocks")
+    lang.update(chemicals.lang(MODID))
     old_lang = {}
     try:  # gen_data.py adds the world type's name to the same file: keep what it wrote
         old_lang = json.load(open(os.path.join(ASSETS, "lang/en_us.json")))
@@ -1475,6 +1504,7 @@ import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * GENERATED by scripts/gen_blocks.py from its BLOCKS table: do not edit, change the table and re-run.
@@ -1489,11 +1519,8 @@ public final class CyberBlocks {{
     private CyberBlocks() {{
     }}
 
-    // 1.21.1: the mod's own block register (compat/Registers), which takes a block's properties as a function
-    public static final com.sablednah.cityworldcyberpunk.compat.Registers.Blocks BLOCKS =
-            new com.sablednah.cityworldcyberpunk.compat.Registers.Blocks(CyberpunkMod.MODID);
-    public static final com.sablednah.cityworldcyberpunk.compat.Registers.Items ITEMS =
-            new com.sablednah.cityworldcyberpunk.compat.Registers.Items(CyberpunkMod.MODID);
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CyberpunkMod.MODID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CyberpunkMod.MODID);
     /** In registration order, for the creative tab. */
     public static final List<DeferredBlock<? extends Block>> ALL = new ArrayList<>();
     /** The bracket a slung cable hangs from (its block entity type names it). */
@@ -1511,7 +1538,7 @@ public final class CyberBlocks {{
 
     private static void sign(String id) {{
         DeferredBlock<? extends Block> block = BLOCKS.registerBlock(id, com.sablednah.cityworldcyberpunk.block.NeonSignBlock::new,
-                p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).noCollission().noOcclusion()
+                p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).noCollision().noOcclusion()
                         .lightLevel(s -> 12));
         ITEMS.registerSimpleBlockItem(id, block);
         ALL.add(block);
@@ -1646,6 +1673,9 @@ public final class CyberBlocks {{
     # and the table of every item: the creative tab's order, and a recipe for each (scripts/catalogue.py)
     import catalogue
     catalogue.main()
+    # what this Minecraft line reads otherwise (scripts/dialect.py); gen_data.py calls it too, whichever runs last
+    import dialect
+    dialect.port_tree()
 
 
 if __name__ == "__main__":

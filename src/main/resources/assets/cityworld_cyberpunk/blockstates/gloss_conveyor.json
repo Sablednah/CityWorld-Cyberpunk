@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ahead": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_end"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ahead": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "behind": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_end"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "behind": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ahead": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_end",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ahead": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "behind": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_end",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "behind": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ahead": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_end",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ahead": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "behind": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_end",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "behind": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ahead": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_end",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ahead": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_ahead_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "behind": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_end",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "behind": "true"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/conveyor_behind_on",
+        "y": 270
+      }
+    }
+  ]
+}

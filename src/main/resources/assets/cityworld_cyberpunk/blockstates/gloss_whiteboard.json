@@ -1,0 +1,238 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "style": "0"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "style": "1"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "style": "2"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "style": "3"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/whiteboard_right",
+        "y": 270
+      }
+    }
+  ]
+}

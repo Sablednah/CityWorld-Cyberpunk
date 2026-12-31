@@ -48,6 +48,8 @@ public class CyberpunkClient {
                     context -> new com.sablednah.cityworldcyberpunk.client.SearchlightRenderer());
             event.registerEntityRenderer(CyberEntities.RAT.get(), com.sablednah.cityworldcyberpunk.client.RatRenderer::new);
             event.registerEntityRenderer(CyberEntities.HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::new);
+            for (var train : CyberEntities.TRAINS.values())
+                event.registerEntityRenderer(train.get(), com.sablednah.cityworldcyberpunk.client.RailTrainRenderer::new);
             event.registerEntityRenderer(CyberEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
             event.registerEntityRenderer(CyberEntities.HOLO_FIGURE.get(), com.sablednah.cityworldcyberpunk.client.HoloFigureRenderer::new);
             event.registerBlockEntityRenderer(HoloBlocks.ENTITY.get(),
@@ -64,11 +66,22 @@ public class CyberpunkClient {
                 event.registerLayerDefinition(design.glass(), design.glassMesh());
             }
         });
-        // 1.21.1: a car's glass is drawn once every entity has been (client/HoverCarRenderer.drawGlass); and nothing
-        // is registered for a seated villager, whose model asks for itself (client/SeatedVillagers)
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderLevelStageEvent.class,
-                com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::drawGlass);
+        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
+            for (var kind : com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind.values())
+                event.registerLayerDefinition(com.sablednah.cityworldcyberpunk.client.RailTrainModel.layer(kind),
+                        () -> com.sablednah.cityworldcyberpunk.client.RailTrainModel.mesh(kind));
+        });
+        // our raised track along a run Slash Rails has smoothed, which it would draw flat
+        com.sablednah.cityworldcyberpunk.client.SmoothTrack.register(modEventBus);
+        // 1.21.1: a car's and a train's glass is drawn once every entity has been; and nothing is registered for a seated
+        // villager, whose model asks for itself (client/SeatedVillagers)
+        com.sablednah.cityworldcyberpunk.client.LateGlass.listen();
+        // 1.21.1: the car shells' boxes are turned as only the mod's own model loader can
+        modEventBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders.class,
+                com.sablednah.cityworldcyberpunk.client.TurnedModel::register);
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
+        // the server's "show this cash machine" message puts up its screen
+        com.sablednah.cityworldcyberpunk.atm.Atm.screen = com.sablednah.cityworldcyberpunk.client.AtmScreen::open;
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
         modEventBus.addListener(RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(new BillboardAds()));
@@ -84,6 +97,7 @@ public class CyberpunkClient {
         // swapped for still ones by a resource pack inside this jar, laid over everything while the choice is on
         // and gone when it is off; the screens' renderer reads the same choice.
         container.registerConfig(ModConfig.Type.CLIENT, ClientOptions.SPEC);
+        com.sablednah.cityworldcyberpunk.client.ChemicalLooks.init(modEventBus);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modEventBus.addListener(ModConfigEvent.Loading.class, event -> ClientOptions.changed());
         modEventBus.addListener(ModConfigEvent.Reloading.class, event -> {

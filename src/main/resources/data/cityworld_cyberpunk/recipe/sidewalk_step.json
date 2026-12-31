@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "SSS"
+    "SGS"
   ],
   "key": {
     "S": {
       "item": "minecraft:smooth_stone_slab"
+    },
+    "G": {
+      "item": "minecraft:glow_ink_sac"
     }
   },
   "result": {

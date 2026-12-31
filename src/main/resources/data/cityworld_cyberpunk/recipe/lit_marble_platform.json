@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "cityworld_cyberpunk:polished_black_marble"
+    }
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:lit_marble_platform",
+    "count": 4
+  }
+}

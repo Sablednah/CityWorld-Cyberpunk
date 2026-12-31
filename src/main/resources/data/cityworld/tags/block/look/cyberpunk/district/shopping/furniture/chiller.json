@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:gloss_fridge_cabinet",
+    "cityworld_cyberpunk:gloss_drinks_cooler",
+    "cityworld_cyberpunk:worn_fridge_cabinet",
+    "cityworld_cyberpunk:worn_drinks_cooler"
+  ]
+}

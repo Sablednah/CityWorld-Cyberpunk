@@ -1,0 +1,904 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_front"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_back"
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_red_glass_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_white_glass_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_black_glass_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_yellow_glass_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_black_glass_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_white_glass_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_executive_blue_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_red_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_blue_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_cyberpunk:block/car/parked_hover_car_outrider_yellow_glass_back",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

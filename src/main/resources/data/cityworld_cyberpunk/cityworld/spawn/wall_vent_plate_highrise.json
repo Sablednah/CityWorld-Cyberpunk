@@ -10,5 +10,6 @@
   "odds": 0.045,
   "count": 1,
   "count_max": 2,
-  "per": 40
+  "per": 40,
+  "group": "dressing/vent"
 }

@@ -103,6 +103,12 @@
       "oddsOfParkedVehicle": 0.6,
       "streetVehicles": 10,
       "oddsOfStreetVehicle": 1.0
+    },
+    "kinds": {
+      "railways": {
+        "enabled": true,
+        "throughTrains": 0.5
+      }
     }
   },
   "decay": {

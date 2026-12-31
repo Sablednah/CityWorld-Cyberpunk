@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BGB",
+    "N N"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:polished_blackstone_slab"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "N": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_meeting_table",
+    "count": 2
+  }
+}

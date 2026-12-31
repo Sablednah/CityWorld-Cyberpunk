@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "cityworld_cyberpunk:block/lit_marble_landing",
+    "bottom": "cityworld_cyberpunk:block/lit_marble_side",
+    "side": "cityworld_cyberpunk:block/lit_marble_side"
+  }
+}

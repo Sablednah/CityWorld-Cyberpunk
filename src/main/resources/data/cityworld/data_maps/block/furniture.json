@@ -1,0 +1,855 @@
+{
+  "replace": false,
+  "values": {
+    "cityworld_cyberpunk:gloss_shower": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_toilet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_basin": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_bath": {
+      "facingOffset": 0,
+      "parts": 2
+    },
+    "cityworld_cyberpunk:gloss_towel_rack": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_cyberpunk:gloss_bathroom_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_stall_panel": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_stall_door": {
+      "facingOffset": 180,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_hand_dryer": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_kitchen_unit": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_kitchen_sink": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_wall_unit": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_fridge_freezer": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_washer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_dryer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_oven": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_oven_hood": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_checkout": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_till": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_goods_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_peg_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_tool_peg_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_clothes_rail": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_round_clothes_rail": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_fridge_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_partition": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_meeting_table": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_whiteboard": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_water_cooler": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_photocopier": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_filing_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_cell_bars": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_cell_door": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_drinks_cooler": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_freezer_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_chest_freezer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_serve_over": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_rack_upright": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_rack_beam": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_boxed_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_sack_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_drum_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_control_desk": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_control_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_conveyor": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:gloss_factory_press": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:gloss_toaster": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_kettle": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_blender": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_jars": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_cyberpunk:gloss_spice_rack": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_knife_rack": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:gloss_coffee_machine": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_cyberpunk:gloss_desk_phone": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_cyberpunk:gloss_conference_phone": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_shower": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_toilet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_basin": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_bath": {
+      "facingOffset": 0,
+      "parts": 2
+    },
+    "cityworld_cyberpunk:worn_towel_rack": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_cyberpunk:worn_bathroom_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_stall_panel": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_stall_door": {
+      "facingOffset": 180,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_hand_dryer": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_kitchen_unit": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_kitchen_sink": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_wall_unit": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_fridge_freezer": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_washer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_dryer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_oven": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_oven_hood": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_checkout": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_till": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_goods_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_peg_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_tool_peg_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_clothes_rail": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_round_clothes_rail": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_fridge_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_partition": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_meeting_table": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_whiteboard": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_water_cooler": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_photocopier": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_filing_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_cell_bars": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_cell_door": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_drinks_cooler": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_freezer_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_chest_freezer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_serve_over": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_rack_upright": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_rack_beam": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_boxed_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_sack_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_drum_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_control_desk": {
+      "facingOffset": 0
+    },
+    "cityworld_cyberpunk:worn_control_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:worn_conveyor": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_cyberpunk:worn_factory_press": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:parked_hover_car": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "part": "front"
+          }
+        },
+        {
+          "back": 1,
+          "props": {
+            "part": "back"
+          }
+        },
+        {
+          "right": -1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 0,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        }
+      ]
+    },
+    "cityworld_cyberpunk:wrecked_hover_car": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "part": "front"
+          }
+        },
+        {
+          "back": 1,
+          "props": {
+            "part": "back"
+          }
+        },
+        {
+          "right": -1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 0,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        }
+      ]
+    }
+  }
+}

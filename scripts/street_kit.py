@@ -14,6 +14,7 @@ import random
 from PIL import Image
 
 import fire_escape
+import halls
 
 MODID = "cityworld_cyberpunk"
 S6 = ("north", "south", "west", "east", "up", "down")
@@ -65,6 +66,16 @@ def el(box, faces, glow=False):
 
 def all6(box, tex, glow=False):
     return el(box, {f: tex for f in S6}, glow)
+
+
+def proud(box, west=0.0, down=0.0, north=0.0, east=0.0, south=0.0, tex="#wall"):
+    """A box that stands a hair (0.05 of a pixel) out of its own planes on the sides named, its picture as it was: where
+    two parts of a block end on one plane, one has to be plainly in front, or the place flickers."""
+    x0, y0, z0, x1, y1, z1 = box
+    uv = {"north": (16 - x1, 16 - y1, 16 - x0, 16 - y0), "south": (x0, 16 - y1, x1, 16 - y0),
+          "west": (z0, 16 - y1, z1, 16 - y0), "east": (16 - z1, 16 - y1, 16 - z0, 16 - y0),
+          "up": (x0, z0, x1, z1), "down": (x0, 16 - z1, x1, 16 - z0)}
+    return el((x0 - west, y0 - down, z0 - north, x1 + east, y1, z1 + south), {f: (tex, uv[f]) for f in S6})
 
 
 def miniature(assets, placed, scale, shift, textures):
@@ -200,6 +211,23 @@ def stalls(lang, write, assets, data):
                                              "west": edge(z0, z1), "east": edge(z0, z1)}, glow=True)
 
     piece = lambda name, elements: write(os.path.join(models, name + ".json"), dict(lower, elements=elements))
+
+    def post(x0, x1, u0, u1, top):
+        """A post from x0 to x1, wearing the picture's columns u0 to u1; over a block high, in a block and the rest (a
+        picture has sixteen rows: a longer face reads on into whatever picture lies beside it)."""
+        out = []
+        for y0, y1 in ((0, min(top, 16)), (16, top)):
+            if y1 <= y0:
+                continue
+            side = lambda a, b: ("#counter", (a, 16 - (y1 - y0), b, 16))
+            faces = {"north": side(16 - u1, 16 - u0), "south": side(u0, u1), "west": side(12, 13.5), "east": side(2.5, 4)}
+            if y1 == top:
+                faces["up"] = ("#counter", (u0, 12, u1, 13.5))
+            if y0 == 0:
+                faces["down"] = ("#counter", (u0, 2.5, u1, 4))
+            out.append(el((x0, y0, 12, x1, y1, 13.5), faces))
+        return out
+
     piece("mid", [counter(4, 4, 12, 13), goods(4, 5, 12, 12)])
     piece("end_left", [counter(0, 4, 4, 13), goods(1, 5, 4, 12)])
     piece("end_right", [counter(12, 4, 16, 13), goods(12, 5, 15, 12)])
@@ -210,8 +238,9 @@ def stalls(lang, write, assets, data):
     piece("conn_front_left", [counter(4, 0, 13, 4), goods(5, 0, 12, 5)])
     piece("conn_front_right", [counter(3, 0, 12, 4), goods(4, 0, 11, 5)])
     for half, top in (("lower", 16), ("upper", 26)):
-        piece(f"post_left_{half}", [all6((0, 0, 12, 1.5, top, 13.5), "#counter")])
-        piece(f"post_right_{half}", [all6((14.5, 0, 12, 16, top, 13.5), "#counter")])
+        # (a hair out past the counter's end, which stops on the same plane)
+        piece(f"post_left_{half}", post(-0.05, 1.5, 0, 1.5, top))
+        piece(f"post_right_{half}", post(14.5, 16.05, 14.5, 16, top))
     # the blockstate: a multipart, by half, colour, facing and which sides are open
     sides = ("front", "right", "back", "left")  # local, clockwise from the front
     multipart = []
@@ -376,9 +405,10 @@ def crane_pieces(write, assets):
     # a lifting magnet: a disc on three chains from a ring
     block("crane_magnet", dict(steel, face=c("crane_magnet_face"), side=c("crane_magnet_side")), [
         line(12), all6((6, 11, 6, 10, 12, 10), "#steel"),
-        all6((3, 8, 7.5, 4, 12, 8.5), "#cable"), all6((12, 8, 7.5, 13, 12, 8.5), "#cable"),
-        all6((7.5, 8, 3, 8.5, 12, 4), "#cable"), all6((7.5, 8, 12, 8.5, 12, 13), "#cable"),
-        all6((3, 11.5, 7.5, 13, 12, 8.5), "#cable"), all6((7.5, 11.5, 3, 8.5, 12, 13), "#cable"),
+        # (the two bars across lie under the ring's top and each other's, and on the chains: on one plane they flicker)
+        all6((3, 8, 7.5, 4, 11.2, 8.5), "#cable"), all6((12, 8, 7.5, 13, 11.2, 8.5), "#cable"),
+        all6((7.5, 8, 3, 8.5, 11.2, 4), "#cable"), all6((7.5, 8, 12, 8.5, 11.2, 13), "#cable"),
+        all6((3, 11.25, 7.5, 13, 11.75, 8.5), "#cable"), all6((7.5, 11.2, 3, 8.5, 11.7, 13), "#cable"),
         el((1, 2, 1, 15, 8, 15), {"north": "#side", "south": "#side", "west": "#side", "east": "#side",
                                   "up": "#steel", "down": "#face"})])
     # a grab: a hub and four tines that curl in at the bottom
@@ -423,12 +453,12 @@ def bridge_pieces(lang, write, assets, data):
     c = lambda k: f"{MODID}:block/clutter/{k}"
     write(os.path.join(assets, "models/block", kerb + ".json"), {
         "parent": "minecraft:block/block",
-        "textures": {"asphalt": t("asphalt"), "kerb": c("kerb"), "top": c("kerb_top"), "particle": t("asphalt")},
+        "textures": {"asphalt": t("asphalt"), "kerb": c("kerb"), "top": c("kerb_top"), "lit": t("strip_cyan"), "particle": t("asphalt")},
         "elements": [el((0, 0, 0, 16, 8, 16), {"north": ("#asphalt", (0, 8, 16, 16)), "south": ("#asphalt", (0, 8, 16, 16)),
                                                "west": ("#asphalt", (0, 8, 16, 16)), "east": ("#asphalt", (0, 8, 16, 16)),
                                                "up": "#asphalt", "down": "#asphalt"}),
                      el((0, 8, 0, 16, 16, 5), {"north": "#kerb", "south": "#kerb", "west": "#kerb", "east": "#kerb",
-                                               "up": "#top"})]})
+                                               "up": "#top"})] + halls.kerb_strips("", 8)})
     variants = {}
     for facing, rot in FACINGS:
         v = {"model": f"{MODID}:block/{kerb}"}
@@ -534,15 +564,17 @@ def kiosks(lang, write, assets, data):
     part = lambda name, elements: write(os.path.join(models, name + ".json"), dict(base, textures=ktex, elements=elements))
     # the lower half: the front under the counter and the counter standing out; cl and cr are the same where the
     # bar turns a corner on that side (the front stops flush with the side counter's face)
-    part("lower", [wall((0, 0, 4, 16, 12, 6)), top((0, 12, 1, 16, 13, 7)), steel6((0, 0, 6, 16, 1, 15))])
-    part("lower_cl", [wall((4, 0, 4, 16, 12, 6)), top((1, 12, 1, 16, 13, 7)), steel6((0, 0, 6, 16, 1, 15))])
-    part("lower_cr", [wall((0, 0, 4, 12, 12, 6)), top((0, 12, 1, 15, 13, 7)), steel6((0, 0, 6, 16, 1, 15))])
+    part("lower", [wall((0, 0, 4, 16, 12, 6)), top((0, 12, 1, 16, 13, 7)), steel6((0, 0, 6, 16, 1, 14.95))])
+    part("lower_cl", [wall((4, 0, 4, 16, 12, 6)), top((1, 12, 1, 16, 13, 7)), steel6((0, 0, 6, 16, 1, 14.95))])
+    part("lower_cr", [wall((0, 0, 4, 12, 12, 6)), top((0, 12, 1, 15, 13, 7)), steel6((0, 0, 6, 16, 1, 14.95))])
     part("lower_back", [wall((0, 0, 15, 16, 16, 16))])
-    part("lower_left", [wall((0, 0, 6, 1, 16, 15))])
-    part("lower_right", [wall((15, 0, 6, 16, 16, 15))])
+    # (the floor inside runs the booth's whole width, for one that is open to the next: a wall at its end is proud of it)
+    HAIR = 0.05
+    part("lower_left", [proud((0, 0, 6, 1, 16, 15), west=HAIR, down=HAIR, north=HAIR)])
+    part("lower_right", [proud((15, 0, 6, 16, 16, 15), east=HAIR, down=HAIR, north=HAIR)])
     # a counter down a side, from the front counter to the back edge, where the next booth's front carries on
-    part("lower_counter_left", [wall((4, 0, 6, 6, 12, 16)), top((1, 12, 7, 7, 13, 16))])
-    part("lower_counter_right", [wall((10, 0, 6, 12, 12, 16)), top((9, 12, 7, 15, 13, 16))])
+    part("lower_counter_left", [proud((4, 0, 6, 6, 12, 16), west=-HAIR, down=HAIR, north=HAIR), top((1, 12, 7, 7, 13, 16))])
+    part("lower_counter_right", [proud((10, 0, 6, 12, 12, 16), east=-HAIR, down=HAIR, north=HAIR), top((9, 12, 7, 15, 13, 16))])
     # the upper half: the roof, the canopy out over the customers, the light and the board; its back with the shelves
     canopy = lambda box: el(box, {f: ("#canopy", (0, 0, 16, 9) if f in ("up", "down") else (0, 0, 16, 1)) for f in S6})
     # A canopy that hangs out to the world's east or west is a hair lower than one that hangs out north or south
@@ -613,11 +645,12 @@ def kiosks(lang, write, assets, data):
                 one("upper_cr" + front, half="upper", left="wall|open", right="counter"),
                 one("upper" + front, half="upper", left="wall|open", right="wall|open")]
             for half in ("lower", "upper"):
-                multipart += [one(half + "_back", half=half, back="false"),
+                # (a side is a counter only where a booth stands behind, and then only one side: KioskBlock.joined)
+                multipart += [one(half + "_back", half=half, back="false", left="wall|open", right="wall|open"),
                               one(half + "_left", half=half, left="wall"), one(half + "_right", half=half, right="wall")]
-            for side in ("left", "right"):
-                multipart += [one("lower_counter_" + side, half="lower", **{side: "counter"}),
-                              one("upper_canopy_" + side + side_low, half="upper", **{side: "counter"})]
+            for side, other in (("left", {}), ("right", {"left": "wall|open"})):
+                multipart += [one("lower_counter_" + side, half="lower", **{side: "counter"}, **other),
+                              one("upper_canopy_" + side + side_low, half="upper", **{side: "counter"}, **other)]
     write(os.path.join(assets, "blockstates", "kiosk.json"), {"multipart": multipart})
     for kind in KIOSKS:
         iid = "kiosk" if kind == "noodle" else f"kiosk_{kind}"
@@ -847,7 +880,8 @@ def trucks(lang, write, assets, data):
     parts = {
         # the cab: flat-fronted, a bumper and two lamps, a wheel each side; above, the windscreen and side windows
         "cab_lower": tiles((1, 5, z0, 16, 16, z1), dict(side, west="#panel"))
-        + tiles((0, 5, z0, 1.5, 8, z1), {f: "#steel" for f in ("north", "south", "west", "up", "down")})
+        # (the bumpers go round the sides, a tenth of a pixel out: on the panels' own plane they flickered)
+        + tiles((0, 4.9, z0 - 0.1, 1.5, 8, z1 + 0.1), {f: "#steel" for f in ("north", "south", "west", "up", "down")})
         + [el((0.9, 10, z0 + 2, 1, 13, z0 + 7), {"west": ("#lamp", full())}, glow=True),
            el((0.9, 10, z1 - 7, 1, 13, z1 - 2), {"west": ("#lamp", full())}, glow=True)] + wheels(4),
         "cab_upper": tiles((1, 0, z0, 16, 20, z1), dict(upper, west="#upper", east="#upper"))
@@ -870,7 +904,7 @@ def trucks(lang, write, assets, data):
         + [el((1, 2, z0 - 0.05, 13, 15, z0), {"north": ("#hatch", (0, 2, 16, 14))}, glow=True), awning(0, 15)],
         # the rear: a wheel each side, the bumper and tail lamps; above, the doors and what stands on the roof
         "rear_lower": tiles((0, 5, z0, 15, 16, z1), dict(side, east="#panel"))
-        + tiles((14.5, 5, z0, 16, 8, z1), {f: "#steel" for f in ("north", "south", "east", "up", "down")})
+        + tiles((14.5, 4.9, z0 - 0.1, 16, 8, z1 + 0.1), {f: "#steel" for f in ("north", "south", "east", "up", "down")})
         + [el((15, 10, z0 + 1, 15.1, 13, z0 + 5), {"east": ("#tail", full())}, glow=True),
            el((15, 10, z1 - 5, 15.1, 13, z1 - 1), {"east": ("#tail", full())}, glow=True)] + wheels(2),
         "rear_upper": tiles((0, 0, z0, 15, top, z1), dict(upper, east="#upper"))

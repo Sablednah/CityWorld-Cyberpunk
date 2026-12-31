@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "car": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass",
+    "particle": "cityworld_cyberpunk:block/car/wrecked_hover_car_executive_stripped_glass"
+  },
+  "turned_elements": [
+    {
+      "from": [
+        -5.59375,
+        10.24519,
+        11.07813
+      ],
+      "to": [
+        21.59375,
+        25.24519,
+        12.01563
+      ],
+      "faces": {
+        "north": {
+          "texture": "#car",
+          "uv": [
+            0.0,
+            0.0,
+            14.5,
+            16.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          17.74519,
+          11.54688
+        ],
+        "axis": "x",
+        "angle": 30.00007
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "loader": "cityworld_cyberpunk:turned"
+}

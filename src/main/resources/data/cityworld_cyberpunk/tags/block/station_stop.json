@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:station_marker",
+    {
+      "id": "cityworld_citykit:station_marker",
+      "required": false
+    },
+    "minecraft:lapis_block"
+  ]
+}

@@ -25,7 +25,6 @@ public final class CyberBlocks {
     private CyberBlocks() {
     }
 
-    // 1.21.1: the mod's own block register (compat/Registers), which takes a block's properties as a function
     public static final com.sablednah.cityworldcyberpunk.compat.Registers.Blocks BLOCKS =
             new com.sablednah.cityworldcyberpunk.compat.Registers.Blocks(CyberpunkMod.MODID);
     public static final com.sablednah.cityworldcyberpunk.compat.Registers.Items ITEMS =
@@ -197,6 +196,8 @@ public final class CyberBlocks {
         add("vent_grille", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("asphalt", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
         add("asphalt_manhole", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+        add("station_marker", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+        add("terminus_marker", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
         add("paving_slabs", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
         add("market_paving", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
         add("white_marble", Block::new, p -> p.mapColor(MapColor.STONE).strength(1.8F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
@@ -223,7 +224,6 @@ public final class CyberBlocks {
         clutter("exhaust_fan", 0, 1, 1, 9, 15, 15, 16);
         clutter("junction_box", 0, 4, 0, 12, 12, 14, 16);
         clutter("crate_stack", 0, 1, 0, 1, 15, 13, 15);
-        clutter("sidewalk_step", 0, 0, 0, 0, 16, 8, 5);
         clutter("flattened_cardboard", 0, 1, 0, 1, 15, 1, 15);
         clutter("wall_pipe", 0, 0, 10, 12, 16, 14, 16);
         clutter("power_cable", 0, 7.5, 7, 0, 8.5, 8, 16);
