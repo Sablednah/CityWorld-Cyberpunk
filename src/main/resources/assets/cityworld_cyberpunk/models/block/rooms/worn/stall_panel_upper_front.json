@@ -1,0 +1,99 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "board": "cityworld_cyberpunk:block/rooms/worn/stall_board",
+    "leaf": "cityworld_cyberpunk:block/rooms/worn/stall_leaf",
+    "alu": "cityworld_cyberpunk:block/rooms/worn/office_alu",
+    "chrome": "cityworld_cyberpunk:block/rooms/worn/chrome",
+    "plain": "cityworld_cyberpunk:block/rooms/worn/room_swatches",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/stall_board"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.5
+      ],
+      "to": [
+        16,
+        12.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#board"
+        },
+        "south": {
+          "texture": "#board"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12.5,
+        0.5
+      ],
+      "to": [
+        16,
+        13,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alu"
+        },
+        "south": {
+          "texture": "#alu"
+        },
+        "up": {
+          "texture": "#alu"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        2.5
+      ],
+      "to": [
+        9,
+        12.5,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#board"
+        },
+        "east": {
+          "texture": "#board"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        12.5,
+        2.5
+      ],
+      "to": [
+        9,
+        13,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#alu"
+        },
+        "east": {
+          "texture": "#alu"
+        },
+        "up": {
+          "texture": "#alu"
+        }
+      }
+    }
+  ]
+}

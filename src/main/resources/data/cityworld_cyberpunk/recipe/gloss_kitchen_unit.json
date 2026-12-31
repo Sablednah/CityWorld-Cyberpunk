@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "WCW"
+  ],
+  "key": {
+    "S": "minecraft:polished_blackstone_slab",
+    "W": "minecraft:black_concrete",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_kitchen_unit",
+    "count": 1
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "cityworld_cyberpunk:block/furniture/steel_worn_2",
+    "particle": "cityworld_cyberpunk:block/furniture/steel_worn_2"
+  },
+  "elements": [
+    {
+      "from": [
+        -1,
+        14.5,
+        0
+      ],
+      "to": [
+        8,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#top",
+          "uv": [
+            3,
+            7,
+            12,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#top",
+          "uv": [
+            3,
+            7,
+            12,
+            8.5
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            3,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#top",
+          "uv": [
+            3,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

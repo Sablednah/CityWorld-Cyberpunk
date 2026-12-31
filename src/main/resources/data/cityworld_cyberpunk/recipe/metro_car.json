@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "IMI",
+    "CCC"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "M": "minecraft:minecart",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:metro_car",
+    "count": 1
+  }
+}

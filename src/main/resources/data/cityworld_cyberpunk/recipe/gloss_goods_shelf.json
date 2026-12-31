@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "GGG",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_goods_shelf",
+    "count": 2
+  }
+}

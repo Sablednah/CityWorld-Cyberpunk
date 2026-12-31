@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_lower"
+    },
+    "facing=north,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_2"
+      }
+    ],
+    "facing=east,half=lower": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_lower",
+      "y": 90
+    },
+    "facing=east,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_2",
+        "y": 90
+      }
+    ],
+    "facing=south,half=lower": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_lower",
+      "y": 180
+    },
+    "facing=south,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_2",
+        "y": 180
+      }
+    ],
+    "facing=west,half=lower": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_lower",
+      "y": 270
+    },
+    "facing=west,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/control_cabinet_upper_2",
+        "y": 270
+      }
+    ]
+  }
+}

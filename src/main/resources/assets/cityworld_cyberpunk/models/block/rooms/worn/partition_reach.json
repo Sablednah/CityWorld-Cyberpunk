@@ -1,0 +1,155 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "fabric": "cityworld_cyberpunk:block/rooms/worn/partition_fabric",
+    "alu": "cityworld_cyberpunk:block/rooms/worn/office_alu",
+    "plinth": "cityworld_cyberpunk:block/rooms/worn/unit_plinth",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/partition_fabric"
+  },
+  "elements": [
+    {
+      "from": [
+        7.625,
+        0,
+        -7
+      ],
+      "to": [
+        8.375,
+        1.4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plinth"
+        },
+        "west": {
+          "texture": "#plinth",
+          "uv": [
+            9,
+            14.6,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#plinth",
+          "uv": [
+            0,
+            14.6,
+            7,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#plinth",
+          "uv": [
+            7.625,
+            9,
+            8.375,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#plinth",
+          "uv": [
+            7.625,
+            0,
+            8.375,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.375,
+        1.5,
+        -7
+      ],
+      "to": [
+        8.625,
+        22.4,
+        0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#fabric",
+          "uv": [
+            0,
+            0,
+            7,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fabric",
+          "uv": [
+            9,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#fabric",
+          "uv": [
+            7.375,
+            0,
+            8.625,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.125,
+        22.5,
+        -7
+      ],
+      "to": [
+        8.875,
+        23.875,
+        0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#alu",
+          "uv": [
+            0,
+            0,
+            7,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#alu",
+          "uv": [
+            9,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#alu",
+          "uv": [
+            7.125,
+            9,
+            8.875,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#alu",
+          "uv": [
+            7.125,
+            0,
+            8.875,
+            7
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "cityworld_cyberpunk:block/rooms/gloss/table_walnut",
+    "edge": "cityworld_cyberpunk:block/rooms/gloss/table_edge",
+    "leg": "cityworld_cyberpunk:block/rooms/gloss/table_leg",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/table_walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#edge"
+        },
+        "up": {
+          "texture": "#edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15.9,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0.75
+      ],
+      "faces": {
+        "south": {
+          "texture": "#edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        14.0,
+        -0.04
+      ],
+      "to": [
+        16.0,
+        16.0,
+        -0.04
+      ],
+      "faces": {
+        "north": {
+          "texture": "#edge",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            2.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        0.0,
+        16.04,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.04,
+        0.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            0.75
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        0.0,
+        15.9,
+        0.79
+      ],
+      "to": [
+        16.0,
+        16.0,
+        0.79
+      ],
+      "faces": {
+        "south": {
+          "texture": "#edge",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            0.1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

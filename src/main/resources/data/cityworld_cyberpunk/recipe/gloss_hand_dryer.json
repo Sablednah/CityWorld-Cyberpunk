@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IRI",
+    " B "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "B": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_hand_dryer",
+    "count": 1
+  }
+}

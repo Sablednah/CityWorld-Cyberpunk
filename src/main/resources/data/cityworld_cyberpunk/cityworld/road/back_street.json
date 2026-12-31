@@ -1,0 +1,22 @@
+{
+  "where": {
+    "looks": [
+      "cyberpunk"
+    ],
+    "tiers": [
+      "side"
+    ],
+    "districts": [
+      "neighborhood"
+    ]
+  },
+  "width": 6,
+  "verge": "cityworld_cyberpunk:grimy_tiles",
+  "markings": false,
+  "signals": false,
+  "surface": {
+    "cityworld_cyberpunk:worn_asphalt": 10,
+    "cityworld_cyberpunk:worn_asphalt_pothole": 1,
+    "cityworld_cyberpunk:worn_asphalt_crack": 1
+  }
+}

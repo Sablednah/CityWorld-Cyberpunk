@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "IRI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lever",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_control_cabinet",
+    "count": 1
+  }
+}

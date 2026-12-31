@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "white": "cityworld_cyberpunk:block/rooms/gloss/shelf_white",
+    "edge": "cityworld_cyberpunk:block/rooms/gloss/shelf_edge",
+    "plinth": "cityworld_cyberpunk:block/rooms/gloss/unit_plinth",
+    "holes": "cityworld_cyberpunk:block/rooms/gloss/peg_board",
+    "tins": "cityworld_cyberpunk:block/rooms/gloss/goods_tins",
+    "cartons": "cityworld_cyberpunk:block/rooms/gloss/goods_cartons",
+    "bottles": "cityworld_cyberpunk:block/rooms/gloss/goods_bottles",
+    "crust": "cityworld_cyberpunk:block/rooms/gloss/goods_crust",
+    "wicker": "cityworld_cyberpunk:block/rooms/gloss/goods_wicker",
+    "plain": "cityworld_cyberpunk:block/rooms/gloss/room_swatches",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/shelf_white"
+  },
+  "elements": [
+    {
+      "from": [
+        15.25,
+        0,
+        0.9
+      ],
+      "to": [
+        16,
+        16,
+        15.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white"
+        },
+        "south": {
+          "texture": "#white"
+        },
+        "west": {
+          "texture": "#white"
+        },
+        "east": {
+          "texture": "#white"
+        },
+        "up": {
+          "texture": "#white"
+        },
+        "down": {
+          "texture": "#white"
+        }
+      }
+    }
+  ]
+}

@@ -2,10 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "SSS"
+    "SGS"
   ],
   "key": {
-    "S": "minecraft:smooth_stone_slab"
+    "S": "minecraft:smooth_stone_slab",
+    "G": "minecraft:glow_ink_sac"
   },
   "result": {
     "id": "cityworld_cyberpunk:sidewalk_step",

@@ -1,0 +1,181 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "car": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass",
+    "particle": "cityworld_cyberpunk:block/car/parked_hover_car_commuter_blue_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        22.53125,
+        14.0625,
+        0.0
+      ],
+      "to": [
+        23.46875,
+        17.8125,
+        19.6875
+      ],
+      "faces": {
+        "east": {
+          "texture": "#car",
+          "uv": [
+            5.25,
+            10.5,
+            10.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        22.53125,
+        17.8125,
+        0.0
+      ],
+      "to": [
+        23.46875,
+        22.5,
+        18.75
+      ],
+      "faces": {
+        "east": {
+          "texture": "#car",
+          "uv": [
+            0.0,
+            8.0,
+            5.0,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        22.53125,
+        22.5,
+        0.0
+      ],
+      "to": [
+        23.46875,
+        26.25,
+        17.8125
+      ],
+      "faces": {
+        "east": {
+          "texture": "#car",
+          "uv": [
+            0.0,
+            12.5,
+            4.75,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -7.46875,
+        14.0625,
+        0.0
+      ],
+      "to": [
+        -6.53125,
+        17.8125,
+        19.6875
+      ],
+      "faces": {
+        "west": {
+          "texture": "#car",
+          "uv": [
+            0.0,
+            10.5,
+            5.25,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -7.46875,
+        17.8125,
+        0.0
+      ],
+      "to": [
+        -6.53125,
+        22.5,
+        18.75
+      ],
+      "faces": {
+        "west": {
+          "texture": "#car",
+          "uv": [
+            5.0,
+            8.0,
+            10.0,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -7.46875,
+        22.5,
+        0.0
+      ],
+      "to": [
+        -6.53125,
+        26.25,
+        17.8125
+      ],
+      "faces": {
+        "west": {
+          "texture": "#car",
+          "uv": [
+            10.5,
+            10.5,
+            15.25,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -5.59375,
+        13.91915,
+        18.55771
+      ],
+      "to": [
+        21.59375,
+        27.04415,
+        19.49521
+      ],
+      "faces": {
+        "south": {
+          "texture": "#car",
+          "uv": [
+            7.25,
+            0.0,
+            14.5,
+            7.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          20.48165,
+          19.02646
+        ],
+        "axis": "x",
+        "angle": -11.99774
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

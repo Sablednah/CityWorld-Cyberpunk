@@ -1,0 +1,69 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "alu": "cityworld_cyberpunk:block/rooms/worn/office_alu",
+    "plain": "cityworld_cyberpunk:block/rooms/worn/room_swatches",
+    "board_0": "cityworld_cyberpunk:block/rooms/worn/whiteboard_0",
+    "board_1": "cityworld_cyberpunk:block/rooms/worn/whiteboard_1",
+    "board_2": "cityworld_cyberpunk:block/rooms/worn/whiteboard_2",
+    "board_3": "cityworld_cyberpunk:block/rooms/worn/whiteboard_3",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/office_alu"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        1.5,
+        14.9
+      ],
+      "to": [
+        0.75,
+        15.25,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alu"
+        },
+        "south": {
+          "texture": "#alu"
+        },
+        "west": {
+          "texture": "#alu"
+        },
+        "east": {
+          "texture": "#alu"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1.5,
+        13.95
+      ],
+      "to": [
+        0.75,
+        2.25,
+        14.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alu"
+        },
+        "west": {
+          "texture": "#alu"
+        },
+        "east": {
+          "texture": "#alu"
+        },
+        "up": {
+          "texture": "#alu"
+        },
+        "down": {
+          "texture": "#alu"
+        }
+      }
+    }
+  ]
+}

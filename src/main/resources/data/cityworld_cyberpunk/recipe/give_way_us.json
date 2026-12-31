@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_cyberpunk:roadsign_rod",
+  "result": {
+    "id": "cityworld_cyberpunk:give_way_us",
+    "count": 1
+  }
+}

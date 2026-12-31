@@ -17,5 +17,6 @@
   ],
   "run": "span",
   "fan": 3,
-  "spread": 4
+  "spread": 4,
+  "group": "dressing/festoon"
 }

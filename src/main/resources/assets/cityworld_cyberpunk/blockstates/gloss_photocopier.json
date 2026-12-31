@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/photocopier"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/photocopier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/photocopier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/photocopier",
+      "y": 270
+    }
+  }
+}

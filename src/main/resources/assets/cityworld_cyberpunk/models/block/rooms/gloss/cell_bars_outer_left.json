@@ -1,0 +1,105 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bar": "cityworld_cyberpunk:block/rooms/gloss/cell_bar",
+    "strap": "cityworld_cyberpunk:block/rooms/gloss/cell_strap",
+    "frame": "cityworld_cyberpunk:block/rooms/gloss/cell_frame",
+    "lock": "cityworld_cyberpunk:block/rooms/gloss/cell_lock",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/cell_bar"
+  },
+  "elements": [
+    {
+      "from": [
+        0.75,
+        0,
+        0.75
+      ],
+      "to": [
+        2.25,
+        16,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bar"
+        },
+        "south": {
+          "texture": "#bar"
+        },
+        "west": {
+          "texture": "#bar"
+        },
+        "east": {
+          "texture": "#bar"
+        },
+        "up": {
+          "texture": "#bar"
+        },
+        "down": {
+          "texture": "#bar"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7.25,
+        0.5
+      ],
+      "to": [
+        2.5,
+        8.75,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#strap"
+        },
+        "south": {
+          "texture": "#strap"
+        },
+        "west": {
+          "texture": "#strap"
+        },
+        "east": {
+          "texture": "#strap"
+        },
+        "up": {
+          "texture": "#strap"
+        },
+        "down": {
+          "texture": "#strap"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        7.25,
+        0
+      ],
+      "to": [
+        2.5,
+        8.75,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#strap"
+        },
+        "west": {
+          "texture": "#strap"
+        },
+        "east": {
+          "texture": "#strap"
+        },
+        "up": {
+          "texture": "#strap"
+        },
+        "down": {
+          "texture": "#strap"
+        }
+      }
+    }
+  ]
+}

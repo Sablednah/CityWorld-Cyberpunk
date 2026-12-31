@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glass": "cityworld_cyberpunk:block/rooms/gloss/counter_glass",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/counter_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        9.75,
+        1.1
+      ],
+      "to": [
+        16,
+        15,
+        1.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        1.1
+      ],
+      "to": [
+        16,
+        19,
+        1.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 22.5,
+        "origin": [
+          8,
+          15.0,
+          1.1
+        ]
+      }
+    },
+    {
+      "from": [
+        0,
+        18.7,
+        2.63
+      ],
+      "to": [
+        16,
+        22.7,
+        2.88
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            9.3,
+            16,
+            13.3
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            9.3,
+            16,
+            13.3
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 45,
+        "origin": [
+          8,
+          18.7,
+          2.63
+        ]
+      }
+    },
+    {
+      "from": [
+        0,
+        21.3,
+        5.5
+      ],
+      "to": [
+        16,
+        21.6,
+        10.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

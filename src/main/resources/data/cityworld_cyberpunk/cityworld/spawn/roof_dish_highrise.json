@@ -9,5 +9,6 @@
   "at": "roof",
   "odds": 0.08,
   "count": 1,
-  "count_max": 0
+  "count_max": 0,
+  "group": "dressing/aerial"
 }

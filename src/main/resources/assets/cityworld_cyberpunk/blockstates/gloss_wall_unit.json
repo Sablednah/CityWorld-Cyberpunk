@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/wall_unit"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/wall_unit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/wall_unit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/wall_unit",
+      "y": 270
+    }
+  }
+}

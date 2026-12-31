@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:gloss_clothes_rail",
+    "cityworld_cyberpunk:gloss_round_clothes_rail",
+    "cityworld_cyberpunk:worn_clothes_rail",
+    "cityworld_cyberpunk:worn_round_clothes_rail"
+  ]
+}

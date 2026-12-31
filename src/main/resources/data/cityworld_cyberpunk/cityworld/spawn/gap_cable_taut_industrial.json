@@ -12,5 +12,6 @@
   "count_max": 3,
   "row": 16,
   "lift": 8,
-  "run": "across"
+  "run": "across",
+  "group": "dressing/cable"
 }

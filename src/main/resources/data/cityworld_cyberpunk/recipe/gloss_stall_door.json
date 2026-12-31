@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": "minecraft:black_concrete"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_stall_door",
+    "count": 3
+  }
+}

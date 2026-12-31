@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PBP",
+    "N N"
+  ],
+  "key": {
+    "P": "minecraft:polished_blackstone",
+    "B": "minecraft:bucket",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_bath",
+    "count": 1
+  }
+}

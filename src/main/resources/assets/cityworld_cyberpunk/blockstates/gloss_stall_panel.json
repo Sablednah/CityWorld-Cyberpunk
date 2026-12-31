@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,half=lower,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower"
+    },
+    "facing=north,half=lower,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower_front"
+    },
+    "facing=north,half=upper,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper"
+    },
+    "facing=north,half=upper,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper_front"
+    },
+    "facing=east,half=lower,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower",
+      "y": 90
+    },
+    "facing=east,half=lower,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower_front",
+      "y": 90
+    },
+    "facing=east,half=upper,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper",
+      "y": 90
+    },
+    "facing=east,half=upper,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper_front",
+      "y": 90
+    },
+    "facing=south,half=lower,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower",
+      "y": 180
+    },
+    "facing=south,half=lower,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower_front",
+      "y": 180
+    },
+    "facing=south,half=upper,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper",
+      "y": 180
+    },
+    "facing=south,half=upper,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper_front",
+      "y": 180
+    },
+    "facing=west,half=lower,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower",
+      "y": 270
+    },
+    "facing=west,half=lower,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_lower_front",
+      "y": 270
+    },
+    "facing=west,half=upper,front=false": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper",
+      "y": 270
+    },
+    "facing=west,half=upper,front=true": {
+      "model": "cityworld_cyberpunk:block/rooms/gloss/stall_panel_upper_front",
+      "y": 270
+    }
+  }
+}

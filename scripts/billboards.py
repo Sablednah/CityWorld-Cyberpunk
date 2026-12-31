@@ -583,7 +583,10 @@ def billboards(lang, write, assets, data):
             "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
             "textures": {"side": t, "particle": t},
             "elements": [{"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}]})
-        multipart.append({"when": {way: "true"}, "apply": {"model": f"{t}_stub_{way}"}})
+        own = {"north": "z", "south": "z", "west": "x", "east": "x", "up": "y", "down": "y"}[way]
+        # (never along the member itself: LatticeBlock.meets)
+        multipart.append({"when": {way: "true", "axis": "|".join(a for a in "xyz" if a != own)},
+                          "apply": {"model": f"{t}_stub_{way}"}})
     write(os.path.join(assets, "blockstates", "light_truss.json"), {"multipart": multipart})
     write(os.path.join(assets, "items", "light_truss.json"), {"model": {"type": "minecraft:model", "model": t}})
     write(os.path.join(data, MODID, "loot_table/blocks", "light_truss.json"), {

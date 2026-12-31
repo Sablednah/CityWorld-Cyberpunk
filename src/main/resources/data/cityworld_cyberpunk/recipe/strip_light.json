@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "III",
+    "GDG"
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "G": "minecraft:glass_pane",
+    "D": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:strip_light",
+    "count": 2
+  }
+}

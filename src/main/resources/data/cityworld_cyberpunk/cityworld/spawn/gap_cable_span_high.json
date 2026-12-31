@@ -14,5 +14,6 @@
   "count": 1,
   "count_max": 4,
   "lift": 10,
-  "run": "span"
+  "run": "span",
+  "group": "dressing/cable"
 }

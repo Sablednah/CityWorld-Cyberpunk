@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "IGI",
+    "IPI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "P": "minecraft:packed_ice"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_fridge_cabinet",
+    "count": 1
+  }
+}
