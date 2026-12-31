@@ -13,7 +13,7 @@
     "jade": ["com.sablednah.cityworldcyberpunk.client.JadeStatues"] },
   "mixins": ["cityworld_cyberpunk.mixins.json"],
   "accessWidener": "cityworld_cyberpunk.accesswidener",
-  "depends": { "fabricloader": ">=0.16", "fabric-api": "*", "minecraft": "${fabric_minecraft_version_range}", "java": ">=21", "cityworld": ">=7.5" },
+  "depends": { "fabricloader": ">=0.16", "fabric-api": "*", "minecraft": "${fabric_minecraft_version_range}", "java": ">=21", "cityworld": ">=8.2.0" },
   "suggests": { "standards": "*", "jade": ">=15", "watermedia": ">=3.0.1 <3.1", "slashrails": "*" },
   "custom": { "cityworld_customize": "cityworld_cyberpunk:cyberpunk" }
 }
