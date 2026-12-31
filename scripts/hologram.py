@@ -157,7 +157,7 @@ def hologram(lang, write, assets, data):
         {"when": {"south": "false"}, "apply": {"model": pm("noside_alt"), "y": 90}},
         {"when": {"west": "false"}, "apply": {"model": pm("noside"), "y": 270}}]})
     write(os.path.join(assets, "models/item/seamless_glass_pane.json"),
-          {"parent": "minecraft:item/generated", "textures": {"layer0": glass}})
+          {"parent": "minecraft:item/generated", "render_type": "minecraft:translucent", "textures": {"layer0": glass}})
     write(os.path.join(assets, "items/seamless_glass_pane.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:item/seamless_glass_pane"}})
     drops = lambda name: {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
