@@ -50,6 +50,15 @@ config="${mod_id}.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
+# Optional: with SableCraft Standards installed the cash machine shows a balance and can sell an emerald. Never
+# needed, never bundled, and reached by name only (compat/StandardsBank).
+[[dependencies.${mod_id}]]
+    modId="standards"
+    type="optional"
+    versionRange="[1,)"
+    ordering="NONE"
+    side="BOTH"
+
 # Optional, client only: with Jade installed a statue shows no hearts in its tooltip. Never needed, never bundled.
 [[dependencies.${mod_id}]]
     modId="jade"

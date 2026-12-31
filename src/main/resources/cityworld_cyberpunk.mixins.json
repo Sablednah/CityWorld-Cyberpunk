@@ -3,7 +3,9 @@
   "package": "com.sablednah.cityworldcyberpunk.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "AcquirePoiMixin"
+    "AcquirePoiMixin",
+    "LiquidFalls",
+    "LiquidMoves"
   ],
   "client": [
     "VillagerModelMixin"

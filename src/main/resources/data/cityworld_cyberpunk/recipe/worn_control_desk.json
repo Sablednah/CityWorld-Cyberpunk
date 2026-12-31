@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:gloss_control_desk",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:worn_control_desk",
+    "count": 1
+  }
+}

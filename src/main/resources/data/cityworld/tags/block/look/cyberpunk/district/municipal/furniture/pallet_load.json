@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:gloss_boxed_pallet",
+    "cityworld_cyberpunk:gloss_sack_pallet",
+    "cityworld_cyberpunk:gloss_drum_pallet",
+    "cityworld_cyberpunk:worn_boxed_pallet",
+    "cityworld_cyberpunk:worn_sack_pallet",
+    "cityworld_cyberpunk:worn_drum_pallet"
+  ]
+}

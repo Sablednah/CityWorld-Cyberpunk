@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:gloss_meeting_table",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:worn_meeting_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "case": "cityworld_cyberpunk:block/rooms/gloss/cabinet_white",
+    "mirror": "cityworld_cyberpunk:block/rooms/gloss/cabinet_mirror",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/cabinet_white"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        11.5
+      ],
+      "to": [
+        14,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        2.25,
+        2.25,
+        11
+      ],
+      "to": [
+        13.75,
+        13.75,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mirror",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        2.25,
+        13.0312,
+        10.96
+      ],
+      "to": [
+        13.75,
+        13.75,
+        10.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mirror",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade_direction_override": "up"
+    },
+    {
+      "from": [
+        2.25,
+        2.25,
+        10.96
+      ],
+      "to": [
+        13.75,
+        2.9688,
+        10.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mirror",
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade_direction_override": "up"
+    },
+    {
+      "from": [
+        13.0312,
+        2.9688,
+        10.96
+      ],
+      "to": [
+        13.75,
+        13.0312,
+        10.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mirror",
+          "uv": [
+            0.0,
+            1.0,
+            1.0,
+            15.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade_direction_override": "up"
+    },
+    {
+      "from": [
+        2.25,
+        2.9688,
+        10.96
+      ],
+      "to": [
+        2.9688,
+        13.0312,
+        10.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mirror",
+          "uv": [
+            15.0,
+            1.0,
+            16.0,
+            15.0
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade_direction_override": "up"
+    }
+  ]
+}

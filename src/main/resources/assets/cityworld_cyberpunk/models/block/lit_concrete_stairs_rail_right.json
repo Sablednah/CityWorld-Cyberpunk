@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_cyberpunk:block/fire_escape_stairs_rail_right",
+  "textures": {
+    "i": "cityworld_cyberpunk:block/lit_concrete_handrail",
+    "particle": "cityworld_cyberpunk:block/lit_concrete_handrail"
+  }
+}

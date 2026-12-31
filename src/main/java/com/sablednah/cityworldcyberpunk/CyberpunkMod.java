@@ -68,6 +68,12 @@ public class CyberpunkMod {
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         FireEscapeBlocks.init();
         StreetKitBlocks.init();
+        RailBlocks.init();
+        StripLights.init();
+        RoomBlocks.init();
+        com.sablednah.cityworldcyberpunk.fluid.Chemicals.init(modEventBus); // (their blocks and buckets join the blocks and items below)
+        HallBlocks.init();
+        RoadsideBlocks.init();
         HoloBlocks.init();
         GardenBlocks.init();
         SkyBlocks.init();
@@ -75,7 +81,16 @@ public class CyberpunkMod {
         // cabinets and lockers are bins by another shape: the bin's block entity takes them as its own
         modEventBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, event -> CyberBlocks.STORAGE
                 .forEach(block -> event.modify(CyberBlockEntities.BIN.get(), block.get())));
+        // a coffee machine's inside is the game's own brewing stand: hoppers, pipes and comparators find it as one
+        // (left out, a chunk with a coffee machine in it cannot be saved)
+        modEventBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, event -> RoomBlocks.ALL
+                .forEach(block -> {
+                    if (block.get() instanceof com.sablednah.cityworldcyberpunk.block.CoffeeMachineBlock machine)
+                        event.modify(net.minecraft.world.level.block.entity.BlockEntityTypes.BREWING_STAND, machine);
+                }));
         CyberEntities.init(modEventBus);
+        modEventBus.addListener(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent.class,
+                com.sablednah.cityworldcyberpunk.atm.Atm::register);
         HoloBlocks.COMPONENTS.register(modEventBus);
         HoloBlocks.RECIPES.register(modEventBus);
         CyberBlocks.BLOCKS.register(modEventBus);

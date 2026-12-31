@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/hand_dryer"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/hand_dryer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/hand_dryer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/hand_dryer",
+      "y": 270
+    }
+  }
+}

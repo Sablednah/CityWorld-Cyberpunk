@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gloss_fridge_freezer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cityworld_cyberpunk:gloss_fridge_freezer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cityworld_cyberpunk:worn_fridge_freezer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gloss_fridge_freezer"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cityworld_cyberpunk:worn_fridge_freezer"
+    ]
+  }
+}

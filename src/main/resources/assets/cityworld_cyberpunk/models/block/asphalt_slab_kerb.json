@@ -4,6 +4,7 @@
     "asphalt": "cityworld_cyberpunk:block/asphalt",
     "kerb": "cityworld_cyberpunk:block/clutter/kerb",
     "top": "cityworld_cyberpunk:block/clutter/kerb_top",
+    "lit": "cityworld_cyberpunk:block/strip_cyan",
     "particle": "cityworld_cyberpunk:block/asphalt"
   },
   "elements": [
@@ -91,6 +92,40 @@
           "texture": "#top"
         }
       }
+    },
+    {
+      "from": [
+        0,
+        15.2,
+        4.2
+      ],
+      "to": [
+        16,
+        16.04,
+        5.04
+      ],
+      "light_emission": 15,
+      "faces": {
+        "south": {
+          "texture": "#lit",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#lit",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade_direction_override": "up"
     }
   ]
 }

@@ -11,7 +11,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The mod's creatures and vehicles: the rat, the hover car. */
+/** The mod's creatures and vehicles: the rat, the hover car, the trains. */
 public final class CyberEntities {
 
     private CyberEntities() {
@@ -39,6 +39,41 @@ public final class CyberEntities {
     private static DeferredItem<com.sablednah.cityworldcyberpunk.entity.HoverCarItem> carItem(String id, int design) {
         return CyberBlocks.ITEMS.registerItem(id, p -> new com.sablednah.cityworldcyberpunk.entity.HoverCarItem(
                 com.sablednah.cityworldcyberpunk.entity.HoverCarItem.of(p, HOVER_CAR.get(), design)));
+    }
+
+    /**
+     * The trains (entity/RailTrainEntity): the maglev and the metro, a driving car and a carriage of each, and the
+     * item that stands each on a rail. The box the game collides (entity/RailTrainSizes, generated with the model
+     * by scripts/trains.py) is a minecart's width, so a train never stands in the platform beside its rail, and two
+     * blocks and a half high. It was one block high, "and no more: on a sloping rail the game moves a minecart a
+     * block up, and a taller box would catch on the roof of a tunnel a minecart clears". That holds, and is the
+     * price of a floor level with the platform (owner, 2026-12-28: "the doors etc need to be level with platform"):
+     * a box one block high is all under that floor, and a click on the doors finds nothing. So over a sloping rail
+     * a train needs three blocks and a half clear, four and a half where the next rail down slopes too. CityWorld's
+     * lowest roof over a track is four (a railway's bore under another line; its ramps are a block in three or
+     * four) and its subway's, where a ramp slopes rail after rail, is five: measured in its source, PLAN.md 6q.
+     * A line a player builds under a lower roof stops a train where it would not a minecart. Its name stands over
+     * the model's roof, not the box's top. Sent every tick it moves, as the hover car is: it is ridden, and
+     * watched going by.
+     */
+    public static final java.util.Map<com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind,
+            DeferredHolder<EntityType<?>, EntityType<com.sablednah.cityworldcyberpunk.entity.RailTrainEntity>>> TRAINS =
+            new java.util.EnumMap<>(com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind.class);
+    public static final java.util.Map<com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind,
+            DeferredItem<com.sablednah.cityworldcyberpunk.entity.RailTrainItem>> TRAIN_ITEMS =
+            new java.util.EnumMap<>(com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind.class);
+    static {
+        for (var kind : com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind.values()) {
+            TRAINS.put(kind, TYPES.registerEntityType(kind.id,
+                    (type, level) -> new com.sablednah.cityworldcyberpunk.entity.RailTrainEntity(type, level, kind), MobCategory.MISC,
+                    builder -> builder.noLootTable()
+                            .sized(com.sablednah.cityworldcyberpunk.entity.RailTrainSizes.BOX_WIDE,
+                                    com.sablednah.cityworldcyberpunk.entity.RailTrainSizes.BOX_HIGH)
+                            .nameTagOffset(com.sablednah.cityworldcyberpunk.entity.RailTrainSizes.top(kind.id))
+                            .clientTrackingRange(10).updateInterval(1)));
+            TRAIN_ITEMS.put(kind, CyberBlocks.ITEMS.registerItem(kind.id,
+                    p -> new com.sablednah.cityworldcyberpunk.entity.RailTrainItem(kind, p.stacksTo(1))));
+        }
     }
 
     /** A player's figure in light (entity/HoloFigureEntity): what a statue plinth stands when its statue is a hologram. */

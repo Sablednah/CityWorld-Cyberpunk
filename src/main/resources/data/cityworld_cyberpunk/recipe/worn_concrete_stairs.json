@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C  ",
+    "CC ",
+    "CCC"
+  ],
+  "key": {
+    "C": "cityworld_cyberpunk:stained_concrete"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:worn_concrete_stairs",
+    "count": 4
+  }
+}

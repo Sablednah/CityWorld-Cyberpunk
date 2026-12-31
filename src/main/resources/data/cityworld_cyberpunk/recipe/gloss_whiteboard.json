@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "PGP",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "P": "minecraft:glass_pane",
+    "G": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_whiteboard",
+    "count": 2
+  }
+}

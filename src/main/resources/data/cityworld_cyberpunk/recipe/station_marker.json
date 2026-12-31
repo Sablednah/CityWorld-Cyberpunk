@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:dark_concrete",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:station_marker",
+    "count": 1
+  }
+}

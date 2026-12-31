@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gloss_checkout": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cityworld_cyberpunk:gloss_checkout"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cityworld_cyberpunk:worn_checkout"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gloss_checkout"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cityworld_cyberpunk:worn_checkout"
+    ]
+  }
+}

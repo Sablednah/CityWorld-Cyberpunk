@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "IBI",
+    "IPI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:glass_bottle",
+    "P": "minecraft:packed_ice"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_drinks_cooler",
+    "count": 1
+  }
+}

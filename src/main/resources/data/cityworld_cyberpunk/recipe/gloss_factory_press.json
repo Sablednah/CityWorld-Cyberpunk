@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "IRI",
+    "BBB"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "R": "minecraft:redstone",
+    "B": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_factory_press",
+    "count": 1
+  }
+}

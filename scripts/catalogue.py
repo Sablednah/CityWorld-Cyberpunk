@@ -25,6 +25,10 @@ and .cut(item, count) adds a stonecutter's recipe from that item.
 """
 import glob, itertools, json, os, re, sys, zipfile
 
+import dialect
+
+import roadside
+
 MODID = "cityworld_cyberpunk"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ASSETS = os.path.join(ROOT, "src/main/resources/assets", MODID)
@@ -51,6 +55,11 @@ def shapeless(items, count=1):
     return Recipe("shapeless", None, None, items, count)
 
 
+def cut_only(item, count=1):
+    """Made in the stonecutter and nowhere else: a set of many (the road signs) no grid has room for."""
+    return Recipe("cut", None, None, [item], count)
+
+
 def ring(around, middle, count=8):
     """Eight of one thing round another: the game's way of making a batch of a block out of a plainer one."""
     return shaped(["AAA", "ABA", "AAA"], {"A": around, "B": middle}, count)
@@ -62,6 +71,11 @@ def rusty(base):
 
 def worn(base):
     return ring("@" + base, "gravel")
+
+
+def both(rows):
+    """A room piece in its two looks: the gloss one as said, the worn one from it."""
+    return [("gloss_" + i, r) for i, r in rows] + [("worn_" + i, shapeless(["@gloss_" + i, "gravel"])) for i, _ in rows]
 
 
 # colour of neon -> the dye that makes it; in the order of the spectrum, white last
@@ -111,15 +125,29 @@ CATALOGUE = [
         ("asphalt_manhole", shapeless(["@asphalt", "iron_trapdoor"])),
         ("asphalt_slab_half_broken_line", ring("@asphalt_slab", "bone_meal")),
         ("asphalt_slab_kerb", shapeless(["@asphalt_slab", "@sidewalk_step"])),
-        ("sidewalk_step", shaped(["SSS"], {"S": "smooth_stone_slab"}, 6)),
+        ("asphalt_stop_line", shaped(["WWW", "AAA"], {"A": "@asphalt", "W": "white_dye"}, 3)),
+        ("asphalt_pothole", shapeless(["@asphalt", "gravel"])),
+        ("worn_asphalt", worn("asphalt")),
+        ("worn_asphalt_slab", shaped(["AAA"], {"A": "@worn_asphalt"}, 6).cut("@worn_asphalt", 2)),
+        ("worn_asphalt_half_broken_line", ring("@worn_asphalt", "bone_meal")),
+        ("worn_asphalt_crosswalk", shaped(["AWA", "AWA", "AWA"], {"A": "@worn_asphalt", "W": "white_dye"}, 6)),
+        ("worn_asphalt_stop_line", shaped(["WWW", "AAA"], {"A": "@worn_asphalt", "W": "white_dye"}, 3)),
+        ("worn_asphalt_manhole", shapeless(["@worn_asphalt", "iron_trapdoor"])),
+        ("worn_asphalt_crack", shapeless(["@worn_asphalt", "flint"])),
+        ("worn_asphalt_pothole", shapeless(["@worn_asphalt", "gravel"])),
+        ("sidewalk_step", shaped(["SGS"], {"S": "smooth_stone_slab", "G": "glow_ink_sac"}, 6)),
         ("paving_slabs", shaped(["SS", "SS"], {"S": "smooth_stone"}, 4)),
         ("paving_slab", shaped(["PPP"], {"P": "@paving_slabs"}, 6).cut("@paving_slabs", 2)),
         ("market_paving", shaped(["BB", "BB"], {"B": "bricks"}, 4)),
         ("market_paving_slab", shaped(["PPP"], {"P": "@market_paving"}, 6).cut("@market_paving", 2)),
         ("street_light", shaped(["G", "B", "B"], {"G": "glowstone", "B": "iron_bars"})),
+        ("strip_light", shaped(["III", "GDG"], {"I": "iron_nugget", "G": "glass_pane", "D": "glowstone_dust"}, 2)),
+        ("flickering_strip_light", shaped(["III", "GRG"], {"I": "iron_nugget", "G": "glass_pane", "R": "redstone"}, 2)),
         ("steel_post", shaped(["I", "I", "I"], {"I": "iron_ingot"}, 8)),
         ("rusty_post", rusty("steel_post")),
     ]),
+    ("Road signs", [("roadsign_rod", shaped(["I", "N", "I"], {"N": "iron_nugget", "I": "iron_ingot"}, 6))]
+     + [(bid, cut_only("@roadsign_rod")) for bid, *_ in roadside.SIGNS]),
     ("Trusses, ladders and fire escapes", [
         ("steel_truss", shaped(["I I", " I ", "I I"], {"I": "iron_ingot"}, 8)),
         ("rusty_truss", rusty("steel_truss")),
@@ -129,6 +157,14 @@ CATALOGUE = [
         ("fire_escape_grate", shaped(["BBB"], {"B": "iron_bars"}, 6)),
         ("fire_escape_railing", shaped(["B B", "BBB"], {"B": "iron_bars"}, 6)),
         ("fire_escape_stairs", shaped(["B  ", "BB ", "BBB"], {"B": "iron_bars"}, 4)),
+    ]),
+    ("Stairwells", [
+        ("lit_concrete_stairs", shaped(["C  ", "CC ", "CCG"], {"C": "@dark_concrete", "G": "glowstone_dust"}, 4)),
+        ("lit_concrete_platform", shaped(["CC", "CC"], {"C": "@dark_concrete"}, 4)),
+        ("lit_marble_stairs", shaped(["C  ", "CC ", "CCG"], {"C": "@polished_black_marble", "G": "glowstone_dust"}, 4)),
+        ("lit_marble_platform", shaped(["CC", "CC"], {"C": "@polished_black_marble"}, 4)),
+        ("worn_concrete_stairs", shaped(["C  ", "CC ", "CCC"], {"C": "@stained_concrete"}, 4)),
+        ("worn_concrete_platform", shaped(["CC", "CC"], {"C": "@stained_concrete"}, 4)),
     ]),
     ("Fences and gates", [
         ("chainlink_fence", shaped(["BSB", "BSB"], {"B": "iron_bars", "S": "string"}, 6)),
@@ -174,6 +210,9 @@ CATALOGUE = [
         ("server_rack", shaped(["IRI", "IRI", "IRI"], {"I": "iron_ingot", "R": "redstone"})),
         ("old_tv", shaped(["WWW", "WPW", "WRW"], {"W": "#planks", "P": "glass_pane", "R": "redstone"})),
         ("tv_stack", shapeless(["@old_tv", "@old_tv", "@old_tv"])),
+        ("neon_atm", shaped(["GPG", "IRI", "IEI"], {"G": "glowstone_dust", "P": "glass_pane", "I": "iron_ingot", "R": "redstone", "E": "emerald"})),
+        ("charging_post", shaped(["IPI", "IRL", "III"], {"P": "glass_pane", "I": "iron_ingot", "R": "redstone_block", "L": "lightning_rod"})),
+        ("parcel_lockers", shaped(["IGI", "CPC", "IGI"], {"I": "iron_ingot", "G": "glowstone_dust", "C": "chest", "P": "paper"}, 2)),
         ("vending_machine", shaped(["IPI", "IRI", "ICI"], {"I": "iron_ingot", "P": "glass_pane", "R": "redstone", "C": "chest"})),
         ("wall_vending_machine", shaped(["IPI", "ICI"], {"I": "iron_ingot", "P": "glass_pane", "C": "chest"})),
     ]),
@@ -195,6 +234,14 @@ CATALOGUE = [
         ("cable_bracket", shaped(["I", "C"], {"I": "iron_ingot", "C": "copper_ingot"}, 4)),
         ("power_cable", shaped(["SSS"], {"S": "@cable_spool"}, 3)),
         ("festoon_bracket", shapeless(["@cable_bracket", "glowstone_dust"])),
+        # the rail kit (scripts/rail_kit.py): the game's rail, re-laid as a guideway
+        ("maglev_rail", ring("rail", "amethyst_shard")),
+        ("maglev_booster", ring("powered_rail", "amethyst_shard")),
+        ("monorail", ring("rail", "copper_ingot")),
+        ("monorail_booster", ring("powered_rail", "copper_ingot")),
+        # what a train in automatic mode stops over, laid under the rail (scripts/trains.py's STOPS)
+        ("station_marker", shapeless(["@dark_concrete", "lapis_lazuli"])),
+        ("terminus_marker", shapeless(["@dark_concrete", "gold_ingot"])),
         ("banner_bracket", shapeless(["@cable_bracket", "#wool"])),
         ("crane_cable", shaped(["C", "C", "C"], {"C": "iron_chain"}, 3)),
         ("crane_hook", shapeless(["iron_chain", "tripwire_hook"])),
@@ -221,6 +268,79 @@ CATALOGUE = [
         ("grey_cabinet", ring("light_gray_concrete", "chest", 2)),
         ("dark_cabinet", ring("gray_concrete", "chest", 2)),
         ("metal_locker", shaped(["II", "IC", "II"], {"I": "iron_ingot", "C": "chest"})),
+    ]),
+    # what a bathroom, a kitchen and a shop are fitted out with (scripts/rooms.py): the gloss ones are made, a worn one is a
+    # gloss one and a handful of gravel, as a worn sofa is
+    ("Bathrooms", both([
+        ("shower", shaped(["GIG", "G G", "III"], {"I": "iron_ingot", "G": "glass_pane"})),
+        ("basin", shaped(["PBP", " P "], {"P": "polished_blackstone", "B": "bucket"})),
+        ("toilet", shaped(["P  ", "PBP", " P "], {"P": "polished_blackstone", "B": "bucket"})),
+        ("bath", shaped(["P P", "PBP", "N N"], {"P": "polished_blackstone", "B": "bucket", "N": "iron_nugget"})),
+        ("towel_rack", shaped(["NNN", " W "], {"N": "iron_nugget", "W": "#wool"})),
+        ("bathroom_cabinet", shaped(["NGN", "NCN"], {"N": "iron_nugget", "G": "glass_pane", "C": "chest"})),
+        ("stall_panel", shaped(["CC", "CC", "NN"], {"C": "black_concrete", "N": "iron_nugget"}, 2)),
+        ("stall_door", shaped(["CC", "CC", "CC"], {"C": "black_concrete"}, 3)),
+        ("hand_dryer", shaped(["III", "IRI", " B "], {"I": "iron_ingot", "R": "redstone", "B": "iron_bars"})),
+    ]) + [("privacy_glass", ring("glass", "amethyst_shard")),
+          ("privacy_glass_pane", shaped(["GGG", "GGG"], {"G": "@privacy_glass"}, 16))]),
+    ("Kitchens", both([
+        ("kitchen_unit", shaped(["SSS", "WCW"], {"S": "polished_blackstone_slab", "W": "black_concrete", "C": "chest"})),
+        ("kitchen_sink", shapeless(["@gloss_kitchen_unit", "bucket"])),
+        ("wall_unit", shaped(["WWW", "WCW"], {"W": "black_concrete", "C": "chest"})),
+        ("fridge_freezer", shaped(["III", "ICI", "IPI"], {"I": "iron_ingot", "C": "chest", "P": "packed_ice"})),
+        ("washer", shaped(["III", "IBI", "IRI"], {"I": "iron_ingot", "B": "bucket", "R": "redstone"})),
+        ("dryer", shaped(["III", "ICI", "IRI"], {"I": "iron_ingot", "C": "coal", "R": "redstone"})),
+        ("oven", ring("iron_ingot", "smoker", 1)),
+        ("oven_hood", shaped([" I ", "IBI"], {"I": "iron_ingot", "B": "iron_bars"})),
+    ]) + [("gloss_toaster", shaped(["NBN", "NRN"], {"N": "iron_nugget", "B": "bread", "R": "redstone"})),
+          ("gloss_kettle", shaped(["N N", "NRN"], {"N": "iron_nugget", "R": "redstone"})),
+          ("gloss_blender", shaped(["G", "R", "N"], {"G": "glass", "R": "redstone", "N": "iron_nugget"})),
+          ("gloss_jars", shaped(["B B"], {"B": "glass_bottle"})),
+          ("gloss_spice_rack", shaped(["SBS", "SBS"], {"S": "stick", "B": "glass_bottle"})),
+          ("gloss_knife_rack", shaped(["NNN", "SSS"], {"S": "stick", "N": "iron_nugget"}))]),
+    ("Shops", both([
+        ("checkout", shaped(["BBB", "CRC"], {"B": "black_carpet", "C": "black_concrete", "R": "redstone"})),
+        ("till", shaped(["NGN", "NRN"], {"N": "iron_nugget", "G": "glass_pane", "R": "redstone"})),
+        ("goods_shelf", shaped(["NNN", "GGG", "NNN"], {"N": "iron_nugget", "G": "glowstone_dust"}, 2)),
+        ("peg_shelf", shaped(["CNC", "CNC"], {"C": "black_concrete", "N": "iron_nugget"}, 2)),
+        ("tool_peg_shelf", shapeless(["@gloss_peg_shelf", "iron_ingot"])),
+        ("clothes_rail", shaped(["NNN", "WWW", "N N"], {"N": "iron_nugget", "W": "#wool"}, 2)),
+        ("round_clothes_rail", shaped(["NNN", "NWN", " N "], {"N": "iron_nugget", "W": "#wool"})),
+        ("fridge_cabinet", shaped(["IGI", "IGI", "IPI"], {"I": "iron_ingot", "G": "glass_pane", "P": "packed_ice"})),
+        ("drinks_cooler", shaped(["IGI", "IBI", "IPI"], {"I": "iron_ingot", "G": "glass_pane", "B": "glass_bottle", "P": "packed_ice"})),
+        ("freezer_cabinet", shaped(["IGI", "IPI", "IPI"], {"I": "iron_ingot", "G": "glass_pane", "P": "packed_ice"})),
+        ("chest_freezer", shaped(["GGG", "ICI", "IPI"], {"I": "iron_ingot", "G": "glass_pane", "C": "chest", "P": "packed_ice"})),
+        ("serve_over", shaped(["GG ", "ICI", "IPI"], {"I": "iron_ingot", "G": "glass_pane", "C": "chest", "P": "packed_ice"})),
+    ])),
+    ("Stores and works", both([
+        ("rack_upright", shaped(["I I", "INI", "I I"], {"I": "iron_ingot", "N": "iron_nugget"}, 4)),
+        ("rack_beam", shaped(["III", "NNN"], {"I": "iron_ingot", "N": "iron_nugget"}, 3)),
+        ("pallet", shaped(["SSS", "N N"], {"S": "#wooden_slabs", "N": "iron_nugget"}, 2)),
+        ("boxed_pallet", shapeless(["@gloss_pallet", "paper", "paper"])),
+        ("sack_pallet", shapeless(["@gloss_pallet", "string", "string"])),
+        ("drum_pallet", shapeless(["@gloss_pallet", "bucket"])),
+        ("control_desk", shaped(["GGG", "RCR", "I I"], {"I": "iron_ingot", "G": "glass_pane", "C": "comparator", "R": "redstone"})),
+        ("control_cabinet", shaped(["ILI", "IRI", "III"], {"I": "iron_ingot", "L": "lever", "R": "redstone"})),
+        ("conveyor", shaped(["KKK", "IRI"], {"K": "black_carpet", "I": "iron_ingot", "R": "redstone"}, 3)),
+        ("factory_press", shaped(["IPI", "IRI", "BBB"], {"I": "iron_ingot", "P": "piston", "R": "redstone", "B": "iron_block"})),
+    ]) + [(f"chemical_{c}_bucket", shapeless(["bucket", dye, "glowstone_dust"])) for c, dye in (
+        ("green", "lime_dye"), ("yellow", "yellow_dye"), ("orange", "orange_dye"), ("red", "red_dye"), ("pink", "pink_dye"),
+        ("purple", "purple_dye"), ("blue", "blue_dye"), ("cyan", "cyan_dye"))]),
+    ("Cells", both([
+        ("cell_bars", shaped(["BBB", "NNN"], {"B": "iron_bars", "N": "iron_nugget"}, 3)),
+        ("cell_door", shaped(["BB", "BN", "BB"], {"B": "iron_bars", "N": "iron_nugget"}, 2)),
+    ])),
+    ("Offices", both([
+        ("partition", shaped(["NNN", "GGG", "GGG"], {"N": "iron_nugget", "G": "gray_stained_glass_pane"}, 6)),
+        ("meeting_table", shaped(["BGB", "N N"], {"B": "polished_blackstone_slab", "G": "glowstone_dust", "N": "iron_ingot"}, 2)),
+        ("whiteboard", shaped(["NNN", "PGP", "NNN"], {"N": "iron_nugget", "P": "glass_pane", "G": "glowstone_dust"}, 2)),
+        ("water_cooler", shaped(["G", "B", "I"], {"G": "glass", "B": "water_bucket", "I": "iron_ingot"})),
+        ("photocopier", shaped(["IGI", "IRI", "IPI"], {"I": "iron_ingot", "G": "glass_pane", "R": "redstone", "P": "paper"})),
+        ("filing_cabinet", shaped(["II", "CI", "II"], {"I": "iron_nugget", "C": "chest"})),
+    ]) + [
+        ("gloss_coffee_machine", shaped(["III", "RC ", "III"], {"I": "iron_nugget", "R": "redstone", "C": "cocoa_beans"})),
+        ("gloss_desk_phone", shaped(["NN", "CR"], {"N": "iron_nugget", "C": "black_concrete", "R": "redstone"})),
+        ("gloss_conference_phone", shaped([" N ", "NRN", " C "], {"N": "iron_nugget", "C": "black_concrete", "R": "redstone"})),
     ]),
     ("Markets", [
         ("market_stall", shaped(["CCC", "S S", "WWW"], {"C": "red_wool", "S": "stick", "W": "#planks"})),
@@ -258,6 +378,15 @@ CATALOGUE = [
         ("hover_car", KEPT),  # (and, as for the two below, the item and a dye: the car in that paint)
         ("hover_car_executive", KEPT),
         ("hover_car_outrider", KEPT),
+        # (cars of blocks, that go nowhere: scripts/hover_shells.py)
+        ("parked_hover_car", shaped(["IGI", "INI"], {"I": "iron_ingot", "G": "glass_pane", "N": "iron_nugget"})),
+        ("wrecked_hover_car", shapeless(["@parked_hover_car", "gravel"])),
+        # the trains (scripts/trains.py): a carriage is a minecart glazed and walled in iron over a floor of what
+        # its line runs on; a driving car is a carriage with something to drive it
+        ("maglev_train", shapeless(["@maglev_car", "redstone_block"])),
+        ("maglev_car", shaped(["IGI", "IMI", "AAA"], {"I": "iron_ingot", "G": "glass_pane", "M": "minecart", "A": "amethyst_shard"})),
+        ("metro_train", shapeless(["@metro_car", "redstone_block"])),
+        ("metro_car", shaped(["IGI", "IMI", "CCC"], {"I": "iron_ingot", "G": "glass_pane", "M": "minecart", "C": "copper_ingot"})),
         ("rat_spawn_egg", NONE),
     ]),
 ]
@@ -271,6 +400,8 @@ def full(name):
 
 def as_json(item, recipe, category):
     result = {"id": f"{MODID}:{item}", "count": recipe.count}
+    if recipe.kind == "cut":
+        return {"type": "minecraft:stonecutting", "ingredient": full(recipe.items[0]), "result": result}
     if recipe.kind == "shaped":
         return {"type": "minecraft:crafting_shaped", "category": category, "pattern": recipe.rows,
                 "key": {k: full(v) for k, v in recipe.key.items()}, "result": result}
@@ -299,8 +430,7 @@ def unlock(name, recipe):
     has = "has_" + key.split(":")[1].replace("/", "_")
     return {"parent": "minecraft:recipes/root",
             "criteria": {has: {"conditions": {"items": [{"items": key}]}, "trigger": "minecraft:inventory_changed"},
-                         # 26.3: the trigger's condition is "recipes" (it was "recipe")
-                         "has_the_recipe": {"conditions": {"recipes": name}, "trigger": "minecraft:recipe_unlocked"}},
+                         "has_the_recipe": {"conditions": {"recipe": name}, "trigger": "minecraft:recipe_unlocked"}},
             "requirements": [["has_the_recipe", has]],
             "rewards": {"recipes": [name]}}
 
@@ -313,9 +443,8 @@ def game():
     more; the game's own are what is checked against); None where the jar is not there."""
     jars = glob.glob(os.path.join(ROOT, "build/moddev/artifacts/*-client-extra*.jar"))
     if not jars:
-        # 26.x: the build keeps the game whole, code and files in one jar (minecraft-patched-<version>.jar)
-        jars = sorted(j for j in glob.glob(os.path.join(ROOT, "build/moddev/artifacts/minecraft-patched-*.jar"))
-                      if not j.endswith(("-merged.jar", "-sources.jar")))
+        # 26.x: the build keeps the game whole in one patched jar, so the game's own from the build's cache
+        jars = glob.glob(os.path.expanduser(f"~/.gradle/caches/neoformruntime/artifacts/minecraft_{dialect.PROPERTIES['minecraft_version']}_client.jar"))
     if not jars:
         return None
     items, tags, recipes = set(), {}, {}

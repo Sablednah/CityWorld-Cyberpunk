@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    " W "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_towel_rack",
+    "count": 1
+  }
+}

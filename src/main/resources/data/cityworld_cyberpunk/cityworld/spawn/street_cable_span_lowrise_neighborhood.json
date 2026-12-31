@@ -14,5 +14,6 @@
   "lots": [
     "RoadLot"
   ],
-  "run": "span"
+  "run": "span",
+  "group": "dressing/cable"
 }

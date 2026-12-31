@@ -1,0 +1,110 @@
+{
+  "variants": {
+    "facing=north,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_2"
+      }
+    ],
+    "facing=north,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_0"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_1"
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_2"
+      }
+    ],
+    "facing=east,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_2",
+        "y": 90
+      }
+    ],
+    "facing=east,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_1",
+        "y": 90
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_2",
+        "y": 90
+      }
+    ],
+    "facing=south,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_2",
+        "y": 180
+      }
+    ],
+    "facing=south,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_1",
+        "y": 180
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_2",
+        "y": 180
+      }
+    ],
+    "facing=west,half=lower": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_lower_2",
+        "y": 270
+      }
+    ],
+    "facing=west,half=upper": [
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_1",
+        "y": 270
+      },
+      {
+        "model": "cityworld_cyberpunk:block/rooms/worn/drinks_cooler_upper_2",
+        "y": 270
+      }
+    ]
+  }
+}

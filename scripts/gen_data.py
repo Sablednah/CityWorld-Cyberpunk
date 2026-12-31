@@ -14,11 +14,11 @@ Everything here is a PUBLIC CityWorld hook (see its wiki, "Building Palettes" an
 No base stones in a palette (stone, andesite, diorite, tuff, deepslate): vanilla's ore pass replaces them.
 """
 import json
-
-import dialect
 import os
 
+import dialect
 import furniture
+import roadside
 
 MODID = "cityworld_cyberpunk"
 SET = "cyberpunk"
@@ -173,6 +173,34 @@ POOLS = {
     # the road kit: CityWorld finds asphalt_half_broken_line, asphalt_crosswalk, asphalt_manhole and the namespace's
     # sidewalk_step (the kerb) from this one block by name
     "fittings/road": m("asphalt"),
+    # what the City Kit has and this look re-skins (scripts/roadside.py): a cash machine, a lobby's letter boxes
+    "fittings/atm": m("neon_atm"),
+    "furniture/mailbox": m("parcel_lockers"),
+    # the track CityWorld lays (8.0's railways and the subway read these; scripts/rail_kit.py makes the blocks):
+    # maglev guideway on every line above ground, and in the subway a monorail beam (the subway's own pools,
+    # CityWorld 8.2: read before the plain ones, by the subway only).
+    "fittings/rail": m("maglev_rail"),
+    "fittings/rail_booster": m("maglev_booster"),
+    "fittings/subway_rail": m("monorail"),
+    "fittings/subway_rail_booster": m("monorail_booster"),
+    # what CityWorld lays under the rail where a train stops (CityWorld 8.2's fittings/rail_stop_marker and
+    # rail_terminus_marker: with a block in the first, it marks every stop, at stations and in subway halls). The
+    # look's copy, so in this look's worlds it is ours whatever else is installed (CityWorld: City Kit puts its own
+    # in the plain pools), and our trains and the City Kit's both stop over either mod's (scripts/trains.py's STOPS).
+    "fittings/rail_stop_marker": m("station_marker"),
+    "fittings/rail_terminus_marker": m("terminus_marker"),
+    # the viaduct a line runs on through the city (CityWorld 8.0's rail/* pools, the look's copy of each): dark
+    # brick in place of red (the game's own: CityWorld finds a viaduct brick's stairs, wall and slab by its name,
+    # and ours have none), plate girders of our metal, a footway of the street's own slabs laid whole, shutters of
+    # sheet metal, and mesh and sheet along the line in industry
+    "rail/viaduct_brick": v("deepslate_bricks", "polished_blackstone_bricks"),
+    # a guideway lies on a slab of concrete, not on ballast (CityWorld 8.2's rail/bed: under the subway's beam too)
+    "rail/bed": m("dark_concrete"),
+    "rail/viaduct_girder": m("dark_metal_panel", "gunmetal_plating"),
+    "rail/arch_footway": m("paving_slabs", "grimy_tiles"),
+    "rail/arch_shutter": m("patched_sheet_metal", "rusted_panel", "dark_metal_panel"),
+    "rail/industrial_fence": m("chainlink_fence", "sheet_fence", "corrugated_fence", "worn_sheet_fence"),
+    # (no rail/industrial_panel: our graffiti is a flat tag on a wall's face, and a fence has no wall behind it)
     # a park's seats: metal benches, which turn corners as the stairs they stand in for do (CityWorld 7.4)
     "fittings/park_bench": m("metal_bench"),
     "light/street_lamp": m("street_light"),
@@ -200,6 +228,17 @@ POOLS = {
     "fittings/crane_hook": m("crane_hook", "crane_magnet", "crane_grab"),
     "fittings/crane_line": m("crane_cable"),
     "light/warning": m("warning_light"),
+    # fluorescent strips (CityWorld 8.2's light/strip and light/strip_broken; empty as it ships): along a subway's
+    # walls in place of end rods, and on the ceilings of offices, shops and works
+    # a car park's cars of blocks: whole in a living city, wrecks in a ruin (CityWorld lays them; scripts/hover_shells.py). No
+    # spawn file stands a wreck elsewhere: PLAN.md 6y says what was tried
+    "fittings/block_car": m("parked_hover_car"),
+    "fittings/block_car_wreck": m("wrecked_hover_car"),
+    # what a works' vats, tanks and silos hold (scripts/chemicals.py): the glowing ones alone
+    "build/chemicals": m(*(f"chemical_{c}" for c in ("green", "yellow", "orange", "red", "pink", "purple", "blue", "cyan"))),
+    "build/chemical_fluids": m(*(f"chemical_{c}" for c in ("green", "yellow", "orange", "red", "pink", "purple", "blue", "cyan"))),
+    "light/strip": m("strip_light"),
+    "light/strip_broken": m("flickering_strip_light"),
 }
 
 # Block swaps for this look only (CityWorld 7.4, registry cityworld:look_swap): the catch-all. CityWorld stands a
@@ -317,8 +356,13 @@ SETTINGS = {
     # four as shipped). The streets want people, and so does the traffic: a hover car calls a villager who is
     # near (owner, 2026-12-01: "more villagers ... would help as well ... yes also set the defaults as you said")
     "spawns": {"residents": {"streets": 1.0}},
+    # railways between the districts (CityWorld 8.0, on its own land: roads.kinds.railways; off unless asked for)
     "roads": {"skybridges": True, "vehicles": {"enabled": True, "carParkVehicles": 3, "oddsOfParkedVehicle": 0.6,
-                                               "streetVehicles": 10, "oddsOfStreetVehicle": 1.0}},
+                                               "streetVehicles": 10, "oddsOfStreetVehicle": 1.0},
+              # ...with a maglev train waiting at about half the platforms of a station the line runs on through
+              # (CityWorld 8.2's throughTrains; as shipped a train stands only where a track ends, and in a city
+              # that covers the map a line seldom ends)
+              "kinds": {"railways": {"enabled": True, "throughTrains": 0.5}}},
     # a ruin smoulders in a spot or two rather than burning from end to end (decay.oddsOfDecayFire; CityWorld's
     # default is about one rubble pile in four)
     "decay": {"oddsOfDecayFire": 0.03},
@@ -351,6 +395,37 @@ def spawn(block, at, districts, odds, count, count_max=0, row=1, stack=1, lift=0
     if windows:
         out["windows"] = True  # glass counts as wall behind it: a screen over a tower's windows (CityWorld 7.4)
     return out
+
+
+# What kind of thing a spawn file stands, by a name any pack may use (CityWorld 8.2's "group"). In a world of this
+# look these files name the look under "styles", so another pack's files of the same group (CityWorld: City Kit's
+# plainer cables and air conditioners, written for every city) stand aside here and nothing is hung twice. The
+# first word found in the block's or the structure's name decides; what only this mod has (screens, signs,
+# holograms, the sky) has no group. THE KIT'S GENERATOR HOLDS THE SAME TABLE: change both.
+GROUPS = [
+    ("wall_vending_machine", "vending"), ("vending_machine", "vending"),
+    ("air_conditioner", "air_conditioner"), ("ac_riser", "air_conditioner"), ("ac_run", "air_conditioner"),
+    ("ac_pair", "air_conditioner"),
+    ("wall_duct", "duct"), ("vent_plate", "vent"), ("vent_box", "vent"), ("vent_riser", "vent"),
+    ("exhaust_fan", "vent"), ("fan_run", "vent"),
+    ("junction_box", "junction_box"), ("cable_bracket", "cable"), ("power_cable", "cable"),
+    ("rusty_truss", "girder"), ("steel_truss", "girder"), ("steel_post", "girder"), ("rusty_post", "girder"),
+    ("wall_pipe", "pipe"), ("fire_escape", "fire_escape"), ("metal_ladder", "fire_escape"),
+    ("satellite_dish", "aerial"), ("yagi_aerial", "aerial"), ("whip_aerial", "aerial"), ("lightning_rod", "aerial"),
+    ("warning_light", "warning_light"),
+    ("dumpster", "rubbish"), ("garbage_can", "rubbish"), ("rubbish_bags", "rubbish"), ("cardboard_boxes", "rubbish"),
+    ("flattened_cardboard", "rubbish"), ("crate_stack", "rubbish"), ("barrel", "rubbish"),
+    ("festoon_bracket", "festoon"), ("banner_bracket", "banner"), ("graffiti", "graffiti"),
+    ("market_stall", "market"), ("kiosk", "market"), ("smoker", "market"), ("stall", "market"),
+]
+
+
+def group_of(data):
+    what = data.get("block") or data.get("structure") or ""
+    for word, group in GROUPS:
+        if word in what:
+            return "dressing/" + group
+    return None
 
 
 def wall_piece(name, at, odds, districts=None, per=0):
@@ -879,13 +954,50 @@ for _name, _data in list(SPAWNS.items()):
         SPAWNS[_name + "_failing"] = dict(_data, block=_block[:-1] + ",failing=true]", odds=round(_data["odds"] / 5, 4))
         _data["odds"] = round(_data["odds"] * 4 / 5, 4)
 
+# The roads (CityWorld 8.0: a road kind says what a road is made of somewhere; of the kinds that fit, one that
+# names a look beats every kind that does not, so CityWorld's own dirt tracks, concrete yards and grass-verged
+# lanes never reach this world). The first is every road as it was before road kinds: the look's asphalt, through
+# CityWorld's road kit (the fittings/road pool), with its markings, manholes and kerb. The others are the same
+# city seen from its back streets: a yard road of stained concrete among the factories, and a narrow street with
+# a strip of grimy tiles each side among the houses of the sprawl.
+# ... and, from the City Kit (scripts/roadside.py; owner, 2026-12-29), a pothole now and then in a side street, and the
+# worn road with its cracks and holes on the main roads of the works and the sprawl, in the sprawl's back streets, and in
+# half the works' and half the lowrise's side streets (a district draws one of its kinds, by weight).
+WORN_ROAD = {f"{MODID}:worn_asphalt": 10, f"{MODID}:worn_asphalt_pothole": 1, f"{MODID}:worn_asphalt_crack": 1}
+ROADS = {
+    "asphalt": {"where": {"looks": [SET]}},
+    "holed_street": {
+        "where": {"looks": [SET], "tiers": ["side"], "districts": ["lowrise", "midrise"]},
+        "surface": {f"{MODID}:asphalt": 80, f"{MODID}:asphalt_pothole": 1},
+    },
+    "worn_road": {
+        "where": {"looks": [SET], "tiers": ["main"], "districts": ["industrial", "neighborhood"]}, "surface": WORN_ROAD,
+    },
+    "industrial_yard": {
+        "where": {"looks": [SET], "tiers": ["side"], "districts": ["industrial"]},
+        "surface": {f"{MODID}:grimy_concrete": 5, f"{MODID}:stained_concrete": 2, f"{MODID}:dark_concrete": 1},
+        "markings": False, "signals": False,
+    },
+    "worn_yard": {
+        "where": {"looks": [SET], "tiers": ["side"], "districts": ["industrial"]},
+        "surface": WORN_ROAD, "markings": False, "signals": False,
+    },
+    "worn_street": {
+        "where": {"looks": [SET], "tiers": ["side"], "districts": ["lowrise"]}, "surface": WORN_ROAD,
+    },
+    "back_street": {
+        "where": {"looks": [SET], "tiers": ["side"], "districts": ["neighborhood"]},
+        "width": 6, "verge": f"{MODID}:grimy_tiles", "markings": False, "signals": False, "surface": WORN_ROAD,
+    },
+}
+
 PRESET = {
     "dimensions": {
         "minecraft:overworld": {
             "type": "minecraft:overworld",
             "generator": {
                 "type": "cityworld:city",
-                "made_with": 74,
+                "made_with": 82,
                 "settings": f"{MODID}:{SET}",
                 "style": "modern",
                 "biome_source": {"type": "cityworld:climate"},
@@ -991,7 +1103,7 @@ KINDS = {
         "looks": [SET],
         "placement": {"kind": "infill", "odds": 0.2, "floods": True, "beside_road": False},
         "floors": {"above": [16, 36], "height": 4, "ground_height": 6},
-        "walls": {"inset": [1, 2], "flat": True, "rounded": True, "corners": ["filled"], "taper": ["straight"],
+        "walls": {"inset": 1, "flat": True, "rounded": True, "corners": ["filled"], "taper": ["straight"],
                   "pattern": ["same"], "across": ["wgg", "wwgg"], "up": ["glass"]},
         "roof": {"styles": ["flat", "edged"], "features": ["skylight", "plain", "tile"]},
         "palette": {"wall": m("white_composite_panel", "polished_white_marble"),
@@ -999,7 +1111,8 @@ KINDS = {
                     "window": m("corporate_glass", "corporate_glass", "seamless_glass"),
                     "trim": m("blue_neon", "white_neon"),
                     "floor": m("polished_white_marble")},
-        "interior": {"ground": ["cityworld:lounges"], "floors": ["cityworld:flats"], "layout": "walls"},
+        # (CityWorld 8.2: one large home a chunk on every floor, a front door off its own landing)
+        "interior": {"ground": ["cityworld:lobby"], "floors": ["cityworld:grand_flats"], "layout": "walls"},
     },
 }
 
@@ -1013,13 +1126,16 @@ FURNITURE_TIERS = {"highrise": ["sleek"], "municipal": ["sleek", "worn"], "shopp
 # the dented locker is fine in a flat or a works and looks wrong in a house (owner, 2026-12-05)
 HOUSE_STORAGE = ["#cityworld:furniture/cabinet", "sleek_cabinet", "grey_cabinet", "dark_cabinet"]
 DISTRICT_POOLS = {"neighborhood": {"furniture/cabinet": HOUSE_STORAGE,
-                                   "furniture/wardrobe": ["#cityworld:furniture/wardrobe"] + HOUSE_STORAGE[1:]}}
+                                   "furniture/wardrobe": ["#cityworld:furniture/wardrobe"] + HOUSE_STORAGE[1:]},
+                  # a works' stairwell is as often the fire escape's steel
+                  "industrial": {"fittings/stairwell": ["worn_concrete_stairs", "fire_escape_stairs"]},
+                  "construction": {"fittings/stairwell": ["worn_concrete_stairs", "fire_escape_stairs"]}}
 
 
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        json.dump(dialect.port(path, obj), f, indent=2)  # 26.3's forms: scripts/dialect.py
+        json.dump(obj, f, indent=2)
         f.write("\n")
 
 
@@ -1082,6 +1198,9 @@ def main():
     # ...and every statue CityWorld builds from a skin (7.4: statue_<name>), from the feet up: its plinth stays stone
     write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", "hologram_skin_statues.json"),
           {"schematic": "statue_*", "wrap": {"block": f"{MODID}:hologram", "odds": 0.6, "looks": [SET], "from_layer": 3}})
+    # ...and the gas stations' pumps are charging posts here (CityWorld 8.2: a fit-out for the worlds of one look)
+    for name, fit in roadside.fit_outs(SET).items():
+        write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", name + ".json"), fit)
     # CityWorld's bundled fields of crops are open earth: not in a city that farms under glass (7.4's "leave_out";
     # owner, 2026-11-30: "there's some crop schematics as well, those can be switched off for cyberpunk")
     write(os.path.join(DATA, MODID, "cityworld/schematic_fitout", "no_open_fields.json"),
@@ -1098,6 +1217,9 @@ def main():
                 os.remove(os.path.join(spawn_dir, stale))
                 print("removed stale spawn file", stale)
     for name, data in SPAWNS.items():
+        group = group_of(data)
+        if group:
+            data = dict(data, group=group)
         write(os.path.join(DATA, MODID, "cityworld/spawn", name + ".json"), data)
     for name, kind in SHOP_KINDS.items():
         write(os.path.join(DATA, MODID, "cityworld/shop_kind", name + ".json"), dict(kind, looks=[SET]))
@@ -1105,6 +1227,16 @@ def main():
         write(os.path.join(DATA, MODID, "cityworld/building", name + ".json"), kind)
     write(os.path.join(DATA, MODID, "cityworld/world_settings", SET + ".json"), SETTINGS)
     write(os.path.join(DATA, MODID, "worldgen/world_preset", SET + ".json"), PRESET)
+    for name, kind in ROADS.items():
+        write(os.path.join(DATA, MODID, "cityworld/road", name + ".json"), kind)
+    # the trains CityWorld parks at a station and in a subway hall (entity/RailTrainEntity.java). Its train pools
+    # are entity type tags, and from 8.2 a railway has pools apart from the subway's and a look a copy of each, so
+    # these stand in this look's worlds only: a maglev train at a station above ground, its cars behind it, and a
+    # metro train in a subway hall.
+    for name, ids in (("railway/locomotive", ["maglev_train"]), ("railway/carriage", ["maglev_car"]),
+                      ("subway/locomotive", ["metro_train"]), ("subway/carriage", ["metro_car"])):
+        write(os.path.join(DATA, "cityworld/tags/entity_type/look", SET, name + ".json"),
+              {"replace": False, "values": m(*ids)})
     # listed among the create-world screen's world types
     write(os.path.join(DATA, "minecraft/tags/worldgen/world_preset/normal.json"),
           {"replace": False, "values": [f"{MODID}:{SET}"]})
@@ -1113,6 +1245,7 @@ def main():
     lang[f"generator.{MODID}.{SET}"] = "CityWorld: Cyberpunk"
     write(lang_path, dict(sorted(lang.items())))
     print(f"{n} palette tags, {len(POOLS)} pools, {len(SPAWNS)} spawn files, 1 settings entry, 1 world preset")
+    dialect.port_tree()  # what this Minecraft line's game reads differently
 
 
 if __name__ == "__main__":

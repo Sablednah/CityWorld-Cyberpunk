@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "cityworld_cyberpunk:block/rooms/gloss/room_steel",
+    "lower": "cityworld_cyberpunk:block/rooms/gloss/fridge_front_lower",
+    "upper": "cityworld_cyberpunk:block/rooms/gloss/fridge_front_upper",
+    "chrome": "cityworld_cyberpunk:block/rooms/gloss/chrome",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/room_steel"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#upper"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        0,
+        1.25
+      ],
+      "to": [
+        13.25,
+        7,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chrome"
+        },
+        "south": {
+          "texture": "#chrome"
+        },
+        "west": {
+          "texture": "#chrome"
+        },
+        "east": {
+          "texture": "#chrome"
+        },
+        "up": {
+          "texture": "#chrome"
+        },
+        "down": {
+          "texture": "#chrome"
+        }
+      }
+    }
+  ]
+}

@@ -21,8 +21,6 @@ A delivered picture is named as the redraw packs name them: its texture path wit
 import glob
 import itertools
 import json
-
-import dialect
 import math
 import os
 import re
@@ -70,7 +68,7 @@ def derived(tid, base_img):
 def _write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        json.dump(dialect.port(path, obj), f, indent=2)  # 26.3's forms: scripts/dialect.py
+        json.dump(obj, f, indent=2)
         f.write("\n")
 
 

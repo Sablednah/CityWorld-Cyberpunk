@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "CPC",
+    "IGI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glowstone_dust",
+    "C": "minecraft:chest",
+    "P": "minecraft:paper"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:parcel_lockers",
+    "count": 2
+  }
+}

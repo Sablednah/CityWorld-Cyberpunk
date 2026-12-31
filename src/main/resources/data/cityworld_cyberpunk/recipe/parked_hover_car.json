@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "INI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:parked_hover_car",
+    "count": 1
+  }
+}

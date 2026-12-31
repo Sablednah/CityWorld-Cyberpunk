@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_cyberpunk:gloss_pallet",
+    "minecraft:string",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_sack_pallet",
+    "count": 1
+  }
+}

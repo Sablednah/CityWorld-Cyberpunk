@@ -12,5 +12,6 @@
   "count": 1,
   "count_max": 2,
   "row": 8,
-  "per": 24
+  "per": 24,
+  "group": "dressing/pipe"
 }

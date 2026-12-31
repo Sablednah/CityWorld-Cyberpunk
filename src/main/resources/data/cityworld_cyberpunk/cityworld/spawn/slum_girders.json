@@ -12,5 +12,6 @@
   "odds": 0.35,
   "count": 1,
   "count_max": 2,
-  "stack": 6
+  "stack": 6,
+  "group": "dressing/girder"
 }

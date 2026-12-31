@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GPG",
+    "IRI",
+    "IEI"
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "P": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:neon_atm",
+    "count": 1
+  }
+}

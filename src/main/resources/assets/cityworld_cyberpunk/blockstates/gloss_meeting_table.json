@@ -1,0 +1,83 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_top"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_edge"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_edge",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_edge",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_edge",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_leg"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_leg",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_leg",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "cityworld_cyberpunk:block/rooms/gloss/meeting_table_leg",
+        "y": 270
+      }
+    }
+  ]
+}

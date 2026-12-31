@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "post": "cityworld_cyberpunk:block/rooms/gloss/rack_post",
+    "brace": "cityworld_cyberpunk:block/rooms/gloss/rack_brace",
+    "beam": "cityworld_cyberpunk:block/rooms/gloss/rack_beam",
+    "mesh": "cityworld_cyberpunk:block/rooms/gloss/rack_mesh",
+    "steel": "cityworld_cyberpunk:block/rooms/gloss/rack_steel",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/rack_post"
+  },
+  "elements": [
+    {
+      "from": [
+        6.75,
+        0,
+        0.5
+      ],
+      "to": [
+        9.25,
+        16,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        6.75,
+        0,
+        13.5
+      ],
+      "to": [
+        9.25,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        0.5,
+        2.5
+      ],
+      "to": [
+        8.5,
+        1.5,
+        13.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#brace"
+        },
+        "east": {
+          "texture": "#brace"
+        },
+        "up": {
+          "texture": "#brace"
+        },
+        "down": {
+          "texture": "#brace"
+        }
+      }
+    },
+    {
+      "from": [
+        7.6,
+        6.6,
+        0.4
+      ],
+      "to": [
+        8.4,
+        7.4,
+        15.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#brace"
+        },
+        "east": {
+          "texture": "#brace"
+        },
+        "up": {
+          "texture": "#brace"
+        },
+        "down": {
+          "texture": "#brace"
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -45,
+        "origin": [
+          8,
+          7,
+          8
+        ]
+      }
+    }
+  ]
+}

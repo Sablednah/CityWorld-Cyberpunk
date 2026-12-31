@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "face": "cityworld_cyberpunk:block/sign_speedlimit_30_end",
+    "back": "cityworld_cyberpunk:block/sign_back_disc",
+    "pole": "cityworld_cyberpunk:block/lamp_pole",
+    "lit": "cityworld_cyberpunk:block/sign_speedlimit_30_end_lit",
+    "particle": "cityworld_cyberpunk:block/sign_speedlimit_30_end"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        12,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pole"
+        },
+        "south": {
+          "texture": "#pole"
+        },
+        "west": {
+          "texture": "#pole"
+        },
+        "east": {
+          "texture": "#pole"
+        },
+        "up": {
+          "texture": "#pole"
+        },
+        "down": {
+          "texture": "#pole"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        6.5
+      ],
+      "to": [
+        16,
+        16,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#back",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        6.46
+      ],
+      "to": [
+        16,
+        16,
+        6.46
+      ],
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#lit",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade_direction_override": "up"
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B"
+  ],
+  "key": {
+    "B": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "cityworld_cyberpunk:gloss_jars",
+    "count": 1
+  }
+}
