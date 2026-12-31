@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_cyberpunk:chemical_green",
+    "cityworld_cyberpunk:flowing_chemical_green",
+    "cityworld_cyberpunk:chemical_yellow",
+    "cityworld_cyberpunk:flowing_chemical_yellow",
+    "cityworld_cyberpunk:chemical_orange",
+    "cityworld_cyberpunk:flowing_chemical_orange",
+    "cityworld_cyberpunk:chemical_red",
+    "cityworld_cyberpunk:flowing_chemical_red",
+    "cityworld_cyberpunk:chemical_pink",
+    "cityworld_cyberpunk:flowing_chemical_pink",
+    "cityworld_cyberpunk:chemical_purple",
+    "cityworld_cyberpunk:flowing_chemical_purple",
+    "cityworld_cyberpunk:chemical_blue",
+    "cityworld_cyberpunk:flowing_chemical_blue",
+    "cityworld_cyberpunk:chemical_cyan",
+    "cityworld_cyberpunk:flowing_chemical_cyan"
+  ]
+}

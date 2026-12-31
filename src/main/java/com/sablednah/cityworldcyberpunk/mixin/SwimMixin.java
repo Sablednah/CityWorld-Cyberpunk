@@ -1,0 +1,20 @@
+package com.sablednah.cityworldcyberpunk.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.sablednah.cityworldcyberpunk.platform.Swimming;
+
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.behavior.Swim;
+
+/** The same as FloatGoalMixin, for the creatures that think the newer way (villagers, goats, axolotls). */
+@Mixin(Swim.class)
+abstract class SwimMixin {
+
+    @ModifyReturnValue(method = "shouldSwim", at = @At("RETURN"))
+    private static boolean cyberpunk$float(boolean swims, Mob mob) {
+        return swims || Swimming.deep(mob);
+    }
+}

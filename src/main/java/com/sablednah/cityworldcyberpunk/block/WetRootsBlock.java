@@ -59,14 +59,12 @@ public class WetRootsBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     /** Soil to anything that grows upward out of soil. */
-    @Override
     public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing,
             BlockState plant) {
         return facing == Direction.UP && plant.getBlock() instanceof VegetationBlock ? TriState.TRUE : TriState.DEFAULT;
     }
 
     /** Wet farmland to a crop, while it holds water. */
-    @Override
     public boolean isFertile(BlockState state, BlockGetter level, BlockPos pos) {
         return state.getValue(WATERLOGGED);
     }

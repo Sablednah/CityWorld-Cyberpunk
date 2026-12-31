@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcyberpunk;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.sablednah.cityworldcyberpunk.platform.ModConfigSpec;
 
 /** The world's choices (config/cityworld_cyberpunk-common.toml), named for what they do. */
 public final class ServerOptions {

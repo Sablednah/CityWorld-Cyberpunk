@@ -6,8 +6,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
 
 /**
  * What the mod puts in the sky (its templates and data are scripts/sky.py's): the searchlight a patrol craft
@@ -25,7 +25,7 @@ public final class SkyBlocks {
     public static final DeferredItem<BlockItem> SEARCHLIGHT_ITEM = CyberBlocks.ITEMS.registerSimpleBlockItem("searchlight",
             SEARCHLIGHT);
     public static final Supplier<BlockEntityType<com.sablednah.cityworldcyberpunk.block.SearchlightBlockEntity>> SEARCHLIGHT_ENTITY =
-            CyberBlockEntities.TYPES.register("searchlight", () -> new BlockEntityType<>(
+            CyberBlockEntities.TYPES.register("searchlight", () -> com.sablednah.cityworldcyberpunk.platform.BlockEntityTypes.of(
                     com.sablednah.cityworldcyberpunk.block.SearchlightBlockEntity::new, SEARCHLIGHT.get()));
 
     public static void init() {

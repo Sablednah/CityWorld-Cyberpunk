@@ -42,7 +42,7 @@ public class RailTrainItem extends Item {
         ItemStack stack = context.getItemInHand();
         Player player = context.getPlayer();
         // (where the game stands a minecart: on the rail's surface, half a block up on a slope)
-        RailShape shape = ((BaseRailBlock) state.getBlock()).getRailDirection(state, level, pos, null);
+        RailShape shape = state.getValue(((BaseRailBlock) state.getBlock()).getShapeProperty());
         RailTrainEntity train = AbstractMinecart.createMinecart(level, pos.getX() + 0.5,
                 pos.getY() + 0.0625 + (shape.isSlope() ? 0.5 : 0.0), pos.getZ() + 0.5, CyberEntities.TRAINS.get(kind).get(),
                 EntitySpawnReason.DISPENSER, stack, player);
