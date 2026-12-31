@@ -116,6 +116,8 @@ def model(o, version, name):
             raise SystemExit(f"dialect: {name} turns a box as only a car's model may (see client/TurnedModel)")
         o = {("turned_elements" if k == "elements" else k): v for k, v in o.items()}
         o["loader"] = TURNED
+    if name.endswith("models/item/glass_door.json"):  # its panes are solid in the hand and in a slot here unless it says so; 1.21.11 needs no word
+        o["render_type"] = "minecraft:translucent"
     return o
 
 
