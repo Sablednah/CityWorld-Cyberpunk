@@ -11,7 +11,8 @@ own settings, so every CityWorld option still works.
 
 **Needs CityWorld ReForged 8.2 or newer.** For Minecraft 1.20.1, 1.21.1, 1.21.11, 26.1, 26.2 and 26.3, on NeoForge (Forge
 on 1.20.1) and on Fabric: pick the file for your version and loader. The mod goes on the server and on every player's
-computer.
+computer. On Fabric it also needs the **Fabric API**. If you use **Sodium** on Fabric 1.20.1, add **Indium** too: without
+it, see-through parts are drawn solid and neon loses some of its glow.
 
 ## New in 1.1.0
 
