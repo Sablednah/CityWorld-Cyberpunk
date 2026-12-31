@@ -12,7 +12,7 @@
   "entrypoints": { "main": ["com.sablednah.cityworldcyberpunk.CyberpunkMod"], "client": ["com.sablednah.cityworldcyberpunk.CyberpunkClient"] },
   "mixins": ["cityworld_cyberpunk.mixins.json"],
   "accessWidener": "cityworld_cyberpunk.accesswidener",
-  "depends": { "fabricloader": ">=0.16", "fabric-api": "*", "minecraft": "${fabric_minecraft_version_range}", "java": ">=17", "cityworld": ">=7.5" },
+  "depends": { "fabricloader": ">=0.16", "fabric-api": "*", "minecraft": "${fabric_minecraft_version_range}", "java": ">=17", "cityworld": ">=8.2.0" },
   "suggests": { "standards": "*", "slashrails": "*" },
   "custom": { "cityworld_customize": "cityworld_cyberpunk:cyberpunk" }
 }
