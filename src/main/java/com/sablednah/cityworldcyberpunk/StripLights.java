@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
 
 /**
  * The fluorescent strip lights, a good one and a failing one (scripts/strip_lights.py writes the models, states, loot

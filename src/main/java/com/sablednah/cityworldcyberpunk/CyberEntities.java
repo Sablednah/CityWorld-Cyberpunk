@@ -5,11 +5,11 @@ import com.sablednah.cityworldcyberpunk.entity.RatEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.IEventBus;
+import com.sablednah.cityworldcyberpunk.platform.EntityAttributeCreationEvent;
+import com.sablednah.cityworldcyberpunk.platform.DeferredHolder;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /** The mod's creatures and vehicles: the rat, the hover car, the trains. */
 public final class CyberEntities {
@@ -118,8 +118,8 @@ public final class CyberEntities {
     public static void init(IEventBus modEventBus) {
         // a statue is not a creature: no blow, no fire and no /kill touches it (owner, 2026-11-27: "I can kill the
         // statues lol. Holograms are unhurtable but still die to kill commands")
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
-                (net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) -> {
+        com.sablednah.cityworldcyberpunk.platform.NeoForge.EVENT_BUS.addListener(
+                com.sablednah.cityworldcyberpunk.platform.LivingIncomingDamageEvent.class, event -> {
                     if (event.getEntity().entityTags().contains(STATUE_TAG) && onPlinth(event.getEntity()))
                         event.setCanceled(true);
                 });

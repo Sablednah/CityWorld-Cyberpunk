@@ -33,7 +33,7 @@ public abstract class VillagerModelMixin {
 
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/VillagerRenderState;)V", at = @At("TAIL"))
     private void cityworldCyberpunk$seated(VillagerRenderState state, CallbackInfo info) {
-        boolean seated = Boolean.TRUE.equals(state.getRenderData(SeatedVillagers.SEATED));
+        boolean seated = Boolean.TRUE.equals(state.getData(SeatedVillagers.SEATED));
         ModelPart body = ((VillagerModel) (Object) this).root().getChild("body");
         if (body.hasChild("jacket"))
             body.getChild("jacket").visible = !seated;

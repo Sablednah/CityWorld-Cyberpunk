@@ -20,7 +20,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /**
  * A kiosk is a villager's job (owner, 2026-12-01: "is there a way to make kiosks job blocks for villagers? so they
