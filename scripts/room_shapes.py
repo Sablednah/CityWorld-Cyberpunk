@@ -2231,12 +2231,14 @@ block("factory_press", "Factory Press", f"p -> new {B_}TallClutterBlock(p, 0.5, 
 CAR_CELLS = [{"props": {"part": "front"}}, {"back": 1, "props": {"part": "back"}}] + [
     {"right": x, "back": z, "block": "minecraft:light", "props": {"level": "0"}}
     for x, z in ((-1, 0), (1, 0), (-1, 1), (1, 1), (-1, 2), (0, 2), (1, 2))]
+# (mostly cars: with even weights a generated city's car parks held two vans to a car, 2026-12-30)
+CAR_SAYS = {"car": {"layout": CAR_CELLS}, "van": {"layout": CAR_CELLS, "weight": 0.25}}
 for _id, _name, _class in (("car", "Car", ""), ("van", "Van", ", true")):  # (true: a van's box in place of a cabin)
     _java = "p -> new " + B_ + "{}(p" + _class + "),\n                p -> piece(p, MapColor.METAL, SoundType.METAL, 0).strength(2.0F, 4.0F)"
     block("parked_" + _id, "Parked " + _name, _java.format("CarShellBlock"), dict(facing=FACING, part=["front", "back"]),
-          pools=["fittings/block_car"], furniture={"layout": CAR_CELLS}, loot_when={"part": "front"})
+          pools=["fittings/block_car"], furniture=CAR_SAYS[_id], loot_when={"part": "front"})
     block("wrecked_" + _id, "Wrecked " + _name, _java.format("WreckedCarBlock"), dict(facing=FACING, part=["front", "back"], askew=BOOL),
-          pools=["fittings/block_car_wreck"], furniture={"layout": CAR_CELLS}, loot_when={"part": "front"})
+          pools=["fittings/block_car_wreck"], furniture=CAR_SAYS[_id], loot_when={"part": "front"})
 
 
 def drawn(name):

@@ -593,9 +593,9 @@ SIDE = {"right": ("body:4", "left_shoulder_slope:0", "glass:0", "glass:1", "glas
         "left": ("body:5", "right_shoulder_slope:0", "glass:3", "glass:4", "glass:5")}
 DOOR = (-10, 5)  # a front door, from its hinge to its lock
 BONNET, BOOT = "sloped_bonnet_slope:0", "sloped_rear_deck_slope:0"
-# (an entity's left is the car's right: its space is drawn the other way round)
-WHEEL = {("front", "left"): "wheel_front_right", ("front", "right"): "wheel_front_left",
-         ("rear", "left"): "wheel_rear_right", ("rear", "right"): "wheel_rear_left"}
+# (the wheels are named by the car's own sides, as from_mesh lays them: with the two taken for each other the car lay down on
+# a corner that had its wheel, and the one without stood in the air. ~/.cache/cityworld-citykit/wreck_stance.py measures it)
+WHEEL = {(end, side): f"wheel_{end}_{side}" for end in ("front", "rear") for side in ("left", "right")}
 AT = {"left": -1, "right": 1, "front": -22, "rear": 26}
 
 
@@ -760,10 +760,14 @@ def van(boxes):
             b, _ = b.cut(2, 4.5)
         elif "shoulder" in b.tag:
             b, _ = b.cut(2, 4.8)
+        elif b.tag in ("body:13", "body:14", "body:15", "body:16", "body:17", "body:18"):  # (the seats, forward of the box's wall)
+            b = b.but(t=(b.t[0], b.t[1], b.t[2] - 11), hi=(b.hi[0], b.hi[1], min(b.hi[2], 15.3)))
+        elif b.tag == "body:20":  # (and what is between them no further back than it)
+            b, _ = b.cut(2, 4.3)
         out.append(b)
     lamps = lambda face, q: (238, 43, 57, 255) if q[1] < 13 else (214, 130, 40, 255)
     box = [Box((side * 17.3 - 0.8, 15.8, 5), (side * 17.3 + 0.8, 31.2, 33.0), panel, "van:side", faces=FACES) for side in (-1, 1)]
-    box += [Box((-16.4, 30, -5.6), (16.4, 32.4, 33.3), panel, "van:roof"), Box((-16.4, 15.7, 4.4), (16.4, 30, 5.6), panel, "van:wall", faces=("north", "south"))]
+    box += [Box((-16.4, 30, -5.6), (16.4, 32.4, 33.3), panel, "van:roof"), Box((-16.4, 6.1, 4.4), (16.4, 30, 5.6), panel, "van:wall", faces=("north", "south"))]
     box += [Box((side * 15.6 - 0.4, 6.1, 20.8), (side * 15.6 + 0.4, 15.9, 32.9), panel, "van:quarter", faces=("east", "west")) for side in (-1, 1)]
     lights = [Box((side * 16.9 - 0.7, 10, 33.1), (side * 16.9 + 0.7, 15, 34.0), lamps, "van:lamp") for side in (-1, 1)]
     leaf = [Box((-15.9, 9.4, 32.6), (-0.02, 29.9, 33.6), panel, "van:leaf_left"), Box((0.02, 9.4, 32.6), (15.9, 29.9, 33.6), panel, "van:leaf_right")]
@@ -783,3 +787,84 @@ def van(boxes):
              feet=((-15.5, 0.4, -22), f_right, (0, 4, 32))),
     ]
     return [Look(name, whole, coat(tint), weight) for name, tint, weight in VAN_PAINTS], wrecks
+
+
+# ---- a look as an entity's mesh: what is driven about and not laid as a block (the van) -------------------------------
+
+def entity_layer(looks, glass, leave=()):
+    """The boxes of looks that differ only in their skin, as an entity's model: (the statements of a layer, the size of its
+    sheet, {look: its sheet}). A box is a whole number of pixels to the game, puffed out or in to its real size, so its
+    pictures lie on whole pixels of the sheet; a face it does not show is left clear. leave: pictures to keep room for
+    (the wheels', which are parts of their own), [(width, height)]; where they went comes last. The looks' wheels are left out."""
+    boxes = [b for b in looks[0].boxes if b.glass == glass and not b.tag.startswith("wheel")]
+    real = [[h - l for l, h in zip(b.lo, b.hi)] for b in boxes]
+    whole = [[max(1, round(v)) for v in r] for r in real]
+    nets = [(2 * (d + w), d + h) for w, h, d in whole] + list(leave)
+    spots, width, height = _shelves(nets)
+    level, turned = [], []
+    for n, (b, size, (w, h, d)) in enumerate(zip(boxes, real, whole)):
+        grow = [(a - k) / 2 + b.puff for a, k in zip(size, (w, h, d))]
+        straight = all(abs(b.r[i][k] - ONE[i][k]) < 1e-9 for i in range(3) for k in range(3))
+        t = b.t if straight else (0, 0, 0)
+        low = (-(b.hi[0] + t[0]), (24 if straight else 0) - (b.hi[1] + t[1]), b.lo[2] + t[2])
+        at = [a + (s - k) / 2 for a, s, k in zip(low, size, (w, h, d))]
+        box = (f".texOffs({spots[n][0]}, {spots[n][1]}).addBox({at[0]:.4f}F, {at[1]:.4f}F, {at[2]:.4f}F, {w}.0F, {h}.0F, {d}.0F, "
+               f"new CubeDeformation({grow[0]:.4f}F, {grow[1]:.4f}F, {grow[2]:.4f}F))")
+        if straight:
+            level.append(box)
+            continue
+        r = mul(MIRROR, mul(b.r, MIRROR))
+        ry, rx, rz = math.asin(max(-1, min(1, -r[2][0]))), math.atan2(r[2][1], r[2][2]), math.atan2(r[1][0], r[0][0])
+        back = mul(turn("z", rz), mul(turn("y", ry), turn("x", rx)))
+        if any(abs(back[i][k] - r[i][k]) > 1e-6 for i in range(3) for k in range(3)):
+            raise SystemExit(f"car_blocks: {b.tag} is turned a way the game's three turns do not give")
+        turned.append(f'partdefinition.addOrReplaceChild("part_{n}", CubeListBuilder.create(){box}, PartPose.offsetAndRotation('
+                      f"{-b.t[0]:.4f}F, {24 - b.t[1]:.4f}F, {b.t[2]:.4f}F, {rx:.6f}F, {ry:.6f}F, {rz:.6f}F));")
+    statements = ['partdefinition.addOrReplaceChild("frame", CubeListBuilder.create()' + "".join(level) + ", PartPose.ZERO);"] + turned
+    sheets = {}
+    for look in looks:
+        sheet = Image.new("RGBA", (width, height))
+        for b, size, dims, spot in zip([b for b in look.boxes if b.glass == glass and not b.tag.startswith("wheel")], real, whole, spots):
+            _unfold(sheet, b, size, dims, spot, look.skin)
+        sheets[look.name] = sheet
+    return statements, (width, height), sheets, spots[len(boxes):]
+
+
+def _shelves(sizes):
+    """Where each picture lies on one sheet, its sides powers of two, and that sheet's size."""
+    order = sorted(range(len(sizes)), key=lambda n: (-sizes[n][1], -sizes[n][0], n))
+    best = None
+    for width in (64, 128, 256, 512):
+        if max(w for w, _ in sizes) > width:
+            continue
+        spots, x, y, row = {}, 0, 0, 0
+        for n in order:
+            if x + sizes[n][0] > width:
+                x, y, row = 0, y + row, 0
+            spots[n] = (x, y)
+            x, row = x + sizes[n][0], max(row, sizes[n][1])
+        height = 16
+        while height < y + row:
+            height *= 2
+        if best is None or width * height < best[1] * best[2] or (width * height == best[1] * best[2] and abs(width - height) < abs(best[1] - best[2])):
+            best = ([spots[n] for n in range(len(sizes))], width, height)
+    return best
+
+
+def _unfold(sheet, box, real, whole, spot, skin):
+    """A box's six pictures laid out as the game unwraps a box: sheet_art, the other way round."""
+    (w, h, d), (u, v) = whole, spot
+    tag = "glass" if box.glass else box.tag
+    places = {"down": (u + d, v, w, d), "up": (u + d + w, v, w, d), "west": (u, v + d, d, h), "north": (u + d, v + d, w, h),
+              "east": (u + d + w, v + d, d, h), "south": (u + 2 * d + w, v + d, w, h)}
+    for model, (left, top, wide, high) in places.items():
+        face = {"west": "east", "east": "west", "up": "down", "down": "up"}.get(model, model)
+        if face not in box.faces:
+            continue
+        for i in range(wide):
+            for j in range(high):
+                a, b = i + 0.5, j + 0.5
+                x, y, z = {"down": (a, 0, d - b), "up": (a, h, d - b), "west": (0, b, d - a), "north": (a, b, 0),
+                           "east": (w, b, a), "south": (w - a, b, d)}[model]
+                q = (box.hi[0] - x / w * real[0], box.hi[1] - y / h * real[1], box.lo[2] + z / d * real[2])
+                sheet.putpixel((left + i, top + j), tuple(skin(box.art(face, q), box.at(q), face, tag)))
