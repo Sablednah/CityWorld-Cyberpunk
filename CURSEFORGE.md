@@ -39,6 +39,8 @@ The new rooms and roads need a new world, or land you haven't explored yet.
 
 ![Freezers and chillers in a slum food shop](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/slum-shop.jpg)
 
+![A neon stop sign at a street corner](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/neon-stop-sign.jpg)
+
 ## The city
 
 ![A market street](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/market-street-truck.jpg)

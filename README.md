@@ -65,7 +65,8 @@ button opens CityWorld's own settings, so every CityWorld option still works.
 |---|---|
 | ![](screenshots/gloss-kitchen.jpg) | ![](screenshots/gloss-office.jpg) |
 | ![](screenshots/slum-shop.jpg) | ![](screenshots/builders-shop.jpg) |
-| ![](screenshots/control-room.jpg) | ![](screenshots/alley-door.jpg) |
+| ![](screenshots/control-room.jpg) | ![](screenshots/chemical-vats.jpg) |
+| ![](screenshots/neon-stop-sign.jpg) | ![](screenshots/alley-door.jpg) |
 | ![](screenshots/megabuilding.jpg) | ![](screenshots/pyramid-koi-billboard.jpg) |
 | ![](screenshots/shopping-street.jpg) | ![](screenshots/aerial.jpg) |
 
