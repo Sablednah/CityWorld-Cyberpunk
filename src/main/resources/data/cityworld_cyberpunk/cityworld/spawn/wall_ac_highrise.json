@@ -10,5 +10,6 @@
   "odds": 0.06,
   "count": 1,
   "count_max": 2,
-  "per": 40
+  "per": 40,
+  "group": "dressing/air_conditioner"
 }

@@ -684,11 +684,14 @@ public class HoverCarEntity extends Mob {
         return false;
     }
 
+    /** 1.20.1: said in the class (later lines read it from the type or a tag): a car on a river's bed is not drowned by it. */
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
+
     @Override
     public boolean fireImmune() {
         return true;
     }
-
-    // 1.21.1: whether a living thing breathes under water is asked of its type's tag on this line, not of the thing
-    // (minecraft:can_breathe_under_water, to which scripts/creatures.py adds the car)
 }

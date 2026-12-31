@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WWW",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "cityworld_cyberpunk:worn_asphalt"
+    },
+    "W": {
+      "item": "minecraft:white_dye"
+    }
+  },
+  "result": {
+    "item": "cityworld_cyberpunk:worn_asphalt_stop_line",
+    "count": 3
+  }
+}

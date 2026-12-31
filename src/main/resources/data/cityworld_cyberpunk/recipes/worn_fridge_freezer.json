@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cityworld_cyberpunk:gloss_fridge_freezer"
+    },
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "result": {
+    "item": "cityworld_cyberpunk:worn_fridge_freezer",
+    "count": 1
+  }
+}

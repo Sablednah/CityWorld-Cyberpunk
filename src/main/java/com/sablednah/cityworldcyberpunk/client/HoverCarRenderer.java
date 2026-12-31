@@ -1,25 +1,16 @@
 package com.sablednah.cityworldcyberpunk.client;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.joml.Matrix3f;
-import org.joml.Matrix4f;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.sablednah.cityworldcyberpunk.CyberpunkMod;
 import com.sablednah.cityworldcyberpunk.entity.HoverCarEntity;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 // 1.21.1: no render state on this line. What the later lines copy into one (design, paint, hover, tilt, mirrored)
 // is read from the car as it is drawn.
@@ -64,10 +55,7 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarModel>
      * The windows, see-through, as a layer of their own: a see-through model is drawn after every solid one, so
      * whoever sits in the car is seen through the glass and not cut out by it.
      *
-     * <p><b>1.21.1:</b> nothing on this line draws one model after the others for the asking (the later lines'
-     * {@code order(1)}): what an entity draws is drawn as it is met, and a rider met after their car would be cut
-     * out by its glass. So the layer only notes the glass down, where and how it is to be drawn, and the notes are
-     * drawn once every entity has been ({@link #drawGlass}, at the level renderer's "after entities" stage).</p>
+     * <p><b>1.21.1:</b> it is only noted down here, and drawn once every entity has been ({@link LateGlass}).</p>
      */
     private static class Glass extends RenderLayer<HoverCarEntity, HoverCarModel> {
         private final HoverCarModel[][] models;
@@ -83,39 +71,9 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarModel>
             if (car.isInvisible())
                 return;
             HoverCarModel glass = models[car.wheelLeft() ? 1 : 0][car.design()];
-            if (Shaders.active()) {
-                // a shader pack draws see-through things in a pass of its own, after the solid ones, and draws every
-                // entity again for its shadows with another camera: a pane noted then lands in the sky, so draw now
-                glass.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(GLASS[car.design()])), light,
-                        LivingEntityRenderer.getOverlayCoords(car, 0.0F), 1, 1, 1, 1);
-                return;
-            }
-            LATER.add(new Pane(glass, GLASS[car.design()],
-                    new Matrix4f(pose.last().pose()), new Matrix3f(pose.last().normal()), light,
-                    LivingEntityRenderer.getOverlayCoords(car, 0.0F)));
+            LateGlass.add(glass, () -> {
+            }, GLASS[car.design()], pose, buffers, light, LivingEntityRenderer.getOverlayCoords(car, 0.0F));
         }
-    }
-
-    /** One car's glass, waiting to be drawn: the model, its picture, and where the car stood in the picture. */
-    private record Pane(HoverCarModel model, ResourceLocation texture, Matrix4f pose, Matrix3f normal, int light, int overlay) {
-    }
-
-    private static final List<Pane> LATER = new ArrayList<>();
-
-    /** Every car's glass noted down this frame, drawn over the entities already drawn (CyberpunkClient listens). */
-    public static void drawGlass(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || LATER.isEmpty())
-            return;
-        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
-        PoseStack pose = new PoseStack();
-        for (Pane pane : LATER) {
-            pose.last().pose().set(pane.pose());
-            pose.last().normal().set(pane.normal());
-            pane.model().renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(pane.texture())), pane.light(),
-                    pane.overlay(), 1, 1, 1, 1);
-        }
-        LATER.clear();
-        buffers.endLastBatch();
     }
 
     /** Manned, it rides off the ground and pitches about its middle (HoverCarEntity, "hovering"). */

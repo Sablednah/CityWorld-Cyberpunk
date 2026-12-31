@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "cityworld_cyberpunk:worn_asphalt"
+    },
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "result": {
+    "item": "cityworld_cyberpunk:worn_asphalt_pothole",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/neon_atm"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/neon_atm",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/neon_atm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/neon_atm",
+      "y": 270
+    }
+  }
+}

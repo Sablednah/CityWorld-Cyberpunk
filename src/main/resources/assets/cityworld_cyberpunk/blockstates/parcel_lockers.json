@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers",
+        "weight": 3
+      },
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers_screen"
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers_screen",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers_screen",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "cityworld_cyberpunk:block/parcel_lockers_screen",
+        "y": 270
+      }
+    ]
+  }
+}

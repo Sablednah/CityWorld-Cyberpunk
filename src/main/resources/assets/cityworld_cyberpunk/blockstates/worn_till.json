@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/till"
+    },
+    "facing=east": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/till",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/till",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/till",
+      "y": 270
+    }
+  }
+}

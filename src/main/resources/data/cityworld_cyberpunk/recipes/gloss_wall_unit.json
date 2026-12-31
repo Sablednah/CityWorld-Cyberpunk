@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WCW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:black_concrete"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "cityworld_cyberpunk:gloss_wall_unit",
+    "count": 1
+  }
+}

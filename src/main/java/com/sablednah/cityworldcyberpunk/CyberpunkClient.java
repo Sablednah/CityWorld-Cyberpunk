@@ -47,6 +47,8 @@ public final class CyberpunkClient {
                     context -> new com.sablednah.cityworldcyberpunk.client.SearchlightRenderer());
             event.registerEntityRenderer(CyberEntities.RAT.get(), com.sablednah.cityworldcyberpunk.client.RatRenderer::new);
             event.registerEntityRenderer(CyberEntities.HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::new);
+            for (var train : CyberEntities.TRAINS.values())
+                event.registerEntityRenderer(train.get(), com.sablednah.cityworldcyberpunk.client.RailTrainRenderer::new);
             event.registerEntityRenderer(CyberEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
             event.registerEntityRenderer(CyberEntities.HOLO_FIGURE.get(), com.sablednah.cityworldcyberpunk.client.HoloFigureRenderer::new);
             event.registerBlockEntityRenderer(HoloBlocks.ENTITY.get(),
@@ -63,10 +65,21 @@ public final class CyberpunkClient {
                 event.registerLayerDefinition(design.glass(), design.glassMesh());
             }
         });
-        // 1.21.1: a car's glass is drawn once every entity has been (client/HoverCarRenderer.drawGlass); and nothing
-        // is registered for a seated villager, whose model asks for itself (client/SeatedVillagers)
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.RenderLevelStageEvent.class,
-                com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::drawGlass);
+        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
+            for (var kind : com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind.values())
+                event.registerLayerDefinition(com.sablednah.cityworldcyberpunk.client.RailTrainModel.layer(kind),
+                        () -> com.sablednah.cityworldcyberpunk.client.RailTrainModel.mesh(kind));
+        });
+        // our raised track along a run Slash Rails has smoothed, which it would draw flat
+        com.sablednah.cityworldcyberpunk.client.SmoothTrack.register(modEventBus);
+        // 1.21.1: a car's and a train's glass is drawn once every entity has been; and nothing is registered for a seated
+        // villager, whose model asks for itself (client/SeatedVillagers)
+        com.sablednah.cityworldcyberpunk.client.LateGlass.listen();
+        // 1.21.1: the car shells' boxes are turned as only the mod's own model loader can
+        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, net.minecraftforge.client.event.ModelEvent.RegisterGeometryLoaders.class,
+                com.sablednah.cityworldcyberpunk.client.TurnedModel::register);
+        // the server's "show this cash machine" message puts up its screen
+        com.sablednah.cityworldcyberpunk.atm.Atm.screen = com.sablednah.cityworldcyberpunk.client.AtmScreen::open;
         // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
         modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
@@ -86,6 +99,7 @@ public final class CyberpunkClient {
         // (1.20.1: Forge has no config screen of its own to offer, so the choice is made in
         // config/cityworld_cyberpunk-client.toml, read again when the file changes)
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ClientOptions.SPEC);
+        com.sablednah.cityworldcyberpunk.client.ChemicalLooks.init(modEventBus);
         modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, ModConfigEvent.Loading.class, event -> ClientOptions.changed());
         modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, ModConfigEvent.Reloading.class, event -> {
             ClientOptions.changed();

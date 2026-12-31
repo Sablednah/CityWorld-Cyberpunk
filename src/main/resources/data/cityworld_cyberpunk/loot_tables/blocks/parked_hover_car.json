@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cityworld_cyberpunk:parked_hover_car"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "cityworld_cyberpunk:parked_hover_car",
+          "properties": {
+            "part": "front"
+          }
+        }
+      ]
+    }
+  ]
+}

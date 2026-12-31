@@ -1,0 +1,167 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "fabric": "cityworld_cyberpunk:block/rooms/gloss/partition_fabric",
+    "alu": "cityworld_cyberpunk:block/rooms/gloss/office_alu",
+    "plinth": "cityworld_cyberpunk:block/rooms/gloss/unit_plinth",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/partition_fabric"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        0,
+        0
+      ],
+      "to": [
+        8.5,
+        1.5,
+        7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#plinth"
+        },
+        "east": {
+          "texture": "#plinth"
+        },
+        "up": {
+          "texture": "#plinth"
+        },
+        "down": {
+          "texture": "#plinth"
+        }
+      }
+    },
+    {
+      "from": [
+        7.25,
+        1.5,
+        0
+      ],
+      "to": [
+        8.75,
+        22.5,
+        7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#fabric",
+          "uv": [
+            0,
+            0,
+            7,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fabric",
+          "uv": [
+            9,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#fabric"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        22.5,
+        0
+      ],
+      "to": [
+        9,
+        24,
+        7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#alu",
+          "uv": [
+            0,
+            0,
+            7,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#alu",
+          "uv": [
+            9,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#alu"
+        },
+        "down": {
+          "texture": "#alu"
+        }
+      }
+    },
+    {
+      "from": [
+        7.21,
+        21.1875,
+        0.0
+      ],
+      "to": [
+        7.21,
+        22.5,
+        7.0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#fabric",
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            1.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        8.79,
+        21.1875,
+        0.0
+      ],
+      "to": [
+        8.79,
+        22.5,
+        7.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#fabric",
+          "uv": [
+            9.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

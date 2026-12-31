@@ -1,6 +1,0 @@
-{
-  "parent": "cityworld_cyberpunk:block/_mp/market_stall/64",
-  "textures": {
-    "goods": "cityworld_cyberpunk:block/clutter/stall_goods_tile_2"
-  }
-}

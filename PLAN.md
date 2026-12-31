@@ -1006,7 +1006,407 @@ Owner: "i come bearing gifts. 2 new videos - and 3 new car models. as well as lo
   `iconFile`, the wordmark as `bannerFile` and `logoFile` (owner: "26.3 uses both now - square in list and banner
   in description - keep in mind when we do the porting": a 26.2+ line must drop `logoFile`).
 
-### 6p. The 1.20.1 line (branch `mc1.20.1`, MinecraftForge 47.4.23, Java 17; 2026-12-05)
+### 6p. Rails and trains on CityWorld 8 (2026-12-27: a spike, UNCOMMITTED, not on the other five lines)
+
+Owner, 2026-12-26: "make it work on latest cityworld - with roads and railways - and make maglift trains to run in
+the railways. a new rail that is just regular rail with new model/texture to look like maglift track. And maglift
+trains to run overground and then same but a monorail track and cyberpunk metro trains for the subway."
+
+**What is real:**
+- **Four track blocks** (`scripts/rail_kit.py`, `RailBlocks.java`): `maglev_rail`, `maglev_booster`, `monorail`,
+  `monorail_booster`. The game's own `RailBlock` and `PoweredRailBlock` under our ids, in `#minecraft:rails`: a
+  minecart and any rail mod's train run on them. One list of boxes a track makes its three models (flat, corner,
+  slope) and its texture.
+- **Four vehicles** (`entity/RailTrainEntity.java`, an `AbstractMinecart`; `RailTrainItem`, `client/RailTrainModel`,
+  `RailTrainRenderer`; `scripts/trains.py`): `maglev_train` and `metro_train` are driven by whoever sits in front
+  (forward and back, read on the server), `maglev_car` and `metro_car` follow the vehicle they are coupled to.
+  Settings, group `trains` of the server config: `topSpeed` 0.6 blocks a tick, `acceleration` 0.01, `braking` 0.03,
+  `couplingLength` 3.35.
+- **The world** (`scripts/gen_data.py`): `made_with` 78 (the script said 74 while the shipped file said 75; the
+  script is the truth again); `roads.kinds.railways` on, with `throughTrains` 0.5; the look's track pools
+  (`fittings/rail`, `rail_booster`, `subway_rail`, `subway_rail_booster`, `rail/bed`); the viaduct in dark brick
+  and our metal (`rail/*`); three road kinds (`ROADS`: every road the look's asphalt as before road kinds, a
+  stained-concrete yard road on industry's side streets, a six-wide back street with a tiled verge among houses);
+  the trains CityWorld parks (`tags/entity_type/look/cyberpunk/railway|subway/locomotive|carriage`).
+- **CityWorld hooks, for an 8.2** (in CityWorld's working tree, its CHANGELOG "Unreleased (8.2.0)"): the subway's
+  own track pools, a railway's own train pools and a look's copy of each, `rail/bed`, and
+  `roads.kinds.railways.throughTrains`. Without them (CityWorld 8.1) this data lays maglev in the subway too, on
+  gravel, and parks no train.
+
+**What is placeholder:** every model and texture of the track and the trains (drawn by script, for an artist to
+replace: `art/` overrides them as for any block), the recipes, the trains' silence (no sounds), and riders in single
+file.
+
+**Checked** (seed 8675309, the Cyberpunk preset; CityWorld master with the hooks):
+- Headless, from the saved chunks: `survey:country` 47 railway segments, all built; along one generated line 1,528
+  maglev rails, 101 powered maglev boosters, 1,836 monorail, 244 monorail boosters, dark concrete under every rail
+  but the boosters' (redstone), no vanilla rail on the line; with `throughTrains` 0.5 two maglev trains of a
+  driving car and two cars at through stations on the viaduct and five or six metro trains in the subway halls.
+  `survey:roads`: every road is one of the mod's three kinds.
+- On the dev client (NeoForge 1.21.11, this machine): the track, the trains at a station and in a subway hall
+  (pictures in `run/screenshots/`: `maglev_track`, `maglev_station`, `metro_hall`, `monorail_track`,
+  `maglev_after_drive`, `metro_after_drive`); a maglev train driven 200 ticks reaches 0.6 blocks a tick and brakes
+  to a stand in about nine blocks, its two cars 3.35 behind each other throughout (696.5 / 699.85 / 703.2 at the
+  platform, 586.1 / 589.45 / 592.8 stopped); a metro train driven along a subway line keeps its cars the same and
+  stops a coupling length short of a train standing on its track; reversing pushes the cars back in step.
+  A metro train takes a generated subway bend (the diagonal at x 147 to 153, y 41) with both cars behind it, and a
+  second one 30 blocks on. A maglev train summoned on a hand-built ramp (six `ascending_east` rails) climbs it,
+  runs to the block at the end of the track and stops, and reverses back down to the block at the other end.
+  The third-person camera from the cab sits inside the car behind (the pictures `metro_on_bend` and
+  `maglev_on_ramp` show the inside of a car): a camera distance for a train is owed.
+
+**Not checked:** coupled cars on a ramp (CityWorld's own railways and subway laid none in the sample: no
+`ascending` track in 3,500 rails); the other five lines (not ported); a dedicated server
+with a second player; placing a train from its item; the recipes; the config screen; hover traffic on a six-wide
+back street and over a level crossing (`traffic/Trip.java` assumes a ten-wide roadway); the Nether twin's ruined
+subway; what a train does at the end of a line.
+
+**Left to do, in order:** the owner's look at the spike; then CityWorld 8.2 on its twelve lines (his call); port
+this to the five other lines; the toml's CityWorld range to `[8.2,)`; README and CURSEFORGE.md; release.
+An automatic mode (a train that runs by itself and waits at stations) is in the City Kit brief, not built here.
+
+### 6q. Trains that fit their stations, and run by themselves (2026-12-28: on top of 6p's spike, UNCOMMITTED)
+
+Owner, 2026-12-28, after riding 6p's trains: "can cyperpunk hace the auto trains for both lines. The subway
+monorail trains needs to be taller. - its carrage clips into into the station platforms. Need the bottom block to
+be 1 block wide - and only go outside 1 block wide above 1 block tall. the mainline trains are small in general -
+those have alot more space - likewise the doors etc need to be level with platform."
+
+**The space, measured first** in CityWorld's source (its 8.2 working tree, read only; paths under
+`src/main/java/me/daddychurchill/CityWorld`). A train stands a pixel over the bottom of its rail's block, so
+"15 up" below is the top of that block.
+- **Subway hall** (`Support/Subway.java` `hall()`, 1060-1152): rails on lines 6 and 9 of the chunk (865), three
+  blocks apart; the platform is the blocks at the RAIL'S OWN height on 1..5 and 10..14, yellow on 5 and 10 (1077).
+  So a platform's top is 15 up, and its edge's face is 8 px from the middle of the track: the block next to the
+  rail's. Six blocks of air to the ceiling (1062). **Pillars on lines 7 and 8, floor to ceiling, at 2, 7 and 12
+  along every hall chunk (1093-1095): 8 px from the middle of each track on the side away from the platform.**
+- **Subway tunnel** (`tunnel()` 644, `lo()`/`hi()` 628-634): beside the track's column it is three blocks high
+  (47 up), its wall 24 px from the middle; the track's own column is five high, but round a bend
+  (`bendProfile` 965-993) that upper part is narrower than the block. A rod of light 14 to 18 px out at 37 to 41
+  up (681, `rods()` 807).
+- **Railway stations** (`worldgen/StationDrawing.java`, 56-57 and 868-880): a station of a kind has its platform
+  24 px from the middle of the track, top 15 up, canopy four blocks up. The plain platform
+  (`worldgen/CountryRailDrawing.java` `drawStation()` 1248-1261) is the block next to the rail's, as the subway's.
+- **Railway bores** (`CountryRailDrawing.bore()` 1072-1105): for two tracks, three blocks high beside the track
+  under an upturned stair (47 up; 55 in the nearer half of that block), four over the track; the same in a bore
+  under another line. Walls, a viaduct's parapets (872-875) and the second track's train: 24 px, 24 px and 64 px.
+- **Along the track:** `Support/Railway.java` 326, `SPACING` 3.35 blocks from one vehicle's middle to the next
+  (53.6 px), a system property and not a setting; `parkTrain()` 345-411 writes what a parked train is.
+So: nothing wider than the rail's block under 15 up; nothing wider than the block over 47 up (the metro: nothing
+at all); 52 px long.
+
+**Built.**
+- **The models are generated now**: `scripts/trains.py` holds each vehicle's boxes and writes
+  `client/RailTrainMeshes.java`, `entity/RailTrainSizes.java` (what the entity takes from the model) and the skins
+  from them; `client/RailTrainModel.java` is a few lines. It also holds the space above as `SECTIONS` and measures
+  every box against it: a train that does not fit stops the generator (`python3 scripts/trains.py --check`).
+- **Metro** (was 20 px wide from 3 px over the rail up, 30 high, 48 long, floor 5 up): a skirt 15 px wide astride
+  the beam up to the platform's top; from there the saloon, 22 px wide (a block and three eighths), its roof 45 up
+  (2 px under the tunnel's shoulder); 52 long; the floor's top 16 up, one pixel over the platform, with a lit sill
+  at each of its four doors. Seats: 3 in the driving car, 4 in a carriage, in single file.
+- **Maglev** (was the same size as the metro): the same skirt, then a saloon 40 px wide (two blocks and a half;
+  4 px from a station's platform), its roof 45 up with a crown stepping in to 30 px at 50 and 14 px at 54 (as a
+  bore's roof steps over it); 52 long; floor and doors as the metro's; a nose in three steps. Seats two abreast
+  on two benches: 5 in the driving car, 8 in a carriage.
+- **The entity follows the model**: the box the game collides is 0.98 by 2.5 blocks (was 0.98 by 1: all under a
+  floor that is level with the platform, so a click on the doors would have found nothing); a click reaches to the
+  saloon's side (`getPickRadius`: 0.21 the metro, 0.78 the maglev); riders sit 1.39 up (was 0.45), each on a bench
+  of the model, to one side in the maglev; the name stands over the roof. The coupling stays 3.35.
+  **The price of the taller box** (`CyberEntities.java` says it too): the game lifts a minecart a block while it
+  moves it along a sloping rail, so a train needs 3.5 blocks clear over a slope and 4.5 where two slopes follow.
+  CityWorld's lowest roof is 4 (its railway ramps are a block in three or four), its subway's 5 (ramps slope rail
+  after rail). A track a player lays under a lower roof stops a train.
+- **Automatic mode**, CityWorld: City Kit's (`entity/TrainEntity` there), brought over whole:
+  `entity/RailTrainEntity.java` is that file with this mod's four vehicles, sizes and names (with the two mods'
+  names read alike, 31 of the kit's 1,288 lines are changed or gone and 40 are new here, before the two repairs
+  below; with them, 36 and 75). The driver's jump key (sneak and use did it
+  too, until 6r); it runs at a cruising speed, stops over a marker or at the middle of a platform edge, waits, goes on;
+  at a terminus or the end of the line it waits and goes back; a train CityWorld parked starts in it. Also
+  brought: coupling by hand (the item, sneak and use), and going back after standing behind another train.
+  Options (`ServerOptions`, group `trains`, the kit's names and defaults): `automatic`, `cruiseSpeed` 0.4,
+  `stationDwell` 200, `couplingReach` 5, `startAutomatic`, `blockedPatience` 600.
+- **Markers of our own**: `station_marker` (Guideway Stop Marker) and `terminus_marker`, the bed's dark concrete
+  with a square of light (rows of `gen_blocks.py`'s BLOCKS; recipes in `catalogue.py`). CityWorld lays them from
+  the LOOK'S copy of its two pools (`look/cyberpunk/fittings/rail_stop_marker`, `rail_terminus_marker`:
+  `gen_data.py`), so in this look's worlds they are ours whatever else is installed. **With the City Kit
+  installed too:** our tags name its markers and its trains as optional entries, and this jar adds our two markers
+  to ITS two tags (`data/cityworld_citykit/tags/block/`), so each mod's trains stop over either's markers and for
+  each other.
+
+**Two faults in the mechanism, found by running it, repaired HERE ONLY** (the City Kit's file still has both;
+each is marked "NOT in the City Kit's file yet" in `RailTrainEntity.java`):
+1. *A train took another train for the end of the line.* Drawn up a coupling's length short of one, the sum
+   for the room left came to 1.3E-15 of a block, a step the game cannot make, which the tick read as "something
+   solid stopped it". Measured with a temporary log line (since removed): `struck ... speed
+   1.3322676295501878E-15 moved 0.0 byTrain true`, then `arriveEND ... wasStruck true ended false`. Two trains
+   nose to nose stood 190 to 196 ticks (the station's wait) and went back, at each of the 4 meetings in the run;
+   the patience was never counted. Repair: room under a millionth of a block is no room (`HAIR`, in `clear()`).
+   After: they stand 588 to 594 ticks (the patience is 600; a sample is 5) in no wait, at each of 3 meetings.
+2. *Pushing its carriages home, it ran them into the buffers.* `look()` answered the first stop it found, the
+   terminus marker for the driving car, though the end of the track comes to the far carriage first. With two
+   carriages they hit the end at full cruise and the couplings closed to 2.95 and 3.25 (the cars are 3.25 long).
+   Repair: having found a stop while pushing, it looks on a train's length for the end. After: the driving car
+   stops at 9.2 with the last carriage at 2.5 (the end), couplings 3.350 to 3.350 over 544 samples.
+
+**Checked, and how.**
+- *The generator's check, proved on the fault he saw*: fed the model as it was (`scripts/train_view.py --old`)
+  it reports 6 faults, among them "metro_train in the subway hall: 8 of its boxes in the platform, up to 2 px";
+  fed the new one, none. It reports one thing it knows and leaves: the metro's saloon stands 3 px in a hall's
+  pillars (the old one stood 2 px in them).
+- *Pictures*, `~/.cache/cityworld-cyberpunk/renders-trains/` (25; `python3 scripts/train_view.py <dir>`): each
+  train looking along the track in every place above, with the other track's train, from the side at a platform,
+  and as a shaded shape. Looked at: no body crosses a platform's line or a wall; the only red is the pillar.
+  They are drawings of the generator's numbers, not the game.
+- *The build* (`./gradlew build --offline`), and `scan_jar.sh` on the jar: `halt/exit=0 Timings=0 debug=0 (156
+  classes)`; on a copy with a planted `System.exit`: `halt/exit=1`.
+- *Automatic mode, on a headless dev server* (port 25640, RCON; `~/.cache/cityworld-cyberpunk/autotrain/`:
+  `start.sh`, `drive.py`, `analyse.py`, the runs' csv files). Trains summoned on a flat world with exactly the
+  data `parkTrain` writes, their places read four times a second:
+  a maglev train and two carriages waited 191 ticks, ran to the stop marker (x 24.5, the marker's middle), waited,
+  ran to the terminus marker, waited, came back tail first, and so on for 2,761 ticks; a metro train and a carriage
+  with no markers stopped at the middle of a line of yellow concrete and at each end of the track; **the
+  control**, a train with the same data and the mod's own mark (`CyberSeen`), never moved.
+- *Both mods in one server* (the City Kit's jar of 13:55 beside ours; `drive2.py`): the kit's train stopped over
+  our stop marker and our terminus marker, ours over the kit's two; nose to nose on one track they were never
+  nearer than 3.350. (There the kit's train, which has not the first repair, went back after 192 ticks; ours,
+  standing behind it later, after 591.)
+- *A generated Cyberpunk world* (`world.py`, `scan.py`; seed 20261228, 1,296 chunks, CityWorld's 8.2 jar of
+  14:21): CityWorld laid 46 of our stop markers and no lapis or gold; it parked 10 metro trains and 20 carriages
+  (no maglev train stood in that area); 41 of 45 vehicles followed moved by themselves, and five times a train
+  stood 192 to 199 ticks exactly over one of our markers.
+
+**Not checked.** Anything on a CLIENT: how the new models look in the game, whether the floor reads level with
+the platform, the seats, the name's height, a click on a door (the pick box is read from the game's source, not
+tried). A maglev train in a generated world (none was parked in the area sampled). Anything that needs a player:
+the driver's keys, switching the mode, the action-bar lines, coupling by hand, the item. A terminus marker in a
+generated world (there was no terminus in the area). A slope. A dedicated server with players.
+
+**What CityWorld would have to change** (it was not touched):
+1. **A vanilla rail stands in the guideway at every stop.** `Support/Railway.stopRail()` (224-226) lays
+   `minecraft:rail` over a stop's marker unless the line is electric. Measured in the generated world: 46 of 46
+   markers lie under `minecraft:rail`, 44 of them in the monorail and 2 in the maglev track. It wants to lay the
+   line's own track over a PACK'S marker (the vanilla rail is for Improvement Minecarts).
+2. **The hall's pillars** are 8 px from the middle of each track, so any saloon wider than a block stands in
+   them. A look that could leave them out, thin them, or set the two tracks a block further apart would let the
+   metro be wider.
+3. **`SPACING`** (3.35) is a system property: a longer car needs it by pool or by look.
+4. **A terminus's marker is three rails from the buffers**, less than one carriage: a train coming home tail
+   first stops by the end of the track, never over the marker (harmless since repair 2, but the marker does
+   nothing for it).
+
+**Left to do:** the owner's look on a client; the two repairs into the City Kit's `TrainEntity.java` (the
+coordinator's: that repo was read only here); then as 6p's list.
+
+**Since, by the main session (2026-12-28 15:30 to 15:45):** the report's first ask of CityWorld is done in its 8.2
+working tree: `Railway.stopRail()` lays the line's own track over a pack's marker. The same world again (seed
+20261228, 1,297 chunks, `autotrain/world2-*`): 46 stop markers, 44 under `monorail` and 2 under `maglev_rail`, none
+under a vanilla rail (every vanilla rail left is in the mines, y 23 and below); seven stands of 194 to 201 ticks
+over a marker; no `populateLots FAILED`, no error line. Both repairs to the entity are in the City Kit's
+`TrainEntity` too (its run: two trains nose to nose now stand 600 ticks, 190 before). The jar and CityWorld's are
+in the owner's `CyberPunk` instance since 15:45. Still seen on NO client; the other five asks of CityWorld stand.
+
+### 6r. One key each, doors, getting off on the platform, strip lights, the raised beam (2026-12-28 night, UNCOMMITTED)
+
+Owner, 2026-12-28, after riding them: "uncouple and autoamic for trains is same thing now...", "can shift-exiting
+train put player on platform if possible instead of n tracks lol", "and - opening and lcosing doors at station would be
+good too", "can we port floresent lights to [Cyberpunk] too - in the building pools and subways same as citykit", "the
+cyberpunk monorail - would look cool with a rail raised in midel of model - would fit in the slot of the monorail".
+
+- **The trains' mechanism** (`entity/RailTrainEntity.java`) is the City Kit's `TrainEntity.java` with this mod's names;
+  a change to one is a change to both. The rules, the numbers and the test are in the kit's `PLAN.md` section 10:
+  sneak and use is couplings only, the driver's jump key is automatic only; doors open on the side where a platform
+  stands and shut before an automatic train leaves; whoever gets off is put on the platform where there is one.
+- **Doors here:** the metro and its carriage, the maglev's driving car and its carriage (`scripts/trains.py` `DOORS`; the
+  build stops if a pair of leaves has no wall to slide along). The maglev's benches moved to the middle, clear of them.
+- **Strip lights** (`scripts/strip_lights.py`, `block/StripLightBlock`, `StripLights`): `strip_light` (light 15) and
+  `flickering_strip_light` (light 7), drawn in this mod's own look, on a wall, under a ceiling or on a floor. They fill
+  the look's copy of CityWorld 8.2's two pools (`#cityworld:look/cyberpunk/light/strip` and `strip_broken`), so with the
+  City Kit beside this mod a Cyberpunk city takes these and no other city does: neither doubles the other.
+- **The monorail's beam** has a raised rail down its middle (`scripts/rail_kit.py` `monorail()`: eight wide, two high, a
+  lit strip on it) that runs in the slot between the metro's skirts, a pixel clear of each.
+
+- **The fire escape's handrails** end upright and are a little in from the cell's side, where a wall in the cell above has its
+  face (`scripts/fire_escape.py` `bar()`; the City Kit's `PLAN.md` section 11 has the owner's words and the measure).
+
+**Checked:** the rig's 89 claims (the kit's section 10); in a generated Cyberpunk city without the kit (1,296 chunks, seed
+20261228): 4,308 strip lights in buildings and 8,520 in the subway, no line of end rods left there, none floating in the part
+looked at, no `populateLots FAILED`, no error line; 30 parked or running metro vehicles, 120 riders put off: on the platform
+or on the tunnel's floor, none on a rail; a maglev stood at both tracks of the city's one maglev station: the platform's
+doors only, the rider on the platform whichever way they look. **On a client** (Vivo, muted): both trains at a platform and
+off it, the beam in the metro's slot, the strip lights at night, a player riding the kit's metro, switching automatic by the
+jump key (it ran) and getting off onto the platform.
+
+### 6s. A train turns back at the edge of what is running (2026-12-29 night, UNCOMMITTED)
+
+The owner, 2026-12-28 23:55: "subway and mainline trains looking great - tho i rarely see a placed one. im guessing the
+automate off and drive into unloaded chunks right?" Half of it. A train on automatic never drives into a chunk that does
+not run: it stops at the edge. But it stood there for good, so every train of a city ran out from its station once and
+ended in a tunnel at a chunk's border. In his save (`New World (204)`, simulation distance 12; the measure is
+`~/.cache/cityworld-citykit/trains_in_save.py` on a COPY of the dimension): 14 trains, 9 of them on automatic at such an
+edge, and 21 stations of 23 with no train.
+
+**The change** (`entity/RailTrainEntity`, setting `trains.edgeWait`, 100 ticks; 0 = it stands there as before): at the edge
+it waits that long, in case the edge moves on with a player, and then goes back the way it came. A train that pushed its
+carriages there knows how many it has and asks for no more running track behind it than they stand on.
+
+**Checked headless** (`~/.cache/cityworld-cyberpunk/autotrain/edge.py`, two tracks with nothing at their ends, 100 s): a
+train with two carriages and one alone turned at both edges, five times, couplings 3.35 throughout. The control with
+`edgeWait = 0`: both went to the edge at 63.5 and stood there for the rest of the run. **Not seen on a client**, nor
+counted again in his save.
+**In a generated city** (1,024 chunks forced, seed 8675309, the deployed CityWorld and `cyberpunk-rails-j.jar`, 90 s): of 13 trains 12
+ran 180 to 545 blocks and turned up to five times, all 39 vehicles still there; the thirteenth stands at x 268, outside the
+forced chunks. No ERROR line (`world3.csv`, `world3.out` in that folder).
+
+### 6t. Six models whose faces fought for one place (2026-12-29 night, UNCOMMITTED)
+
+Found with the City Kit's `scripts/face_fights.py` (two faces on one plane, looking the same way, both seen, their pictures
+or their glow differing: the game draws one or the other by the angle), in the blocks the kit has from here: 63 pairs.
+`vending_machine` and `wall_vending_machine` (the lit front stood 0.01 px off the dark one: across a street the game cannot
+tell them apart; 0.06 now), `dumpster` and `garbage_can` (the lining's side walls ran on under the front and back ones),
+`crane_magnet` (its bars in its ring and chains), `yagi_aerial` (the mast's ends in foot and boom). Repaired in
+`gen_blocks.py`, `street_kit.py`, `wall_kit.py`; 13 model files changed, nothing else; 0 pairs after. Measured from the files,
+compiled into `cyberpunk-rails-j.jar` (01:29, compared entry by entry with `-i`: those 13 models, the train's classes,
+the setting and its text differ, nothing else) and **not seen on a client**. `~/.cache/cityworld-citykit/cyber_fights.py <repo> [word]` looks at any
+other block of this mod.
+
+### 6u. The rest of the flicker, and packing boxes (2026-12-29 morning, UNCOMMITTED)
+
+His word on the four blocks and two sofas 6t left: *"hadnt noticed - either flickering is same colours so not notiable - or a
+place i cant see. regardless - someone will so best tidy up."* Counted before and after in every state the game can show:
+`light_truss` 768 to 0 (stubs on its own axis; the blockstate named states the game never makes), `kiosk` 388 to 0,
+`market_stall` 58 to 0 (the upper post also read past its 16-row picture), `food_truck` 12 to 0, the two sofas' outer corners 4
+to 0. **All 168 blocks of the mod, 13,231 states: 0 pairs.** Changed in `street_kit.py`, `furniture.py`, `billboards.py`;
+28 files. Drawn before and after with the kit's `render_models.py`: they look the same but for a stall's post. Measured from the files and
+**not seen on a client**.
+`cardboard_boxes` is in CityWorld's new pool `furniture/moving_box` (8.2's buildings to let), in both looks.
+
+### 6v. Leather at its own scale (2026-12-29 evening, UNCOMMITTED)
+
+His word, asked whether the City Kit's repair of the sofas (its PLAN.md section 13) should come here too: *"yeah fix cyberpunk
+too"*. `box(whole=True)` in `furniture.py` laid the whole 16 by 16 picture on every face of a cushion, so a seat's front two
+pixels high was sixteen rows crushed into two. It is `about=QUILT` now: each face shows the picture at its own scale, centred on
+the leather's one seam. Both leather sofas in their five shapes and both office chairs: 12 models, nothing else in the mod
+changed. The measure is `~/.cache/cityworld-cyberpunk/squash.py <repo> 1.6` (12 sofas and chairs listed before, 0 after; what it
+still lists is rails, rims and swatches of one colour). The kit's own copy of this file (`scripts/cyber/furniture.py`) is
+left as it was: the kit mends what comes out of it.
+
+### 6w. The City Kit's rooms, offices and roadside, in this mod's look (2026-12-29 evening, UNCOMMITTED)
+
+Owner, 2026-12-29, about 20:20: *"we've gone one way - pulling things into citykit from cyberpunk. What have we base in
+citykit that should go the other way? (or should with a cyber-reskin lol)"*, and to the table he was given, *"yeah go
+ahead"*. The table:
+
+| | What | Here |
+|---|---|---|
+| Reskinned | bathrooms, toilet stalls, kitchens, shop racks and tills, clothes rails, office things | `scripts/rooms.py`: 40 `gloss_*` pieces (black gloss, lit edges) for the sleek districts, 31 `worn_*` (the patched and rusted ones) for the rest; `privacy_glass` and its pane |
+| Reskinned | kerbs, indoor stairs | `scripts/halls.py`: `sidewalk_step` with a lit edge; `lit_concrete_`, `lit_marble_`, `worn_concrete_stairs` with their platforms |
+| Reskinned | gas pump, letter boxes, ATM, speed and priority signs | `scripts/roadside.py`: `charging_post`, `parcel_lockers`, `neon_atm` (reads Standards, as the kit's), 24 speed signs, stop, give way and yield, lit |
+| As it is | worn asphalt, potholes, stop line, tunnel, dead end, hill and motorway signs | the kit's own pictures, kept in `art/roadside` |
+| Left out | picket fence, the 12 wooden banister sets, tile and slate roofs, the white mailbox, mugs and paper trays | |
+
+**How it is made.** The shapes are the kit's: `scripts/room_shapes.py` is a copy of its `kit_rooms.py`, brought again by
+`python3 scripts/rooms.py --bring <kit checkout>`; the kit's sign and road pictures by `roadside.py --bring <kit checkout>`.
+Both are repainted here, and what glows is a second face 0.04 of a pixel before the first. The Java came over with the
+names changed (`block/`, `atm/`, `compat/StandardsBank`). CityWorld lays all of it from the 8.2 pools, so **the
+mod's `[7.5,)` on CityWorld must become `[8.2,)` before a release**.
+
+**Roads.** `worn_road` (main roads of the works and the sprawl), `worn_yard` and `worn_street` (half the works' and half the
+lowrise's side streets: a district draws one of its kinds by weight) and `back_street` are worn asphalt; `holed_street` has a
+pothole in eighty blocks.
+
+**Charging posts** stand at CityWorld's three gas stations by `schematic_fitout/charging_*.json`, whose `looks` (new in
+CityWorld 8.2, made for this) keeps them out of every other world.
+
+**Two faults the runs found.** 53 chunks could not be saved in the first city with a coffee machine in it: the block is a
+vanilla brewing stand of ours, and the game refuses one its block entity type does not list
+(`BlockEntityTypeAddBlocksEvent`, `CyberpunkMod`). And the game drops a WHOLE model when one element lies outside -16..32,
+which only a client says.
+
+**Checked, 2026-12-29 night** (seed 20261129, CityWorld's 8.2 tree). *From the files:* 2,253 models, none out of bounds; no
+two faces in one place in any state of the new blocks. *In generated cities, headless* (seven, 25 to 225 chunks each): no failed
+lot, no error, no chunk that could not be saved; every room, office and shop fault count 0 but for floor cells outside the walls
+that the measure takes for floor, two shelves that front a wall and 19 room cells cut off (small gaps beside furniture, as in the
+kit's cities); 32 charging halves at a `gas_stop`; a Modern gas station with the mod installed has none of its blocks. **With the
+City Kit installed too** no road, kerb, sign, pump, cable or stair of the kit's is laid: only its mugs, paper trays, lamps,
+crates and screens join in. *Seen on a client* (Vivo; pictures in its `pics/cy*`): kitchens, bathrooms, washrooms and shops of both
+looks, a worn street and its crossing, the lit kerb by day and night, the stop sign, the ATM, the parcel lockers, the marble and worn
+stairs, the charging posts at night. No model failed to load.
+Also seen: offices of both looks (glass partitions, copier, phones, filing cabinets), a gloss meeting room with its holo board and a worn
+one, the lit concrete stairs, a roundabout with the kerb round both edges by day and night. **Found by looking:** a mirror's lit edge
+showed through the dark privacy glass from the street; its picture blocks 97% now, not 89% (`scan` in `scripts/rooms.py`; jar
+`cyberpunk-rooms-f.jar`). **Not looked at yet:** that denser glass, the lit speed signs, a back street.
+**Not tried:** the ATM's screen with Standards in this mod (its code is the kit's, where it was used against Standards 1.13.4), and anything by a
+player's hand.
+**Since then (2026-12-30):** the denser glass, the lit speed signs and a back street were looked at on a client and are right; and a
+partition fills its cell at the end of a run, as the kit's does (its PLAN.md section 15).
+
+### 6x. The executive apartments, planned (2026-12-30, night, UNCOMMITTED)
+
+Owner, 2026-12-30 about 00:15: *"the cyberpunk "executive apartments" is a bit cluttered - could do with the same overhaul
+overnight to make it more structured and understandable - but with bigger fancier aprtment builds."*
+
+`building/executive_apartments.json` (written by `scripts/gen_data.py`: change it there) names CityWorld 8.2's
+two new interiors: `cityworld:lobby` on the ground and `cityworld:grand_flats` above, its walls set in by one block. A floor
+is one home in each chunk: the stairs come up to a landing with one front door, behind it a great room with the kitchen, and
+off that the bedrooms, the best of them with a bathroom of its own. The plan is CityWorld's (`Support/GrandPlan`,
+`FitGrand`); this mod's pieces fill it through the pools. Storeys here are four high, which no straight flight fits in the
+well it has: CityWorld winds the stairs round it.
+
+**Checked:** outside the game, 1,024 floors without a fault; in generated towers (`cy-exec-b`, `cy-spire`, `cy-mega`) no failed lot;
+seen on a client. `scripts/room_map.py` of CityWorld finds three cells cut off in each of two towers. What the walk up the stairs
+of every floor found is in CityWorld's `CLAUDE.md`, "Round 16". Jar: `~/.cache/cityworld-cyberpunk/spike/cyberpunk-rooms-h.jar`.
+**Small points of taste, left:** a pink cherry shelf in a black gloss bathroom; bare floor under a coffee table on a rug.
+
+### 6y. Cells, cold cabinets, racks, control rooms, chemicals and block cars, in this look (2026-12-30, UNCOMMITTED)
+
+The City Kit's round of the same day (its PLAN.md section 16, with the owner's words), in this mod's two looks. (6x was taken.)
+
+| Pieces | CityWorld's pools (this look's own copies, `look/cyberpunk/...`) |
+|---|---|
+| `gloss_` and `worn_` `cell_bars`, `cell_door`, `rack_upright`, `rack_beam` | `fittings/` the same names |
+| `gloss_` and `worn_` `drinks_cooler`, `freezer_cabinet`, `chest_freezer`, `serve_over` | `furniture/chiller`, `freezer_cabinet`, `freezer_chest`, `serve_over` |
+| `gloss_` and `worn_` `pallet`; `boxed_pallet`, `sack_pallet`, `drum_pallet` | `furniture/pallet`; `furniture/pallet_load` |
+| `gloss_` and `worn_` `control_desk`, `control_cabinet`, `conveyor`, `factory_press` | `furniture/control_desk`, `control_cabinet`, `conveyor`, `factory_machine` |
+| `parked_hover_car`, `wrecked_hover_car` | `fittings/block_car`, `fittings/block_car_wreck` |
+| `chemical_green`, `_yellow`, `_orange`, `_red`, `_pink`, `_purple`, `_blue`, `_cyan` | `build/chemicals`, `build/chemical_fluids` |
+
+Gloss is black with lit edges, a red lock and drums with a glowing band; worn is cream and rust. The names of the states are the kit's.
+
+**How it is made.** `scripts/rooms.py --bring <kit checkout>` brings three files now: `room_shapes.py`, `car_blocks.py` and
+`chemicals.py` (copies: change them in the kit). `scripts/hover_shells.py` is this mod's own: the three hover cars that are driven, as shells of
+two blocks parked on their pads (eleven looks, by the place), and six wrecks down on the ground. The Java came over with the names
+changed; `KerbBlock` is the kit's newer one, which joins cell bars too. **The chemicals** are the kit's in brighter colours and give light 7. Settings:
+`chemicals.flowDelay`, `chemicals.flowLoss`, and `chemicalSight` on the client.
+**Broken cables**: `CableBreak` and its three companions are CityWorld's session's; they compiled here as they came.
+
+**Wrecks** stand in a ruined car park, where CityWorld lays them, and nowhere else. A spawn file for them was tried in two places and taken out: an
+alley has no room (one in 576 chunks at odds of 1, in a sand garden), and in the works' yards the one that fitted stood on top of a tank.
+In the roadway they would stand in parked cars: this look's streets are living ones, up to ten cars a district wait at the kerb, and
+a spawn file can neither see one nor say "only where the city is a ruin".
+
+**Checked, from the files:** 200 states of the 32 pieces and 29 of the cars, no two faces in one plane; no picture out of shape; the
+generators twice the same; none of the new blocks in a pool outside this look; nothing in the jar that stops a server. **Headless, on a flat world:** the joins of
+seven scenes in both looks, pools, tools, drops and slots; the cars' halves, drops and heights; the chemicals as the kit's. **In generated
+Cyberpunk cities** (CityWorld's build of 13:46 that day; 24 by 24 chunks and 48 by 48): cold cabinets, counters, pallets, cells with their
+doors, racks with their beams, control rooms, chemicals in three colours, and parked hover cars, every one whole; no failed lot, no error. All 910
+kerbs of one district joined as they should with the newer `KerbBlock`.
+**Checked again by the CityWorld session, 2026-12-30** (jar of 15:10, CityWorld round 17, 25 by 25 chunks, seed 20261129): cables parted 268 of 670 in a ruined
+city of this look and 0 of 692 in the same city alive; cold cabinets, racks and pallets in both; no failed lot, no error; no wreck met in that place.
+**Not shown:** a conveyor or a press in a city (none was met; both are in their pools); a wreck in a ruined car park of this look; anything on a client.
+
+### 6z. The track stands up where Slash Rails has smoothed it (2026-12-30, night, UNCOMMITTED)
+
+Owner, on the checklist, with a picture: "the monorail track is flat ? but the item and hand placed ones are correct raised rail. I like the grey pad bit either side of "flat" but
+it needs raised middle. if i middle click in creative on the "flat" i get the correct raises one."
+
+- **Why:** Slash Rails replaces the model of every rail in a smoothed run by a flat ribbon of the block's picture. CityWorld asks it to smooth each subway bend, and a run takes in up to 512 rails of the straight
+  track either side, so most of a subway lay flat; a rail put down by hand belongs to no run. The maglev's guideway did the same. (Every client picture of the beam before this was taken without that mod.)
+- **`client/SmoothTrack`** lays our straight track's own model along the ribbon's pieces, for the four track blocks. The mod is read by reflection: without it nothing is registered; with
+  one whose parts have other names a line in the log says so and the ribbon stays. It wraps the models after the mod has (`EventPriority.LOWEST`). A piece of no length is passed over (the mod cuts one now and then).
+- **The pad** he liked is part of the track now: a pixel high, the width of the block (`scripts/rail_kit.py` `monorail()`), half a pixel under the metro's skirts.
+- **For the port:** each line's block models have another shape, and Slash Rails' classes may differ by version and loader: check `Runs.find()` against that line's jar.
+
+### 6aa. The 1.20.1 line (branch `mc1.20.1`, MinecraftForge 47.4.23, Java 17; 2026-12-05)
 
 Ported from the 1.21.1 line (`mc1.21.1` `35304c2`). Built as CityWorld's own 1.20.1 line is: ModDevGradle's
 `legacyforge` plugin, `META-INF/mods.toml` in Forge's schema (`mandatory=`), a no-arg `@Mod` constructor, a
@@ -1047,6 +1447,23 @@ advancement's item list).
   (`models/block/_mp/`, about 13,000 small files), not multiparts: 1.20.1 bakes a multipart once per block state with
   every part, which ran a 1.21.1 client out of memory (`scripts/mc1201.py`, as `mc1.21.1` `dd3d9f3`). Dev client on
   this line: models baked with no errors, 878 MB of heap in use after a full GC at the title screen.
+
+**Since 2026-12-31:** The rounds of 6p to 6z are on this line since 2026-12-31, for CityWorld 8.2 (`mod_version` is still 1.0.1 and the CityWorld range `[7.5,)`: the
+release is another day's). Main's Java was merged by three-way merge and the new classes take the form City Kit's branch of this
+Minecraft has for them; every file under `src/main/resources` is main's, put into this line's form by `scripts/dialect.py`, never by hand.
+
+- **`scripts/dialect.py`** replaces the line's own hooks (`mc1211.py`, `mc1201.py`): `gen_blocks.py` and `gen_data.py` call it as their
+  last step, `dialect.py --from <a checkout of main>` converts main's generated files. It is one file for 1.21.1 and 1.20.1 and for both mods
+  (City Kit's lines make the same files with it), and its doc names every change it makes. Two passes over one tree change nothing.
+- **Item definitions, freely turned boxes, blocks of very many states, no render states, Slash Rails:** as on 1.21.1 (that branch's section 6aa). Slash
+  Rails' Forge build for 1.20.1 (0.4.0) has the same classes; read from its jar, not seen in a game.
+- **The coffee machine** joins the game's brewing-stand block entity by the access transformer (no event for it here). The transformer's names are SRG.
+- **The cash machine's** two messages go over a SimpleChannel (`atm/Atm`, version "1", both sides).
+- **A booster** is a powered rail by the protected constructor (`RailBlocks.booster`): the public one makes an activator rail on this line.
+- **Seats:** a player's own riding offset is -0.35 here, where the later lines lower a player 0.6. `SeatEntity` makes it up now (a sitter was 0.25 of a
+  block too high in 1.0.1), as the trains and the hover car do. Worked out from the two games' sources.
+- **The hover car does not drown:** the tag that says so on 1.21.1 is not in this game, so 1.0.1's did nothing; the class says it now.
+- Where the section above says `scripts/mc1201.py` or that `paintings.py` writes `CyberPaintings`, it is `dialect.py` now.
 
 ## 7. The world, as generated tonight
 
@@ -1206,6 +1623,13 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 | 108 | A car stuck at the foot of a ramp, going up and coming down | CityWorld: a vehicle is longer than a cell and rides as high as the step under its tail; the opening over a ramp runs two cells past its foot |
 | 109 | A crowded city could not keep up: the server spent most of its time in villagers looking for beds and jobs | A fact about the game: every villager without a bed, a job or a meeting place searches 48 blocks round for each about every thirty ticks. Ours: that wait grows with the crowd (`Crowds`, a mixin on the game's `AcquirePoi`); 165 ms a tick to 68 with 408 villagers |
 | 110 | A car drawn through a mirror (`pose.scale(-1, 1, 1)`) is dark | The first way the cars were mirrored. The game's entity shader lights the back of a face as facing away (per-face lighting on the no-cull types), and a mirror makes every face a back face. | Mirrored MESHES, generated (`cars.py mirrored()`), drawn the ordinary way. Seen side by side: the white Executive grey through the mirror, white as a mesh. |
+| 111 | The subway and the railways read the same track pools, so one track could not be laid above ground and another below | CityWorld 8.2: `#cityworld:fittings/subway_rail*`, read first and by the subway only. (8.1's "electric" pools would have done it, but they are Railcraft's: a battery in each station and no carriages) |
+| 112 | The train pools were entity tags read in every world, the same for the subway and a railway: a pack's trains stood in every world, and a maglev in the subway | CityWorld 8.2: `#cityworld:railway/locomotive|carriage` for a railway, and a look's copy of each train tag (`look/<look>/...`) |
+| 113 | A train stands only where a track ends, and in a city that covers the map a line seldom ends: no maglev train in 84 chunks of line | CityWorld 8.2: `roads.kinds.railways.throughTrains`. Its first draw at 0.5 put a train on none of four platforms: an `Odds` made from seeds a few bits apart agrees on its first draws, so the chance is read from a hash |
+| 114 | A guideway on gravel ballast | CityWorld 8.2: `#cityworld:rail/bed` |
+| 115 | A tag that names an entity type no mod has registered is thrown away whole (seen with a jar built before the trains: all three train tags, Choo Choo's entries with them) | A fact about the game: an entry for another mod's type is `"required": false`; our own are plain, and ship with the entity |
+| 116 | The dev tool's `cmd` runs from the world's origin, not the player: `@e[sort=nearest]` picked a train 170 blocks from the player | Ours (devtools): write `execute at @p run ...`; and `near <type> <blocks>` logs what stands round the player |
+| 117 | Raised track lay flat along every smoothed run (owner) | Slash Rails draws a run as a flat ribbon of the block's picture. Ours: `client/SmoothTrack` (6z) |
 | 22 | Blocks placed during generation never get neighbour updates, so connecting blocks stay unconnected | The spawn pass runs vanilla's `updateFromNeighbourShapes` over what it placed, so a modder's connecting block needs nothing special |
 
 ## 9. Decided (owner, 2026-11-24)

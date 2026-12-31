@@ -1,0 +1,20 @@
+{
+  "where": {
+    "looks": [
+      "cyberpunk"
+    ],
+    "tiers": [
+      "side"
+    ],
+    "districts": [
+      "industrial"
+    ]
+  },
+  "surface": {
+    "cityworld_cyberpunk:grimy_concrete": 5,
+    "cityworld_cyberpunk:stained_concrete": 2,
+    "cityworld_cyberpunk:dark_concrete": 1
+  },
+  "markings": false,
+  "signals": false
+}

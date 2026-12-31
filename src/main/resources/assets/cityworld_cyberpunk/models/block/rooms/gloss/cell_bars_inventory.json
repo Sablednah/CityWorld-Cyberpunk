@@ -1,0 +1,172 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bar": "cityworld_cyberpunk:block/rooms/gloss/cell_bar",
+    "strap": "cityworld_cyberpunk:block/rooms/gloss/cell_strap",
+    "frame": "cityworld_cyberpunk:block/rooms/gloss/cell_frame",
+    "lock": "cityworld_cyberpunk:block/rooms/gloss/cell_lock",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/cell_bar"
+  },
+  "elements": [
+    {
+      "from": [
+        1.25,
+        0,
+        7.25
+      ],
+      "to": [
+        2.75,
+        16,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bar"
+        },
+        "south": {
+          "texture": "#bar"
+        },
+        "west": {
+          "texture": "#bar"
+        },
+        "east": {
+          "texture": "#bar"
+        },
+        "up": {
+          "texture": "#bar"
+        },
+        "down": {
+          "texture": "#bar"
+        }
+      }
+    },
+    {
+      "from": [
+        5.25,
+        0,
+        7.25
+      ],
+      "to": [
+        6.75,
+        16,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bar"
+        },
+        "south": {
+          "texture": "#bar"
+        },
+        "west": {
+          "texture": "#bar"
+        },
+        "east": {
+          "texture": "#bar"
+        },
+        "up": {
+          "texture": "#bar"
+        },
+        "down": {
+          "texture": "#bar"
+        }
+      }
+    },
+    {
+      "from": [
+        9.25,
+        0,
+        7.25
+      ],
+      "to": [
+        10.75,
+        16,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bar"
+        },
+        "south": {
+          "texture": "#bar"
+        },
+        "west": {
+          "texture": "#bar"
+        },
+        "east": {
+          "texture": "#bar"
+        },
+        "up": {
+          "texture": "#bar"
+        },
+        "down": {
+          "texture": "#bar"
+        }
+      }
+    },
+    {
+      "from": [
+        13.25,
+        0,
+        7.25
+      ],
+      "to": [
+        14.75,
+        16,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bar"
+        },
+        "south": {
+          "texture": "#bar"
+        },
+        "west": {
+          "texture": "#bar"
+        },
+        "east": {
+          "texture": "#bar"
+        },
+        "up": {
+          "texture": "#bar"
+        },
+        "down": {
+          "texture": "#bar"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7.25,
+        7.0
+      ],
+      "to": [
+        16,
+        8.75,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#strap"
+        },
+        "south": {
+          "texture": "#strap"
+        },
+        "west": {
+          "texture": "#strap"
+        },
+        "east": {
+          "texture": "#strap"
+        },
+        "up": {
+          "texture": "#strap"
+        },
+        "down": {
+          "texture": "#strap"
+        }
+      }
+    }
+  ]
+}

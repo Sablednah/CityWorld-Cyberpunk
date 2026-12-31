@@ -14,6 +14,7 @@ public final class ClientOptions {
 
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.BooleanValue STEADY_LIGHTS;
+    public static final ForgeConfigSpec.DoubleValue CHEMICAL_SIGHT;
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         STEADY_LIGHTS = builder
@@ -21,6 +22,10 @@ public final class ClientOptions {
                         "For anyone a flashing light troubles. Changing it reloads the game's resources.")
                 .translation("cityworld_cyberpunk.configuration.steadyLights")
                 .define("steadyLights", false);
+        CHEMICAL_SIGHT = builder
+                .comment("How far you see with your head under a chemical, in blocks.")
+                .translation("cityworld_cyberpunk.configuration.chemicalSight")
+                .defineInRange("chemicalSight", 8.0, 1.0, 256.0);
         SPEC = builder.build();
     }
 
@@ -37,6 +42,15 @@ public final class ClientOptions {
             }
         }
         return value;
+    }
+
+    /** How far the eye reaches under a chemical, in blocks (asked once a frame there). */
+    public static float chemicalSight() {
+        try {
+            return CHEMICAL_SIGHT.get().floatValue();
+        } catch (IllegalStateException notYet) {
+            return 8.0F;
+        }
     }
 
     /** The config was read or changed: the answer above is read again. */

@@ -13,5 +13,6 @@
   "at": "roof",
   "odds": 0.3,
   "count": 1,
-  "count_max": 3
+  "count_max": 3,
+  "group": "dressing/vent"
 }

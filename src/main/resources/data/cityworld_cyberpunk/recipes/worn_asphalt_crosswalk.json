@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AWA",
+    "AWA",
+    "AWA"
+  ],
+  "key": {
+    "A": {
+      "item": "cityworld_cyberpunk:worn_asphalt"
+    },
+    "W": {
+      "item": "minecraft:white_dye"
+    }
+  },
+  "result": {
+    "item": "cityworld_cyberpunk:worn_asphalt_crosswalk",
+    "count": 6
+  }
+}

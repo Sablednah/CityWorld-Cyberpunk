@@ -14,5 +14,6 @@
   "count_max": 2,
   "row": 16,
   "lift": 12,
-  "run": "across"
+  "run": "across",
+  "group": "dressing/girder"
 }

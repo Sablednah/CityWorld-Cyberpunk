@@ -1,1 +1,1 @@
-{"parent":"cityworld_cyberpunk:block/kiosk/tea_lower","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/tea_lower"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/tea_lower_right"}}}
+{"parent":"cityworld_cyberpunk:block/kiosk/noodle_upper_cr_low__v2","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/noodle_upper_cr_low__v2"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/noodle_upper_left__v2"},"p2":{"parent":"cityworld_cyberpunk:block/kiosk/noodle_upper_canopy_right__v2"}}}

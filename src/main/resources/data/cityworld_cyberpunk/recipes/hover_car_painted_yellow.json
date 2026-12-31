@@ -10,8 +10,8 @@
     }
   ],
   "result": {
-    "count": 1,
     "item": "cityworld_cyberpunk:hover_car",
+    "count": 1,
     "nbt": {
       "EntityTag": {
         "id": "cityworld_cyberpunk:hover_car",

@@ -1,0 +1,94 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "board": "cityworld_cyberpunk:block/rooms/gloss/stall_board",
+    "leaf": "cityworld_cyberpunk:block/rooms/gloss/stall_leaf",
+    "alu": "cityworld_cyberpunk:block/rooms/gloss/office_alu",
+    "chrome": "cityworld_cyberpunk:block/rooms/gloss/chrome",
+    "plain": "cityworld_cyberpunk:block/rooms/gloss/room_swatches",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/stall_board"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        3,
+        0
+      ],
+      "to": [
+        9,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#board"
+        },
+        "east": {
+          "texture": "#board"
+        },
+        "down": {
+          "texture": "#alu"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        0.5,
+        12.5
+      ],
+      "to": [
+        8.5,
+        3,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chrome"
+        },
+        "south": {
+          "texture": "#chrome"
+        },
+        "west": {
+          "texture": "#chrome"
+        },
+        "east": {
+          "texture": "#chrome"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        12
+      ],
+      "to": [
+        9,
+        0.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chrome"
+        },
+        "south": {
+          "texture": "#chrome"
+        },
+        "west": {
+          "texture": "#chrome"
+        },
+        "east": {
+          "texture": "#chrome"
+        },
+        "up": {
+          "texture": "#chrome"
+        },
+        "down": {
+          "texture": "#chrome"
+        }
+      }
+    }
+  ]
+}

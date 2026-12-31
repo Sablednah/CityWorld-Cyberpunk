@@ -71,13 +71,32 @@ public class CyberpunkMod {
         com.sablednah.cityworldcyberpunk.sign.NeonSigns.init(); // its blocks and items join the registers below
         FireEscapeBlocks.init();
         StreetKitBlocks.init();
+        RailBlocks.init();
+        StripLights.init();
+        RoomBlocks.init();
+        com.sablednah.cityworldcyberpunk.fluid.Chemicals.init(modEventBus); // (their blocks and buckets join the blocks and items below)
+        HallBlocks.init();
+        RoadsideBlocks.init();
         HoloBlocks.init();
         GardenBlocks.init();
         SkyBlocks.init();
         RatThings.init();
         // (cabinets and lockers are bins by another shape: on 1.20.1 the bin's block entity type names them itself,
         // CyberBlockEntities.BIN, there being no event to add blocks to a type)
+        // a coffee machine's inside is the game's own brewing stand: hoppers, pipes and comparators find it as one
+        // (left out, a chunk with a coffee machine in it cannot be saved; 1.20.1: done as that event does it later)
+        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false,
+                net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
+                    var stand = net.minecraft.world.level.block.entity.BlockEntityType.BREWING_STAND;
+                    java.util.Set<net.minecraft.world.level.block.Block> stands = new java.util.HashSet<>(stand.validBlocks);
+                    RoomBlocks.ALL.forEach(block -> {
+                        if (block.get() instanceof com.sablednah.cityworldcyberpunk.block.CoffeeMachineBlock machine)
+                            stands.add(machine);
+                    });
+                    stand.validBlocks = stands;
+                }));
         CyberEntities.init(modEventBus);
+        com.sablednah.cityworldcyberpunk.atm.Atm.register();
         HoloBlocks.RECIPES.register(modEventBus);
         CyberPaintings.PAINTINGS.register(modEventBus);
         CyberBlocks.BLOCKS.register(modEventBus);

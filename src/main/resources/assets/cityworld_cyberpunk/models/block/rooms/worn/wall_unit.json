@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "cityworld_cyberpunk:block/rooms/worn/wall_unit_front_white",
+    "side": "cityworld_cyberpunk:block/rooms/worn/unit_side_white",
+    "chrome": "cityworld_cyberpunk:block/rooms/worn/chrome",
+    "particle": "cityworld_cyberpunk:block/rooms/worn/wall_unit_front_white"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        6,
+        9
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

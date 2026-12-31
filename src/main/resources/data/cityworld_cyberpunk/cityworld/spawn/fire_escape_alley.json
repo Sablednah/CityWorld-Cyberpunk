@@ -16,5 +16,6 @@
   "at": "alley",
   "odds": 0.45,
   "count": 1,
-  "count_max": 3
+  "count_max": 3,
+  "group": "dressing/fire_escape"
 }

@@ -19,5 +19,6 @@
   "count_max": 3,
   "lots": [
     "RoadLot"
-  ]
+  ],
+  "group": "dressing/fire_escape"
 }

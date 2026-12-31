@@ -10,5 +10,6 @@
   "at": "facade:3",
   "odds": 0.2,
   "count": 1,
-  "count_max": 0
+  "count_max": 0,
+  "group": "dressing/vending"
 }

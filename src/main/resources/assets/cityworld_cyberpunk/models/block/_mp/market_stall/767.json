@@ -1,0 +1,1 @@
+{"parent":"cityworld_cyberpunk:block/stall/yellow_frame","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/stall/yellow_frame"},"p1":{"parent":"cityworld_cyberpunk:block/stall/yellow_right_low"},"p2":{"parent":"cityworld_cyberpunk:block/stall/yellow_left_low"}}}

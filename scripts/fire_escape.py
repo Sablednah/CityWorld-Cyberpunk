@@ -12,6 +12,7 @@ grates' own state (block/GrateBlock.java), the stairs' handrails theirs (block/R
 the plan. A narrow kind, one deep, is a ladder up the wall with a railed landing beside it at each floor.
 """
 import gzip
+import math
 import os
 import random
 import struct
@@ -83,6 +84,69 @@ def grate_texture():
                 c = mix(c, RUST, 0.6)
             img.putpixel((x, y), c + (255,))
     return img
+
+
+def bar(e0, e1, v0, v1, about, picture, climbs="east"):
+    """A bar up a stair's slope with UPRIGHT ends, as a list of elements: from e0 to e1 across the slope (z for a stair
+    that climbs east, x for one that climbs north), v0 to v1 off the line through the cell's middle at height `about`,
+    measured square to the slope.
+
+    A model's boxes can be tipped but not sheared, so a tipped box ends square to its slope: a point sticking out at the
+    end of a flight (owner, 2026-12-28: "the end is a triangle not staight endge"). So the bar is laid up in strips a
+    pixel thick, each with its own row of the picture; a strip stops where its corners touch the cell's sides, and the
+    half pixel left at each end is filled with two upright slices of the same row. The end itself is drawn a tenth of a
+    pixel in: a bar over a stair stands in the cell above its own, and with a wall there its end would lie on that
+    wall's face.
+
+    The game loads no model with a box past 32 (two cells) or under -16 before it is tipped, and shows the whole block as
+    missing: a bar whose upper end is higher than that cannot have upright slices there. It is laid up in strips a
+    quarter of a pixel thick instead, whose own ends make an edge as good as upright."""
+    c, half, root2 = math.sqrt(0.5), 8 * math.sqrt(2), math.sqrt(2)
+    line = lambda v, x: about + root2 * v + x - 8  # how high the slope through v is at x
+    high = line(v1, 16) > 32
+    out, n = [], max(1, math.ceil((v1 - v0) / (0.25 if high else 1) - 1e-6))
+
+    def box(x0, x1, y0, y1, a0, a1, faces):
+        return {"from": [x0, y0, a0], "to": [x1, y1, a1],
+                "faces": {f: {"texture": picture, "uv": [round(v, 3) for v in uv]} for f, uv in faces.items()}}
+    for k in range(n):
+        hi, lo = v1 - (v1 - v0) * k / n, v1 - (v1 - v0) * (k + 1) / n
+        row = (v1 - hi + 0.02, v1 - lo - 0.02)  # (its row of the picture, counted down from the bar's upper edge)
+        top, foot = k == 0, k == n - 1
+        across = [0, 0, 16, e1 - e0]
+        side = {"north": [0, row[0], 16, row[1]], "south": [0, row[0], 16, row[1]]}
+        whole = box(8 - half + hi, 8 + half + lo, about + lo, about + hi, e0, e1,
+                    dict(side, **({"up": across} if top or high else {}), **({"down": across} if foot or high else {}),
+                         **({"east": [0, row[0], e1 - e0, row[1]], "west": [0, row[0], e1 - e0, row[1]]} if high else {})))
+        whole["rotation"] = {"origin": [8, about, 8], "axis": "z", "angle": 45}
+        out.append(whole)
+        if high:
+            continue
+        deep = c * (hi - lo)  # how far in from the cell's side the corner at each end reaches
+        s0, s1 = e0 + 0.03 + 0.02 * (k % 2), e1 - 0.03 - 0.02 * (k % 2)  # (a hair narrower, and not all alike: never on one plane)
+        for i in (0, 1):
+            a, b = deep * i / 2, deep * (i + 1) / 2
+            bit = {"north": [4, row[0], 5, row[1]], "south": [4, row[0], 5, row[1]]}
+            edge = [4, 0, 5, min(16, e1 - e0)]
+            out.append(box(a, b, line(lo, (a + b) / 2 if foot else a), line(hi, 0) - a, s0, s1,
+                           dict(bit, **({"down": edge, "east": [4, row[0], 5, row[1]]} if foot else {}))))
+            out.append(box(16 - b, 16 - a, line(lo, 16) + a, line(hi, 16 - (a + b) / 2 if top else 16 - a), s0, s1,
+                           dict(bit, **({"up": edge, "west": [4, row[0], 5, row[1]]} if top else {}))))
+    for x, name in () if high else ((0.1, "west"), (15.9, "east")):
+        out.append(box(x, x, line(v0, x), line(v1, x), e0 + 0.03, e1 - 0.03, {name: [4, 0, 4 + e1 - e0, min(2.9, root2 * (v1 - v0))]}))
+    return [toward_north(e) for e in out] if climbs == "north" else out
+
+
+def toward_north(e):
+    """An element of a stair climbing east, for one climbing north (a quarter turn to the left about the cell's middle)."""
+    (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
+    names = {"east": "north", "west": "south", "north": "west", "south": "east", "up": "up", "down": "down"}
+    out = {"from": [z0, y0, 16 - x1], "to": [z1, y1, 16 - x0],
+           "faces": {names[n]: dict(f, uv=[0, 0, f["uv"][3], f["uv"][2]] if n in ("up", "down") else f["uv"]) for n, f in e["faces"].items()}}
+    if "rotation" in e:
+        ox, oy, oz = e["rotation"]["origin"]
+        out["rotation"] = {"origin": [oz, oy, 16 - ox], "axis": "x", "angle": e["rotation"]["angle"]}
+    return out
 
 
 def railing_texture():
@@ -260,9 +324,11 @@ def fire_escape(lang, write, assets, data):
     panel = {"texture": "#r", "uv": [0, 1, 16, 15]}
     write(os.path.join(assets, "models/block", "fire_escape_grate_rail.json"), {
         "render_type": "minecraft:cutout", "textures": {"r": r, "particle": r},
+        # (its two ends a hair in: at a corner they would lie on the outer face of the rail round the corner)
         "elements": [{"from": [0, 2, 0], "to": [16, 16, 0.75], "faces": {
-            "north": panel, "south": panel, "up": {"texture": "#r", "uv": [0, 1, 16, 2]},
-            "west": {"texture": "#r", "uv": [1, 1, 2, 15]}, "east": {"texture": "#r", "uv": [1, 1, 2, 15]}}}]})
+            "north": panel, "south": panel, "up": {"texture": "#r", "uv": [0, 1, 16, 2]}}}] + [
+            {"from": [x, 2, 0], "to": [x, 16, 0.75], "faces": {end: {"texture": "#r", "uv": [1, 1, 2, 15]}}}
+            for x, end in ((0.05, "west"), (15.95, "east"))]})
     write(os.path.join(assets, "blockstates", "fire_escape_grate.json"), {"multipart": [
         {"apply": {"model": t("fire_escape_grate")}}] + [
         {"when": {side: "true"}, "apply": dict({"model": t("fire_escape_grate_rail")}, **({"y": y} if y else {}))}
@@ -283,16 +349,15 @@ def fire_escape(lang, write, assets, data):
             iron.putpixel((x, y), (mix(c, RUST, 0.6) if rnd.random() < 0.08 else c) + (255,))
     iron.save(os.path.join(tex, "fire_escape_iron.png"))
     six = lambda: {f: {"texture": "#i", "uv": [0, 0, 2, 16]} for f in ("north", "south", "east", "west", "up", "down")}
-    for side, z in (("left", 0), ("right", 15.25)):
+    for side, z in (("left", 0.2), ("right", 15.05)):
         # for a stair climbing east: the treads are at 8 (west half) and 16; the handrail runs 12 above their
-        # noses (y = x + 20), a second bar half way, and a baluster stands on each tread
-        bar = lambda mid: {"from": [-3.3, mid - 0.75, z], "to": [19.3, mid + 0.75, z + 0.75],
-                           "rotation": {"origin": [8, mid, z + 0.375], "axis": "z", "angle": 45}, "faces": six()}
+        # noses (y = x + 20), a second bar half way, and a baluster stands on each tread. All of it a little in from the
+        # cell's side, where a wall in the cell above has its face, and the balusters thinner than the bars they run into
         write(os.path.join(assets, "models/block", f"fire_escape_stairs_rail_{side}.json"), {
             "textures": {"i": t("fire_escape_iron"), "particle": t("fire_escape_iron")},
-            "elements": [bar(28), bar(22),
-                         {"from": [3.5, 8, z], "to": [4.5, 24, z + 0.75], "faces": six()},
-                         {"from": [11.5, 16, z], "to": [12.5, 32, z + 0.75], "faces": six()}]})
+            "elements": bar(z, z + 0.75, -0.75, 0.75, 28, "#i") + bar(z, z + 0.75, -0.75, 0.75, 22, "#i") + [
+                {"from": [3.5, 7.9, z + 0.1], "to": [4.5, 23.8, z + 0.65], "faces": six()},
+                {"from": [11.5, 15.9, z + 0.1], "to": [12.5, 31.8, z + 0.65], "faces": six()}]})
     parts = [{"when": dict(kv.split("=") for kv in key.split(",")), "apply": v}
              for key, v in stairs_variants(t("fire_escape_stairs")).items()]
     for facing, y in (("east", 0), ("south", 90), ("west", 180), ("north", 270)):
@@ -329,8 +394,8 @@ def fire_escape(lang, write, assets, data):
     write(os.path.join(data, "minecraft/tags/block/climbable.json"),
           {"replace": False, "values": [f"{MODID}:metal_ladder", f"{MODID}:rusty_metal_ladder"]})
     write(os.path.join(data, "minecraft/tags/block/stairs.json"),
-          {"replace": False, "values": [f"{MODID}:fire_escape_stairs", f"{MODID}:metal_bench"]})
-    out = os.path.join(data, MODID, "structures/fire_escape")
+          {"replace": False, "values": [f"{MODID}:{i}" for i in ("fire_escape_stairs", "metal_bench", "lit_concrete_stairs", "lit_marble_stairs", "worn_concrete_stairs")]})
+    out = os.path.join(data, MODID, "structure/fire_escape")
     os.makedirs(out, exist_ok=True)
     for name, cells in pieces().items():
         with gzip.GzipFile(os.path.join(out, name + ".nbt"), "wb", mtime=0) as f:

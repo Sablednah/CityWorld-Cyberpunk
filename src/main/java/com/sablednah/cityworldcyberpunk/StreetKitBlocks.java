@@ -116,6 +116,16 @@ public final class StreetKitBlocks {
             p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
                     .requiresCorrectToolForDrops());
 
+    /** A hover car of two blocks, whole and wrecked (scripts/hover_shells.py): what stands in a car park's bays. */
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.CarShellBlock> PARKED_CAR = add("parked_hover_car",
+            com.sablednah.cityworldcyberpunk.block.CarShellBlock::new, StreetKitBlocks::shell);
+    public static final DeferredBlock<com.sablednah.cityworldcyberpunk.block.WreckedCarBlock> WRECKED_CAR = add("wrecked_hover_car",
+            com.sablednah.cityworldcyberpunk.block.WreckedCarBlock::new, StreetKitBlocks::shell);
+
+    private static BlockBehaviour.Properties shell(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.METAL).strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion();
+    }
+
     static <B extends Block> DeferredBlock<B> add(String id, Function<BlockBehaviour.Properties, B> make,
             UnaryOperator<BlockBehaviour.Properties> properties) {
         DeferredBlock<B> block = CyberBlocks.BLOCKS.registerBlock(id, make, properties);

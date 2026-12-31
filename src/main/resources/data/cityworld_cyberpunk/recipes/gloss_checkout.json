@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "CRC"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:black_carpet"
+    },
+    "C": {
+      "item": "minecraft:black_concrete"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "cityworld_cyberpunk:gloss_checkout",
+    "count": 1
+  }
+}

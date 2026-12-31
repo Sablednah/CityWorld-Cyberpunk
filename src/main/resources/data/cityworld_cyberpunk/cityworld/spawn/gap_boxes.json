@@ -13,5 +13,6 @@
   "at": "gap",
   "odds": 0.7,
   "count": 1,
-  "count_max": 5
+  "count_max": 5,
+  "group": "dressing/rubbish"
 }

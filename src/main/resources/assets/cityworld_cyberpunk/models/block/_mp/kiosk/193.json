@@ -1,1 +1,1 @@
-{"parent":"cityworld_cyberpunk:block/kiosk/parts_upper_cr","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/parts_upper_cr"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/parts_upper_left"},"p2":{"parent":"cityworld_cyberpunk:block/kiosk/parts_upper_canopy_right_low"}}}
+{"parent":"cityworld_cyberpunk:block/kiosk/news_upper_cl__v2","loader":"forge:composite","children":{"p0":{"parent":"cityworld_cyberpunk:block/kiosk/news_upper_cl__v2"},"p1":{"parent":"cityworld_cyberpunk:block/kiosk/news_upper_canopy_left_low__v2"}}}

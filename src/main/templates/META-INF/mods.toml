@@ -48,6 +48,15 @@ ${mod_description}
     ordering="AFTER"
     side="BOTH"
 
+# Optional: with SableCraft Standards installed the cash machine shows a balance and can sell an emerald. Never
+# needed, never bundled, and reached by name only (compat/StandardsBank).
+[[dependencies.${mod_id}]]
+    modId="standards"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="NONE"
+    side="BOTH"
+
 # CityWorld's Customize screen for this mod's world type (CityWorld 7.4 reads this: its screen is otherwise only
 # on its own world types). The style stays as the world type has it.
 [modproperties.${mod_id}]

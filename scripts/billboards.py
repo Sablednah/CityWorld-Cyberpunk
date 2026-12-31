@@ -514,7 +514,7 @@ def billboards(lang, write, assets, data):
                                               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     # a billboard on legs, for a roof (CityWorld 7.4 stands a template at a roof spot): panels over two trusses
     import gzip
-    out = os.path.join(data, MODID, "structures/billboard")
+    out = os.path.join(data, MODID, "structure/billboard")
     os.makedirs(out, exist_ok=True)
     panel = f"{MODID}:billboard[facing=north]"
     post, rail = f"{MODID}:light_truss[axis=y]", f"{MODID}:light_truss[axis=x]"
@@ -583,7 +583,10 @@ def billboards(lang, write, assets, data):
             "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
             "textures": {"side": t, "particle": t},
             "elements": [{"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}]})
-        multipart.append({"when": {way: "true"}, "apply": {"model": f"{t}_stub_{way}"}})
+        own = {"north": "z", "south": "z", "west": "x", "east": "x", "up": "y", "down": "y"}[way]
+        # (never along the member itself: LatticeBlock.meets)
+        multipart.append({"when": {way: "true", "axis": "|".join(a for a in "xyz" if a != own)},
+                          "apply": {"model": f"{t}_stub_{way}"}})
     write(os.path.join(assets, "blockstates", "light_truss.json"), {"multipart": multipart})
     write(os.path.join(assets, "items", "light_truss.json"), {"model": {"type": "minecraft:model", "model": t}})
     write(os.path.join(data, MODID, "loot_table/blocks", "light_truss.json"), {

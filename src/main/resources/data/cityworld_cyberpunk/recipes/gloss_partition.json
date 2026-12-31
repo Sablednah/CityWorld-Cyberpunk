@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "G": {
+      "item": "minecraft:gray_stained_glass_pane"
+    }
+  },
+  "result": {
+    "item": "cityworld_cyberpunk:gloss_partition",
+    "count": 6
+  }
+}

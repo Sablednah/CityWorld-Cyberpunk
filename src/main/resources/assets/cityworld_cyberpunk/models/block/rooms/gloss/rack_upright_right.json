@@ -1,0 +1,514 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "post": "cityworld_cyberpunk:block/rooms/gloss/rack_post",
+    "brace": "cityworld_cyberpunk:block/rooms/gloss/rack_brace",
+    "beam": "cityworld_cyberpunk:block/rooms/gloss/rack_beam",
+    "mesh": "cityworld_cyberpunk:block/rooms/gloss/rack_mesh",
+    "steel": "cityworld_cyberpunk:block/rooms/gloss/rack_steel",
+    "particle": "cityworld_cyberpunk:block/rooms/gloss/rack_post"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        12,
+        0.5
+      ],
+      "to": [
+        6.75,
+        15.5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "up": {
+          "texture": "#beam"
+        },
+        "down": {
+          "texture": "#beam"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        14
+      ],
+      "to": [
+        6.75,
+        15.5,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "up": {
+          "texture": "#beam"
+        },
+        "down": {
+          "texture": "#beam"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15.5,
+        0.5
+      ],
+      "to": [
+        6.75,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#mesh"
+        },
+        "down": {
+          "texture": "#mesh"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        11,
+        0.3
+      ],
+      "to": [
+        6.75,
+        16,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "west": {
+          "texture": "#beam"
+        },
+        "east": {
+          "texture": "#beam"
+        },
+        "down": {
+          "texture": "#beam"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        11,
+        13.75
+      ],
+      "to": [
+        6.75,
+        16,
+        15.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "west": {
+          "texture": "#beam"
+        },
+        "east": {
+          "texture": "#beam"
+        },
+        "down": {
+          "texture": "#beam"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        0.46
+      ],
+      "to": [
+        6.75,
+        14.0,
+        0.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            9.25,
+            2.0,
+            16.0,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        2.04
+      ],
+      "to": [
+        6.75,
+        14.0,
+        2.04
+      ],
+      "faces": {
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            2.0,
+            6.75,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        13.96
+      ],
+      "to": [
+        6.75,
+        14.0,
+        13.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            9.25,
+            2.0,
+            16.0,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        0.0,
+        13.0,
+        15.54
+      ],
+      "to": [
+        6.75,
+        14.0,
+        15.54
+      ],
+      "faces": {
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            2.0,
+            6.75,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.75,
+        13.0,
+        0.26
+      ],
+      "to": [
+        6.75,
+        14.0,
+        0.26
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            9.25,
+            2.0,
+            10.25,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.75,
+        13.0,
+        2.29
+      ],
+      "to": [
+        6.75,
+        14.0,
+        2.29
+      ],
+      "faces": {
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            5.75,
+            2.0,
+            6.75,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.71,
+        13.0,
+        0.3
+      ],
+      "to": [
+        5.71,
+        14.0,
+        2.25
+      ],
+      "faces": {
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            0.3,
+            2.0,
+            2.25,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        6.79,
+        13.0,
+        0.3
+      ],
+      "to": [
+        6.79,
+        14.0,
+        2.25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            13.75,
+            2.0,
+            15.7,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.75,
+        13.0,
+        13.71
+      ],
+      "to": [
+        6.75,
+        14.0,
+        13.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            9.25,
+            2.0,
+            10.25,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.75,
+        13.0,
+        15.74
+      ],
+      "to": [
+        6.75,
+        14.0,
+        15.74
+      ],
+      "faces": {
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            5.75,
+            2.0,
+            6.75,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.71,
+        13.0,
+        13.75
+      ],
+      "to": [
+        5.71,
+        14.0,
+        15.7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            13.75,
+            2.0,
+            15.7,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        6.79,
+        13.0,
+        13.75
+      ],
+      "to": [
+        6.79,
+        14.0,
+        15.7
+      ],
+      "faces": {
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            0.3,
+            2.0,
+            2.25,
+            3.0
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        5.75,
+        10.96,
+        13.75
+      ],
+      "to": [
+        6.75,
+        10.96,
+        14.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            5.75,
+            2.0,
+            6.75,
+            2.25
+          ]
+        }
+      },
+      "shade": false,
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

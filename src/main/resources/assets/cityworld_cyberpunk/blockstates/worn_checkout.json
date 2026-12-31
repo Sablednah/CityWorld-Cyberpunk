@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,left=false,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_single"
+    },
+    "facing=north,left=false,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_left"
+    },
+    "facing=north,left=true,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_right"
+    },
+    "facing=north,left=true,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_both"
+    },
+    "facing=east,left=false,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_single",
+      "y": 90
+    },
+    "facing=east,left=false,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_left",
+      "y": 90
+    },
+    "facing=east,left=true,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_right",
+      "y": 90
+    },
+    "facing=east,left=true,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_both",
+      "y": 90
+    },
+    "facing=south,left=false,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_single",
+      "y": 180
+    },
+    "facing=south,left=false,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_left",
+      "y": 180
+    },
+    "facing=south,left=true,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_right",
+      "y": 180
+    },
+    "facing=south,left=true,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_both",
+      "y": 180
+    },
+    "facing=west,left=false,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_single",
+      "y": 270
+    },
+    "facing=west,left=false,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_left",
+      "y": 270
+    },
+    "facing=west,left=true,right=false": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_right",
+      "y": 270
+    },
+    "facing=west,left=true,right=true": {
+      "model": "cityworld_cyberpunk:block/rooms/worn/checkout_both",
+      "y": 270
+    }
+  }
+}

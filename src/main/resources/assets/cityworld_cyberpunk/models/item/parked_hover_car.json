@@ -1,0 +1,12 @@
+{
+  "parent": "cityworld_cyberpunk:block/car/parked_hover_car_item",
+  "loader": "forge:composite",
+  "children": {
+    "part0": {
+      "parent": "cityworld_cyberpunk:block/car/parked_hover_car_item"
+    },
+    "part1": {
+      "parent": "cityworld_cyberpunk:block/car/parked_hover_car_item_glass"
+    }
+  }
+}

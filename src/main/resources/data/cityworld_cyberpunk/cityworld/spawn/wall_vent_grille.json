@@ -16,5 +16,6 @@
   "count_max": 2,
   "row": 3,
   "stack": 2,
-  "per": 30
+  "per": 30,
+  "group": "dressing/vent"
 }
