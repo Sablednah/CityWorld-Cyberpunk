@@ -75,7 +75,9 @@ public class HoverCarRenderer extends MobRenderer<HoverCarEntity, HoverCarRender
         public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State state, float yRot, float xRot) {
             if (state.isInvisible)
                 return;
-            collector.order(1).submitModel(models[state.mirrored ? 1 : 0][state.design], state, pose, RenderTypes.entityTranslucent(GLASS[state.design]), light,
+            // (this pass of the game's because it writes no depth: water, ice and stained glass are drawn after it, and with
+            // entityTranslucent none of them was to be seen through a window)
+            collector.order(1).submitModel(models[state.mirrored ? 1 : 0][state.design], state, pose, RenderTypes.entityNoOutline(GLASS[state.design]), light,
                     LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor, null);
         }
     }
