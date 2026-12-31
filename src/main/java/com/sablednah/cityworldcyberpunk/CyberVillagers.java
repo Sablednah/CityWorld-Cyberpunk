@@ -24,8 +24,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraftforge.common.BasicItemListing;
-import net.minecraftforge.event.village.VillagerTradesEvent;
+import com.sablednah.cityworldcyberpunk.platform.BasicItemListing;
+import com.sablednah.cityworldcyberpunk.platform.VillagerTradesEvent;
 import com.sablednah.cityworldcyberpunk.compat.DeferredRegister;
 
 /**

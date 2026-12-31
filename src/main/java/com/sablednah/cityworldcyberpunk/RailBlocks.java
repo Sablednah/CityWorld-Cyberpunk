@@ -28,7 +28,7 @@ public final class RailBlocks {
 
     /** 1.20.1: only a class of its own may say that it is a powered rail; the public constructor makes an activator rail. */
     private static PoweredRailBlock booster(BlockBehaviour.Properties p) {
-        return new PoweredRailBlock(p, true) {
+        return new com.sablednah.cityworldcyberpunk.platform.BoosterRailBlock(p) {
         };
     }
 

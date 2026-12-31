@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import com.sablednah.cityworldcyberpunk.platform.PlayerInteractEvent;
 import com.sablednah.cityworldcyberpunk.compat.DeferredBlock;
 import com.sablednah.cityworldcyberpunk.compat.DeferredItem;
 
@@ -30,7 +30,7 @@ public final class RatThings {
     public static final DeferredItem<Item> TUBE = CyberBlocks.ITEMS.registerSimpleItem("rat_tube");
 
     public static void init() {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(RatThings::onPunch);
+        com.sablednah.cityworldcyberpunk.platform.MinecraftForge.EVENT_BUS.addListener(PlayerInteractEvent.LeftClickBlock.class, RatThings::onPunch);
     }
 
     /**

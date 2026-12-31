@@ -5,9 +5,9 @@ import com.sablednah.cityworldcyberpunk.entity.RatEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
-import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import com.sablednah.cityworldcyberpunk.platform.ForgeSpawnEggItem;
+import com.sablednah.cityworldcyberpunk.platform.IEventBus;
+import com.sablednah.cityworldcyberpunk.platform.EntityAttributeCreationEvent;
 import com.sablednah.cityworldcyberpunk.compat.DeferredHolder;
 import com.sablednah.cityworldcyberpunk.compat.DeferredItem;
 import com.sablednah.cityworldcyberpunk.compat.DeferredRegister;
@@ -124,15 +124,15 @@ public final class CyberEntities {
     public static void init(IEventBus modEventBus) {
         // a statue is not a creature: no blow, no fire and no /kill touches it (owner, 2026-11-27: "I can kill the
         // statues lol. Holograms are unhurtable but still die to kill commands")
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+        com.sablednah.cityworldcyberpunk.platform.MinecraftForge.EVENT_BUS.addListener(
                 // 1.20.1: LivingAttackEvent, the first a blow is heard of (the later lines' LivingIncomingDamageEvent)
-                (net.minecraftforge.event.entity.living.LivingAttackEvent event) -> {
+                com.sablednah.cityworldcyberpunk.platform.LivingAttackEvent.class, event -> {
                     if (event.getEntity().getTags().contains(STATUE_TAG) && onPlinth(event.getEntity()))
                         event.setCanceled(true);
                 });
         TYPES.register(modEventBus);
         SOUNDS.register(modEventBus);
-        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, EntityAttributeCreationEvent.class, event -> {
+        modEventBus.addListener(com.sablednah.cityworldcyberpunk.platform.EventPriority.NORMAL, false, EntityAttributeCreationEvent.class, event -> {
             event.put(RAT.get(), RatEntity.createAttributes().build());
             event.put(HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.entity.HoverCarEntity.createAttributes().build());
             event.put(HOLO_FIGURE.get(), com.sablednah.cityworldcyberpunk.entity.HoloFigureEntity.createAttributes().build());

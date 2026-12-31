@@ -57,16 +57,14 @@ public class WetRootsBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     /** Soil to anything that grows upward out of soil. */
-    @Override
     public boolean canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing,
-            net.minecraftforge.common.IPlantable plantable) {
+            BlockState plant) {
         // (1.20.1: yes or no, where the later lines can answer "as the game would"; the game's own answer for this
         // block, not being farmland, is no)
-        return facing == Direction.UP && plantable.getPlant(level, soilPosition.relative(facing)).getBlock() instanceof BushBlock;
+        return facing == Direction.UP && plant.getBlock() instanceof BushBlock;
     }
 
     /** Wet farmland to a crop, while it holds water. */
-    @Override
     public boolean isFertile(BlockState state, BlockGetter level, BlockPos pos) {
         return state.getValue(WATERLOGGED);
     }

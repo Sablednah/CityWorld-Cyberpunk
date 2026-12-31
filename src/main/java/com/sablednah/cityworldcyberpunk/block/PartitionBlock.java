@@ -31,7 +31,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.Tags;
+import com.sablednah.cityworldcyberpunk.platform.Tags;
 
 /**
  * An office's cubicle wall: a thin panel that joins its neighbours as a pane does, a block and a half high in one

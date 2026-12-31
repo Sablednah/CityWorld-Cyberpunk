@@ -161,7 +161,7 @@ public class RatEntity extends TamableAnimal {
         if (!isTame() && held.is(FOOD)) {
             usePlayerItem(player, hand, held);
             if (!level().isClientSide()) {
-                if (random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, player)) {
+                if (random.nextInt(3) == 0) {
                     tame(player);
                     navigation.stop();
                     level().broadcastEntityEvent(this, (byte) 7);

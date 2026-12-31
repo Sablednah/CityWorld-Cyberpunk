@@ -21,7 +21,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.model.data.ModelData;
 
 /**
  * Draws a hologram: the model of the block it shows, see-through, blue and lit from within. It breathes slowly and
@@ -61,7 +60,7 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         // model that picks among several picks the same one for every side)
         {
             List<BakedQuad> own = Minecraft.getInstance().getBlockRenderer().getBlockModel(hologram.getBlockState())
-                    .getQuads(hologram.getBlockState(), Direction.UP, RandomSource.create(42L), ModelData.EMPTY, null);
+                    .getQuads(hologram.getBlockState(), Direction.UP, RandomSource.create(42L));
             if (!own.isEmpty()) {
                 var sprite = own.get(0).getSprite();
                 state.u0 = sprite.getU0();
@@ -72,8 +71,8 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
         }
         for (Direction side : Direction.values())
             if (level == null || !(level.getBlockState(pos.relative(side)).getBlock() instanceof HologramBlock))
-                state.quads.addAll(model.getQuads(shown, side, RandomSource.create(42L), ModelData.EMPTY, null));
-        state.quads.addAll(model.getQuads(shown, null, RandomSource.create(42L), ModelData.EMPTY, null));
+                state.quads.addAll(model.getQuads(shown, side, RandomSource.create(42L)));
+        state.quads.addAll(model.getQuads(shown, null, RandomSource.create(42L)));
     }
 
     private void submit(State state, PoseStack pose, MultiBufferSource buffers) {
@@ -98,7 +97,7 @@ public class HologramRenderer implements BlockEntityRenderer<HologramBlockEntity
             VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS));
             // the block's own picture, see-through and only a little cooled: its colours are still its own
             for (BakedQuad quad : state.quads)
-                vc.putBulkData(p, quad, 0.8F, 0.94F, 1.0F, a * 0.9F, 0xF000F0, OverlayTexture.NO_OVERLAY, false);
+                com.sablednah.cityworldcyberpunk.platform.client.Quads.put(vc, p, quad, 0.8F, 0.94F, 1.0F, a * 0.9F, 0xF000F0, OverlayTexture.NO_OVERLAY);
             // and over it the light itself: bright scan lines that run level through every block of the thing,
             // laid on each face by where it is, so a statue's lines do not break at its blocks' edges
             if (state.u1 > state.u0)

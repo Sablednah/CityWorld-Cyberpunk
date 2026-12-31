@@ -17,11 +17,9 @@ import net.minecraft.world.entity.ai.behavior.AcquirePoi;
 @Mixin(AcquirePoi.class)
 public abstract class AcquirePoiMixin {
 
-    // 1.20.1: the trigger is lambda$create$6 on this line too (Forge 47.4.23's compiled class: the one lambda of the
-    // eleven that holds the twenty). Mixin's processor cannot map a lambda, so the refmap does not carry it: both of its
-    // names are asked for, the dev runtime's and the shipped game's (m_257163_, from the build's namedToIntermediate)
-    @ModifyConstant(method = {"lambda$create$6", "m_257163_"}, constant = @Constant(longValue = 20L), require = 0,
-            remap = false)
+    // 1.21.1: the trigger is lambda$create$6 on this line (so the game's own names for 1.21.1 have it, and so the
+    // compiled class reads: the one lambda of the eleven that holds the twenty)
+    @ModifyConstant(method = "method_46885", constant = @Constant(longValue = 20L), require = 0)
     private static long cityworldCyberpunk$crowdPace(long ticks) {
         return ticks * Crowds.pace();
     }

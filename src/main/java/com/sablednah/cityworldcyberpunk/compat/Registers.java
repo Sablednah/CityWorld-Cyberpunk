@@ -54,7 +54,7 @@ public final class Registers {
 
         public <E extends Entity> DeferredHolder<EntityType<?>, EntityType<E>> registerEntityType(String name,
                 EntityType.EntityFactory<E> factory, MobCategory category, UnaryOperator<EntityType.Builder<E>> builder) {
-            return register(name, () -> builder.apply(EntityType.Builder.of(factory, category)).build(name));
+            return register(name, () -> builder.apply(EntityType.Builder.of(factory, category)).build(null));
         }
     }
 }

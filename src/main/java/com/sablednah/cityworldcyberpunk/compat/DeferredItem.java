@@ -3,7 +3,7 @@ package com.sablednah.cityworldcyberpunk.compat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.registries.RegistryObject;
+import com.sablednah.cityworldcyberpunk.platform.RegistryObject;
 
 /** 1.20.1: a registered item (see {@link DeferredHolder}). */
 public class DeferredItem<I extends Item> extends DeferredHolder<Item, I> implements ItemLike {

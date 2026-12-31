@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.eventbus.api.IEventBus;
+import com.sablednah.cityworldcyberpunk.platform.IEventBus;
 
 /**
  * 1.20.1: NeoForge's DeferredRegister as the mod calls it, over Forge's. Same names, same shapes: {@code create},
@@ -17,11 +17,11 @@ import net.minecraftforge.eventbus.api.IEventBus;
  */
 public class DeferredRegister<T> {
 
-    protected final net.minecraftforge.registries.DeferredRegister<T> forge;
+    protected final com.sablednah.cityworldcyberpunk.platform.DeferredRegister<T> forge;
     protected final String namespace;
 
     protected DeferredRegister(ResourceKey<? extends Registry<T>> key, String namespace) {
-        this.forge = net.minecraftforge.registries.DeferredRegister.create(key, namespace);
+        this.forge = com.sablednah.cityworldcyberpunk.platform.DeferredRegister.create(key, namespace);
         this.namespace = namespace;
     }
 

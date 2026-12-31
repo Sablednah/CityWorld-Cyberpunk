@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.entity.EntityTypeTest;
-import net.minecraftforge.event.TickEvent;
+import com.sablednah.cityworldcyberpunk.platform.TickEvent;
 
 /**
  * A crowd of villagers looks for its beds and its jobs more slowly.
@@ -45,7 +45,7 @@ public final class Crowds {
         if (event.phase != TickEvent.Phase.END || ++tick % 100 != 0)
             return;
         int villagers = 0;
-        for (ServerLevel level : net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer().getAllLevels())
+        for (ServerLevel level : com.sablednah.cityworldcyberpunk.platform.ServerLifecycleHooks.getCurrentServer().getAllLevels())
             villagers += level.getEntities(EntityTypeTest.forClass(Villager.class), v -> true).size();
         pace = Mth.clamp(villagers / STEP, 1, MOST);
     }

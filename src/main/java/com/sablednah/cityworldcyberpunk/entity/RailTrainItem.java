@@ -41,7 +41,7 @@ public class RailTrainItem extends Item {
         ItemStack stack = context.getItemInHand();
         Player player = context.getPlayer();
         // (where the game stands a minecart: on the rail's surface, half a block up on a slope)
-        RailShape shape = ((BaseRailBlock) state.getBlock()).getRailDirection(state, level, pos, null);
+        RailShape shape = state.getValue(((BaseRailBlock) state.getBlock()).getShapeProperty());
         RailTrainEntity train = CyberEntities.TRAINS.get(kind).get().create(level);
         if (train == null)
             return InteractionResult.FAIL;

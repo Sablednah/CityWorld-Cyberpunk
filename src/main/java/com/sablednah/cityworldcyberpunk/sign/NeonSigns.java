@@ -40,7 +40,7 @@ public final class NeonSigns {
     }
 
     /** The "wood" of the signs: its name picks the textures (entity/signs/neon, entity/signs/hanging/neon). */
-    public static final WoodType NEON = WoodType.register(new WoodType(CyberpunkMod.MODID + ":neon", BlockSetType.IRON,
+    public static final WoodType NEON = com.sablednah.cityworldcyberpunk.platform.WoodTypes.register(new WoodType(CyberpunkMod.MODID + ":neon", BlockSetType.IRON,
             SoundType.METAL, SoundType.CHAIN, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN));
 
     private static final UnaryOperator<BlockBehaviour.Properties> BOARD = p -> p.mapColor(MapColor.COLOR_BLACK)

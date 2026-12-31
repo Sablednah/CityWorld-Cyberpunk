@@ -16,10 +16,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
+import com.sablednah.cityworldcyberpunk.platform.NetworkDirection;
+import com.sablednah.cityworldcyberpunk.platform.NetworkRegistry;
+import com.sablednah.cityworldcyberpunk.platform.PacketDistributor;
+import com.sablednah.cityworldcyberpunk.platform.SimpleChannel;
 
 /**
  * The server's half of a cash machine (owner's brief, 2026-12-26: "an ATM that lets people read their Standards

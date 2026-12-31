@@ -341,7 +341,7 @@ public class RailTrainEntity extends AbstractMinecart {
     }
 
     private @Nullable Rail rail() {
-        return railAt(getCurrentRailPosition());
+        return railAt(com.sablednah.cityworldcyberpunk.platform.Rails.under(this));
     }
 
     private @Nullable Rail railAt(BlockPos pos) {
@@ -350,7 +350,7 @@ public class RailTrainEntity extends AbstractMinecart {
         BlockState state = level().getBlockState(pos);
         if (!BaseRailBlock.isRail(state))
             return null;
-        RailShape shape = ((BaseRailBlock) state.getBlock()).getRailDirection(state, level(), pos, this);
+        RailShape shape = state.getValue(((BaseRailBlock) state.getBlock()).getShapeProperty());
         Pair<Vec3i, Vec3i> ends = exits(shape);
         Vec3i a = ends.getFirst(), b = ends.getSecond();
         double x = b.getX() - a.getX(), z = b.getZ() - a.getZ(), length = Math.sqrt(x * x + z * z);
@@ -701,13 +701,11 @@ public class RailTrainEntity extends AbstractMinecart {
     }
 
     /** 1.21.1: NeoForge asks this for a cart on a rail, and answers with the rail's own cap (0.4) and the cart's (1.2). */
-    @Override
     public double getMaxSpeedWithRail() {
         return getMaxSpeed();
     }
 
     /** 1.21.1: a cart that takes passengers by itself picks up any animal it meets; a train does not (nor on later lines). */
-    @Override
     public boolean canBeRidden() {
         return false;
     }

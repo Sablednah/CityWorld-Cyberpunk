@@ -47,3 +47,6 @@ art/*/sounds/*.mp3
 # python
 __pycache__/
 art-packs/
+
+### The production client run folder (gradlew prodClient) ###
+prodrun/

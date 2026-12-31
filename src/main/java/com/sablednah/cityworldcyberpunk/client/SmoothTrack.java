@@ -2,9 +2,8 @@ package com.sablednah.cityworldcyberpunk.client;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -14,10 +13,8 @@ import com.mojang.logging.LogUtils;
 import com.sablednah.cityworldcyberpunk.RailBlocks;
 
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -25,14 +22,13 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.client.ForgeHooksClient;
-import net.minecraftforge.client.event.ModelEvent;
-import net.minecraftforge.client.model.BakedModelWrapper;
-import net.minecraftforge.client.model.data.ModelData;
-import net.minecraftforge.client.model.data.ModelProperty;
+import com.sablednah.cityworldcyberpunk.platform.IEventBus;
+import com.sablednah.cityworldcyberpunk.platform.ModList;
+import com.sablednah.cityworldcyberpunk.platform.client.ForgeHooksClient;
+import com.sablednah.cityworldcyberpunk.platform.client.PlainModels;
+import com.sablednah.cityworldcyberpunk.platform.client.BakedModelWrapper;
+import com.sablednah.cityworldcyberpunk.platform.client.ModelData;
+import com.sablednah.cityworldcyberpunk.platform.client.ModelProperty;
 
 /**
  * Our raised track, bent along a run that Slash Rails has smoothed.
@@ -86,22 +82,10 @@ public final class SmoothTrack {
             LOGGER.info("This Slash Rails is not one CityWorld: Cyberpunk knows ({}): smoothed track is drawn flat", e.toString());
             return;
         }
-        Map<BlockState, BakedModel> plain = new HashMap<>();
-        modBus.addListener(EventPriority.HIGHEST, false, ModelEvent.ModifyBakingResult.class, event -> {
-            plain.clear();
-            for (var track : List.of(RailBlocks.MAGLEV_RAIL, RailBlocks.MAGLEV_BOOSTER, RailBlocks.MONORAIL, RailBlocks.MONORAIL_BOOSTER))
-                for (BlockState state : track.get().getStateDefinition().getPossibleStates()) {
-                    BakedModel model = event.getModels().get(BlockModelShaper.stateToModelLocation(state));
-                    if (model != null)
-                        plain.put(state, model);
-                }
-        });
-        modBus.addListener(EventPriority.LOWEST, false, ModelEvent.ModifyBakingResult.class, event -> {
-            for (BlockState state : plain.keySet()) {
-                BlockState along = state.setValue(((BaseRailBlock) state.getBlock()).getShapeProperty(), RailShape.NORTH_SOUTH);
-                ModelResourceLocation name = BlockModelShaper.stateToModelLocation(state);
-                event.getModels().computeIfPresent(name, (n, model) -> new Bent(model, along, plain.get(along), runs));
-            }
+        PlainModels.over(List.of(RailBlocks.MAGLEV_RAIL.get(), RailBlocks.MAGLEV_BOOSTER.get(), RailBlocks.MONORAIL.get(),
+                RailBlocks.MONORAIL_BOOSTER.get()), (state, model) -> {
+            BlockState along = state.setValue(((BaseRailBlock) state.getBlock()).getShapeProperty(), RailShape.NORTH_SOUTH);
+            return new Bent(model, along, () -> PlainModels.of(along), runs);
         });
     }
 
@@ -115,11 +99,11 @@ public final class SmoothTrack {
     private static final class Bent extends BakedModelWrapper<BakedModel> {
 
         private final BlockState along;
-        private final BakedModel straight;
+        private final Supplier<BakedModel> straight;
         private final Runs runs;
         private volatile boolean failed;
 
-        Bent(BakedModel model, BlockState along, BakedModel straight, Runs runs) {
+        Bent(BakedModel model, BlockState along, Supplier<BakedModel> straight, Runs runs) {
             super(model);
             this.along = along;
             this.straight = straight;
@@ -162,9 +146,9 @@ public final class SmoothTrack {
                 return super.getQuads(state, side, random, data, type);
             if (side != null)
                 return List.of();
-            List<BakedQuad> quads = new ArrayList<>(straight.getQuads(along, null, random, ModelData.EMPTY, type));
+            List<BakedQuad> quads = new ArrayList<>(straight.get().getQuads(along, null, random));
             for (Direction each : Direction.values())
-                quads.addAll(straight.getQuads(along, each, random, ModelData.EMPTY, type));
+                quads.addAll(straight.get().getQuads(along, each, random));
             List<BakedQuad> out = new ArrayList<>();
             for (int i = 0; i < plan.pieces().size(); i++) {
                 Piece piece = plan.pieces().get(i);
@@ -239,7 +223,7 @@ public final class SmoothTrack {
                 side = Direction.getNearest(out.x * way, 0, out.z * way);
             }
             ForgeHooksClient.fillNormal(is, side);
-            return new BakedQuad(is, quad.getTintIndex(), side, quad.getSprite(), quad.isShade(), quad.hasAmbientOcclusion());
+            return new BakedQuad(is, quad.getTintIndex(), side, quad.getSprite(), quad.isShade());
         }
 
         /** Corner {@code i}'s place in the picture: this piece's share of the way from the block's one end to its other. */

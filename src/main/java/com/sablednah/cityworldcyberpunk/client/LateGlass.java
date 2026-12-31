@@ -13,7 +13,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
+import com.sablednah.cityworldcyberpunk.platform.client.RenderLevelStageEvent;
 
 /**
  * 1.21.1: a vehicle's windows, drawn after everything solid. Nothing on this Minecraft line draws one model after the
@@ -66,6 +66,6 @@ public final class LateGlass {
 
     /** To be told each stage of the level's drawing. */
     public static void listen() {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RenderLevelStageEvent.class, LateGlass::draw);
+        com.sablednah.cityworldcyberpunk.platform.MinecraftForge.EVENT_BUS.addListener(com.sablednah.cityworldcyberpunk.platform.EventPriority.NORMAL, false, RenderLevelStageEvent.class, LateGlass::draw);
     }
 }

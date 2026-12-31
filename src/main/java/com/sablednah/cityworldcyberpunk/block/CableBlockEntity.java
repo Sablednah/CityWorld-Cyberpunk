@@ -156,7 +156,6 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     /** 1.20.1: what a renderer may draw of this block entity, for the game to cull by (client/CableRenderer). */
-    @Override
     public net.minecraft.world.phys.AABB getRenderBoundingBox() {
         return renderBox();
     }

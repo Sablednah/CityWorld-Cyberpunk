@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.ForgeSpawnEggItem;
+import com.sablednah.cityworldcyberpunk.platform.ForgeSpawnEggItem;
 
 /**
  * A hover car in the hand: one item to each design (owner, 2026-12-04: "split the car recipes into 3 one for each
