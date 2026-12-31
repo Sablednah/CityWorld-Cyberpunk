@@ -87,7 +87,7 @@ WORD = {"gloss": "Gloss", "worn": "Worn"}
 NAMES = {"privacy_glass": "Privacy Glass", "privacy_glass_pane": "Privacy Glass Pane", "gloss_whiteboard": "Holo Board",
          "gloss_partition": "Glass Partition"}
 # a model that is seen through here and not in the kit: {its name's beginning: the layer}
-LAYER = {"gloss": {"partition_side": "minecraft:translucent", "partition_reach": "minecraft:translucent", "partition_inventory": "minecraft:translucent"}, "worn": {}}
+LAYER = {"gloss": {"partition_side": "minecraft:translucent", "partition_end": "minecraft:translucent", "partition_reach": "minecraft:translucent", "partition_inventory": "minecraft:translucent"}, "worn": {}}
 # how much light a piece gives off (the kit's number where none is said)
 LIGHT = {"gloss": {"bathroom_cabinet": 8, "wall_unit": 6, "goods_shelf": 5, "peg_shelf": 4, "tool_peg_shelf": 4, "checkout": 5,
                    "shower": 4, "basin": 2, "whiteboard": 6, "meeting_table": 4, "water_cooler": 4, "photocopier": 2,
