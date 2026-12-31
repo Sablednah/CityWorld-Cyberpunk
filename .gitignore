@@ -1,6 +1,7 @@
 ### Gradle ###
 .gradle
-build/
+/build/
+/devtools/*/build/
 !gradle/wrapper/gradle-wrapper.jar
 
 ### IDEs ###
