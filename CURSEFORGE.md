@@ -43,6 +43,8 @@ The new rooms and roads need a new world, or land you haven't explored yet.
 
 ## The city
 
+![Tea and noodle kiosks under the towers](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/market-corner.jpg)
+
 ![A market street](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/market-street-truck.jpg)
 
 - **Districts dealt for a sprawl:** midrise blocks, highrise towers, shopping streets lit by screens, messy industry,

@@ -20,6 +20,8 @@ button opens CityWorld's own settings, so every CityWorld option still works.
 |---|---|
 | ![](screenshots/maglev-viaduct.jpg) | ![](screenshots/monorail-station.jpg) |
 | A maglev train on its viaduct | The monorail subway |
+| ![](screenshots/maglev-station.jpg) | ![](screenshots/market-corner.jpg) |
+| A maglev station | Tea and noodles under the towers |
 | ![](screenshots/neon-canyon.jpg) | ![](screenshots/market-street-truck.jpg) |
 | A street canyon after dark | A market street: kiosks, stools and a food truck |
 | ![](screenshots/festoons-and-flags.jpg) | ![](screenshots/alley-bins.jpg) |
@@ -69,6 +71,7 @@ button opens CityWorld's own settings, so every CityWorld option still works.
 | ![](screenshots/neon-stop-sign.jpg) | ![](screenshots/alley-door.jpg) |
 | ![](screenshots/megabuilding.jpg) | ![](screenshots/pyramid-koi-billboard.jpg) |
 | ![](screenshots/shopping-street.jpg) | ![](screenshots/aerial.jpg) |
+| ![](screenshots/skyline.jpg) | ![](screenshots/tower-and-banners.jpg) |
 
 More pictures are in [`screenshots/`](screenshots).
 
