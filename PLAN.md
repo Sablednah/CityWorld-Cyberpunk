@@ -1588,3 +1588,16 @@ aerials, and floor-line strips of neon on some towers (about 17,000 neon blocks,
 5. **Land:** CityWorld's own land, so the city can be dialled up. A vanilla-land option later, maybe.
 6. **Condition:** neglected but not yet ruined; in the worst slums the odd decayed or destroyed building.
    (Needs hook 5.5, condition by district.)
+
+## 10. Twelve branches (2026-12-31)
+
+A branch a Minecraft version and loader, as CityWorld has: `main` is 1.21.11 NeoForge; `mc1.20.1` (Forge), `mc1.21.1`, `mc26.1`, `mc26.2`, `mc26.3`, and the same six with `-fabric` (checked out in
+`../CityWorld-Cyberpunk-worktrees/`). All of section 6 is in them. The record of each port, with what was measured against `main`: `~/.cache/cityworld-82port/cyber-{old,26,fabric}.md`; the last has the table of
+what NeoForge changes in the GAME and Fabric does not (boosters, plants on the hydroponic bed, a kiosk as a place of work, a ladder under a trapdoor), each of which failed without a word in the log.
+
+- **To carry a change:** as City Kit's plan, section 20, says it: what a script writes is written by the branch's own script (1.20.1 and 1.21.1 hold turned models in a form of their own), the rest is a
+  cherry-pick by sha. A Fabric branch is made from its NeoForge or Forge sibling by `scripts/fabric.py`, which stops at what it does not know.
+- **Windows** of the hover cars and trains hid the water, ice and glass behind them on every version; cured on 2026-12-31 (1.21.11 `entityNoOutline`, 26.x `bannerPattern`, the old two in `client/LateGlass`).
+- **Both mods in one game on 1.20.1 and 1.21.1 Fabric:** each reads only the turned models that name its own loader (`client/TurnedModel`).
+- The NeoForge and Forge worktrees' `build/libs` still hold the RELEASED 1.0.1 jars: build in a copy until 1.1.0 is made.
+- The mod still asks for CityWorld 7.5 or newer in its files; it becomes 8.2 on the release day (`~/.cache/cityworld-82port/release/bump.py`), its page says so already.
