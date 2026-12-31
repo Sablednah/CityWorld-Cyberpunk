@@ -7,6 +7,7 @@ import com.sablednah.cityworldcyberpunk.atm.Atm;
 import com.sablednah.cityworldcyberpunk.atm.AtmPayloads;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -58,6 +59,13 @@ public class AtmScreen extends Screen {
     private void line(Component text, int y) {
         int wide = font.width(text);
         addRenderableWidget(new StringWidget(width / 2 - wide / 2, y, wide, 9, text, font));
+    }
+
+    /** (1.20.1 leaves the darkened world behind a screen to the screen itself) */
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
+        renderBackground(graphics);
+        super.render(graphics, mouseX, mouseY, partial);
     }
 
     @Override
