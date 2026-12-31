@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
 
 /**
  * The rail kit (scripts/rail_kit.py writes the models, states, loot and the #minecraft:rails tag): maglev track
@@ -28,10 +28,10 @@ public final class RailBlocks {
 
     public static final DeferredBlock<RailBlock> MAGLEV_RAIL = StreetKitBlocks.add("maglev_rail", RailBlock::new, TRACK);
     public static final DeferredBlock<PoweredRailBlock> MAGLEV_BOOSTER = StreetKitBlocks.add("maglev_booster",
-            p -> new PoweredRailBlock(p, true), TRACK);
+            p -> new com.sablednah.cityworldcyberpunk.platform.BoosterRailBlock(p), TRACK);
     public static final DeferredBlock<RailBlock> MONORAIL = StreetKitBlocks.add("monorail", RailBlock::new, TRACK);
     public static final DeferredBlock<PoweredRailBlock> MONORAIL_BOOSTER = StreetKitBlocks.add("monorail_booster",
-            p -> new PoweredRailBlock(p, true), TRACK);
+            p -> new com.sablednah.cityworldcyberpunk.platform.BoosterRailBlock(p), TRACK);
 
     /** Loads the class, so its blocks are registered. */
     public static void init() {

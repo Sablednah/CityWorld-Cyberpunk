@@ -1,134 +1,100 @@
 package com.sablednah.cityworldcyberpunk;
 
-import java.util.Optional;
-
+import com.sablednah.cityworldcyberpunk.atm.AtmPayloads;
+import com.sablednah.cityworldcyberpunk.client.AtmScreen;
 import com.sablednah.cityworldcyberpunk.client.BillboardAds;
 import com.sablednah.cityworldcyberpunk.client.BillboardRenderer;
 import com.sablednah.cityworldcyberpunk.client.CableRenderer;
+import com.sablednah.cityworldcyberpunk.client.ChemicalLooks;
 import com.sablednah.cityworldcyberpunk.client.ClientOptions;
+import com.sablednah.cityworldcyberpunk.client.HoloFigureRenderer;
+import com.sablednah.cityworldcyberpunk.client.HologramRenderer;
+import com.sablednah.cityworldcyberpunk.client.HoverCarModel;
+import com.sablednah.cityworldcyberpunk.client.HoverCarRenderer;
 import com.sablednah.cityworldcyberpunk.client.NeonSignRenderers;
+import com.sablednah.cityworldcyberpunk.client.RailTrainModel;
+import com.sablednah.cityworldcyberpunk.client.RailTrainRenderer;
+import com.sablednah.cityworldcyberpunk.client.RatModel;
+import com.sablednah.cityworldcyberpunk.client.RatRenderer;
+import com.sablednah.cityworldcyberpunk.client.SearchlightRenderer;
+import com.sablednah.cityworldcyberpunk.client.SeatedVillagers;
+import com.sablednah.cityworldcyberpunk.client.SmoothTrack;
+import com.sablednah.cityworldcyberpunk.client.VideoScreens;
+import com.sablednah.cityworldcyberpunk.entity.RailTrainEntity;
+import com.sablednah.cityworldcyberpunk.platform.IEventBus;
+import com.sablednah.cityworldcyberpunk.platform.client.FMLClientSetupEvent;
+import com.sablednah.cityworldcyberpunk.platform.client.RegisterClientExtensionsEvent;
+import com.sablednah.cityworldcyberpunk.platform.client.RegisterClientPayloadHandlersEvent;
+import com.sablednah.cityworldcyberpunk.platform.client.RegisterFluidModelsEvent;
+import com.sablednah.cityworldcyberpunk.platform.client.RegisterRenderStateModifiersEvent;
 import com.sablednah.cityworldcyberpunk.sign.NeonSigns;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.network.chat.Component;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.PackLocationInfo;
-import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.KnownPack;
-import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackSource;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.resource.JarContentsPackResources;
 
-/** The client half: renderers, the signs' place on the sign sheet, billboard pictures and the steady-lights choice. */
-@Mod(value = CyberpunkMod.MODID, dist = Dist.CLIENT)
-public class CyberpunkClient {
+/**
+ * The client half, Fabric's own entry point: renderers and meshes, billboard pictures and videos, the cash machine's screen,
+ * and the steady-lights choice (which platform/client/SteadyLights brings to the game).
+ * There is no settings screen on Fabric: the two files in config/.
+ */
+public class CyberpunkClient implements ClientModInitializer {
 
-    /** What the resource packs were last built with: steady lights or not. */
-    private static volatile boolean steadyApplied;
+    @Override
+    public void onInitializeClient() {
+        readOptions();
+        BlockEntityRendererRegistry.register(CyberBlockEntities.CABLE.get(), context -> new CableRenderer());
+        BlockEntityRendererRegistry.register(CyberBlockEntities.BILLBOARD.get(), context -> new BillboardRenderer());
+        BlockEntityRendererRegistry.register(SkyBlocks.SEARCHLIGHT_ENTITY.get(), context -> new SearchlightRenderer());
+        BlockEntityRendererRegistry.register(HoloBlocks.ENTITY.get(), context -> new HologramRenderer());
+        BlockEntityRenderers.register(NeonSigns.SIGN_ENTITY.get(), NeonSignRenderers.Standing::new);
+        BlockEntityRenderers.register(NeonSigns.HANGING_SIGN_ENTITY.get(), NeonSignRenderers.Hanging::new);
+        EntityRendererRegistry.register(CyberEntities.RAT.get(), RatRenderer::new);
+        EntityRendererRegistry.register(CyberEntities.HOVER_CAR.get(), HoverCarRenderer::new);
+        for (var train : CyberEntities.TRAINS.values())
+            EntityRendererRegistry.register(train.get(), RailTrainRenderer::new);
+        EntityRendererRegistry.register(CyberEntities.SEAT.get(), NoopRenderer::new);
+        EntityRendererRegistry.register(CyberEntities.HOLO_FIGURE.get(), HoloFigureRenderer::new);
 
-    public CyberpunkClient(IEventBus modEventBus, ModContainer container) {
-        modEventBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
-            event.registerBlockEntityRenderer(CyberBlockEntities.CABLE.get(), context -> new CableRenderer());
-            event.registerBlockEntityRenderer(CyberBlockEntities.BILLBOARD.get(), context -> new BillboardRenderer());
-            event.registerBlockEntityRenderer(SkyBlocks.SEARCHLIGHT_ENTITY.get(),
-                    context -> new com.sablednah.cityworldcyberpunk.client.SearchlightRenderer());
-            event.registerEntityRenderer(CyberEntities.RAT.get(), com.sablednah.cityworldcyberpunk.client.RatRenderer::new);
-            event.registerEntityRenderer(CyberEntities.HOVER_CAR.get(), com.sablednah.cityworldcyberpunk.client.HoverCarRenderer::new);
-            for (var train : CyberEntities.TRAINS.values())
-                event.registerEntityRenderer(train.get(), com.sablednah.cityworldcyberpunk.client.RailTrainRenderer::new);
-            event.registerEntityRenderer(CyberEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
-            event.registerEntityRenderer(CyberEntities.HOLO_FIGURE.get(), com.sablednah.cityworldcyberpunk.client.HoloFigureRenderer::new);
-            event.registerBlockEntityRenderer(HoloBlocks.ENTITY.get(),
-                    context -> new com.sablednah.cityworldcyberpunk.client.HologramRenderer());
-            event.registerBlockEntityRenderer(NeonSigns.SIGN_ENTITY.get(), NeonSignRenderers.Standing::new);
-            event.registerBlockEntityRenderer(NeonSigns.HANGING_SIGN_ENTITY.get(), NeonSignRenderers.Hanging::new);
-        });
-        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> event.registerLayerDefinition(
-                com.sablednah.cityworldcyberpunk.client.RatModel.LAYER, com.sablednah.cityworldcyberpunk.client.RatModel::createBodyLayer));
-        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
-            for (var design : java.util.stream.Stream.concat(com.sablednah.cityworldcyberpunk.client.HoverCarModel.DESIGNS.stream(),
-                    com.sablednah.cityworldcyberpunk.client.HoverCarModel.MIRRORED.stream()).toList()) {
-                event.registerLayerDefinition(design.body(), design.bodyMesh());
-                event.registerLayerDefinition(design.glass(), design.glassMesh());
+        ModelLayerRegistry.registerModelLayer(RatModel.LAYER, RatModel::createBodyLayer);
+        for (var designs : java.util.List.of(HoverCarModel.DESIGNS, HoverCarModel.MIRRORED))
+            for (var design : designs) {
+                ModelLayerRegistry.registerModelLayer(design.body(), design.bodyMesh()::get);
+                ModelLayerRegistry.registerModelLayer(design.glass(), design.glassMesh()::get);
             }
-        });
-        modEventBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
-            for (var kind : com.sablednah.cityworldcyberpunk.entity.RailTrainEntity.Kind.values())
-                event.registerLayerDefinition(com.sablednah.cityworldcyberpunk.client.RailTrainModel.layer(kind),
-                        () -> com.sablednah.cityworldcyberpunk.client.RailTrainModel.mesh(kind));
-        });
+        for (var kind : RailTrainEntity.Kind.values())
+            ModelLayerRegistry.registerModelLayer(RailTrainModel.layer(kind), () -> RailTrainModel.mesh(kind));
+
+        IEventBus modEventBus = new IEventBus();
         // our raised track along a run Slash Rails has smoothed, which it would draw flat
-        com.sablednah.cityworldcyberpunk.client.SmoothTrack.register(modEventBus);
-        // the signs' textures (entity/signs/neon, entity/signs/hanging/neon) join the sign sheet
-        modEventBus.addListener(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent.class,
-                com.sablednah.cityworldcyberpunk.client.SeatedVillagers::register);
+        SmoothTrack.register(modEventBus);
+        SeatedVillagers.register(new RegisterRenderStateModifiersEvent());
+        ChemicalLooks.init(modEventBus);
+        modEventBus.post(new RegisterClientExtensionsEvent());
+        modEventBus.post(new RegisterFluidModelsEvent());
+        modEventBus.post(new FMLClientSetupEvent());
         // the server's "show this cash machine" message puts up its screen
-        modEventBus.addListener(net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent.class,
-                event -> event.register(com.sablednah.cityworldcyberpunk.atm.AtmPayloads.Open.TYPE,
-                        com.sablednah.cityworldcyberpunk.client.AtmScreen::open));
-        modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Sheets.addWoodType(NeonSigns.NEON)));
+        new RegisterClientPayloadHandlersEvent().register(AtmPayloads.Open.TYPE, AtmScreen::open);
         // the pictures a billboard shows, read with the resources (and read again by F3+T)
-        modEventBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(
-                Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboards"), new BillboardAds()));
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
+                Identifier.fromNamespaceAndPath(CyberpunkMod.MODID, "billboards"), new BillboardAds());
 
         // video on a billboard, only with a media mod installed: its players are let go when nobody is looking
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientTickEvent.Post.class,
-                event -> com.sablednah.cityworldcyberpunk.client.VideoScreens.tick());
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
-                net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut.class,
-                event -> com.sablednah.cityworldcyberpunk.client.VideoScreens.releaseAll());
+        ClientTickEvents.END_CLIENT_TICK.register(minecraft -> VideoScreens.tick());
+        ClientPlayConnectionEvents.DISCONNECT.register((connection, minecraft) -> minecraft.execute(VideoScreens::releaseAll));
+    }
 
-        // "Steady lights" (Mods > CityWorld: Cyberpunk > Config): the mod's flickering and blinking textures are
-        // swapped for still ones by a resource pack inside this jar, laid over everything while the choice is on
-        // and gone when it is off; the screens' renderer reads the same choice.
-        container.registerConfig(ModConfig.Type.CLIENT, ClientOptions.SPEC);
-        com.sablednah.cityworldcyberpunk.client.ChemicalLooks.init(modEventBus);
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        modEventBus.addListener(ModConfigEvent.Loading.class, event -> ClientOptions.changed());
-        modEventBus.addListener(ModConfigEvent.Reloading.class, event -> {
-            ClientOptions.changed();
-            Minecraft minecraft = Minecraft.getInstance();
-            minecraft.execute(() -> {
-                if (ClientOptions.steady() != steadyApplied)
-                    minecraft.reloadResourcePacks();
-            });
-        });
-        modEventBus.addListener(AddPackFindersEvent.class, event -> {
-            if (event.getPackType() != PackType.CLIENT_RESOURCES)
-                return;
-            var info = container.getModInfo();
-            String id = "mod/" + CyberpunkMod.MODID + ":steady_lights";
-            Pack pack = Pack.readMetaAndCreate(
-                    new PackLocationInfo(id, Component.literal("CityWorld: Cyberpunk steady lights"), PackSource.BUILT_IN,
-                            Optional.of(new KnownPack("neoforge", id, info.getVersion().toString()))),
-                    new JarContentsPackResources.JarContentsResourcesSupplier(
-                            info.getOwningFile().getFile().getContents(), "resourcepacks/steady_lights"),
-                    PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Pack.Position.TOP, true));
-            if (pack == null) {
-                CyberpunkMod.LOGGER.warn("The steady-lights resource pack is missing from the jar");
-                return;
-            }
-            Pack hidden = pack.hidden();
-            // asked afresh at every reload of the packs: there while the choice is on
-            event.addRepositorySource(consumer -> {
-                steadyApplied = ClientOptions.steady();
-                if (steadyApplied)
-                    consumer.accept(hidden);
-            });
-        });
+    /** The client's own settings file: read as the game starts, and again whenever it loads its resources (F3+T). */
+    public static void readOptions() {
+        ClientOptions.SPEC.load(CyberpunkMod.MODID + "-client.toml");
+        ClientOptions.changed();
     }
 }

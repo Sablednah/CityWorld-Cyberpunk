@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcyberpunk.client;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.sablednah.cityworldcyberpunk.platform.ModConfigSpec;
 
 /**
  * The client's own choices. One so far, named for what it does: steady lights. Some of the city's lights flicker and

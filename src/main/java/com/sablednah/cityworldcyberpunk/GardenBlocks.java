@@ -6,8 +6,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
 
 /**
  * Blocks for the farms and the gardens (their models and data are scripts/garden.py's): a glass door, raked sand

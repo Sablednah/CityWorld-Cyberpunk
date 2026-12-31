@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.entity.EntityTypeTest;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import com.sablednah.cityworldcyberpunk.platform.ServerTickEvent;
 
 /**
  * A crowd of villagers looks for its beds and its jobs more slowly.

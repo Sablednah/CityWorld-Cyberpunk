@@ -20,10 +20,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcyberpunk.platform.DeferredBlock;
+import com.sablednah.cityworldcyberpunk.platform.DeferredHolder;
+import com.sablednah.cityworldcyberpunk.platform.DeferredItem;
+import com.sablednah.cityworldcyberpunk.platform.DeferredRegister;
 
 /**
  * Neon signs: a dark board of metal and black glass whose text is lit neon from the start, in the neon font, in one
@@ -40,7 +40,7 @@ public final class NeonSigns {
     }
 
     /** The "wood" of the signs: its name picks the textures (entity/signs/neon, entity/signs/hanging/neon). */
-    public static final WoodType NEON = WoodType.register(new WoodType(CyberpunkMod.MODID + ":neon", BlockSetType.IRON,
+    public static final WoodType NEON = com.sablednah.cityworldcyberpunk.platform.WoodTypes.register(new WoodType(CyberpunkMod.MODID + ":neon", BlockSetType.IRON,
             SoundType.METAL, SoundType.CHAIN, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN));
 
     private static final UnaryOperator<BlockBehaviour.Properties> BOARD = p -> p.mapColor(MapColor.COLOR_BLACK)
@@ -64,10 +64,10 @@ public final class NeonSigns {
     public static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,
             CyberpunkMod.MODID);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonSignBlockEntity>> SIGN_ENTITY = TYPES.register(
-            "neon_sign", () -> new BlockEntityType<>(NeonSignBlockEntity::new, SIGN.get(), WALL_SIGN.get()));
+            "neon_sign", () -> com.sablednah.cityworldcyberpunk.platform.BlockEntityTypes.of(NeonSignBlockEntity::new, SIGN.get(), WALL_SIGN.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonHangingSignBlockEntity>> HANGING_SIGN_ENTITY =
             TYPES.register("neon_hanging_sign",
-                    () -> new BlockEntityType<>(NeonHangingSignBlockEntity::new, HANGING_SIGN.get(), WALL_HANGING_SIGN.get()));
+                    () -> com.sablednah.cityworldcyberpunk.platform.BlockEntityTypes.of(NeonHangingSignBlockEntity::new, HANGING_SIGN.get(), WALL_HANGING_SIGN.get()));
 
     /** The items, for the creative tab. */
     public static List<DeferredItem<? extends Item>> items() {
