@@ -68,15 +68,15 @@ The new rooms and roads need a new world, or land you haven't explored yet.
 
 ## Options
 
-- **Steady lights** (client, in the mod's config screen): no flickering tubes, blinking lamps or glitching screens,
+- **Steady lights** (client, in the mod's config screen; on 1.20.1 in `config/cityworld_cyberpunk-client.toml`): no flickering tubes, blinking lamps or glitching screens,
   and billboards hold one frame. Turn it on if flashing lights bother you.
 - **Your own adverts:** put GIF, PNG or JPG files in `config/cityworld_cyberpunk/billboards/` and press F3+T. A screen
   shows a picture close to its own shape.
-- **Video:** with **WATERMeDIA 3** installed (optional, a separate download with its own licence), list clips in
+- **Video** (not on 1.20.1): with **WATERMeDIA 3** installed (optional, a separate download with its own licence), list clips in
   `config/cityworld_cyberpunk/billboards/videos.txt`, a URL or file name a line.
 - **Statue players** (server): whose skins the holographic statues wear.
 
-**Optional mods:** Jade (statues show no health bar), WATERMeDIA (video), Yuushya Townscape (1.21.1, 26.1, 1.20.1:
+**Optional mods:** Jade (statues show no health bar; not on 1.20.1), WATERMeDIA (video), Yuushya Townscape (1.21.1, 26.1, 1.20.1:
 its furniture, power lines and traffic lights mix in, as in any CityWorld city). For a modern city instead of a neon one there
 is [CityWorld: City Kit](https://www.curseforge.com/minecraft/mc-mods/cityworld-citykit); both can be installed together.
 

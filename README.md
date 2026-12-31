@@ -86,7 +86,7 @@ More pictures are in [`screenshots/`](screenshots).
 
 ## Options
 
-- **Steady lights** (client, in the mod's config screen): no flickering tubes, blinking lamps or glitching screens,
+- **Steady lights** (client, in the mod's config screen; on 1.20.1 in `config/cityworld_cyberpunk-client.toml`): no flickering tubes, blinking lamps or glitching screens,
   and billboards hold one frame. Turn it on if flashing lights bother you.
 - **Statue players** (server): whose skins the holographic statues wear. Default: Sablednah and echurchill.
 - **Your own adverts:** put GIF, PNG or JPG files in `config/cityworld_cyberpunk/billboards/` and press F3+T (or
