@@ -31,6 +31,14 @@ it, see-through parts are drawn solid and neon loses some of its glow.
 
 The new rooms and roads need a new world, or land you haven't explored yet.
 
+![A maglev train on its viaduct at night](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/maglev-viaduct.jpg)
+
+![A train at an underground station on the monorail](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/monorail-station.jpg)
+
+![A black gloss kitchen high in a tower](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/gloss-kitchen.jpg)
+
+![Freezers and chillers in a slum food shop](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/slum-shop.jpg)
+
 ## The city
 
 ![A market street](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/market-street-truck.jpg)
@@ -65,7 +73,7 @@ The new rooms and roads need a new world, or land you haven't explored yet.
   Dealer, with trades to match.
 - Over sixty paintings, and a recipe for every block and item, all in the mod's own creative tab.
 
-![A hover car at a crossing](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/hover-car-crossing.jpg)
+![A hover car at a street corner](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/hover-car-corner.jpg)
 
 ![A corporate pyramid](https://raw.githubusercontent.com/Sablednah/CityWorld-Cyberpunk/main/screenshots/corporate-pyramid.jpg)
 

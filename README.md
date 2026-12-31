@@ -18,6 +18,8 @@ button opens CityWorld's own settings, so every CityWorld option still works.
 
 | | |
 |---|---|
+| ![](screenshots/maglev-viaduct.jpg) | ![](screenshots/monorail-station.jpg) |
+| A maglev train on its viaduct | The monorail subway |
 | ![](screenshots/neon-canyon.jpg) | ![](screenshots/market-street-truck.jpg) |
 | A street canyon after dark | A market street: kiosks, stools and a food truck |
 | ![](screenshots/festoons-and-flags.jpg) | ![](screenshots/alley-bins.jpg) |
@@ -26,8 +28,8 @@ button opens CityWorld's own settings, so every CityWorld option still works.
 | A corporate pyramid | A holographic statue in a square |
 | ![](screenshots/holo-koi-and-trees.jpg) | ![](screenshots/zen-garden.jpg) |
 | Holographic trees and a koi over a park | A zen garden: raked sand and stepping stones |
-| ![](screenshots/hover-car-crossing.jpg) | ![](screenshots/industry-cranes.jpg) |
-| A hover car at a crossing | Industry: cranes, truss and cables |
+| ![](screenshots/hover-car-corner.jpg) | ![](screenshots/industry-cranes.jpg) |
+| A hover car at a street corner | Industry: cranes, truss and cables |
 
 **The city**
 - Districts dealt for a sprawl: midrise blocks, highrise towers, shopping streets lit by screens, messy industry, and
@@ -43,6 +45,7 @@ button opens CityWorld's own settings, so every CityWorld option still works.
   trucks.
 - New buildings: a corporate pyramid (furnished tier by tier), a corporate spire, executive apartments and a
   megabuilding. Shops trade as street docs, cyberdeck dealers, noodle bars, arms dealers and more.
+- Rooms fitted out in two looks: black gloss with lit edges uptown, patched and rusted in the slums.
 - Zen gardens, hydroponic glasshouses and vertical farms, holographic trees and statues, searchlights, aerostats,
   police spinners and the odd airship over the street.
 
@@ -50,6 +53,8 @@ button opens CityWorld's own settings, so every CityWorld option still works.
 - **Hover cars** in three designs and five paints. Craft one, or dye one to repaint it. Ride one like a horse. Villagers
   drive them by day and night: down the street, round roundabouts, in and out of car parks and up the ramps of
   multi-storeys. They keep to the side of the road your world drives on.
+- **Trains.** Maglev trains run on dark viaducts overground and monorail trains in the subway. They couple up, and drive by
+  hand or by themselves, stopping at each station and opening their doors on the platform side.
 - **Rats.** Tame one with food, have it ride on your shoulder, keep it in a cage that joins up into a run.
 - **Furniture you can use.** Sofas and chairs to sit on, and cabinets, lockers and bins to store things in.
 - **Kiosk jobs.** A jobless villager takes a kiosk and becomes a Noodle Vendor, Tea Seller, Newsagent or Parts Dealer,
@@ -58,6 +63,9 @@ button opens CityWorld's own settings, so every CityWorld option still works.
 
 | | |
 |---|---|
+| ![](screenshots/gloss-kitchen.jpg) | ![](screenshots/gloss-office.jpg) |
+| ![](screenshots/slum-shop.jpg) | ![](screenshots/builders-shop.jpg) |
+| ![](screenshots/control-room.jpg) | ![](screenshots/alley-door.jpg) |
 | ![](screenshots/megabuilding.jpg) | ![](screenshots/pyramid-koi-billboard.jpg) |
 | ![](screenshots/shopping-street.jpg) | ![](screenshots/aerial.jpg) |
 
