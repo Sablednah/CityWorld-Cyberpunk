@@ -212,5 +212,6 @@
       "light_emission": 15,
       "shade": false
     }
-  ]
+  ],
+  "render_type": "minecraft:translucent"
 }
