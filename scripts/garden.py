@@ -74,7 +74,7 @@ def _door(lang, write, assets, data):
                     variants[f"facing={facing},half={half},hinge={hinge},open={str(is_open).lower()}"] = model
     write(os.path.join(assets, "blockstates/glass_door.json"), {"variants": variants})
     write(os.path.join(assets, "models/item/glass_door.json"),
-          {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:item/glass_door"}})
+          {"parent": "minecraft:item/generated", "render_type": "minecraft:translucent", "textures": {"layer0": f"{MODID}:item/glass_door"}})
     write(os.path.join(assets, "items/glass_door.json"),
           {"model": {"type": "minecraft:model", "model": f"{MODID}:item/glass_door"}})
     write(os.path.join(data, MODID, "loot_table/blocks/glass_door.json"), _drops("glass_door", lower_only=True))

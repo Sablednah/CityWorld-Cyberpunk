@@ -289,7 +289,7 @@ def frosted(k):
                 {"parent": f"minecraft:block/template_glass_pane_{part}", "render_type": "minecraft:translucent",
                  "textures": {"pane": glass, "edge": glass}})
     k.write(os.path.join(k.ASSETS, "models/block/frosted_glass_pane_item.json"),
-            {"parent": "minecraft:item/generated", "textures": {"layer0": glass}})
+            {"parent": "minecraft:item/generated", "render_type": "minecraft:translucent", "textures": {"layer0": glass}})
     # (the game's own pane: its arms' models are turned so that a face's picture runs on over the joint)
     parts_file(k, "frosted_glass_pane", [(None, "frosted_glass_pane_post"), ({"north": "true"}, "frosted_glass_pane_side"),
                ({"east": "true"}, "frosted_glass_pane_side", 90), ({"south": "true"}, "frosted_glass_pane_side_alt"),
